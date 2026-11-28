@@ -1,0 +1,1196 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Aerial ISAC SDK Sensing Library &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'src/aerial_isac/sensing/README';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Aerial ISAC SDK Sensing Pipeline" href="../pipeline/README.html" />
+    <link rel="prev" title="NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication" href="../../../examples/neural_mti_model_walkthrough.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Aerial ISAC SDK Sensing Library</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="aerial-isac-sdk-sensing-library">
+<h1>Aerial ISAC SDK Sensing Library<a class="headerlink" href="#aerial-isac-sdk-sensing-library" title="Link to this heading">#</a></h1>
+<p>This package holds the SDK’s sensing algorithms for 5G NR SRS. It takes SRS
+I/Q to a range-Doppler map, finds the peaks on it, and turns peaks from several
+links into positions and tracks. Its functions work on plain arrays, so both
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/dapps"><span class="xref myst">dApps</span></a>, the <a class="reference internal" href="../pipeline/README.html"><span class="std std-doc">pipeline</span></a> and the offline
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/scripts/process_rd_video_sync.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">process_rd_video_sync.py</span></code></span></a>
+run the same code.</p>
+<p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">aerial_isac.sensing</span></code> loads no PyTorch. Submodules and names resolve on
+first use, so <code class="docutils literal notranslate"><span class="pre">sensing.compute_rd</span></code> loads only <code class="docutils literal notranslate"><span class="pre">rangedoppler.py</span></code>, and only
+<code class="docutils literal notranslate"><span class="pre">sensing.torch_ops</span></code> imports PyTorch.</p>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<p>Install the SDK as the <a class="reference internal" href="../../../README.html#packages"><span class="std std-ref">root README</span></a> describes.
+The library itself needs only NumPy, SciPy and tqdm, and the <code class="docutils literal notranslate"><span class="pre">torch</span></code> extra adds
+what <code class="docutils literal notranslate"><span class="pre">torch_ops</span></code> imports. The library never imports the pipeline.</p>
+</section>
+<section id="processing-chain">
+<h2>Processing chain<a class="headerlink" href="#processing-chain" title="Link to this heading">#</a></h2>
+<p>CSI arrives as a slow-time buffer <code class="docutils literal notranslate"><span class="pre">(T,</span> <span class="pre">A,</span> <span class="pre">SC)</span></code>, of slots, antennas and comb
+tones. Before the range-Doppler stage, <code class="docutils literal notranslate"><span class="pre">corrections</span></code> removes the timing
+advance the UE reports, per slot or as one median per window, and the phase
+jumps between slots. Of its phase estimators, <code class="docutils literal notranslate"><span class="pre">band_xcorr_common</span></code> shares one
+rotator across all antennas, so it is the one to use when coherent combining
+or DOA follows, since they need the inter-antenna phase intact.</p>
+<p>Windows are then framed with a set size and stride, and each runs through
+clutter suppression, a slow-time taper and the delay and Doppler FFTs:</p>
+<pre  class="mermaid">
+        flowchart TD
+    B[&quot;CSI buffer (T, A, SC)&quot;] --&gt; C[&quot;CFO / TA correction&lt;br/&gt;corrections&quot;]
+    C --&gt; PC[&quot;Inter-slot phase compensation&lt;br/&gt;band_xcorr_common / band_xcorr / ref_tap&quot;]
+    PC --&gt; E[&quot;Slow-time framing, windows on the slot grid&lt;br/&gt;preproc.grid_misfit&quot;]
+    E --&gt; F[&quot;Per-window CSI (W, A, SC)&quot;]
+
+    subgraph RD[&quot;Per-window range-Doppler (rangedoppler.compute_rd)&quot;]
+        F --&gt; H[&quot;Clutter suppression&lt;br/&gt;subspace_projection / svd / gram / mti / mti_svd / none&quot;]
+        H --&gt; G[&quot;Slow-time taper&lt;br/&gt;Hann / Blackman / Kaiser&quot;]
+        G --&gt; I[&quot;2-D FFT: delay IFFT over SC&lt;br/&gt;+ Doppler FFT over slow time&quot;]
+        I --&gt; J[&quot;magnitude + fftshift → RD map&quot;]
+    end
+
+    F --&gt; K[&quot;Power Delay Profile&lt;br/&gt;rangedoppler.compute_pdp&quot;]
+    J --&gt; L[&quot;Range / velocity axes&lt;br/&gt;rangedoppler.compute_srs_rd_axes&quot;]
+    J -.-&gt;|batched GPU mirror| N[&quot;torch_ops.range_doppler_pipeline_torch&quot;]
+    </pre><p>Clutter suppression runs before the taper, so that it removes the true time
+mean of the window. <code class="docutils literal notranslate"><span class="pre">svd</span></code> removes the <code class="docutils literal notranslate"><span class="pre">svd_num_clutter</span></code> strongest slow-time
+components, and <code class="docutils literal notranslate"><span class="pre">gram</span></code> gives exactly the same result from the much smaller
+slow-time Gram matrix. <code class="docutils literal notranslate"><span class="pre">subspace_projection</span></code> removes only the zero-Doppler
+component and leaves the phase of every moving return untouched. <code class="docutils literal notranslate"><span class="pre">mti</span></code> is a
+binomial high-pass, and <code class="docutils literal notranslate"><span class="pre">mti_svd</span></code> runs it before the SVD removal.
+<code class="docutils literal notranslate"><span class="pre">preproc.window_broadening_factor</span></code> gives the resolution cell a taper leaves,
+rather than the zero-padded bin spacing.</p>
+<p>The delay axis measures the path length <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>, biased where the clocks
+of transmitter and receiver are not synchronized, as the
+<a class="reference internal" href="../../../docs/overview.html#links"><span class="std std-ref">pipeline overview</span></a> explains.
+<code class="docutils literal notranslate"><span class="pre">compute_srs_rd_axes</span></code> labels maps with it, and <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;bistatic&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;monostatic&quot;</span></code>, by default <code class="docutils literal notranslate"><span class="pre">DEFAULT_RANGE_MODE</span></code>) shows half of it instead, the
+monostatic-equivalent range.</p>
+</section>
+<section id="modules">
+<h2>Modules<a class="headerlink" href="#modules" title="Link to this heading">#</a></h2>
+<p>Each module’s docstring gives its functions, their signatures and formulas.</p>
+<p><strong>Channel and range-Doppler</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/srs_pilot.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">srs_pilot.py</span></code></span></a></p></td>
+<td><p>The 3GPP TS 38.211 SRS pilot on its comb, its least-squares despreading, modulation for trace synthesis, and fp16 I/Q unpacking</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/corrections.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">corrections.py</span></code></span></a></p></td>
+<td><p>CFO and timing-advance de-rotation, inter-slot phase stitching (<code class="docutils literal notranslate"><span class="pre">ref_tap</span></code>, <code class="docutils literal notranslate"><span class="pre">band_xcorr</span></code>, <code class="docutils literal notranslate"><span class="pre">band_xcorr_common</span></code>), <code class="docutils literal notranslate"><span class="pre">delay_gate</span></code>, and <code class="docutils literal notranslate"><span class="pre">Corrections</span></code>, the config block that selects them</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/delay.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">delay.py</span></code></span></a></p></td>
+<td><p>The cyclic delay axis of comb CSI, with exact delay shifts, centring, path-length windows and the direct path’s first arrival</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/preproc.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">preproc.py</span></code></span></a></p></td>
+<td><p>Checks that a window’s samples sit on the slot grid, and a taper’s mainlobe broadening</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/rangedoppler.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">rangedoppler.py</span></code></span></a></p></td>
+<td><p>The NumPy reference for clutter suppression, <code class="docutils literal notranslate"><span class="pre">compute_rd</span></code>, <code class="docutils literal notranslate"><span class="pre">compute_pdp</span></code>, and <code class="docutils literal notranslate"><span class="pre">compute_srs_rd_axes</span></code>, the bins and <code class="docutils literal notranslate"><span class="pre">range_max_m</span></code> crop every consumer labels its maps with</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/torch_ops.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">torch_ops.py</span></code></span></a></p></td>
+<td><p>Batched PyTorch twins of the range-Doppler chain and the SRS despreading, including <code class="docutils literal notranslate"><span class="pre">range_doppler_pipeline_torch</span></code>, the whole per-antenna chain</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Detection</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/peak.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">peak.py</span></code></span></a></p></td>
+<td><p>CA-CFAR and OS-CFAR thresholds, grouping the cells of one target into a peak, and sub-bin refinement, in any number of dimensions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Geometry and localization</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/geometry.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">geometry.py</span></code></span></a></p></td>
+<td><p>The bistatic forward model (path length, range rate, their gradients, the sphere-surface offset <code class="docutils literal notranslate"><span class="pre">2r</span> <span class="pre">cos(β/2)</span></code>), Doppler and velocity conversions, and the <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> helpers</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/localization.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">localization.py</span></code></span></a></p></td>
+<td><p>A position from N bistatic ranges and a velocity from N Doppler readings, back-projection of whole maps onto a grid, ghost defences and <code class="docutils literal notranslate"><span class="pre">position_gdop</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/multilateration.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">multilateration.py</span></code></span></a></p></td>
+<td><p>Position estimators from several links’ observations, and <code class="docutils literal notranslate"><span class="pre">range_consensus_scores</span></code>, which scores candidate positions before association</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/crb.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">crb.py</span></code></span></a></p></td>
+<td><p>The Cramér-Rao bound of a position estimated in a multistatic system</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/ula.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ula.py</span></code></span></a></p></td>
+<td><p>Uniform linear arrays, with steering vectors, Bartlett, MVDR and LCMV spectra, and mutual-coupling calibration</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Tracking and scoring</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/tracking.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">tracking.py</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">KalmanPeak1D</span></code> for one peak across frames, and the constant-velocity model and block-tridiagonal solves of a trajectory estimator</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/association.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">association.py</span></code></span></a></p></td>
+<td><p>Gated pairing costs, global-nearest-neighbour assignment, and <code class="docutils literal notranslate"><span class="pre">dynamic_programming_path</span></code>, one target’s path through a whole run</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/evaluation.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">evaluation.py</span></code></span></a></p></td>
+<td><p>GOSPA, which scores estimated targets against the true ones in one distance</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/trajectory.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">trajectory.py</span></code></span></a></p></td>
+<td><p>Waypoint paths and sampled trajectories, with their velocities, splines and travel-frame orientations</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Shared</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/const.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">const.py</span></code></span></a></p></td>
+<td><p>Physical constants, such as the speed of light</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/units.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">units.py</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">db2gain</span></code> and <code class="docutils literal notranslate"><span class="pre">gain2db</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/sensing/_backend.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">_backend.py</span></code></span></a></p></td>
+<td><p>The array-API dispatch that lets one function run on NumPy arrays and PyTorch tensors</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="numpy-and-pytorch">
+<h2>NumPy and PyTorch<a class="headerlink" href="#numpy-and-pytorch" title="Link to this heading">#</a></h2>
+<p>The NumPy modules are the reference, and <code class="docutils literal notranslate"><span class="pre">torch_ops</span></code> mirrors them for batched
+GPU work. Parity tests in <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/tests/unit"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">tests/unit</span></code></span></a> hold the two to
+the same results, so a change to one needs the same change in the other.
+Newer code needs no twin,
+since a function written against the array API in <code class="docutils literal notranslate"><span class="pre">_backend</span></code> runs on both, as
+<code class="docutils literal notranslate"><span class="pre">geometry</span></code>, <code class="docutils literal notranslate"><span class="pre">peak</span></code>, <code class="docutils literal notranslate"><span class="pre">delay</span></code> and most of <code class="docutils literal notranslate"><span class="pre">corrections</span></code> do.</p>
+</section>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
+<p>The received SRS slots of one UE become a range-Doppler map in three calls.
+Here <code class="docutils literal notranslate"><span class="pre">grids</span></code> holds a window of slots, each <code class="docutils literal notranslate"><span class="pre">[A,</span> <span class="pre">n_sym,</span> <span class="pre">SC]</span></code> as a trace or a
+simulation gives them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac</span><span class="w"> </span><span class="kn">import</span> <span class="n">sensing</span>
+
+<span class="n">x</span><span class="p">,</span> <span class="n">sc_on</span> <span class="o">=</span> <span class="n">sensing</span><span class="o">.</span><span class="n">build_srs_sequence</span><span class="p">(</span>
+    <span class="n">config_idx</span><span class="o">=</span><span class="mi">61</span><span class="p">,</span> <span class="n">sequence_id</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">comb_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">comb_offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">cyclic_shift</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">band_start_sc</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">window</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">sensing</span><span class="o">.</span><span class="n">despread_srs_grid</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span> <span class="n">sc_on</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">grids</span><span class="p">])</span>
+<span class="n">rd</span> <span class="o">=</span> <span class="n">sensing</span><span class="o">.</span><span class="n">compute_rd</span><span class="p">(</span><span class="n">window</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">fft_size_delay</span><span class="o">=</span><span class="mi">4096</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+                        <span class="n">clutter</span><span class="o">=</span><span class="s2">"gram"</span><span class="p">,</span> <span class="n">svd_num_clutter</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">slow_time_window</span><span class="o">=</span><span class="s2">"hann"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="../../../examples/README.html"><span class="std std-doc">example notebooks</span></a> walk through the whole
+chain on ray-traced channels.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../../examples/neural_mti_model_walkthrough.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../pipeline/README.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Aerial ISAC SDK Sensing Pipeline</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#processing-chain">Processing chain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules">Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numpy-and-pytorch">NumPy and PyTorch</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.neural_mti.baselines &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.neural_mti.baselines';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.neural_mti.cli" href="aerial_isac.pipeline.neural_mti.cli.html" />
+    <link rel="prev" title="aerial_isac.pipeline.neural_mti" href="aerial_isac.pipeline.neural_mti.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.neural_mti.html" class="nav-link">aerial_isac.pipeline.neural_mti</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.neural_mti.baselines</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.neural_mti.baselines">
+<span id="aerial-isac-pipeline-neural-mti-baselines"></span><h1>aerial_isac.pipeline.neural_mti.baselines<a class="headerlink" href="#module-aerial_isac.pipeline.neural_mti.baselines" title="Link to this heading">#</a></h1>
+<p>Classical comparators the learned model has to beat.</p>
+<p>A learned model that improves on the raw map is not interesting. The question
+is whether it improves on what a competent engineer would do with the same
+information and no training data, so each baseline here is a real method with
+a real cost, not a strawman.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">identity</span></code></dt><dd><p>The run’s own map. Every other number is only meaningful relative to this.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unwarped_avg</span></code></dt><dd><p>Average the neighbouring magnitude maps with no motion compensation. The
+honest measure of what the shear is worth: it has the same integration
+gain available and throws it away on a moving target, so the difference
+between this and <code class="docutils literal notranslate"><span class="pre">shear_avg</span></code> is attributable to the warp alone.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">shear_avg</span></code></dt><dd><p>Causal shear-warped average – the classical answer, close to a
+keystone-transform or Radon-Fourier integration restricted to constant
+velocity. Causal on purpose: it uses only past windows, so it is something
+that could actually run live. This is
+the baseline that matters, because a learned model that merely matches it
+has learned an expensive way to do arithmetic.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cheb_taper</span></code></dt><dd><p>Re-render with a Dolph-Chebyshev slow-time taper. Not an averaging method
+at all: it buys sidelobe suppression by widening the main lobe, which is
+the classical trade NeuralMTI is implicitly being asked to beat. If a
+taper swap recovers most of the gain, the model is doing sidelobe control
+and not much else.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">svd1</span></code> / <code class="docutils literal notranslate"><span class="pre">svd2</span></code> / <code class="docutils literal notranslate"><span class="pre">svd3</span></code></dt><dd><p>Re-render projecting out the first <code class="docutils literal notranslate"><span class="pre">k</span></code> slow-time subspace components. The
+rank <em>is</em> the classical knob for this problem, so sweeping it is the first
+thing to try before reaching for a network: raising <code class="docutils literal notranslate"><span class="pre">k</span></code> removes more
+clutter and takes more of the target with it, and the point of the sweep is
+to show where that curve stops paying. <code class="docutils literal notranslate"><span class="pre">svd2</span></code> is the shipped default and
+the reference the model is asked to beat.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mti</span></code></dt><dd><p>Second-order moving-target indication – a fixed high-pass along slow time.
+It costs one subtraction, needs no decomposition per window, and unlike the
+SVD it cannot adapt to the clutter it is given. Included because it is what
+a real-time system reaches for when the SVD’s cost is unaffordable, so it
+sets the floor a learned model must clear to justify its own.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">svd*</span></code> and <code class="docutils literal notranslate"><span class="pre">mti</span></code> are the clutter comparators that matter here: they attack
+the same quantity as NeuralMTI, from the same window, with no training data.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.baselines.build" title="aerial_isac.pipeline.neural_mti.baselines.build"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build</span></code></a>(names, run, cfg, **kw)</p></td>
+<td><p>Run the named baselines and return their magnitude stacks.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.baselines.cheb_taper" title="aerial_isac.pipeline.neural_mti.baselines.cheb_taper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cheb_taper</span></code></a>(run, cfg, *[, at_db, device])</p></td>
+<td><p>Re-render with a Dolph-Chebyshev slow-time taper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.baselines.identity" title="aerial_isac.pipeline.neural_mti.baselines.identity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">identity</span></code></a>(run, cfg, **_)</p></td>
+<td><p>The run's own exported map, unmodified.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.baselines.neighbourhood" title="aerial_isac.pipeline.neural_mti.baselines.neighbourhood"><code class="xref py py-obj docutils literal notranslate"><span class="pre">neighbourhood</span></code></a>(i, n, span, causal, segment)</p></td>
+<td><p>The windows averaged for window <code class="docutils literal notranslate"><span class="pre">i</span></code>: the last <code class="docutils literal notranslate"><span class="pre">span</span></code> (<code class="docutils literal notranslate"><span class="pre">causal</span></code>) or the <code class="docutils literal notranslate"><span class="pre">span</span></code> centred on it, restricted to <code class="docutils literal notranslate"><span class="pre">i</span></code>'s segment -- windows across a segment start (a replay seam, another leg) are unrelated instants.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.baselines.render_run" title="aerial_isac.pipeline.neural_mti.baselines.render_run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render_run</span></code></a>(run, cfg, *[, device, csi_taper, ...])</p></td>
+<td><p>Re-render every window through the shipped chain with <code class="docutils literal notranslate"><span class="pre">rd_kw</span></code> changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.baselines.shear_avg" title="aerial_isac.pipeline.neural_mti.baselines.shear_avg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shear_avg</span></code></a>(run, cfg, *[, span, causal, device])</p></td>
+<td><p>Causal shear-warped power average, the classical motion-compensated stack.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.baselines.suppression" title="aerial_isac.pipeline.neural_mti.baselines.suppression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">suppression</span></code></a>(run, cfg, *[, mode, rank, device])</p></td>
+<td><p>Re-render with a different clutter suppressor: <code class="docutils literal notranslate"><span class="pre">svd</span></code> of rank <code class="docutils literal notranslate"><span class="pre">rank</span></code>, or <code class="docutils literal notranslate"><span class="pre">mti</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.baselines.unwarped_avg" title="aerial_isac.pipeline.neural_mti.baselines.unwarped_avg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unwarped_avg</span></code></a>(run, cfg, *[, span, causal])</p></td>
+<td><p>Magnitude average over a neighbourhood, no motion compensation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.baselines.build">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.baselines.</span></span><span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/baselines.html#build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.baselines.build" title="Link to this definition">#</a></dt>
+<dd><p>Run the named baselines and return their magnitude stacks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>names</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.baselines.cheb_taper">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.baselines.</span></span><span class="sig-name descname"><span class="pre">cheb_taper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">at_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">80.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/baselines.html#cheb_taper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.baselines.cheb_taper" title="Link to this definition">#</a></dt>
+<dd><p>Re-render with a Dolph-Chebyshev slow-time taper.</p>
+<p>Applied to the CSI directly and the pipeline’s own taper switched off,
+rather than added to the shipped list of window names, so that the
+baseline cannot quietly double-taper.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>at_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.baselines.identity">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.baselines.</span></span><span class="sig-name descname"><span class="pre">identity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/baselines.html#identity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.baselines.identity" title="Link to this definition">#</a></dt>
+<dd><p>The run’s own exported map, unmodified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.baselines.neighbourhood">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.baselines.</span></span><span class="sig-name descname"><span class="pre">neighbourhood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">span</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">causal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">segment</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/baselines.html#neighbourhood"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.baselines.neighbourhood" title="Link to this definition">#</a></dt>
+<dd><p>The windows averaged for window <code class="docutils literal notranslate"><span class="pre">i</span></code>: the last <code class="docutils literal notranslate"><span class="pre">span</span></code> (<code class="docutils literal notranslate"><span class="pre">causal</span></code>) or
+the <code class="docutils literal notranslate"><span class="pre">span</span></code> centred on it, restricted to <code class="docutils literal notranslate"><span class="pre">i</span></code>’s segment – windows across a
+segment start (a replay seam, another leg) are unrelated instants.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>i</strong> (<em>int</em>)</p></li>
+<li><p><strong>n</strong> (<em>int</em>)</p></li>
+<li><p><strong>span</strong> (<em>int</em>)</p></li>
+<li><p><strong>causal</strong> (<em>bool</em>)</p></li>
+<li><p><strong>segment</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.baselines.render_run">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.baselines.</span></span><span class="sig-name descname"><span class="pre">render_run</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">run</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">csi_taper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'full'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">rd_kw</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/baselines.html#render_run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.baselines.render_run" title="Link to this definition">#</a></dt>
+<dd><p>Re-render every window through the shipped chain with <code class="docutils literal notranslate"><span class="pre">rd_kw</span></code> changed.</p>
+<p>The one place any baseline re-runs the RD chain. Every comparator that
+differs from the export only in a chain setting – the suppression mode, its
+rank, the taper – is that setting passed through here, so a baseline cannot
+accidentally differ from the export in a second way nobody noticed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">csi_taper</span></code> multiplies the corrected window before the chain sees it, for
+tapers the chain does not know by name; pass <code class="docutils literal notranslate"><span class="pre">slow_time_window=&quot;none&quot;</span></code> with
+it or the window is tapered twice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+<li><p><strong>csi_taper</strong> (<em>Tensor</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>stream</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.baselines.shear_avg">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.baselines.</span></span><span class="sig-name descname"><span class="pre">shear_avg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">span</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">causal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/baselines.html#shear_avg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.baselines.shear_avg" title="Link to this definition">#</a></dt>
+<dd><p>Causal shear-warped power average, the classical motion-compensated stack.</p>
+<p>Includes the anchor: a baseline is not training anything, and excluding
+the anchor would only handicap it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>span</strong> (<em>int</em>)</p></li>
+<li><p><strong>causal</strong> (<em>bool</em>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.baselines.suppression">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.baselines.</span></span><span class="sig-name descname"><span class="pre">suppression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'svd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/baselines.html#suppression"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.baselines.suppression" title="Link to this definition">#</a></dt>
+<dd><p>Re-render with a different clutter suppressor: <code class="docutils literal notranslate"><span class="pre">svd</span></code> of rank <code class="docutils literal notranslate"><span class="pre">rank</span></code>, or <code class="docutils literal notranslate"><span class="pre">mti</span></code>.</p>
+<p>Only the suppressor changes. Tapers, FFT sizes and the antenna combination
+stay as the export used them, because the question is what the suppressor is
+worth and not what a different chain would score.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>rank</strong> (<em>int</em>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.baselines.unwarped_avg">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.baselines.</span></span><span class="sig-name descname"><span class="pre">unwarped_avg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">span</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">causal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/baselines.html#unwarped_avg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.baselines.unwarped_avg" title="Link to this definition">#</a></dt>
+<dd><p>Magnitude average over a neighbourhood, no motion compensation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>span</strong> (<em>int</em>)</p></li>
+<li><p><strong>causal</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.neural_mti.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.neural_mti.cli.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.cli</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.baselines.build"><code class="docutils literal notranslate"><span class="pre">build()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.baselines.cheb_taper"><code class="docutils literal notranslate"><span class="pre">cheb_taper()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.baselines.identity"><code class="docutils literal notranslate"><span class="pre">identity()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.baselines.neighbourhood"><code class="docutils literal notranslate"><span class="pre">neighbourhood()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.baselines.render_run"><code class="docutils literal notranslate"><span class="pre">render_run()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.baselines.shear_avg"><code class="docutils literal notranslate"><span class="pre">shear_avg()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.baselines.suppression"><code class="docutils literal notranslate"><span class="pre">suppression()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.baselines.unwarped_avg"><code class="docutils literal notranslate"><span class="pre">unwarped_avg()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

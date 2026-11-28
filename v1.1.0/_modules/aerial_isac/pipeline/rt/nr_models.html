@@ -1,0 +1,2010 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aerial_isac.pipeline.rt.nr_models &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/aerial_isac/pipeline/rt/nr_models';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.rt.nr_models</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for aerial_isac.pipeline.rt.nr_models</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1"># http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="sd">"""5G NR Sionna simulation models.</span>
+
+<span class="sd">Provides the CIR/PUSCH/SRS model stack used in bistatic ISAC simulation</span>
+<span class="sd">notebooks:</span>
+
+<span class="sd">- :class:`CIRGenerator`: stateful iterator over a ray-traced CIR tensor.</span>
+<span class="sd">- :class:`UnshuffledCIRDataset`: ordered Sionna :class:`CIRDataset` wrapper.</span>
+<span class="sd">- :class:`PUSCHModel`: full 5G NR PUSCH stack with LMMSE/K-Best detectors</span>
+<span class="sd">  and channel estimation via SRS LS or DMRS.</span>
+<span class="sd">- :class:`SRSModel`: subclass adding SRS pilot injection and LS despread,</span>
+<span class="sd">  the main entry point for bistatic sensing.</span>
+
+<span class="sd">Heavy dependency: sionna, torch. Import lazily to avoid loading at package</span>
+<span class="sd">import time.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChannelModel</span><span class="p">,</span> <span class="n">CIRDataset</span><span class="p">,</span> <span class="n">OFDMChannel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.channel.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">cir_to_ofdm_channel</span><span class="p">,</span> <span class="n">subcarrier_frequencies</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.mimo</span><span class="w"> </span><span class="kn">import</span> <span class="n">KBestDetector</span><span class="p">,</span> <span class="n">LinearDetector</span><span class="p">,</span> <span class="n">StreamManagement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.nr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PUSCHConfig</span><span class="p">,</span> <span class="n">PUSCHReceiver</span><span class="p">,</span> <span class="n">PUSCHTransmitter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ebnodb2no</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.srs_pilot</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_srs_sequence</span>
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># CIR GENERATOR CLASS</span>
+<span class="c1"># =============================================================================</span>
+
+<div class="viewcode-block" id="CIRGenerator">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.CIRGenerator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CIRGenerator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Creates a stateful generator from ray-traced channel impulse responses.</span>
+
+<span class="sd">    This generator wraps the CIR data (path coefficients `a` and delays `tau`)</span>
+<span class="sd">    from Sionna RT's PathSolver for use with CIRDataset and OFDMChannel.</span>
+
+<span class="sd">    For the bistatic radar setup:</span>
+<span class="sd">    - 1 TX (transmitting RU acting as UE)</span>
+<span class="sd">    - N RX (listening RUs acting as independent base stations)</span>
+
+<span class="sd">    STATEFUL BEHAVIOR:</span>
+<span class="sd">    - The generator tracks the current slot index internally</span>
+<span class="sd">    - Each call yields a symbols_per_slot-symbol slice from the full CIR data</span>
+<span class="sd">    - Consecutive calls yield consecutive time slices for continuous Doppler evolution</span>
+<span class="sd">    - Call reset() to restart from slot 0</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    a : np.ndarray or torch.Tensor</span>
+<span class="sd">        Path coefficients from ray tracing</span>
+<span class="sd">        Shape: [num_rx, num_rx_ant, num_tx, num_tx_ant, num_paths, num_time_steps]</span>
+<span class="sd">    tau : np.ndarray or torch.Tensor</span>
+<span class="sd">        Path delays [s] from ray tracing</span>
+<span class="sd">        Shape: [num_rx, num_tx, num_paths]</span>
+<span class="sd">    symbols_per_slot : int, optional</span>
+<span class="sd">        Number of OFDM symbols per slot (default: 14 for NR normal CP)</span>
+
+<span class="sd">    Output (per call)</span>
+<span class="sd">    -------</span>
+<span class="sd">    a : torch.Tensor</span>
+<span class="sd">        Path coefficients for the current slot</span>
+<span class="sd">        Shape: [num_rx, num_rx_ant, num_tx, num_tx_ant, num_paths, symbols_per_slot]</span>
+<span class="sd">    tau : torch.Tensor</span>
+<span class="sd">        Path delays [s]</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">symbols_per_slot</span><span class="o">=</span><span class="mi">14</span><span class="p">):</span>
+        <span class="c1"># Store as numpy arrays (not GPU tensors) so the dataset generator reads</span>
+        <span class="c1"># from CPU memory. This keeps the torch DataLoader pipeline off the GPU</span>
+        <span class="c1"># hot path and avoids device round-trips between sub-batches of channel</span>
+        <span class="c1"># estimation.</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="s1">'numpy'</span><span class="p">):</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">tau</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+            <span class="n">tau</span> <span class="o">=</span> <span class="n">tau</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">tau</span><span class="p">,</span> <span class="s1">'numpy'</span><span class="p">):</span>
+            <span class="n">tau</span> <span class="o">=</span> <span class="n">tau</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_a_full</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">tau</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+        <span class="c1"># Stateful slot tracking</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_symbols_per_slot</span> <span class="o">=</span> <span class="n">symbols_per_slot</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_current_slot</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_total_time_steps</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_slots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total_time_steps</span> <span class="o">//</span> <span class="n">symbols_per_slot</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_slots</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"CIRGenerator requires at least one full slot: "</span>
+                <span class="sa">f</span><span class="s2">"time_steps=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_total_time_steps</span><span class="si">}</span><span class="s2">, symbols_per_slot=</span><span class="si">{</span><span class="n">symbols_per_slot</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Store dimensions for reference</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_rx</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_rx_ant</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx_ant</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_paths</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_time_steps</span> <span class="o">=</span> <span class="n">symbols_per_slot</span>  <span class="c1"># Per-slot time steps (for CIRDataset)</span>
+
+<div class="viewcode-block" id="CIRGenerator.reset">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.CIRGenerator.reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Reset the generator to start from slot 0."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_current_slot</span> <span class="o">=</span> <span class="mi">0</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Generator that yields consecutive slot CIR samples."""</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">start_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_slot</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_symbols_per_slot</span>
+            <span class="n">end_idx</span> <span class="o">=</span> <span class="n">start_idx</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_symbols_per_slot</span>
+
+            <span class="c1"># Slice from CPU numpy array, safe for PyTorch dataset pipeline conversion</span>
+            <span class="c1"># under any GPU memory state (avoids CUDA_ERROR_ILLEGAL_ADDRESS).</span>
+            <span class="n">a_slot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_a_full</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:,</span> <span class="p">:,</span> <span class="p">:,</span> <span class="n">start_idx</span><span class="p">:</span><span class="n">end_idx</span><span class="p">]</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">_current_slot</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_current_slot</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_slots</span>
+
+            <span class="k">yield</span> <span class="n">a_slot</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tau</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_rx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_rx</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_tx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_paths</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_paths</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">current_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_slot</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_slots</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_slots</span></div>
+
+
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># UNSHUFFLED CIR DATASET (preserves temporal slot order for Doppler)</span>
+<span class="c1"># =============================================================================</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cir_collate_fn</span><span class="p">(</span><span class="n">batch</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Stack a list of (a, tau) CIR samples into a batch of torch tensors."""</span>
+    <span class="n">a_list</span><span class="p">,</span> <span class="n">tau_list</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">batch</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">a_list</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tau_list</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">a</span><span class="p">,</span> <span class="n">tau</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_UnshuffledCIRIterableDataset</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">IterableDataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Infinite iterable that preserves the generator's (temporal) ordering.</span>
+
+<span class="sd">    Unlike Sionna's built-in dataset, this applies no shuffle buffer, so</span>
+<span class="sd">    consecutive slots stay in order for coherent Doppler evolution.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cir_generator</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cir_generator</span> <span class="o">=</span> <span class="n">cir_generator</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cir_generator</span><span class="p">())</span>
+
+
+<div class="viewcode-block" id="UnshuffledCIRDataset">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.UnshuffledCIRDataset">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnshuffledCIRDataset</span><span class="p">(</span><span class="n">CIRDataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""CIRDataset without the shuffle -- preserves temporal slot ordering for Doppler."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cir_generator</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">num_rx</span><span class="p">,</span> <span class="n">num_rx_ant</span><span class="p">,</span> <span class="n">num_tx</span><span class="p">,</span>
+                 <span class="n">num_tx_ant</span><span class="p">,</span> <span class="n">num_paths</span><span class="p">,</span> <span class="n">num_time_steps</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="c1"># Call grandparent (ChannelModel) init, skipping CIRDataset.__init__ entirely</span>
+        <span class="n">ChannelModel</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="n">precision</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cir_generator</span> <span class="o">=</span> <span class="n">cir_generator</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_batch_size</span> <span class="o">=</span> <span class="n">batch_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_time_steps</span> <span class="o">=</span> <span class="n">num_time_steps</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_rx</span> <span class="o">=</span> <span class="n">num_rx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_rx_ant</span> <span class="o">=</span> <span class="n">num_rx_ant</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx</span> <span class="o">=</span> <span class="n">num_tx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx_ant</span> <span class="o">=</span> <span class="n">num_tx_ant</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_paths</span> <span class="o">=</span> <span class="n">num_paths</span>
+
+        <span class="c1"># NO shuffle -- preserve consecutive slot ordering.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dataset</span> <span class="o">=</span> <span class="n">_UnshuffledCIRIterableDataset</span><span class="p">(</span><span class="n">cir_generator</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_create_dataloader</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_create_dataloader</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Create a DataLoader that batches consecutive (ordered) CIR samples."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dataloader</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dataset</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_batch_size</span><span class="p">,</span>
+            <span class="n">collate_fn</span><span class="o">=</span><span class="n">_cir_collate_fn</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_iter</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dataloader</span><span class="p">)</span>
+
+<div class="viewcode-block" id="UnshuffledCIRDataset.reset_iterator">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.UnshuffledCIRDataset.reset_iterator">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_iterator</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Recreate the iterator so next batch starts from the generator's current state."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_create_dataloader</span><span class="p">()</span></div>
+</div>
+
+
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># PUSCH MODEL CLASS</span>
+<span class="c1"># =============================================================================</span>
+
+<div class="viewcode-block" id="PUSCHModel">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.PUSCHModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PUSCHModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Simulate PUSCH transmissions from transmitting RU to listening RUs.</span>
+
+<span class="sd">    This model runs BER simulations for the bistatic radar scenario where</span>
+<span class="sd">    one RU transmits PUSCH and the other RUs receive independently.</span>
+
+<span class="sd">    The model is based on the Sionna Link-Level Simulations with RT notebook,</span>
+<span class="sd">    adapted for the bistatic RU-to-RU scenario.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    channel_model : sionna.phy.channel.CIRDataset</span>
+<span class="sd">        Channel model based on ray-traced CIR</span>
+<span class="sd">    perfect_csi : bool</span>
+<span class="sd">        Determines if perfect CSI is assumed or if the CSI is estimated</span>
+<span class="sd">    detector : str, one of ["lmmse", "kbest"]</span>
+<span class="sd">        MIMO detector to be used</span>
+<span class="sd">    num_prb : int</span>
+<span class="sd">        Number of Physical Resource Blocks</span>
+<span class="sd">    mcs_index : int, optional</span>
+<span class="sd">        MCS index (default: 14)</span>
+<span class="sd">    mcs_table : int, optional</span>
+<span class="sd">        MCS table (default: 1)</span>
+<span class="sd">    num_layers : int, optional</span>
+<span class="sd">        Number of transmission layers (default: 1)</span>
+<span class="sd">    num_tx_ant : int, optional</span>
+<span class="sd">        Number of TX antennas (default: 1)</span>
+<span class="sd">    subcarrier_spacing : float, optional</span>
+<span class="sd">        Subcarrier spacing in Hz (default: 30e3)</span>
+
+<span class="sd">    Input</span>
+<span class="sd">    -----</span>
+<span class="sd">    batch_size : int</span>
+<span class="sd">        Number of simultaneously simulated slots</span>
+<span class="sd">    ebno_db : float</span>
+<span class="sd">        Signal-to-noise-ratio</span>
+
+<span class="sd">    Output</span>
+<span class="sd">    ------</span>
+<span class="sd">    b : torch.Tensor</span>
+<span class="sd">        Transmitted information bits</span>
+<span class="sd">    b_hat : torch.Tensor</span>
+<span class="sd">        Decoded information bits</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">channel_model</span><span class="p">,</span>
+                 <span class="n">perfect_csi</span><span class="p">,</span>
+                 <span class="n">detector</span><span class="p">,</span>
+                 <span class="n">num_prb</span><span class="p">,</span>
+                 <span class="n">mcs_index</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
+                 <span class="n">mcs_table</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                 <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                 <span class="n">num_tx_ant</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                 <span class="n">subcarrier_spacing</span><span class="o">=</span><span class="mf">30e3</span><span class="p">):</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_channel_model</span> <span class="o">=</span> <span class="n">channel_model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_perfect_csi</span> <span class="o">=</span> <span class="n">perfect_csi</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_prb</span> <span class="o">=</span> <span class="n">num_prb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mcs_index</span> <span class="o">=</span> <span class="n">mcs_index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_layers</span> <span class="o">=</span> <span class="n">num_layers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mcs_table</span> <span class="o">=</span> <span class="n">mcs_table</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_domain</span> <span class="o">=</span> <span class="s2">"freq"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx_ant</span> <span class="o">=</span> <span class="n">num_tx_ant</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># Single transmitting RU</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_subcarrier_spacing</span> <span class="o">=</span> <span class="n">subcarrier_spacing</span>
+
+        <span class="c1"># PUSCHConfig for the transmitter (single UE)</span>
+        <span class="n">pusch_config</span> <span class="o">=</span> <span class="n">PUSCHConfig</span><span class="p">()</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">carrier</span><span class="o">.</span><span class="n">subcarrier_spacing</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subcarrier_spacing</span> <span class="o">/</span> <span class="mi">1000</span>  <span class="c1"># kHz</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">carrier</span><span class="o">.</span><span class="n">n_size_grid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_prb</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">num_antenna_ports</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx_ant</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">num_layers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_layers</span>
+
+        <span class="c1"># Use non-codebook precoding for single antenna (codebook requires &gt;= 2 antennas)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx_ant</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">pusch_config</span><span class="o">.</span><span class="n">precoding</span> <span class="o">=</span> <span class="s2">"codebook"</span>
+            <span class="n">pusch_config</span><span class="o">.</span><span class="n">tpmi</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pusch_config</span><span class="o">.</span><span class="n">precoding</span> <span class="o">=</span> <span class="s2">"non-codebook"</span>
+
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">dmrs</span><span class="o">.</span><span class="n">dmrs_port_set</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_num_layers</span><span class="p">))</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">dmrs</span><span class="o">.</span><span class="n">config_type</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">dmrs</span><span class="o">.</span><span class="n">length</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">dmrs</span><span class="o">.</span><span class="n">additional_position</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">dmrs</span><span class="o">.</span><span class="n">num_cdm_groups_without_data</span> <span class="o">=</span> <span class="mi">2</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">tb</span><span class="o">.</span><span class="n">mcs_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mcs_index</span>
+        <span class="n">pusch_config</span><span class="o">.</span><span class="n">tb</span><span class="o">.</span><span class="n">mcs_table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mcs_table</span>
+
+        <span class="c1"># Store config for reference</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_config</span> <span class="o">=</span> <span class="n">pusch_config</span>
+
+        <span class="c1"># Create PUSCHTransmitter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span> <span class="o">=</span> <span class="n">PUSCHTransmitter</span><span class="p">(</span><span class="n">pusch_config</span><span class="p">,</span> <span class="n">output_domain</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_domain</span><span class="p">)</span>
+
+        <span class="c1"># Create PUSCHReceiver</span>
+        <span class="c1"># rx_tx_association: each RX receives from all TXs</span>
+        <span class="c1"># For our case: 1 RX, 1 TX -&gt; shape [1, 1] (processing each RX link independently)</span>
+        <span class="n">num_rx</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># Single RX per model (we create separate models for each RX)</span>
+        <span class="n">rx_tx_association</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">([</span><span class="n">num_rx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_tx</span><span class="p">],</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="n">stream_management</span> <span class="o">=</span> <span class="n">StreamManagement</span><span class="p">(</span><span class="n">rx_tx_association</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_layers</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="n">detector</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"lmmse"</span><span class="p">,</span> <span class="s2">"kbest"</span><span class="p">],</span> <span class="s2">"Unsupported MIMO detector"</span>
+        <span class="k">if</span> <span class="n">detector</span> <span class="o">==</span> <span class="s2">"lmmse"</span><span class="p">:</span>
+            <span class="n">mimo_detector</span> <span class="o">=</span> <span class="n">LinearDetector</span><span class="p">(</span>
+                <span class="n">equalizer</span><span class="o">=</span><span class="s2">"lmmse"</span><span class="p">,</span>
+                <span class="n">output</span><span class="o">=</span><span class="s2">"bit"</span><span class="p">,</span>
+                <span class="n">demapping_method</span><span class="o">=</span><span class="s2">"maxlog"</span><span class="p">,</span>
+                <span class="n">resource_grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+                <span class="n">stream_management</span><span class="o">=</span><span class="n">stream_management</span><span class="p">,</span>
+                <span class="n">constellation_type</span><span class="o">=</span><span class="s2">"qam"</span><span class="p">,</span>
+                <span class="n">num_bits_per_symbol</span><span class="o">=</span><span class="n">pusch_config</span><span class="o">.</span><span class="n">tb</span><span class="o">.</span><span class="n">num_bits_per_symbol</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">detector</span> <span class="o">==</span> <span class="s2">"kbest"</span><span class="p">:</span>
+            <span class="n">mimo_detector</span> <span class="o">=</span> <span class="n">KBestDetector</span><span class="p">(</span>
+                <span class="n">output</span><span class="o">=</span><span class="s2">"bit"</span><span class="p">,</span>
+                <span class="n">num_streams</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_num_tx</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_layers</span><span class="p">,</span>
+                <span class="n">k</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+                <span class="n">resource_grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+                <span class="n">stream_management</span><span class="o">=</span><span class="n">stream_management</span><span class="p">,</span>
+                <span class="n">constellation_type</span><span class="o">=</span><span class="s2">"qam"</span><span class="p">,</span>
+                <span class="n">num_bits_per_symbol</span><span class="o">=</span><span class="n">pusch_config</span><span class="o">.</span><span class="n">tb</span><span class="o">.</span><span class="n">num_bits_per_symbol</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_perfect_csi</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span> <span class="o">=</span> <span class="n">PUSCHReceiver</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="p">,</span>
+                <span class="n">mimo_detector</span><span class="o">=</span><span class="n">mimo_detector</span><span class="p">,</span>
+                <span class="n">input_domain</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_domain</span><span class="p">,</span>
+                <span class="n">channel_estimator</span><span class="o">=</span><span class="s2">"perfect"</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span> <span class="o">=</span> <span class="n">PUSCHReceiver</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="p">,</span>
+                <span class="n">mimo_detector</span><span class="o">=</span><span class="n">mimo_detector</span><span class="p">,</span>
+                <span class="n">input_domain</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_domain</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Configure the OFDM channel with the ray-traced CIR</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_channel</span> <span class="o">=</span> <span class="n">OFDMChannel</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_channel_model</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+            <span class="n">normalize_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">return_channel</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resource_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the resource grid from the transmitter."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">ebno_db</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Run one forward pass of the PUSCH transmission.</span>
+
+<span class="sd">        Compatible with PlotBER.simulate() - returns only bits.</span>
+<span class="sd">        Use call_with_channel_estimate() to also get channel estimates.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        b : torch.Tensor</span>
+<span class="sd">            Transmitted information bits</span>
+<span class="sd">        b_hat : torch.Tensor</span>
+<span class="sd">            Decoded information bits</span>
+<span class="sd">        """</span>
+        <span class="c1"># Generate transmitted signal and info bits</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+
+        <span class="c1"># Compute noise power from Eb/No</span>
+        <span class="n">no</span> <span class="o">=</span> <span class="n">ebnodb2no</span><span class="p">(</span>
+            <span class="n">ebno_db</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_num_bits_per_symbol</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_target_coderate</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Apply channel (returns received signal and channel response)</span>
+        <span class="n">y</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+
+        <span class="c1"># Decode at receiver</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_perfect_csi</span><span class="p">:</span>
+            <span class="n">b_hat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">no</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">b_hat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">b</span><span class="p">,</span> <span class="n">b_hat</span>
+
+<div class="viewcode-block" id="PUSCHModel.call_with_channel_estimate">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.PUSCHModel.call_with_channel_estimate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">call_with_channel_estimate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">ebno_db</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Run one forward pass and return channel estimates.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        b : torch.Tensor</span>
+<span class="sd">            Transmitted information bits</span>
+<span class="sd">        b_hat : torch.Tensor</span>
+<span class="sd">            Decoded information bits (None if perfect_csi=False to avoid detector compatibility issues)</span>
+<span class="sd">        h : torch.Tensor</span>
+<span class="sd">            Perfect channel (ground truth from ray tracing)</span>
+<span class="sd">        h_hat : torch.Tensor</span>
+<span class="sd">            Channel estimate (equals h if perfect_csi=True)</span>
+<span class="sd">        """</span>
+        <span class="c1"># Generate transmitted signal and info bits</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+
+        <span class="c1"># Compute noise power from Eb/No</span>
+        <span class="n">no</span> <span class="o">=</span> <span class="n">ebnodb2no</span><span class="p">(</span>
+            <span class="n">ebno_db</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_num_bits_per_symbol</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_target_coderate</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Apply channel (returns received signal and channel response)</span>
+        <span class="n">y</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+
+        <span class="c1"># Decode at receiver and get channel estimate</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_perfect_csi</span><span class="p">:</span>
+            <span class="n">b_hat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">no</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+            <span class="n">h_hat</span> <span class="o">=</span> <span class="n">h</span>  <span class="c1"># Perfect CSI means estimate equals true channel</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Get channel estimate from the receiver's internal estimator</span>
+            <span class="c1"># Note: We only extract h_hat here for range-Doppler processing.</span>
+            <span class="c1"># Full decoding is skipped to avoid LinearDetector compatibility issues</span>
+            <span class="c1"># with err_var parameter in some Sionna versions.</span>
+            <span class="n">h_hat</span><span class="p">,</span> <span class="n">err_var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span><span class="o">.</span><span class="n">_channel_estimator</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="n">b_hat</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Skip decoding - not needed for radar processing</span>
+
+        <span class="k">return</span> <span class="n">b</span><span class="p">,</span> <span class="n">b_hat</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">h_hat</span></div>
+
+
+<div class="viewcode-block" id="PUSCHModel.create_ofdm_channel">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.PUSCHModel.create_ofdm_channel">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_ofdm_channel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">channel_model</span><span class="p">,</span> <span class="n">sub_batch_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">normalize_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Pre-create an OFDMChannel for a given channel_model.</span>
+
+<span class="sd">        Call once per RX before the Monte Carlo loop, then pass the result to</span>
+<span class="sd">        ``channel_estimate_from_signal(ofdm_channel=…)`` to avoid rebuilding</span>
+<span class="sd">        the Keras layer chain on every trial.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        channel_model : sionna.phy.channel.CIRDataset</span>
+<span class="sd">            Channel model (CIR dataset) for this RX link.</span>
+<span class="sd">        sub_batch_size : int, optional</span>
+<span class="sd">            Sub-batch size of the caller's estimate. If set, it is also written</span>
+<span class="sd">            to ``channel_model.batch_size``.</span>
+<span class="sd">        normalize_channel : bool, optional</span>
+<span class="sd">            Whether the channel is normalized to unit energy per resource</span>
+<span class="sd">            element. Pass ``False`` for an SRS estimate given a noise power</span>
+<span class="sd">            ``no``, which applies the channel unnormalized. Default ``True``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ofdm_channel : OFDMChannel</span>
+<span class="sd">            Channel that returns the channel frequency response along with the</span>
+<span class="sd">            received signal.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">sub_batch_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">sub_batch_size</span>
+        <span class="k">return</span> <span class="n">OFDMChannel</span><span class="p">(</span>
+            <span class="n">channel_model</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+            <span class="n">normalize_channel</span><span class="o">=</span><span class="n">normalize_channel</span><span class="p">,</span>
+            <span class="n">return_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PUSCHModel.channel_estimate_from_signal">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.PUSCHModel.channel_estimate_from_signal">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">channel_estimate_from_signal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">ebno_db</span><span class="p">,</span> <span class="n">channel_model</span><span class="p">,</span> <span class="n">sub_batch_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                                     <span class="n">ofdm_channel</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Run channel and LMMSE estimator for a given channel model using pre-generated signal x.</span>
+
+<span class="sd">        Use this to avoid recreating PUSCHModel per RX: create one model, generate x once</span>
+<span class="sd">        with _pusch_transmitter(batch_size), then call this for each RX's channel_model.</span>
+<span class="sd">        Call cir_generator.reset() for that RX before each call so CIR is deterministic.</span>
+
+<span class="sd">        For large antenna counts (e.g. 8x8), set sub_batch_size=2 (or 3) to avoid OOM in</span>
+<span class="sd">        OFDMChannel's cir_to_ofdm_channel (the h*e tensor is batch * num_rx_ant * num_paths</span>
+<span class="sd">        * symbols * subcarriers * 8 bytes; 10*64*224*14*3276*8 ~ 52 GiB exceeds 40 GB GPUs).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : torch.Tensor</span>
+<span class="sd">            Transmitted OFDM signal from _pusch_transmitter(batch_size), freq domain.</span>
+<span class="sd">        ebno_db : float</span>
+<span class="sd">            Eb/N0 in dB for noise level.</span>
+<span class="sd">        channel_model : sionna.phy.channel.CIRDataset</span>
+<span class="sd">            Channel model (CIR dataset) for this RX link.</span>
+<span class="sd">        sub_batch_size : int, optional</span>
+<span class="sd">            If set, process x in sub-batches to reduce peak GPU memory (e.g. 2 for 8x8 RX).</span>
+<span class="sd">        ofdm_channel : OFDMChannel, optional</span>
+<span class="sd">            Pre-created channel from ``create_ofdm_channel``.  When provided the</span>
+<span class="sd">            method reuses it instead of constructing a new one each call, which</span>
+<span class="sd">            eliminates the dominant per-trial overhead in Monte Carlo loops.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        h : torch.Tensor</span>
+<span class="sd">            True channel (batch, num_rx, num_rx_ant, num_tx, num_tx_ant, symbols, subcarriers).</span>
+<span class="sd">        h_hat : torch.Tensor</span>
+<span class="sd">            LMMSE channel estimate, same shape.</span>
+<span class="sd">        """</span>
+        <span class="n">no</span> <span class="o">=</span> <span class="n">ebnodb2no</span><span class="p">(</span>
+            <span class="n">ebno_db</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_num_bits_per_symbol</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_target_coderate</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">batch_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">sub_batch_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">sub_batch_size</span> <span class="o">&gt;=</span> <span class="n">batch_size</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">ofdm_channel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">channel</span> <span class="o">=</span> <span class="n">OFDMChannel</span><span class="p">(</span>
+                    <span class="n">channel_model</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+                    <span class="n">normalize_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">return_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">channel</span> <span class="o">=</span> <span class="n">ofdm_channel</span>
+            <span class="n">y</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">channel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="n">h_hat</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span><span class="o">.</span><span class="n">_channel_estimator</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">h</span><span class="p">,</span> <span class="n">h_hat</span>
+        <span class="c1"># Sub-batch to stay under GPU memory (OFDMChannel builds a huge h*e tensor).</span>
+        <span class="c1"># CIRDataset ignores the batch_size argument and always returns next(iter); the</span>
+        <span class="c1"># iterator is built with a fixed batch size at construction. So we must set</span>
+        <span class="c1"># channel_model.batch_size to sub_batch_size so each next() returns a small batch.</span>
+        <span class="c1">#</span>
+        <span class="c1"># IMPORTANT: reuse a single OFDMChannel (not one per sub-batch) and immediately</span>
+        <span class="c1"># move each result to numpy so only a single sub-batch's tensors live on the GPU</span>
+        <span class="c1"># at any time.  Accumulating GPU tensors across iterations caused OOM / illegal-</span>
+        <span class="c1"># address crashes even though batch sizes looked small.</span>
+        <span class="k">if</span> <span class="n">ofdm_channel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">original_batch</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">original_batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">sub_batch_size</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">channel</span> <span class="o">=</span> <span class="n">OFDMChannel</span><span class="p">(</span>
+                    <span class="n">channel_model</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+                    <span class="n">normalize_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">return_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">original_batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">original_batch</span>
+                <span class="k">raise</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">channel</span> <span class="o">=</span> <span class="n">ofdm_channel</span>
+            <span class="n">original_batch</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">h_parts</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">h_hat_parts</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">sub_batch_size</span><span class="p">):</span>
+                <span class="n">x_sub</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">sub_batch_size</span><span class="p">]</span>
+                <span class="c1"># CIRDataset always yields exactly channel_model.batch_size samples.</span>
+                <span class="c1"># The final chunk can be smaller (batch_size % sub_batch_size), so</span>
+                <span class="c1"># resize the CIR batch to match x_sub or ApplyOFDMChannel fails.</span>
+                <span class="k">if</span> <span class="p">(</span><span class="nb">hasattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">)</span>
+                        <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x_sub</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                    <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x_sub</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">y_sub</span><span class="p">,</span> <span class="n">h_sub</span> <span class="o">=</span> <span class="n">channel</span><span class="p">(</span><span class="n">x_sub</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+                <span class="n">h_hat_sub</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span><span class="o">.</span><span class="n">_channel_estimator</span><span class="p">(</span><span class="n">y_sub</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+                <span class="n">h_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h_sub</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+                <span class="n">h_hat_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h_hat_sub</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+                <span class="k">del</span> <span class="n">y_sub</span><span class="p">,</span> <span class="n">h_sub</span><span class="p">,</span> <span class="n">h_hat_sub</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">h_parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+                <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+            <span class="n">h_hat</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">h_hat_parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+                <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">h</span><span class="p">,</span> <span class="n">h_hat</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">original_batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">original_batch</span></div>
+
+
+<div class="viewcode-block" id="PUSCHModel.channel_estimate_from_cir">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.PUSCHModel.channel_estimate_from_cir">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">channel_estimate_from_cir</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">ebno_db</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">sub_batch_size</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Apply channel from raw CIR tensors and return LMMSE estimate.</span>
+
+<span class="sd">        Bypasses CIRGenerator, UnshuffledCIRDataset, and OFDMChannel entirely</span>
+<span class="sd">        by calling ``cir_to_ofdm_channel`` directly and reusing the</span>
+<span class="sd">        ``ApplyOFDMChannel`` / ``_channel_estimator`` instances that were</span>
+<span class="sd">        created once in ``__init__``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : torch.Tensor</span>
+<span class="sd">            Transmitted OFDM signal, [num_slots, num_tx, num_tx_ant,</span>
+<span class="sd">            num_ofdm_symbols, fft_size].</span>
+<span class="sd">        ebno_db : float</span>
+<span class="sd">            Eb/N0 in dB.</span>
+<span class="sd">        a : torch.Tensor</span>
+<span class="sd">            Path coefficients from ray tracing,</span>
+<span class="sd">            [num_rx, num_rx_ant, num_tx, num_tx_ant, num_paths, num_time_steps].</span>
+<span class="sd">            ``num_time_steps`` must equal ``num_slots * symbols_per_slot``.</span>
+<span class="sd">        tau : torch.Tensor</span>
+<span class="sd">            Path delays [s], [num_rx, num_tx, num_paths].</span>
+<span class="sd">        sub_batch_size : int, optional</span>
+<span class="sd">            Process in sub-batches to limit GPU memory.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        h_hat : torch.Tensor</span>
+<span class="sd">            LMMSE channel estimate, [num_slots, num_rx, num_rx_ant,</span>
+<span class="sd">            num_tx, num_tx_ant, symbols_per_slot, fft_size].</span>
+<span class="sd">        """</span>
+        <span class="n">rg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span>
+        <span class="n">device</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">device</span>
+        <span class="n">frequencies</span> <span class="o">=</span> <span class="n">subcarrier_frequencies</span><span class="p">(</span>
+            <span class="n">rg</span><span class="o">.</span><span class="n">fft_size</span><span class="p">,</span> <span class="n">rg</span><span class="o">.</span><span class="n">subcarrier_spacing</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">device</span><span class="p">))</span>
+        <span class="n">symbols_per_slot</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">num_ofdm_symbols</span>
+
+        <span class="n">no</span> <span class="o">=</span> <span class="n">ebnodb2no</span><span class="p">(</span>
+            <span class="n">ebno_db</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_num_bits_per_symbol</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_target_coderate</span><span class="p">,</span>
+            <span class="n">rg</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">a</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">tau</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">tau</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+
+        <span class="n">num_slots</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="c1"># Reshape time dim -&gt; [slot, symbols_per_slot] then move slot to batch</span>
+        <span class="n">a_r</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">num_slots</span><span class="p">,</span> <span class="n">symbols_per_slot</span><span class="p">)</span>
+        <span class="c1"># a_r: [num_rx, num_rx_ant, num_tx, num_tx_ant, num_paths,</span>
+        <span class="c1">#       num_slots, symbols_per_slot]</span>
+        <span class="n">a_batched</span> <span class="o">=</span> <span class="n">a_r</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+        <span class="c1"># a_batched: [num_slots, num_rx, num_rx_ant, num_tx, num_tx_ant,</span>
+        <span class="c1">#             num_paths, symbols_per_slot]</span>
+        <span class="n">a_batched</span> <span class="o">=</span> <span class="n">a_batched</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span>
+
+        <span class="n">tau_batched</span> <span class="o">=</span> <span class="n">tau</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">num_slots</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">apply_ch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channel</span><span class="o">.</span><span class="n">_apply_channel</span>
+        <span class="n">estimator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_receiver</span><span class="o">.</span><span class="n">_channel_estimator</span>
+
+        <span class="k">if</span> <span class="n">sub_batch_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">sub_batch_size</span> <span class="o">&gt;=</span> <span class="n">num_slots</span><span class="p">:</span>
+            <span class="n">h_freq</span> <span class="o">=</span> <span class="n">cir_to_ofdm_channel</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">a_batched</span><span class="p">,</span> <span class="n">tau_batched</span><span class="p">,</span>
+                                         <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">apply_ch</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">h_freq</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="n">h_hat</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">estimator</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">h_hat</span>
+
+        <span class="n">h_hat_parts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">num_slots</span><span class="p">,</span> <span class="n">sub_batch_size</span><span class="p">):</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">sub_batch_size</span><span class="p">,</span> <span class="n">num_slots</span><span class="p">)</span>
+            <span class="n">a_sub</span> <span class="o">=</span> <span class="n">a_batched</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
+            <span class="n">tau_sub</span> <span class="o">=</span> <span class="n">tau_batched</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
+            <span class="n">x_sub</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
+
+            <span class="n">h_freq_sub</span> <span class="o">=</span> <span class="n">cir_to_ofdm_channel</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">a_sub</span><span class="p">,</span> <span class="n">tau_sub</span><span class="p">,</span>
+                                             <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">y_sub</span> <span class="o">=</span> <span class="n">apply_ch</span><span class="p">(</span><span class="n">x_sub</span><span class="p">,</span> <span class="n">h_freq_sub</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="n">h_hat_sub</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">estimator</span><span class="p">(</span><span class="n">y_sub</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="n">h_hat_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h_hat_sub</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+            <span class="k">del</span> <span class="n">h_freq_sub</span><span class="p">,</span> <span class="n">y_sub</span><span class="p">,</span> <span class="n">h_hat_sub</span>
+
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">h_hat_parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SRSModel">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SRSModel</span><span class="p">(</span><span class="n">PUSCHModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""5G NR sensing front-end that estimates the channel from SRS instead of DMRS.</span>
+
+<span class="sd">    ``SRSModel`` reuses the full :class:`PUSCHModel` transmitter/receiver/channel</span>
+<span class="sd">    setup (so every slot still carries realistic PUSCH data + DMRS), but</span>
+
+<span class="sd">    1. injects a 3GPP Sounding Reference Signal (Zadoff-Chu on a comb of tones)</span>
+<span class="sd">       onto a single OFDM symbol of the transmitted grid, and</span>
+<span class="sd">    2. estimates the channel by least-squares despreading of *only* that SRS</span>
+<span class="sd">       symbol, ``H[m] = Y[sc_on(m)] * conj(X[m])`` (``|X| = 1`` so LS = matched</span>
+<span class="sd">       filter), exactly like the live ``isac_rd_model`` path.</span>
+
+<span class="sd">    The SRS pilot definition is shared with the live pipeline via</span>
+<span class="sd">    :func:`aerial_isac.sensing.srs_pilot.build_srs_sequence`, and range-Doppler runs in the</span>
+<span class="sd">    same comb layout (``freq_centered=False``), so the sensing output matches the</span>
+<span class="sd">    deployed testbed rather than the DMRS wideband snapshot.</span>
+
+<span class="sd">    Unlike :class:`PUSCHModel`, whose channel-estimation methods return the dense</span>
+<span class="sd">    ``[..., num_ofdm_symbols, fft_size]`` grid, ``SRSModel`` returns comb CSI</span>
+<span class="sd">    shaped ``[num_rx_ant, num_slots, M_sc]`` (one slow-time sample per slot).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    All :class:`PUSCHModel` parameters, plus:</span>
+<span class="sd">    srs_config_idx : int, optional</span>
+<span class="sd">        SRS bandwidth configuration ``c_SRS`` (default: 61).</span>
+<span class="sd">    srs_comb_size : int, optional</span>
+<span class="sd">        SRS transmission comb ``K_TC`` (default: 2).</span>
+<span class="sd">    srs_comb_offset : int, optional</span>
+<span class="sd">        Comb offset ``k_TC`` (default: 0).</span>
+<span class="sd">    srs_band_start_sc : int, optional</span>
+<span class="sd">        First physical subcarrier of the SRS band ``k0`` (default: 0).</span>
+<span class="sd">    srs_sequence_id : int, optional</span>
+<span class="sd">        SRS sequence id ``n_ID`` (default: 40).</span>
+<span class="sd">    srs_cyclic_shift : int, optional</span>
+<span class="sd">        Cyclic shift ``n_CS`` (default: 0).</span>
+<span class="sd">    srs_sym_idx : int, optional</span>
+<span class="sd">        OFDM symbol index (within the slot) carrying the SRS (default: 13).</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">channel_model</span><span class="p">,</span>
+                 <span class="n">perfect_csi</span><span class="p">,</span>
+                 <span class="n">detector</span><span class="p">,</span>
+                 <span class="n">num_prb</span><span class="p">,</span>
+                 <span class="n">mcs_index</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
+                 <span class="n">mcs_table</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                 <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                 <span class="n">num_tx_ant</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                 <span class="n">subcarrier_spacing</span><span class="o">=</span><span class="mf">30e3</span><span class="p">,</span>
+                 <span class="n">srs_config_idx</span><span class="o">=</span><span class="mi">61</span><span class="p">,</span>
+                 <span class="n">srs_comb_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                 <span class="n">srs_comb_offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                 <span class="n">srs_band_start_sc</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                 <span class="n">srs_sequence_id</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
+                 <span class="n">srs_cyclic_shift</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                 <span class="n">srs_sym_idx</span><span class="o">=</span><span class="mi">13</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">channel_model</span><span class="o">=</span><span class="n">channel_model</span><span class="p">,</span>
+            <span class="n">perfect_csi</span><span class="o">=</span><span class="n">perfect_csi</span><span class="p">,</span>
+            <span class="n">detector</span><span class="o">=</span><span class="n">detector</span><span class="p">,</span>
+            <span class="n">num_prb</span><span class="o">=</span><span class="n">num_prb</span><span class="p">,</span>
+            <span class="n">mcs_index</span><span class="o">=</span><span class="n">mcs_index</span><span class="p">,</span>
+            <span class="n">mcs_table</span><span class="o">=</span><span class="n">mcs_table</span><span class="p">,</span>
+            <span class="n">num_layers</span><span class="o">=</span><span class="n">num_layers</span><span class="p">,</span>
+            <span class="n">num_tx_ant</span><span class="o">=</span><span class="n">num_tx_ant</span><span class="p">,</span>
+            <span class="n">subcarrier_spacing</span><span class="o">=</span><span class="n">subcarrier_spacing</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_config_idx</span> <span class="o">=</span> <span class="n">srs_config_idx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_comb_size</span> <span class="o">=</span> <span class="n">srs_comb_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_comb_offset</span> <span class="o">=</span> <span class="n">srs_comb_offset</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_band_start_sc</span> <span class="o">=</span> <span class="n">srs_band_start_sc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_sequence_id</span> <span class="o">=</span> <span class="n">srs_sequence_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_cyclic_shift</span> <span class="o">=</span> <span class="n">srs_cyclic_shift</span>
+
+        <span class="n">fft_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="o">.</span><span class="n">fft_size</span>
+        <span class="n">num_ofdm_symbols</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="o">.</span><span class="n">num_ofdm_symbols</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">srs_sym_idx</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">num_ofdm_symbols</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"srs_sym_idx </span><span class="si">{</span><span class="n">srs_sym_idx</span><span class="si">}</span><span class="s2"> out of range [0,</span><span class="si">{</span><span class="n">num_ofdm_symbols</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_sym_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">srs_sym_idx</span><span class="p">)</span>
+
+        <span class="c1"># Build the SRS Zadoff-Chu sequence and its physical comb subcarriers.</span>
+        <span class="c1"># Same primitive the live ISAC path and trace exporter use.</span>
+        <span class="n">x_srs</span><span class="p">,</span> <span class="n">sc_on</span> <span class="o">=</span> <span class="n">build_srs_sequence</span><span class="p">(</span>
+            <span class="n">config_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_srs_config_idx</span><span class="p">,</span>
+            <span class="n">sequence_id</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_srs_sequence_id</span><span class="p">,</span>
+            <span class="n">comb_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_srs_comb_size</span><span class="p">,</span>
+            <span class="n">comb_offset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_srs_comb_offset</span><span class="p">,</span>
+            <span class="n">cyclic_shift</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_srs_cyclic_shift</span><span class="p">,</span>
+            <span class="n">band_start_sc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_srs_band_start_sc</span><span class="p">,</span>
+            <span class="n">grid_sc</span><span class="o">=</span><span class="n">fft_size</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># Cache on CPU; moved to the signal's device lazily in the hot path.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">x_srs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>      <span class="c1"># [M_sc]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_sc_on</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">sc_on</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span><span class="p">)</span>       <span class="c1"># [M_sc]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_srs_xconj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_srs_x</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_sc</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_srs_sc_on</span><span class="o">.</span><span class="n">numel</span><span class="p">())</span>                       <span class="c1"># M_sc</span>
+
+    <span class="c1"># ---- SRS injection + LS despread ---------------------------------------</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_inject_srs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Overwrite one OFDM symbol of the TX grid with the SRS comb.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : torch.Tensor</span>
+<span class="sd">            Frequency-domain transmit grid,</span>
+<span class="sd">            ``[num_slots, num_tx, num_tx_ant, num_ofdm_symbols, fft_size]``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        torch.Tensor</span>
+<span class="sd">            Copy of ``x`` with symbol ``srs_sym_idx`` zeroed everywhere except</span>
+<span class="sd">            the SRS comb tones, which carry the Zadoff-Chu sequence.</span>
+<span class="sd">        """</span>
+        <span class="n">srs_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_srs_x</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">sc_on</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_srs_sc_on</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+        <span class="n">sym</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_srs_sym_idx</span><span class="p">,</span> <span class="p">:]</span>      <span class="c1"># view into x: [.., fft_size]</span>
+        <span class="n">sym</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">sym</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">sc_on</span><span class="p">]</span> <span class="o">=</span> <span class="n">srs_x</span>                  <span class="c1"># broadcast over leading dims</span>
+        <span class="k">return</span> <span class="n">x</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ls_despread</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Least-squares channel estimate on the SRS symbol comb tones.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        y : torch.Tensor</span>
+<span class="sd">            Received grid,</span>
+<span class="sd">            ``[num_slots, num_rx, num_rx_ant, num_ofdm_symbols, fft_size]``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        torch.Tensor</span>
+<span class="sd">            Comb CSI ``[num_rx_ant, num_slots, M_sc]`` (one slow-time sample per</span>
+<span class="sd">            slot), complex64. ``num_rx`` is assumed to be 1 (single RX link),</span>
+<span class="sd">            consistent with :class:`PUSCHModel`.</span>
+<span class="sd">        """</span>
+        <span class="n">sc_on</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_srs_sc_on</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">xconj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_srs_xconj</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">y</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="c1"># [num_slots, num_rx_ant, fft_size] for num_rx == 0 index.</span>
+        <span class="n">Y</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_srs_sym_idx</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="n">H</span> <span class="o">=</span> <span class="n">Y</span><span class="o">.</span><span class="n">index_select</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">sc_on</span><span class="p">)</span> <span class="o">*</span> <span class="n">xconj</span>    <span class="c1"># [num_slots, num_rx_ant, M_sc]</span>
+        <span class="c1"># -&gt; [num_rx_ant, num_slots, M_sc] slow-time CSI.</span>
+        <span class="k">return</span> <span class="n">H</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span>
+
+    <span class="c1"># ---- memory-safe slot sub-batching -------------------------------------</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_auto_sub_batch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">device</span><span class="p">,</span> <span class="n">num_rx_ant</span><span class="p">,</span> <span class="n">num_paths</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Pick a memory-safe slot sub-batch for the OFDM-channel path.</span>
+
+<span class="sd">        ``cir_to_ofdm_channel`` materializes an intermediate of shape</span>
+<span class="sd">        ``[batch, num_rx, num_rx_ant, num_tx, num_tx_ant, num_paths,</span>
+<span class="sd">        num_symbols, fft_size]`` (complex64) *before* summing over paths, so</span>
+<span class="sd">        peak memory scales linearly with the slot (batch) dimension.  For SRS</span>
+<span class="sd">        the batch axis is the number of slow-time slots (often hundreds), so a</span>
+<span class="sd">        full-batch call OOMs even with only a handful of antennas.  This bounds</span>
+<span class="sd">        the per-call footprint to a fraction of free GPU memory.</span>
+
+<span class="sd">        Returns ``batch_size`` unchanged on CPU (no CUDA OOM to guard against).</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"cuda"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+        <span class="n">rg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span>
+        <span class="c1"># complex64 (8 bytes); ~4x for e + h*e + normalization/apply-channel.</span>
+        <span class="n">per_slot_bytes</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">num_rx_ant</span><span class="p">)</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_paths</span><span class="p">)</span>
+            <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">rg</span><span class="o">.</span><span class="n">num_ofdm_symbols</span><span class="p">)</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">rg</span><span class="o">.</span><span class="n">fft_size</span><span class="p">)</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">4</span>
+        <span class="p">)</span>
+        <span class="n">per_slot_bytes</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">per_slot_bytes</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">free_bytes</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">mem_get_info</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">free_bytes</span> <span class="o">=</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">**</span> <span class="mi">3</span>
+        <span class="n">budget</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">free_bytes</span> <span class="o">*</span> <span class="mf">0.6</span><span class="p">)</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">budget</span> <span class="o">//</span> <span class="n">per_slot_bytes</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">))</span>
+
+    <span class="c1"># ---- channel estimation (SRS variants) ---------------------------------</span>
+
+<div class="viewcode-block" id="SRSModel.channel_estimate_from_signal">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel.channel_estimate_from_signal">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">channel_estimate_from_signal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">ebno_db</span><span class="p">,</span> <span class="n">channel_model</span><span class="p">,</span>
+                                     <span class="n">sub_batch_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ofdm_channel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">no</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Apply the channel to an SRS-injected grid and LS-despread the SRS.</span>
+
+<span class="sd">        Mirrors :meth:`PUSCHModel.channel_estimate_from_signal` but injects the</span>
+<span class="sd">        SRS symbol before the channel and replaces the DMRS estimator with SRS</span>
+<span class="sd">        LS despreading.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : torch.Tensor</span>
+<span class="sd">            Transmitted OFDM signal from _pusch_transmitter(batch_size), freq domain.</span>
+<span class="sd">        ebno_db : float</span>
+<span class="sd">            Eb/N0 in dB for noise level, with the channel normalized to unit</span>
+<span class="sd">            energy per resource element. Unused when ``no`` is given.</span>
+<span class="sd">        channel_model : sionna.phy.channel.CIRDataset</span>
+<span class="sd">            Channel model (CIR dataset) for this RX link.</span>
+<span class="sd">        sub_batch_size : int, optional</span>
+<span class="sd">            If set, process x in sub-batches to reduce peak GPU memory. Without</span>
+<span class="sd">            it or ``ofdm_channel``, it is chosen from the free GPU memory on a</span>
+<span class="sd">            CUDA device.</span>
+<span class="sd">        ofdm_channel : OFDMChannel, optional</span>
+<span class="sd">            Pre-created channel from :meth:`create_ofdm_channel`, reused instead</span>
+<span class="sd">            of constructing a new one each call. It keeps the normalization it</span>
+<span class="sd">            was created with, so create it with ``normalize_channel=no is None``.</span>
+<span class="sd">        no : float, optional</span>
+<span class="sd">            Noise variance per resource element. If given, the channel is</span>
+<span class="sd">            applied unnormalized, as the CIR gives it, so its gain is a link</span>
+<span class="sd">            budget's.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        h_comb : torch.Tensor</span>
+<span class="sd">            Comb CSI ``[num_rx_ant, num_slots, M_sc]``, complex64.</span>
+<span class="sd">        """</span>
+        <span class="n">normalize_channel</span> <span class="o">=</span> <span class="n">no</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">no</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">no</span> <span class="o">=</span> <span class="n">ebnodb2no</span><span class="p">(</span>
+                <span class="n">ebno_db</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_num_bits_per_symbol</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_target_coderate</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inject_srs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">batch_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="c1"># Auto-bound peak memory over the slot (batch) axis unless the caller</span>
+        <span class="c1"># supplied an explicit size or a pre-built (pre-sized) OFDMChannel.</span>
+        <span class="k">if</span> <span class="n">sub_batch_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">ofdm_channel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num_rx_ant</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"_num_rx_ant"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">num_paths</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"_num_paths"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">sub_batch_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_auto_sub_batch</span><span class="p">(</span>
+                <span class="n">batch_size</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">num_rx_ant</span><span class="p">,</span> <span class="n">num_paths</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sub_batch_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">sub_batch_size</span> <span class="o">&gt;=</span> <span class="n">batch_size</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">ofdm_channel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">channel</span> <span class="o">=</span> <span class="n">OFDMChannel</span><span class="p">(</span>
+                    <span class="n">channel_model</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+                    <span class="n">normalize_channel</span><span class="o">=</span><span class="n">normalize_channel</span><span class="p">,</span>
+                    <span class="n">return_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">channel</span> <span class="o">=</span> <span class="n">ofdm_channel</span>
+            <span class="n">y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">channel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ls_despread</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+        <span class="c1"># Sub-batch to bound GPU memory (see PUSCHModel for the rationale).</span>
+        <span class="k">if</span> <span class="n">ofdm_channel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">original_batch</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">original_batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">sub_batch_size</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">channel</span> <span class="o">=</span> <span class="n">OFDMChannel</span><span class="p">(</span>
+                    <span class="n">channel_model</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span><span class="p">,</span>
+                    <span class="n">normalize_channel</span><span class="o">=</span><span class="n">normalize_channel</span><span class="p">,</span>
+                    <span class="n">return_channel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">original_batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">original_batch</span>
+                <span class="k">raise</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">channel</span> <span class="o">=</span> <span class="n">ofdm_channel</span>
+            <span class="n">original_batch</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">h_comb_parts</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">sub_batch_size</span><span class="p">):</span>
+                <span class="n">x_sub</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">sub_batch_size</span><span class="p">]</span>
+                <span class="c1"># CIRDataset always yields exactly channel_model.batch_size samples.</span>
+                <span class="c1"># The final chunk can be smaller (batch_size % sub_batch_size), so</span>
+                <span class="c1"># resize the CIR batch to match x_sub or ApplyOFDMChannel fails with</span>
+                <span class="c1"># "size of tensor a (N) must match ... b (M) at dimension 0".</span>
+                <span class="k">if</span> <span class="p">(</span><span class="nb">hasattr</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">)</span>
+                        <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x_sub</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                    <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x_sub</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">y_sub</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">channel</span><span class="p">(</span><span class="n">x_sub</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+                <span class="c1"># [num_rx_ant, sub_slots, M_sc]</span>
+                <span class="n">h_comb_sub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ls_despread</span><span class="p">(</span><span class="n">y_sub</span><span class="p">)</span>
+                <span class="n">h_comb_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h_comb_sub</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+                <span class="k">del</span> <span class="n">y_sub</span><span class="p">,</span> <span class="n">h_comb_sub</span>
+            <span class="c1"># Concatenate along the slow-time (slot) axis.</span>
+            <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">h_comb_parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+                    <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">original_batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">channel_model</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">original_batch</span></div>
+
+
+<div class="viewcode-block" id="SRSModel.channel_estimate_from_cir">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel.channel_estimate_from_cir">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">channel_estimate_from_cir</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">ebno_db</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">sub_batch_size</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Apply the channel from raw CIR and LS-despread the SRS symbol.</span>
+
+<span class="sd">        Mirrors :meth:`PUSCHModel.channel_estimate_from_cir` but injects the SRS</span>
+<span class="sd">        symbol before the channel and replaces the DMRS estimator with SRS LS</span>
+<span class="sd">        despreading.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        h_comb : torch.Tensor</span>
+<span class="sd">            Comb CSI ``[num_rx_ant, num_slots, M_sc]``, complex64.</span>
+<span class="sd">        """</span>
+        <span class="n">rg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">resource_grid</span>
+        <span class="n">device</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">device</span>
+        <span class="n">frequencies</span> <span class="o">=</span> <span class="n">subcarrier_frequencies</span><span class="p">(</span>
+            <span class="n">rg</span><span class="o">.</span><span class="n">fft_size</span><span class="p">,</span> <span class="n">rg</span><span class="o">.</span><span class="n">subcarrier_spacing</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">device</span><span class="p">))</span>
+        <span class="n">symbols_per_slot</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">num_ofdm_symbols</span>
+
+        <span class="n">no</span> <span class="o">=</span> <span class="n">ebnodb2no</span><span class="p">(</span>
+            <span class="n">ebno_db</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_num_bits_per_symbol</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pusch_transmitter</span><span class="o">.</span><span class="n">_target_coderate</span><span class="p">,</span>
+            <span class="n">rg</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inject_srs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+        <span class="n">a</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">tau</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">tau</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+
+        <span class="n">num_slots</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="c1"># Reshape time dim -&gt; [slot, symbols_per_slot] then move slot to batch.</span>
+        <span class="n">a_r</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">num_slots</span><span class="p">,</span> <span class="n">symbols_per_slot</span><span class="p">)</span>
+        <span class="n">a_batched</span> <span class="o">=</span> <span class="n">a_r</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span>
+        <span class="n">tau_batched</span> <span class="o">=</span> <span class="n">tau</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">num_slots</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">apply_ch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channel</span><span class="o">.</span><span class="n">_apply_channel</span>
+
+        <span class="c1"># Auto-bound peak memory over the slot (batch) axis when unset.</span>
+        <span class="k">if</span> <span class="n">sub_batch_size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sub_batch_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_auto_sub_batch</span><span class="p">(</span>
+                <span class="n">num_slots</span><span class="p">,</span> <span class="n">device</span><span class="p">,</span> <span class="n">a_batched</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">a_batched</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+
+        <span class="k">if</span> <span class="n">sub_batch_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">sub_batch_size</span> <span class="o">&gt;=</span> <span class="n">num_slots</span><span class="p">:</span>
+            <span class="n">h_freq</span> <span class="o">=</span> <span class="n">cir_to_ofdm_channel</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">a_batched</span><span class="p">,</span> <span class="n">tau_batched</span><span class="p">,</span>
+                                         <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">apply_ch</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">h_freq</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ls_despread</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+        <span class="n">h_comb_parts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">num_slots</span><span class="p">,</span> <span class="n">sub_batch_size</span><span class="p">):</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">sub_batch_size</span><span class="p">,</span> <span class="n">num_slots</span><span class="p">)</span>
+            <span class="n">a_sub</span> <span class="o">=</span> <span class="n">a_batched</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
+            <span class="n">tau_sub</span> <span class="o">=</span> <span class="n">tau_batched</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
+            <span class="n">x_sub</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
+
+            <span class="n">h_freq_sub</span> <span class="o">=</span> <span class="n">cir_to_ofdm_channel</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">a_sub</span><span class="p">,</span> <span class="n">tau_sub</span><span class="p">,</span>
+                                             <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">y_sub</span> <span class="o">=</span> <span class="n">apply_ch</span><span class="p">(</span><span class="n">x_sub</span><span class="p">,</span> <span class="n">h_freq_sub</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+            <span class="n">h_comb_sub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ls_despread</span><span class="p">(</span><span class="n">y_sub</span><span class="p">)</span>
+            <span class="n">h_comb_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h_comb_sub</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+            <span class="k">del</span> <span class="n">h_freq_sub</span><span class="p">,</span> <span class="n">y_sub</span><span class="p">,</span> <span class="n">h_comb_sub</span>
+
+        <span class="c1"># Concatenate along the slow-time (slot) axis.</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">h_comb_parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+<div class="bd-sidebar-secondary"></div>
+
+
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

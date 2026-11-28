@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Ray-Traced Scenarios &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/simulation/README';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Scene B" href="scene-b/scene/README.html" />
+    <link rel="prev" title="ISAC dApp 002: Multi-UE Sensing and Tracking" href="../../dapps/isac-dapp-002/README.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Ray-Traced Scenarios</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="ray-traced-scenarios">
+<h1>Ray-Traced Scenarios<a class="headerlink" href="#ray-traced-scenarios" title="Link to this heading">#</a></h1>
+<p>These configs feed <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">detect-simulated</span></code>. Each file is passed by its
+own flag, so a world can be sensed by another network, or a network put in
+another world. A scenario combines them, one folder each.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Flag</p></th>
+<th class="head"><p>Config</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detection.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-c/--config</span></code></p></td>
+<td><p>detection for every scenario, removing only zero Doppler</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parking-lot/network.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-n/--network</span></code></p></td>
+<td><p>four UEs around a 36 m x 10 m area, a base station at its end</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parking-lot/walk-world.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-w/--world</span></code></p></td>
+<td><p>a person walking a loop inside the area</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parking-lot/two-people-world.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-w/--world</span></code></p></td>
+<td><p>two people walking the area’s length and back, each in a lane of their own</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parking-lot/uav-world.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-w/--world</span></code></p></td>
+<td><p>a large UAV flying a loop 10 m above the area, among the walk’s cars</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parking-lot/tracking.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--track</span></code></p></td>
+<td><p>the tracker’s settings for people</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parking-lot/neural-mti-sim.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--sim</span></code></p></td>
+<td><p>the CPI stride and receive-chain impairments NeuralMTI v0.1.0 was trained with</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parking-lot/neural-mti.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-c/--config</span></code></p></td>
+<td><p>rank-1 SVD clutter suppression on NeuralMTI’s range-Doppler grid, then the model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scene-b/network.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-n/--network</span></code></p></td>
+<td><p>the parking lot’s network, moved onto the site of Scene B</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scene-b/walk-world.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-w/--world</span></code></p></td>
+<td><p>the parking lot’s walk and parked cars, in the OpenStreetMap scene <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/examples/simulation/scene-b/scene"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">scene-b/scene</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scene-b/tracking.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--track</span></code></p></td>
+<td><p>the pedestrian tracking config, its regions moved with the network</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sf-street-car/network.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-n/--network</span></code></p></td>
+<td><p>a base station on a rooftop by Washington Square, San Francisco, four UEs in the streets around it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sf-street-car/car-world.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-w/--world</span></code></p></td>
+<td><p>a car driving down Columbus Avenue, in Sionna RT’s San Francisco scene</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sf-street-car/tracking.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--track</span></code></p></td>
+<td><p>the tracker’s settings for a car on Columbus Avenue</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dapp-001-trace-replay.json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">restart_script.sh</span> <span class="pre">-a</span></code>, <code class="docutils literal notranslate"><span class="pre">process_rd_video_sync.py</span> <span class="pre">--config</span></code></p></td>
+<td><p>isac-dapp-001’s app config for replaying a simulated trace (<a class="reference internal" href="../../docs/generating-traces.html"><span class="std std-doc">generating traces</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every scenario but NeuralMTI’s is simulated with a snapshot every 0.32 s and
+rays traced to two bounces (<code class="docutils literal notranslate"><span class="pre">--snapshot-interval-s</span> <span class="pre">0.32</span> <span class="pre">--max-depth</span> <span class="pre">2</span></code>).
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/examples/simulation/neural-mti-training"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">neural-mti-training/</span></code></span></a> holds the San Francisco
+eight-site scene with its sites, targets and runs, from which NeuralMTI’s
+training tools write these files.</p>
+<section id="network-and-detection">
+<h2>Network and detection<a class="headerlink" href="#network-and-detection" title="Link to this heading">#</a></h2>
+<p>The four UEs have a single dipole each and transmit 23 dBm of SRS. The base
+station has a 2 x 2 panel and a 5 dB noise figure. All run at 3.625 GHz with
+273 PRBs of 30 kHz and an SRS every 2.5 ms (400 slots/s). The CPI is 256 slots
+(0.64 s) and a snapshot is taken every 0.32 s, so consecutive CPIs overlap by
+half and share the noise of their common slots.</p>
+<p>The detection config is the measured one,
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/ota/detection.json"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">../ota/detection.json</span></code></span></a>, with three changes:</p>
+<ul class="simple">
+<li><p>Its false-alarm rate is 1e-12 instead of 1e-10, for the longer 256-slot CPI.</p></li>
+<li><p>Its clutter suppression removes only the zero-Doppler bin. A capture needs a
+band of Dopplers around zero and a spatial null, because its oscillators’
+phase drift spreads the static channel. The simulation models no drift, so
+the static channel stays at zero Doppler, and the narrower suppression keeps
+the slow returns of walking people that the wider one removes.</p></li>
+<li><p>Its peak grouping is narrower, keeping only the stronger of two peaks within
+0.39 m/s and 4.8 m of each other rather than 0.77 m/s and 6.1 m. A wider
+grouping can merge a target’s return into a stronger reflection of the same
+target a few metres behind it, and the link then loses the target for that
+CPI.</p></li>
+</ul>
+</section>
+<section id="running-a-scenario">
+<h2>Running a scenario<a class="headerlink" href="#running-a-scenario" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">S</span><span class="o">=</span>examples/simulation
+aerial-isac<span class="w"> </span>detect-simulated<span class="w"> </span>-n<span class="w"> </span><span class="nv">$S</span>/parking-lot/network.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-w<span class="w"> </span><span class="nv">$S</span>/parking-lot/walk-world.json<span class="w"> </span>--snapshot-interval-s<span class="w"> </span><span class="m">0</span>.32<span class="w"> </span>--max-depth<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span><span class="nv">$S</span>/detection.json<span class="w"> </span>-o<span class="w"> </span>run
+aerial-isac<span class="w"> </span>track<span class="w"> </span>run/observations.json<span class="w"> </span>--network<span class="w"> </span>run/network.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--world<span class="w"> </span>run/world.json<span class="w"> </span>--config<span class="w"> </span><span class="nv">$S</span>/parking-lot/tracking.json
+aerial-isac<span class="w"> </span>plot-channel<span class="w"> </span>--paths<span class="w"> </span>run/observations.paths.npz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--observations<span class="w"> </span>run/observations.json<span class="w"> </span>-c<span class="w"> </span><span class="nv">$S</span>/detection.json<span class="w"> </span>-o<span class="w"> </span>run
+aerial-isac<span class="w"> </span>plot-tracks<span class="w"> </span>run/observations.tracks.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--network<span class="w"> </span>run/network.json<span class="w"> </span>--world<span class="w"> </span>run/world.json
+</pre></div>
+</div>
+<p>These commands detect, track and then draw each stage, and
+<code class="docutils literal notranslate"><span class="pre">--track</span> <span class="pre">$S/parking-lot/tracking.json</span></code> on the first command does the tracking
+too. The other scenarios run the same way, with their own folder’s files.</p>
+<p>Detection writes <code class="docutils literal notranslate"><span class="pre">run/observations.json</span></code>, the same document a measured run
+writes, so <code class="docutils literal notranslate"><span class="pre">track</span></code> and <code class="docutils literal notranslate"><span class="pre">score</span></code> read both. Beside it go the effective
+<code class="docutils literal notranslate"><span class="pre">network.json</span></code> and <code class="docutils literal notranslate"><span class="pre">world.json</span></code> the later commands take, and the path archive
+<code class="docutils literal notranslate"><span class="pre">observations.paths.npz</span></code>, from which <code class="docutils literal notranslate"><span class="pre">plot-channel</span></code> and
+<code class="docutils literal notranslate"><span class="pre">detect-simulated</span> <span class="pre">--paths</span></code> sound the channel again without tracing. The ground
+truth is the ray tracer’s own paths, not a geometric model of the target, so a
+target’s multipath counts as truth, not as false alarms.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scenario</p></th>
+<th class="head"><p>Tracked</p></th>
+<th class="head"><p>False tracks per frame</p></th>
+<th class="head"><p>Horizontal RMSE</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Parking-lot walk</p></td>
+<td><p>99 %</p></td>
+<td><p>0</p></td>
+<td><p>0.04 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two people</p></td>
+<td><p>98 %</p></td>
+<td><p>0</p></td>
+<td><p>0.09 m</p></td>
+</tr>
+<tr class="row-even"><td><p>Scene B walk</p></td>
+<td><p>100 %</p></td>
+<td><p>0</p></td>
+<td><p>0.05 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Car on Columbus Avenue</p></td>
+<td><p>95 %</p></td>
+<td><p>0</p></td>
+<td><p>0.58 m</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a class="reference internal" href="../multistatic_detection_tracking.html"><span class="std std-doc">multistatic notebook</span></a> runs the
+parking-lot walk, Scene B and the car step by step, and shows what each link
+detects and why.</p>
+</section>
+<section id="scenarios">
+<h2>Scenarios<a class="headerlink" href="#scenarios" title="Link to this heading">#</a></h2>
+<section id="parking-lot-walk">
+<h3>Parking-lot walk<a class="headerlink" href="#parking-lot-walk" title="Link to this heading">#</a></h3>
+<div align="center">
+  <img src="parking-lot/walk.png" alt="The parking-lot walk in plan view" width="60%">
+  <p><em>UEs (triangles), base station (square) and the person's loop.</em></p>
+</div>
+<p>Four UEs stand on the long sides of a 36 m x 10 m area, 1.4 m up, and a base
+station at its end, 1.2 m up, faces along it. The scene is empty but for boxes,
+a ground plane, four cars parked nose to the north and a facade. One person
+(<code class="docutils literal notranslate"><span class="pre">tr38901.human.model-2</span></code>) walks a loop inside the area for 52 s, at about
+1.35 m/s on the straights and 1 m/s in the turns. Like every person in these
+worlds, the walker turns on a radius and weaves a little from side to side,
+along a path drawn once from a fixed seed and written into the world file.</p>
+<p>The tracking config is the tracker’s defaults for people with two changes.
+Tracks may start anywhere in the area and live a couple of metres past it,
+where the defaults keep them to the nodes’ bounding box, which the loop leaves
+west of the UEs. A track is born only where all four links agree
+(<code class="docutils literal notranslate"><span class="pre">birth_min_links</span></code> 4, against the default 3). With the defaults, the person is
+tracked in 81 % of frames with 0.03 false tracks a frame.</p>
+</section>
+<section id="two-people">
+<h3>Two people<a class="headerlink" href="#two-people" title="Link to this heading">#</a></h3>
+<div align="center">
+  <img src="parking-lot/two-people.png" alt="The two-people scenario in plan view" width="60%">
+  <p><em>The two people's paths in the parking lot.</em></p>
+</div>
+<p>The same deployment, with two people walking the length of the area and back,
+each in a lane along one long side. They pass each other going opposite ways, a
+few metres apart, without crossing paths. With the tracker’s defaults they are
+tracked in 86 % of frames with 0.04 false tracks a frame. In the far person’s
+turn at the west end, from 20 to 24 s, ue_1 and ue_3 lose that person’s
+return, and the track is carried on the other two links.</p>
+</section>
+<section id="scene-b">
+<h3>Scene B<a class="headerlink" href="#scene-b" title="Link to this heading">#</a></h3>
+<div align="center">
+  <img src="scene-b/walk.png" alt="The Scene B walk in plan view" width="60%">
+  <p><em>The walk on the Scene B site, buildings shaded by height.</em></p>
+</div>
+<p>The parking-lot walk runs on the site of the dataset’s Scene B, in
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/examples/simulation/scene-b/scene"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">scene-b/scene</span></code></span></a>, some 400 m x 400 m of an NVIDIA campus built
+from OpenStreetMap. Its buildings are prisms on flat ground, with no roads,
+cars or trees, and the world file names the scene relative to itself, as
+<code class="docutils literal notranslate"><span class="pre">scene/scene.xml</span></code>. The network, the loop, the parked cars and the tracking
+regions are the parking lot’s, moved by (-19, +37) m. Where the deployment
+stands on the site is provisional. The buildings add multipath, but none of it
+starts a track or takes the person’s place.</p>
+</section>
+<section id="car-on-columbus-avenue-a-macro-cell">
+<h3>Car on Columbus Avenue, a macro cell<a class="headerlink" href="#car-on-columbus-avenue-a-macro-cell" title="Link to this heading">#</a></h3>
+<div align="center">
+  <img src="sf-street-car/car.png" alt="The car on Columbus Avenue in plan view" width="60%">
+  <p><em>The car's route down Columbus Avenue, buildings shaded by height.</em></p>
+</div>
+<p>Sionna RT’s built-in San Francisco scene holds a few blocks of North Beach,
+with buildings and terrain. The base station stands on a rooftop at the corner
+of Columbus Avenue and Union Street, across the avenue from Washington Square,
+14 m above the street. The four UEs are at street level 55 to 112 m from it,
+with the parking lot’s radios and numerology. A car
+(<code class="docutils literal notranslate"><span class="pre">tr38901.vehicle-single-sp</span></code>) drives 138 m south-east down Columbus Avenue at
+7 m/s for 20 s. The scene’s x axis points east and its y axis north.</p>
+<p>The car tracking config allows a car’s speeds and range rates, and assumes the
+road’s height loosely, 22.5 m ± 1.5 m, as the street climbs. It starts tracks
+only in a 12 m wide corridor along the avenue and keeps them within 10 m of its
+centre line, since multipath among the buildings otherwise starts a false
+track. An SRS every 2.5 ms limits the unambiguous range rate to ±16.5 m/s at
+3.625 GHz, and a path length changes at up to twice the target’s speed, so the
+car is kept to 25 km/h.</p>
+</section>
+</section>
+<section id="neuralmti-ahead-of-the-detector">
+<h2>NeuralMTI ahead of the detector<a class="headerlink" href="#neuralmti-ahead-of-the-detector" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">neural-mti-sim.json</span></code> and <code class="docutils literal notranslate"><span class="pre">neural-mti.json</span></code> sense the parking-lot walk with
+NeuralMTI v0.1.0 (early access) between the range-Doppler map and the detector.
+<code class="docutils literal notranslate"><span class="pre">--no-neural-mti</span></code> runs the same chain without it, the baseline that isolates
+the model, and its results record <code class="docutils literal notranslate"><span class="pre">&quot;neural_mti&quot;:</span> <span class="pre">null</span></code>. The
+<a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html"><span class="std std-doc">NeuralMTI README</span></a> gives
+the radar chain the model requires, where the checkpoint goes, and how to
+download or train one.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">P</span><span class="o">=</span>examples/simulation/parking-lot
+aerial-isac<span class="w"> </span>detect-simulated<span class="w"> </span>-n<span class="w"> </span><span class="nv">$P</span>/network.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-w<span class="w"> </span><span class="nv">$P</span>/walk-world.json<span class="w"> </span>--sim<span class="w"> </span><span class="nv">$P</span>/neural-mti-sim.json<span class="w"> </span>--cpi-slots<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span><span class="nv">$P</span>/neural-mti.json<span class="w"> </span>-o<span class="w"> </span>run_on
+aerial-isac<span class="w"> </span>detect-simulated<span class="w"> </span>-n<span class="w"> </span><span class="nv">$P</span>/network.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-w<span class="w"> </span><span class="nv">$P</span>/walk-world.json<span class="w"> </span>--sim<span class="w"> </span><span class="nv">$P</span>/neural-mti-sim.json<span class="w"> </span>--cpi-slots<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span><span class="nv">$P</span>/neural-mti.json<span class="w"> </span>--no-neural-mti<span class="w"> </span>-o<span class="w"> </span>run_off
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../dapps/isac-dapp-002/README.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">ISAC dApp 002: Multi-UE Sensing and Tracking</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="scene-b/scene/README.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Scene B</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#network-and-detection">Network and detection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-a-scenario">Running a scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scenarios">Scenarios</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parking-lot-walk">Parking-lot walk</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#two-people">Two people</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scene-b">Scene B</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#car-on-columbus-avenue-a-macro-cell">Car on Columbus Avenue, a macro cell</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#neuralmti-ahead-of-the-detector">NeuralMTI ahead of the detector</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

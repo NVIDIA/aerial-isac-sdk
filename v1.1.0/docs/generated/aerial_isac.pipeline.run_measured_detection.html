@@ -1,0 +1,1401 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.run_measured_detection &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.run_measured_detection';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.scenario_config" href="aerial_isac.pipeline.scenario_config.html" />
+    <link rel="prev" title="aerial_isac.pipeline.rt.scene" href="aerial_isac.pipeline.rt.scene.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.run_measured_detection</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.run_measured_detection">
+<span id="aerial-isac-pipeline-run-measured-detection"></span><h1>aerial_isac.pipeline.run_measured_detection<a class="headerlink" href="#module-aerial_isac.pipeline.run_measured_detection" title="Link to this heading">#</a></h1>
+<p>CFAR detection on the CPIs of a measured SRS capture.</p>
+<p>The measured-data twin of <a class="reference internal" href="aerial_isac.pipeline.rt.run_rt_detection.html#module-aerial_isac.pipeline.rt.run_rt_detection" title="aerial_isac.pipeline.rt.run_rt_detection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection</span></code></a>. That application
+ray-traces a scene to get comb CSI; this one reads it from a measured capture,
+through <a class="reference internal" href="aerial_isac.pipeline.capture.html#aerial_isac.pipeline.capture.open_capture" title="aerial_isac.pipeline.capture.open_capture"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.capture.open_capture()</span></code></a>, the one place that names a file format; the
+rest works on the format-independent <a class="reference internal" href="aerial_isac.pipeline.capture.html#aerial_isac.pipeline.capture.SrsCapture" title="aerial_isac.pipeline.capture.SrsCapture"><code class="xref py py-class docutils literal notranslate"><span class="pre">aerial_isac.pipeline.capture.SrsCapture</span></code></a>.
+From the CSI onwards both run the <em>same</em> code – <a class="reference internal" href="aerial_isac.pipeline.detection.html#module-aerial_isac.pipeline.detection" title="aerial_isac.pipeline.detection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection</span></code></a>
+– so a simulated study and a lab measurement are comparable knob for knob, and
+neither the <code class="docutils literal notranslate"><span class="pre">preprocessing</span></code> nor the <code class="docutils literal notranslate"><span class="pre">cfar</span></code> block means anything different
+between them. What a measured CPI needs first – its timing advance taken out,
+the transmissions sharing its comb separated, its ports aligned – is
+<a class="reference internal" href="aerial_isac.pipeline.measured_cpi.html#module-aerial_isac.pipeline.measured_cpi" title="aerial_isac.pipeline.measured_cpi"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.measured_cpi</span></code></a>, which the real-time detector
+(<a class="reference internal" href="aerial_isac.pipeline.realtime_detection.html#module-aerial_isac.pipeline.realtime_detection" title="aerial_isac.pipeline.realtime_detection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.realtime_detection</span></code></a>) runs too.</p>
+<p><strong>Sionna is never imported here.</strong> The shared processing deliberately does not depend on
+<a class="reference internal" href="aerial_isac.pipeline.rt.radar_processing.html#module-aerial_isac.pipeline.rt.radar_processing" title="aerial_isac.pipeline.rt.radar_processing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.radar_processing</span></code></a>, so processing a capture does not
+pull in a ray tracer; the run asserts this before it exits.</p>
+<section id="which-cpis">
+<h2>Which CPIs<a class="headerlink" href="#which-cpis" title="Link to this heading">#</a></h2>
+<p>One capture per run, and one results file: a capture is a recording session,
+and its results are what a tracker or a comparison script reads as a unit. Every
+UE of it is processed unless <code class="docutils literal notranslate"><span class="pre">--imsi</span></code> names one, and every CPI of each unless
+the time flags narrow it. All times are seconds from the capture’s first record,
+which UEs that started late share with the rest, and a snapshot’s time is its
+first sample’s:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--time-s</span> <span class="pre">T</span></code>: the one CPI whose first sample is at <code class="docutils literal notranslate"><span class="pre">T</span></code>. A CPI that
+crosses a scheduling gap or a dropped record is refused rather than processed
+as if it were uniformly sampled, and the run names the nearest one that is.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--start-s</span></code> / <code class="docutils literal notranslate"><span class="pre">--end-s</span></code>: every CPI lying wholly between the two, either
+end defaulting to that end of the run. Both omitted, that is the whole run.</p></li>
+</ul>
+<p>Snapshots are taken every <code class="docutils literal notranslate"><span class="pre">--snapshot-interval-s</span></code> from the start of the
+interval, each the CPI of <code class="docutils literal notranslate"><span class="pre">--cpi-slots</span></code> beginning at the first record at or
+after its time. The two are independent: an interval shorter than the CPI
+overlaps the snapshots, a longer one skips channel estimates between them, and
+by default it is one CPI, so snapshots abut. Placed by time rather than by
+record count, the snapshots stay on a regular clock across scheduling gaps; one
+that crosses a gap is skipped rather than refused – one gap should not stop a
+sweep – and the run reports how many were.</p>
+<p>A 60 s capture is several GB, so only the selected records are read, and a sweep
+spreads its CPIs over <code class="docutils literal notranslate"><span class="pre">--workers</span></code> processes, printing its progress as it goes.
+Each CPI is processed on a GPU when there is one, which a few worker processes
+reading the capture then share, and in numpy on the CPU otherwise; <code class="docutils literal notranslate"><span class="pre">--device</span></code>
+chooses. The two agree to within rounding – some 1e-5 of an SNR, a fraction of
+a millimetre in range – not exactly, so the results name the device each link
+was processed on, and <code class="docutils literal notranslate"><span class="pre">--device</span> <span class="pre">cpu</span></code> reproduces a CPU run exactly.</p>
+</section>
+<section id="choosing-a-cpi">
+<h2>Choosing a CPI<a class="headerlink" href="#choosing-a-cpi" title="Link to this heading">#</a></h2>
+<p>The binding limit is not the one the textbook offers. Range-rate resolution
+wants a long CPI, <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">/</span> <span class="pre">T_cpi</span></code>, and range walk appears to cap it –
+a target must stay inside one range cell, so
+<code class="docutils literal notranslate"><span class="pre">T_cpi</span> <span class="pre">&lt;</span> <span class="pre">range_resolution</span> <span class="pre">/</span> <span class="pre">v_max_target</span></code>, which at 400 Hz with 4.98 m cells
+permits well over a second. By that reasoning 512 slots (1.28 s) looks
+comfortable: 0.12 m/s resolution while a 1.5 m/s pedestrian walks 1.9 m,
+inside a single cell.</p>
+<p>A person is <strong>not a rigid point scatterer</strong>, though: over a long CPI the torso
+translates while the limbs swing through several m/s, and the walking
+direction changes, so the return spreads across Doppler by the target’s own
+motion before range walk becomes an issue. Coherent integration assumes a
+constant-velocity point target, and a pedestrian violates that assumption
+first.</p>
+<p>Hence the 128-slot default (0.32 s, 0.48 m/s): short enough that a walking
+person’s range rate barely changes within it, long enough to keep the
+zero-Doppler clutter ridge narrow. Shortening further costs range-rate
+resolution, which matters because a person spends much of a walking loop near
+zero range rate, where the target is indistinguishable from the
+clutter the suppression removes.</p>
+<p>Measured on a walking person with the detector as it now stands, 256 slots
+(0.64 s) detected the person more often than 128, by some 0.03 in the share of
+CPIs, and 512 by little more again, so 256 is the better trade: its coherent
+gain is 3 dB more and its zero-Doppler notch half as wide, while a walking
+person’s range rate still changes little over it. Overlapping the CPIs keeps
+the snapshots 0.32 s apart. The shipped detection config is for 128 slots
+nonetheless, for people who turn sharply, as below.</p>
+<p>All resolutions quoted here are the <strong>window-broadened</strong> cells the detector
+works in, which the tapers put ~1.6x above the untapered <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">/</span> <span class="pre">B</span></code> and
+<code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">/</span> <span class="pre">T_cpi</span></code>; the run prints both, named.</p>
+</section>
+<section id="range-scale-and-other-transmissions">
+<h2>Range scale and other transmissions<a class="headerlink" href="#range-scale-and-other-transmissions" title="Link to this heading">#</a></h2>
+<p>Path lengths are reported on the scale the UE’s synchronisation gives them, on
+a delay axis centred so the direct path, just below zero, is not wrapped to
+its far end; see <a class="reference internal" href="aerial_isac.pipeline.measured_cpi.html#module-aerial_isac.pipeline.measured_cpi" title="aerial_isac.pipeline.measured_cpi"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.measured_cpi</span></code></a>. The CSI of a UE also holds
+its other SRS ports’ channels and any co-scheduled UE’s, which are separated
+before the phase compensation, each kept from <code class="docutils literal notranslate"><span class="pre">--timing-margin-m</span></code> before its
+own zero to the same margin before the next one’s; see
+<a class="reference internal" href="aerial_isac.pipeline.measured_cpi.html#module-aerial_isac.pipeline.measured_cpi" title="aerial_isac.pipeline.measured_cpi"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.measured_cpi</span></code></a>. The UE’s own ports are aligned onto port 0’s
+direct path and their power summed.</p>
+</section>
+<section id="suppressing-a-capture-s-clutter">
+<h2>Suppressing a capture’s clutter<a class="headerlink" href="#suppressing-a-capture-s-clutter" title="Link to this heading">#</a></h2>
+<p>Three things stand between a capture and a map whose false alarms are noise.</p>
+<p><em>Other transmissions in the CSI.</em> A UE’s second SRS port, or another UE on
+its comb, spreads the direct path across every Doppler bin unless separated
+out first; see <a class="reference internal" href="aerial_isac.pipeline.measured_cpi.html#module-aerial_isac.pipeline.measured_cpi" title="aerial_isac.pipeline.measured_cpi"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.measured_cpi</span></code></a>. That is always done.</p>
+<p><em>The static channel.</em> Every static return, at whatever range, is removed by a
+band around zero Doppler, <code class="docutils literal notranslate"><span class="pre">preprocessing.clutter_band_hz</span></code>, without
+removing any delay signature at other Dopplers. An SVD does the latter: it
+takes out the direct path’s delay signature at <em>every</em> Doppler, and with it a
+target within a resolution cell of the direct path’s range at any velocity –
+where a person walking near a link’s baseline spends most of the time. On a
+walking person, dropping the SVD roughly doubled the share of CPIs the person
+was detected in on the two links whose baseline the walk ran along.</p>
+<p>The band is narrow because a walking person spends much of the time slower
+than a wide one: a third of the time below 0.5 m/s of range rate on the lab
+capture. Tuned on 256-slot CPIs, ±3.1 Hz (two Nyquist cells) left a trench of
++/-0.4 m/s once the slow-time taper had widened it, and piled detections on
+its edge; ±0.78 Hz (half a cell) detected the slow person nearly twice as often
+and the person more often overall, with fewer false alarms, for a few points
+of detection above 1 m/s. No band at all, the slow-time mean alone, leaves
+enough static residue near zero Doppler to cost the faster target many of its
+detections. The band is in Hz because the residue is spread by the
+oscillators’ phase drift, a frequency: at 128 and at 512 slots, ±0.78 Hz
+detected more than the band held at half a cell.</p>
+<p><em>The direct path’s skirt.</em> What the band does not reach is the direct path’s
+phase noise, spread across every Doppler bin at its own range. It arrives from
+the UE’s direction and a person reflects from elsewhere, so
+<code class="docutils literal notranslate"><span class="pre">preprocessing.static_spatial_null_rank</span></code> projects the static channel’s strongest
+spatial signature out of every cell across the receive antennas.</p>
+<p><code class="docutils literal notranslate"><span class="pre">examples/ota/detection.json</span></code> holds those settings – the band
+±0.78 Hz, ~0.06 m/s – and a CA-CFAR whose guard and training windows are
+several times the default’s: a walking person is spread over some 0.8 m/s by
+the limbs and tens of metres by multipath, and the default window trains on
+the person. Its <code class="docutils literal notranslate"><span class="pre">pfa</span></code> is far below the rate it delivers – the background has
+a heavier tail than the exponential the threshold assumes. It is for 128-slot
+CPIs: pass it with <code class="docutils literal notranslate"><span class="pre">--cpi-slots</span> <span class="pre">128</span> <span class="pre">--snapshot-interval-s</span> <span class="pre">0.32</span></code>. A person
+who accelerates sharply – turning at the end of a long walk – smears over
+several Doppler cells of a longer CPI; 128 slots keep them in about one. The
+windows are in m/s and m (<a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.CfarConfig" title="aerial_isac.pipeline.detection.CfarConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">CfarConfig</span></code></a>),
+so they span the same range rate at any CPI; at 256 slots, which suit a person
+walking slowly, a <code class="docutils literal notranslate"><span class="pre">pfa</span></code> of 1e-12 held the false detections down.</p>
+<p class="rubric">Examples</p>
+<p>One CPI of one UE, starting 30 s into the capture:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">aerial</span><span class="o">-</span><span class="n">isac</span> <span class="n">detect</span><span class="o">-</span><span class="n">measured</span>       <span class="o">--</span><span class="n">capture</span> <span class="n">capture</span><span class="o">.</span><span class="n">trace</span> <span class="o">--</span><span class="n">imsi</span> <span class="mi">001010123400025</span> <span class="o">--</span><span class="n">time</span><span class="o">-</span><span class="n">s</span> <span class="mi">30</span> <span class="o">--</span><span class="n">cpi</span><span class="o">-</span><span class="n">slots</span> <span class="mi">128</span>       <span class="o">-</span><span class="n">c</span> <span class="n">examples</span><span class="o">/</span><span class="n">ota</span><span class="o">/</span><span class="n">detection</span><span class="o">.</span><span class="n">json</span> <span class="o">-</span><span class="n">o</span> <span class="n">results</span>
+</pre></div>
+</div>
+<p>Every CPI of every UE, 128 slots every 0.32 s, back to back, one results
+directory per capture:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>for trace in run*.trace; do
+    aerial-isac detect-measured --capture "$trace"           --cpi-slots 128 --snapshot-interval-s 0.32           -c examples/ota/detection.json           -o "results/$(basename "$trace" .trace)"
+done
+</pre></div>
+</div>
+<p><a class="reference internal" href="aerial_isac.pipeline.capture.html#module-aerial_isac.pipeline.capture" title="aerial_isac.pipeline.capture"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.capture</span></code></a> lists a capture’s UEs and its time span, and
+<a class="reference internal" href="aerial_isac.pipeline.plot_channel.html#module-aerial_isac.pipeline.plot_channel" title="aerial_isac.pipeline.plot_channel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.plot_channel</span></code></a> draws the range-Doppler maps a run detected on,
+with its observations and, given a world file, the ground truth.</p>
+</section>
+<section id="artifacts">
+<h2>Artifacts<a class="headerlink" href="#artifacts" title="Link to this heading">#</a></h2>
+<p>One, in the artifact directory, <code class="docutils literal notranslate"><span class="pre">output.dir</span></code> or <code class="docutils literal notranslate"><span class="pre">--out-dir</span></code>: the JSON
+holding the observations alongside the axes they were measured against and the
+capture they came from, so a run leaves something a tracker, a comparison script
+or <a class="reference internal" href="aerial_isac.pipeline.plot_channel.html#module-aerial_isac.pipeline.plot_channel" title="aerial_isac.pipeline.plot_channel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.plot_channel</span></code></a> can read. <code class="docutils literal notranslate"><span class="pre">output.results_name</span></code> names it.
+It holds one entry of <code class="docutils literal notranslate"><span class="pre">links</span></code> per UE and one <code class="docutils literal notranslate"><span class="pre">snapshots</span></code> entry per CPI.</p>
+<p>This application draws nothing: figures are most of a sweep’s cost, and a
+detection run is what gets repeated while tuning.</p>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h2>
+<p>What is done to the CSI – clutter suppression, the transforms, the detector,
+the reported window, where the results go – is
+<a class="reference internal" href="aerial_isac.pipeline.detection_config.html#aerial_isac.pipeline.detection_config.DetectionConfig" title="aerial_isac.pipeline.detection_config.DetectionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection_config.DetectionConfig</span></code></a>, loaded from <code class="docutils literal notranslate"><span class="pre">--config</span></code>.
+That is the same file the ray-traced application takes, so two runs can be shown
+to have used the same settings by diffing two files rather than two argument
+lists. The flags below override it; what is <em>not</em> in it is this capture and
+which UE and CPI to read, which only a measured run has.</p>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.DEFAULT_CPI_SLOTS" title="aerial_isac.pipeline.run_measured_detection.DEFAULT_CPI_SLOTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_CPI_SLOTS</span></code></a></p></td>
+<td><p>0.32 s at 400 Hz, 0.48 m/s range-rate resolution.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_TASK" title="aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_TASK"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SNAPSHOTS_PER_TASK</span></code></a></p></td>
+<td><p>enough that one capture read covers several, few enough that the tasks balance across the workers and the progress is reported often.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_READ" title="aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_READ"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SNAPSHOTS_PER_READ</span></code></a></p></td>
+<td><p>overlapping ones are still read once, but a long sweep's CSI is not held in memory whole.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.PROGRESS_INTERVAL_S" title="aerial_isac.pipeline.run_measured_detection.PROGRESS_INTERVAL_S"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PROGRESS_INTERVAL_S</span></code></a></p></td>
+<td><p>Least time between a sweep's progress lines.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.BLAS_THREAD_VARIABLES" title="aerial_isac.pipeline.run_measured_detection.BLAS_THREAD_VARIABLES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BLAS_THREAD_VARIABLES</span></code></a></p></td>
+<td><p>Environment variables that size numpy's BLAS thread pool, which reads them once, when it is loaded.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS" title="aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEVICE_WORKERS</span></code></a></p></td>
+<td><p>Worker processes sharing one device when <code class="docutils literal notranslate"><span class="pre">--workers</span></code> is not given.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.add_capture_arguments" title="aerial_isac.pipeline.run_measured_detection.add_capture_arguments"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_capture_arguments</span></code></a>(parser, *[, ...])</p></td>
+<td><p>The flags that say how a capture's CSI is read and corrected.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_config_argument</span></code>(parser)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.capture_settings" title="aerial_isac.pipeline.run_measured_detection.capture_settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">capture_settings</span></code></a>(args, processing)</p></td>
+<td><p>The <code class="xref py py-class docutils literal notranslate"><span class="pre">CpiSettings</span></code> the flags of <a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.add_capture_arguments" title="aerial_isac.pipeline.run_measured_detection.add_capture_arguments"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_capture_arguments()</span></code></a> and a detection config describe.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.link_source" title="aerial_isac.pipeline.run_measured_detection.link_source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">link_source</span></code></a>(h_shape, *, job, settings)</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">source</span></code> block of a UE's <code class="xref py py-func docutils literal notranslate"><span class="pre">link_record()</span></code>: what every one of its snapshots shares.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.load_network" title="aerial_isac.pipeline.run_measured_detection.load_network"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_network</span></code></a>(args)</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">--network</span></code> of <a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.add_capture_arguments" title="aerial_isac.pipeline.run_measured_detection.add_capture_arguments"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_capture_arguments()</span></code></a>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.load_processing" title="aerial_isac.pipeline.run_measured_detection.load_processing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_processing</span></code></a>(args)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--config</span></code> merged over the defaults, with any processing flag that was actually passed overriding it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code>([argv])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.map_snapshots" title="aerial_isac.pipeline.run_measured_detection.map_snapshots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map_snapshots</span></code></a>(jobs, task, workers, *[, ...])</p></td>
+<td><p>Run <code class="docutils literal notranslate"><span class="pre">task</span></code> over every snapshot of every job on a process pool.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.pool_size" title="aerial_isac.pipeline.run_measured_detection.pool_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pool_size</span></code></a>(jobs, workers, *[, device, whole_jobs])</p></td>
+<td><p>Worker processes for a sweep: as asked, or one per CPU -- <a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS" title="aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS"><code class="xref py py-data docutils literal notranslate"><span class="pre">DEVICE_WORKERS</span></code></a> for a device -- and no more than there are tasks.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.read_snapshots" title="aerial_isac.pipeline.run_measured_detection.read_snapshots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read_snapshots</span></code></a>(job, windows)</p></td>
+<td><p>Yield <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">stop,</span> <span class="pre">h)</span></code> for each snapshot in <code class="docutils literal notranslate"><span class="pre">windows</span></code>, raw CSI.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.select_ues" title="aerial_isac.pipeline.run_measured_detection.select_ues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">select_ues</span></code></a>(capture, identity)</p></td>
+<td><p>The UEs to despread: the one <code class="docutils literal notranslate"><span class="pre">identity</span></code> names, or every one there is.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.snapshot_source" title="aerial_isac.pipeline.run_measured_detection.snapshot_source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapshot_source</span></code></a>(start, stop, *, job, ...)</p></td>
+<td><p>What identifies one snapshot within its link's source, and where its direct path sits.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.snapshot_windows" title="aerial_isac.pipeline.run_measured_detection.snapshot_windows"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapshot_windows</span></code></a>(t_rel, cpi_slots, period_s, ...)</p></td>
+<td><p>Records of every uniformly sampled snapshot between two times.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.ue_link" title="aerial_isac.pipeline.run_measured_detection.ue_link"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ue_link</span></code></a>(network, ue)</p></td>
+<td><p>The TX and RX node names of <code class="docutils literal notranslate"><span class="pre">ue</span></code>'s link in <code class="docutils literal notranslate"><span class="pre">network</span></code>: the link from the node whose <code class="docutils literal notranslate"><span class="pre">imsi</span></code> is the UE's.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult" title="aerial_isac.pipeline.run_measured_detection.SnapshotResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SnapshotResult</span></code></a>(snapshot, source, axes)</p></td>
+<td><p>What a sweep worker returns for one snapshot.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.UeJob" title="aerial_isac.pipeline.run_measured_detection.UeJob"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UeJob</span></code></a>(path, ue, timestamp_ns, ...[, ...])</p></td>
+<td><p>One UE of one capture, and the snapshots selected from it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.BLAS_THREAD_VARIABLES">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">BLAS_THREAD_VARIABLES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('OMP_NUM_THREADS',</span> <span class="pre">'OPENBLAS_NUM_THREADS',</span> <span class="pre">'MKL_NUM_THREADS')</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.BLAS_THREAD_VARIABLES" title="Link to this definition">#</a></dt>
+<dd><p>Environment variables that size numpy’s BLAS thread pool, which reads them
+once, when it is loaded.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.DEFAULT_CPI_SLOTS">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_CPI_SLOTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">128</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.DEFAULT_CPI_SLOTS" title="Link to this definition">#</a></dt>
+<dd><p>0.32 s
+at 400 Hz, 0.48 m/s range-rate resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Coherent processing interval in slots when <code class="docutils literal notranslate"><span class="pre">--cpi-slots</span></code> is not given</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">DEVICE_WORKERS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS" title="Link to this definition">#</a></dt>
+<dd><p>Worker processes sharing one device when <code class="docutils literal notranslate"><span class="pre">--workers</span></code> is not given. On a
+GPU a CPI takes milliseconds and reading its CSI from the capture tens of
+them, so a few processes reading keep it busy, where one per CPU would each
+hold a CUDA context for nothing.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.PROGRESS_INTERVAL_S">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">PROGRESS_INTERVAL_S</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.PROGRESS_INTERVAL_S" title="Link to this definition">#</a></dt>
+<dd><p>Least time between a sweep’s progress lines.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_READ">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">SNAPSHOTS_PER_READ</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">64</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_READ" title="Link to this definition">#</a></dt>
+<dd><p>overlapping ones are
+still read once, but a long sweep’s CSI is not held in memory whole.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Most snapshots <a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.read_snapshots" title="aerial_isac.pipeline.run_measured_detection.read_snapshots"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_snapshots()</span></code></a> reads in one pass</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_TASK">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">SNAPSHOTS_PER_TASK</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_TASK" title="Link to this definition">#</a></dt>
+<dd><p>enough that one capture read
+covers several, few enough that the tasks balance across the workers and the
+progress is reported often.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snapshots a sweep worker processes per task</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.SnapshotResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">SnapshotResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#SnapshotResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>What a sweep worker returns for one snapshot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>snapshot</strong> (<a class="reference internal" href="aerial_isac.pipeline.detection_results.html#aerial_isac.pipeline.detection_results.Snapshot" title="aerial_isac.pipeline.detection_results.Snapshot"><em>Snapshot</em></a>)</p></li>
+<li><p><strong>source</strong> (<em>dict</em>)</p></li>
+<li><p><strong>axes</strong> (<em>dict</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.SnapshotResult.axes">
+<span class="sig-name descname"><span class="pre">axes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult.axes" title="Link to this definition">#</a></dt>
+<dd><p>Its map’s axes, as <code class="xref py py-func docutils literal notranslate"><span class="pre">axes_record()</span></code> trims them.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.SnapshotResult.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="aerial_isac.pipeline.detection_results.html#aerial_isac.pipeline.detection_results.Snapshot" title="aerial_isac.pipeline.detection_results.Snapshot"><span class="pre">Snapshot</span></a></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult.snapshot" title="Link to this definition">#</a></dt>
+<dd><p>Its detections, for <code class="xref py py-func docutils literal notranslate"><span class="pre">link_record()</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.SnapshotResult.source">
+<span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult.source" title="Link to this definition">#</a></dt>
+<dd><p>Its link’s <a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.link_source" title="aerial_isac.pipeline.run_measured_detection.link_source"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_source()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">UeJob</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ue</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">timestamp_ns</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">capture_start_ns</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slot_rate_hz</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">windows</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">interval_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">streams</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#UeJob"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One UE of one capture, and the snapshots selected from it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>)</p></li>
+<li><p><strong>ue</strong> (<a class="reference internal" href="aerial_isac.pipeline.capture.html#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><em>UeStream</em></a>)</p></li>
+<li><p><strong>timestamp_ns</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>capture_start_ns</strong> (<em>int</em>)</p></li>
+<li><p><strong>slot_rate_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>windows</strong> (<em>list</em><em>[</em><em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>interval_s</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>streams</strong> (<em>tuple</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.capture.html#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><em>UeStream</em></a><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>nodes</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.capture_start_ns">
+<span class="sig-name descname"><span class="pre">capture_start_ns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.capture_start_ns" title="Link to this definition">#</a></dt>
+<dd><p>The capture’s first record’s timestamp, which every time is counted from.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.cpi">
+<span class="sig-name descname"><span class="pre">cpi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#UeJob.cpi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.cpi" title="Link to this definition">#</a></dt>
+<dd><p>Records <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop)</span></code> of the UE, their raw CSI <code class="docutils literal notranslate"><span class="pre">h</span></code>, as the
+<a class="reference internal" href="aerial_isac.pipeline.measured_cpi.html#aerial_isac.pipeline.measured_cpi.Cpi" title="aerial_isac.pipeline.measured_cpi.Cpi"><code class="xref py py-class docutils literal notranslate"><span class="pre">aerial_isac.pipeline.measured_cpi.Cpi</span></code></a> they are processed as, its CSI
+and timing advances where they are processed: numpy arrays for
+<code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code>, tensors on any other torch <code class="docutils literal notranslate"><span class="pre">device</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<em>int</em>)</p></li>
+<li><p><strong>stop</strong> (<em>int</em>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="aerial_isac.pipeline.measured_cpi.html#aerial_isac.pipeline.measured_cpi.Cpi" title="aerial_isac.pipeline.measured_cpi.Cpi"><em>Cpi</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.interval_s">
+<span class="sig-name descname"><span class="pre">interval_s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.interval_s" title="Link to this definition">#</a></dt>
+<dd><p>Time between snapshots; <code class="docutils literal notranslate"><span class="pre">None</span></code> for a single CPI.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.link_id">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">link_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.link_id" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;tx-&gt;rx&quot;</span></code> by the network’s node names when a network was given,
+<code class="docutils literal notranslate"><span class="pre">&quot;&lt;IMSI&gt;-&gt;RU&quot;</span></code> otherwise.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.nodes">
+<span class="sig-name descname"><span class="pre">nodes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.nodes" title="Link to this definition">#</a></dt>
+<dd><p>The network’s TX and RX nodes of the UE’s link (<a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.ue_link" title="aerial_isac.pipeline.run_measured_detection.ue_link"><code class="xref py py-func docutils literal notranslate"><span class="pre">ue_link()</span></code></a>), when
+a network was given.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.streams">
+<span class="sig-name descname"><span class="pre">streams</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="aerial_isac.pipeline.capture.html#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><span class="pre">UeStream</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.streams" title="Link to this definition">#</a></dt>
+<dd><p>what else may share its comb.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The capture’s UEs, <code class="xref py py-attr docutils literal notranslate"><span class="pre">ue</span></code> among them</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.t_rel">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">t_rel</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.t_rel" title="Link to this definition">#</a></dt>
+<dd><p>The UE’s record timestamps, seconds from the capture’s first record.</p>
+<p>From the capture’s rather than the UE’s own: UEs of one capture do not
+all start together, and a time should name the same instant for each.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.timestamp_ns">
+<span class="sig-name descname"><span class="pre">timestamp_ns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.timestamp_ns" title="Link to this definition">#</a></dt>
+<dd><p>float64 holds
+only multiples of 256 ns at epoch scale, so they are differenced before
+any conversion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The UE’s record timestamps, epoch nanoseconds as int64</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.UeJob.windows">
+<span class="sig-name descname"><span class="pre">windows</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.UeJob.windows" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">stop)</span></code> of each snapshot, half-open slices of the UE’s records.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.add_capture_arguments">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">add_capture_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">capture_required</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#add_capture_arguments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.add_capture_arguments" title="Link to this definition">#</a></dt>
+<dd><p>The flags that say how a capture’s CSI is read and corrected.</p>
+<p>Shared by every command that processes a capture, so that one set of
+flags reproduces the same CSI wherever it is passed. <code class="docutils literal notranslate"><span class="pre">capture_required</span></code>
+off is for a command that can take its CSI from elsewhere.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parser</strong> (<em>ArgumentParser</em>)</p></li>
+<li><p><strong>capture_required</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.capture_settings">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">capture_settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">processing</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#capture_settings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.capture_settings" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="xref py py-class docutils literal notranslate"><span class="pre">CpiSettings</span></code> the flags of <a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.add_capture_arguments" title="aerial_isac.pipeline.run_measured_detection.add_capture_arguments"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_capture_arguments()</span></code></a> and
+a detection config describe.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>SystemExit</strong> – When the reported window starts before the timing margin: a UE’s
+    channel is kept only from there, so a window wider than it would
+    report an empty stretch as if it had been searched. When neither
+    <code class="docutils literal notranslate"><span class="pre">--network</span></code> nor its flag gives the carrier or the subcarrier spacing:
+    the operator’s licence and the radio’s configuration set them, not the
+    capture, which records neither, and a wrong one scales every range
+    rate or path length.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>processing</strong> (<a class="reference internal" href="aerial_isac.pipeline.detection_config.html#aerial_isac.pipeline.detection_config.DetectionConfig" title="aerial_isac.pipeline.detection_config.DetectionConfig"><em>DetectionConfig</em></a>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="aerial_isac.pipeline.measured_cpi.html#aerial_isac.pipeline.measured_cpi.CpiSettings" title="aerial_isac.pipeline.measured_cpi.CpiSettings"><em>CpiSettings</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.link_source">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">link_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_shape</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#link_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.link_source" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">source</span></code> block of a UE’s <code class="xref py py-func docutils literal notranslate"><span class="pre">link_record()</span></code>: what every one of
+its snapshots shares.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.load_network">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">load_network</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#load_network"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.load_network" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">--network</span></code> of <a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.add_capture_arguments" title="aerial_isac.pipeline.run_measured_detection.add_capture_arguments"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_capture_arguments()</span></code></a>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.load_processing">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">load_processing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#load_processing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.load_processing" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">--config</span></code> merged over the defaults, with any processing flag that
+was actually passed overriding it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="aerial_isac.pipeline.detection_config.html#aerial_isac.pipeline.detection_config.DetectionConfig" title="aerial_isac.pipeline.detection_config.DetectionConfig"><em>DetectionConfig</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.map_snapshots">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">map_snapshots</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">jobs</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">task</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">workers</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tally</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tally_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">whole_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#map_snapshots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.map_snapshots" title="Link to this definition">#</a></dt>
+<dd><p>Run <code class="docutils literal notranslate"><span class="pre">task</span></code> over every snapshot of every job on a process pool.</p>
+<p><code class="docutils literal notranslate"><span class="pre">task(job,</span> <span class="pre">windows,</span> <span class="pre">**kwargs)</span></code> handles a run of one job’s snapshots and
+returns one result per snapshot; each worker is handed a few snapshots at
+a time. Progress is printed as the tasks complete, with <code class="docutils literal notranslate"><span class="pre">tally</span></code> of the
+results so far when given – the observations found, say. With
+<code class="docutils literal notranslate"><span class="pre">whole_jobs</span></code> a job is one task, not slices of
+<a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_TASK" title="aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_TASK"><code class="xref py py-data docutils literal notranslate"><span class="pre">SNAPSHOTS_PER_TASK</span></code></a>: NeuralMTI reads each CPI against the UE’s earlier
+ones, which a slice would not hold.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Per job, its results in time order.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>workers</strong> (<em>int</em>)</p></li>
+<li><p><strong>tally_label</strong> (<em>str</em>)</p></li>
+<li><p><strong>whole_jobs</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.pool_size">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">pool_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jobs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">whole_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#pool_size"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.pool_size" title="Link to this definition">#</a></dt>
+<dd><p>Worker processes for a sweep: as asked, or one per CPU –
+<a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS" title="aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS"><code class="xref py py-data docutils literal notranslate"><span class="pre">DEVICE_WORKERS</span></code></a> for a device – and no more than there are tasks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>workers</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+<li><p><strong>whole_jobs</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.read_snapshots">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">read_snapshots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#read_snapshots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.read_snapshots" title="Link to this definition">#</a></dt>
+<dd><p>Yield <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">stop,</span> <span class="pre">h)</span></code> for each snapshot in <code class="docutils literal notranslate"><span class="pre">windows</span></code>, raw CSI.</p>
+<p>Snapshots that overlap or abut are read in one pass, so an overlapping
+sweep reads each record once, while snapshots an interval apart are read
+on their own rather than with the records skipped between. The capture
+stays open for the process’s next call.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="#aerial_isac.pipeline.run_measured_detection.UeJob" title="aerial_isac.pipeline.run_measured_detection.UeJob"><em>UeJob</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.select_ues">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">select_ues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capture</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">identity</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#select_ues"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.select_ues" title="Link to this definition">#</a></dt>
+<dd><p>The UEs to despread: the one <code class="docutils literal notranslate"><span class="pre">identity</span></code> names, or every one there is.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>capture</strong> (<a class="reference internal" href="aerial_isac.pipeline.capture.html#aerial_isac.pipeline.capture.SrsCapture" title="aerial_isac.pipeline.capture.SrsCapture"><code class="xref py py-class docutils literal notranslate"><span class="pre">aerial_isac.pipeline.capture.SrsCapture</span></code></a>) – The open capture.</p></li>
+<li><p><strong>identity</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code>) – IMSI or RNTI to look up. <code class="docutils literal notranslate"><span class="pre">None</span></code> takes every UE.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>SystemExit</strong> – When no UE of the capture has that identity. An IMSI is a 15-digit
+    string nobody recalls, so a wrong one is a one-line message naming the
+    ones there are rather than a stack trace; <a class="reference internal" href="aerial_isac.pipeline.capture.html#module-aerial_isac.pipeline.capture" title="aerial_isac.pipeline.capture"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.capture</span></code></a>
+    says more about each.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="aerial_isac.pipeline.capture.html#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><em>UeStream</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.snapshot_source">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">snapshot_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">los_range_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_ports</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#snapshot_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.snapshot_source" title="Link to this definition">#</a></dt>
+<dd><p>What identifies one snapshot within its link’s source, and where its
+direct path sits.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<em>int</em>)</p></li>
+<li><p><strong>stop</strong> (<em>int</em>)</p></li>
+<li><p><strong>los_range_m</strong> (<em>float</em>)</p></li>
+<li><p><strong>n_ports</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.snapshot_windows">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">snapshot_windows</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">t_rel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cpi_slots</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">period_s</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">interval_s</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">start_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">end_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#snapshot_windows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.snapshot_windows" title="Link to this definition">#</a></dt>
+<dd><p>Records of every uniformly sampled snapshot between two times.</p>
+<p>Snapshot <code class="docutils literal notranslate"><span class="pre">k</span></code> is the CPI of <code class="docutils literal notranslate"><span class="pre">cpi_slots</span></code> records beginning at the first
+record at or after <code class="docutils literal notranslate"><span class="pre">start_s</span> <span class="pre">+</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">interval_s</span></code>, to within
+<a class="reference internal" href="aerial_isac.pipeline.measured_cpi.html#aerial_isac.pipeline.measured_cpi.GRID_TOLERANCE" title="aerial_isac.pipeline.measured_cpi.GRID_TOLERANCE"><code class="xref py py-data docutils literal notranslate"><span class="pre">aerial_isac.pipeline.measured_cpi.GRID_TOLERANCE</span></code></a>, kept when it ends by
+<code class="docutils literal notranslate"><span class="pre">end_s</span></code>. The interval and the CPI are independent: snapshots overlap when
+the interval is shorter than the CPI and skip records when it is longer.</p>
+<p>Snapshots are placed by time, so they stay on a regular clock across a
+scheduling gap rather than drifting by the records it removed. One that
+crosses a gap is not uniformly sampled – the test <code class="xref py py-func docutils literal notranslate"><span class="pre">_cpi_window()</span></code>
+applies – and is skipped rather than refused, so one gap does not stop a
+sweep; the count of skipped snapshots is returned for the caller to report.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t_rel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code>) – The UE’s record timestamps, seconds from the capture’s first record.</p></li>
+<li><p><strong>cpi_slots</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – CPI length in slow-time samples.</p></li>
+<li><p><strong>period_s</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Nominal sampling period, the one the Doppler axis is built from.</p></li>
+<li><p><strong>interval_s</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Time between the starts of consecutive snapshots.</p></li>
+<li><p><strong>start_s</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <em>optional</em>) – Time span the snapshots must lie in, seconds from the capture’s first
+record.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> is that end of the run.</p></li>
+<li><p><strong>end_s</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <em>optional</em>) – Time span the snapshots must lie in, seconds from the capture’s first
+record.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> is that end of the run.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>windows</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">stop)</span></code> of each kept snapshot, a half-open slice of the UE’s
+records, in time order.</p></li>
+<li><p><strong>n_skipped</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Snapshots dropped for crossing a gap.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[list[tuple[int, int]], int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.run_measured_detection.ue_link">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.run_measured_detection.</span></span><span class="sig-name descname"><span class="pre">ue_link</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ue</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/run_measured_detection.html#ue_link"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.run_measured_detection.ue_link" title="Link to this definition">#</a></dt>
+<dd><p>The TX and RX node names of <code class="docutils literal notranslate"><span class="pre">ue</span></code>’s link in <code class="docutils literal notranslate"><span class="pre">network</span></code>: the link
+from the node whose <code class="docutils literal notranslate"><span class="pre">imsi</span></code> is the UE’s.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>SystemExit</strong> – When no node, or no link from it, names the UE.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>ue</strong> (<a class="reference internal" href="aerial_isac.pipeline.capture.html#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><em>UeStream</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[str, str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.rt.scene.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.scene</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.scenario_config.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.scenario_config</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-cpis">Which CPIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-cpi">Choosing a CPI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#range-scale-and-other-transmissions">Range scale and other transmissions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suppressing-a-capture-s-clutter">Suppressing a capture’s clutter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#artifacts">Artifacts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.BLAS_THREAD_VARIABLES"><code class="docutils literal notranslate"><span class="pre">BLAS_THREAD_VARIABLES</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.DEFAULT_CPI_SLOTS"><code class="docutils literal notranslate"><span class="pre">DEFAULT_CPI_SLOTS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.DEVICE_WORKERS"><code class="docutils literal notranslate"><span class="pre">DEVICE_WORKERS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.PROGRESS_INTERVAL_S"><code class="docutils literal notranslate"><span class="pre">PROGRESS_INTERVAL_S</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_READ"><code class="docutils literal notranslate"><span class="pre">SNAPSHOTS_PER_READ</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.SNAPSHOTS_PER_TASK"><code class="docutils literal notranslate"><span class="pre">SNAPSHOTS_PER_TASK</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult"><code class="docutils literal notranslate"><span class="pre">SnapshotResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult.axes"><code class="docutils literal notranslate"><span class="pre">axes</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult.snapshot"><code class="docutils literal notranslate"><span class="pre">snapshot</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.SnapshotResult.source"><code class="docutils literal notranslate"><span class="pre">source</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob"><code class="docutils literal notranslate"><span class="pre">UeJob</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.capture_start_ns"><code class="docutils literal notranslate"><span class="pre">capture_start_ns</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.cpi"><code class="docutils literal notranslate"><span class="pre">cpi()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.interval_s"><code class="docutils literal notranslate"><span class="pre">interval_s</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.link_id"><code class="docutils literal notranslate"><span class="pre">link_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.nodes"><code class="docutils literal notranslate"><span class="pre">nodes</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.streams"><code class="docutils literal notranslate"><span class="pre">streams</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.t_rel"><code class="docutils literal notranslate"><span class="pre">t_rel</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.timestamp_ns"><code class="docutils literal notranslate"><span class="pre">timestamp_ns</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.UeJob.windows"><code class="docutils literal notranslate"><span class="pre">windows</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.add_capture_arguments"><code class="docutils literal notranslate"><span class="pre">add_capture_arguments()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.capture_settings"><code class="docutils literal notranslate"><span class="pre">capture_settings()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.link_source"><code class="docutils literal notranslate"><span class="pre">link_source()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.load_network"><code class="docutils literal notranslate"><span class="pre">load_network()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.load_processing"><code class="docutils literal notranslate"><span class="pre">load_processing()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.map_snapshots"><code class="docutils literal notranslate"><span class="pre">map_snapshots()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.pool_size"><code class="docutils literal notranslate"><span class="pre">pool_size()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.read_snapshots"><code class="docutils literal notranslate"><span class="pre">read_snapshots()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.select_ues"><code class="docutils literal notranslate"><span class="pre">select_ues()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.snapshot_source"><code class="docutils literal notranslate"><span class="pre">snapshot_source()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.snapshot_windows"><code class="docutils literal notranslate"><span class="pre">snapshot_windows()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.run_measured_detection.ue_link"><code class="docutils literal notranslate"><span class="pre">ue_link()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

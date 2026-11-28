@@ -1,0 +1,1131 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Range-Doppler Video Sync &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/rd_video_sync';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication" href="neural_mti_model_walkthrough.html" />
+    <link rel="prev" title="Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)" href="bistatic_doa_music.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Range-Doppler Video Sync</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="range-doppler-video-sync">
+<h1>Range-Doppler Video Sync<a class="headerlink" href="#range-doppler-video-sync" title="Link to this heading">#</a></h1>
+<p>This notebook illustrates how SRS-based range-Doppler maps are computed from
+measured 5G signals and how they are synchronized with a blurred video to
+overlay ground-truth object positions.</p>
+<p>It works entirely from <strong>pre-computed snapshot files</strong> produced by
+<code class="docutils literal notranslate"><span class="pre">examples/scripts/process_rd_video_sync.py</span></code>.  No raw IQ data, no <code class="docutils literal notranslate"><span class="pre">.h5</span></code> file, and no
+GT compensation logic is needed here; all of that is handled upstream.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p><strong>Dataset</strong>, run 001 of the measured dataset, the one-UE run, downloaded to
+<code class="docutils literal notranslate"><span class="pre">&lt;DATASET&gt;</span></code>: the SRS I/Q trace, the blurred video, the ground-truth labels and
+the video sync map.</p></li>
+<li><p><strong>Snapshots</strong>, run the processing script once:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">RUN</span><span class="o">=</span>&lt;DATASET&gt;/data/aerial-isac-srs-iq-001
+
+python<span class="w"> </span>examples/scripts/process_rd_video_sync.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--trace<span class="w">  </span><span class="nv">$RUN</span>/srs_iq.trace<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--gt-labels<span class="w">  </span><span class="nv">$RUN</span>/targets.jsonl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--video-sync<span class="w"> </span><span class="nv">$RUN</span>/video_sync_pov1.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--video<span class="w">  </span><span class="nv">$RUN</span>/video_pov1.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-labels<span class="w"> </span><span class="nv">$RUN</span>/image_labels_pov1.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config<span class="w"> </span>examples/ota/dapp-001-trace-replay.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out-dir<span class="w"> </span>rd_snapshots<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--n-snapshots<span class="w"> </span><span class="m">25</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set <strong><code class="docutils literal notranslate"><span class="pre">SNAPSHOT_DIR</span></code></strong> below (or export it as an environment variable).</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">glob</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpatches</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+
+<span class="c1"># ── path setup ────────────────────────────────────────────────────────────────</span>
+<span class="n">SNAPSHOT_DIR</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'SNAPSHOT_DIR'</span><span class="p">,</span> <span class="s1">'rd_snapshots'</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">SNAPSHOT_DIR</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'SNAPSHOT_DIR not found: </span><span class="si">{</span><span class="n">SNAPSHOT_DIR</span><span class="si">!r}</span><span class="se">\n</span><span class="s1">'</span>
+        <span class="s1">'Set the SNAPSHOT_DIR environment variable or edit the cell above.'</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_show</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Render a path with the snapshot dir replaced by &lt;SNAPSHOT_DIR&gt;."""</span>
+    <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">SNAPSHOT_DIR</span><span class="p">,</span> <span class="s1">'&lt;SNAPSHOT_DIR&gt;'</span><span class="p">)</span>
+
+<span class="c1"># Collect all snapshots in time order, for the trajectory section</span>
+<span class="n">snap_paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SNAPSHOT_DIR</span><span class="p">,</span> <span class="s1">'snapshot_*.npz'</span><span class="p">)))</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">snap_paths</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'No snapshot_*.npz files found in </span><span class="si">{</span><span class="n">SNAPSHOT_DIR</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">snap_paths</span><span class="p">)</span><span class="si">}</span><span class="s1"> snapshots in </span><span class="si">{</span><span class="n">_show</span><span class="p">(</span><span class="n">SNAPSHOT_DIR</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">score_snapshot_peak_quality</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">half_win</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">car_bonus_db</span><span class="o">=</span><span class="mf">3.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Local RD contrast at tracked/GT peak; car targets get a small bonus.</span>
+
+<span class="sd">    For each labeled object, map the tracked peak (else GT) to the nearest</span>
+<span class="sd">    bin, take the max magnitude in a ±half_win neighborhood, and score it as</span>
+<span class="sd">    peak_dB − median_dB of the rest of the map. Snapshot score is the best</span>
+<span class="sd">    object score (or -inf when nothing is usable).</span>
+<span class="sd">    """</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">rd</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s1">'rd_svd2'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># antenna 0, [D, R]</span>
+    <span class="n">range_axis</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s1">'range_axis_m'</span><span class="p">]</span>
+    <span class="n">vel_axis</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s1">'velocity_axis_mps'</span><span class="p">]</span>
+    <span class="n">n_obj</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'gt_track_id'</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">trk_r</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'track_peak_range_m'</span><span class="p">]</span> <span class="k">if</span> <span class="s1">'track_peak_range_m'</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">files</span>
+             <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_obj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span>
+    <span class="n">trk_v</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'track_peak_velocity_mps'</span><span class="p">]</span> <span class="k">if</span> <span class="s1">'track_peak_velocity_mps'</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">files</span>
+             <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_obj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span>
+
+    <span class="n">rd_db</span> <span class="o">=</span> <span class="mf">20.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">rd</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+    <span class="n">best_cls</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">r_gt</span><span class="p">,</span> <span class="n">v_gt</span><span class="p">,</span> <span class="n">r_tr</span><span class="p">,</span> <span class="n">v_tr</span><span class="p">,</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+            <span class="n">s</span><span class="p">[</span><span class="s1">'gt_range_m'</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s1">'gt_velocity_mps'</span><span class="p">],</span> <span class="n">trk_r</span><span class="p">,</span> <span class="n">trk_v</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="s1">'gt_class'</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">r_tr</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">v_tr</span><span class="p">):</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r_tr</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">v_tr</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">r_gt</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">v_gt</span><span class="p">):</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r_gt</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">v_gt</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">ri</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">range_axis</span> <span class="o">-</span> <span class="n">r</span><span class="p">)))</span>
+        <span class="n">vi</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">vel_axis</span> <span class="o">-</span> <span class="n">v</span><span class="p">)))</span>
+        <span class="n">v0</span><span class="p">,</span> <span class="n">v1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">vi</span> <span class="o">-</span> <span class="n">half_win</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">rd</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">vi</span> <span class="o">+</span> <span class="n">half_win</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">r0</span><span class="p">,</span> <span class="n">r1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">ri</span> <span class="o">-</span> <span class="n">half_win</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">rd</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ri</span> <span class="o">+</span> <span class="n">half_win</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">peak_db</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rd_db</span><span class="p">[</span><span class="n">v0</span><span class="p">:</span><span class="n">v1</span><span class="p">,</span> <span class="n">r0</span><span class="p">:</span><span class="n">r1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">rd_db</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">mask</span><span class="p">[</span><span class="n">v0</span><span class="p">:</span><span class="n">v1</span><span class="p">,</span> <span class="n">r0</span><span class="p">:</span><span class="n">r1</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">bg_db</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">rd_db</span><span class="p">[</span><span class="n">mask</span><span class="p">]))</span> <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="k">else</span> <span class="n">peak_db</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">peak_db</span> <span class="o">-</span> <span class="n">bg_db</span>
+        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'car'</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="n">car_bonus_db</span>
+        <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">best</span><span class="p">:</span>
+            <span class="n">best</span><span class="p">,</span> <span class="n">best_cls</span> <span class="o">=</span> <span class="n">score</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">best</span><span class="p">,</span> <span class="n">best_cls</span>
+
+
+<span class="c1"># Rank by peak contrast for the single-snapshot demo panels</span>
+<span class="n">_ranked</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">snap_paths</span><span class="p">:</span>
+    <span class="n">score</span><span class="p">,</span> <span class="bp">cls</span> <span class="o">=</span> <span class="n">score_snapshot_peak_quality</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">_ranked</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">score</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'window_idx'</span><span class="p">]),</span> <span class="n">p</span><span class="p">))</span>
+<span class="n">_ranked</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">snap_paths_ranked</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">_ranked</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Peak-quality ranking (best first):'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="s2">"score"</span><span class="si">:</span><span class="s1">&gt;7</span><span class="si">}</span><span class="s1">  </span><span class="si">{</span><span class="s2">"class"</span><span class="si">:</span><span class="s1">&lt;8</span><span class="si">}</span><span class="s1">  </span><span class="si">{</span><span class="s2">"window"</span><span class="si">:</span><span class="s1">&gt;6</span><span class="si">}</span><span class="s1">  path'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">score</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">widx</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">_ranked</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>
+    <span class="n">cls_s</span> <span class="o">=</span> <span class="bp">cls</span> <span class="k">if</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">'-'</span>
+    <span class="n">score_s</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">score</span><span class="si">:</span><span class="s1">6.1f</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">score</span><span class="p">)</span> <span class="k">else</span> <span class="s1">'  -inf'</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">score_s</span><span class="si">}</span><span class="s1">  </span><span class="si">{</span><span class="n">cls_s</span><span class="si">:</span><span class="s1">&lt;8</span><span class="si">}</span><span class="s1">  </span><span class="si">{</span><span class="n">widx</span><span class="si">:</span><span class="s1">6d</span><span class="si">}</span><span class="s1">  </span><span class="si">{</span><span class="n">_show</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">_ranked</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  ... (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">_ranked</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">10</span><span class="si">}</span><span class="s1"> more)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Found 25 snapshots in &lt;SNAPSHOT_DIR&gt;
+Peak-quality ranking (best first):
+    score  class     window  path
+    46.2  car          689  &lt;SNAPSHOT_DIR&gt;/snapshot_00689.npz
+    44.7  person       634  &lt;SNAPSHOT_DIR&gt;/snapshot_00634.npz
+    44.0  person      1346  &lt;SNAPSHOT_DIR&gt;/snapshot_01346.npz
+    43.8  car          751  &lt;SNAPSHOT_DIR&gt;/snapshot_00751.npz
+    43.1  person      1051  &lt;SNAPSHOT_DIR&gt;/snapshot_01051.npz
+    41.8  person      1248  &lt;SNAPSHOT_DIR&gt;/snapshot_01248.npz
+    41.6  person       163  &lt;SNAPSHOT_DIR&gt;/snapshot_00163.npz
+    40.4  person      1314  &lt;SNAPSHOT_DIR&gt;/snapshot_01314.npz
+    40.3  person       820  &lt;SNAPSHOT_DIR&gt;/snapshot_00820.npz
+    38.8  person       557  &lt;SNAPSHOT_DIR&gt;/snapshot_00557.npz
+  ... (15 more)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="video-rd-sync">
+<span id="1--video--rd-sync"></span><h2>1  Video + RD Sync<a class="headerlink" href="#video-rd-sync" title="Link to this heading">#</a></h2>
+<p>Each snapshot contains the blurred video frame nearest in time to its SRS
+processing window.</p>
+<p>The sync file (<code class="docutils literal notranslate"><span class="pre">video_sync_pov1.json</span></code>) gives each video frame’s time in seconds
+from the trace’s first record, with the camera clock offset already applied, the
+same clock as the labels. <code class="docutils literal notranslate"><span class="pre">process_rd_video_sync.py</span></code> takes the frame nearest to
+the <strong>first slot</strong> of the 40-slot coherent processing window, the time the
+labels are keyed to.</p>
+<p>The single-snapshot panels below use the <strong>highest peak-quality</strong> snapshot
+(local RD contrast at the tracked/GT peak, with a bonus for car targets),
+not the mid-run index. Section 4 still walks all snapshots in time order.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load the highest peak-quality snapshot for the demo panels</span>
+<span class="n">best</span> <span class="o">=</span> <span class="n">snap_paths_ranked</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">snap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Snapshot: </span><span class="si">{</span><span class="n">_show</span><span class="p">(</span><span class="n">best</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  window_idx=</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">snap</span><span class="p">[</span><span class="s2">"window_idx"</span><span class="p">])</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1">  '</span>
+      <span class="sa">f</span><span class="s1">'window_time_s=</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">snap</span><span class="p">[</span><span class="s2">"window_time_s"</span><span class="p">])</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  rd_svd2 shape: </span><span class="si">{</span><span class="n">snap</span><span class="p">[</span><span class="s2">"rd_svd2"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">  (n_rx, n_doppler, n_range)'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  GT objects: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">snap</span><span class="p">[</span><span class="s2">"gt_track_id"</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="n">has_video</span> <span class="o">=</span> <span class="s1">'video_frame_rgb'</span> <span class="ow">in</span> <span class="n">snap</span><span class="o">.</span><span class="n">files</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  video frame present: </span><span class="si">{</span><span class="n">has_video</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Snapshot: &lt;SNAPSHOT_DIR&gt;/snapshot_00689.npz
+  window_idx=689  window_time_s=36.093
+  rd_svd2 shape: (1, 512, 132)  (n_rx, n_doppler, n_range)
+  GT objects: 2
+  video frame present: True
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">range_axis_m</span>      <span class="o">=</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'range_axis_m'</span><span class="p">]</span>
+<span class="n">velocity_axis_mps</span> <span class="o">=</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'velocity_axis_mps'</span><span class="p">]</span>
+<span class="n">rd_svd2</span>           <span class="o">=</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'rd_svd2'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>   <span class="c1"># [n_rx, D, R]</span>
+
+<span class="c1"># Use antenna 0 for display</span>
+<span class="n">rd_ant0</span> <span class="o">=</span> <span class="n">rd_svd2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">has_video</span> <span class="k">else</span> <span class="mi">1</span><span class="p">,</span>
+                         <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">if</span> <span class="n">has_video</span> <span class="k">else</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">has_video</span><span class="p">:</span>
+    <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes</span><span class="p">]</span>
+
+<span class="k">if</span> <span class="n">has_video</span><span class="p">:</span>
+    <span class="n">ax_vid</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">frame_rgb</span> <span class="o">=</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'video_frame_rgb'</span><span class="p">]</span>
+    <span class="n">ax_vid</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">frame_rgb</span><span class="p">)</span>
+    <span class="n">ax_vid</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Blurred video frame (synchronized)'</span><span class="p">)</span>
+    <span class="n">ax_vid</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
+
+<span class="n">ax_rd</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">rd_db</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">rd_ant0</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span>
+<span class="n">rd_db</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">rd_db</span> <span class="o">-</span> <span class="n">rd_db</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">ax_rd</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">rd_db</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span>
+             <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="n">range_axis_m</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">range_axis_m</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                     <span class="n">velocity_axis_mps</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">velocity_axis_mps</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span>
+             <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">30</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax_rd</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Range (m)'</span><span class="p">)</span>
+<span class="n">ax_rd</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Velocity (m/s)'</span><span class="p">)</span>
+<span class="n">ax_rd</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Range-Doppler (SVD k=2, antenna 0)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/bcdf8f0517216663e9572b3a4576c421e1551f288c4d85b0c4399fd2d498f2a6.png" src="../_images/bcdf8f0517216663e9572b3a4576c421e1551f288c4d85b0c4399fd2d498f2a6.png" />
+</div>
+</div>
+</section>
+<section id="rd-processing-walkthrough">
+<span id="2--rd-processing-walkthrough"></span><h2>2  RD Processing Walkthrough<a class="headerlink" href="#rd-processing-walkthrough" title="Link to this heading">#</a></h2>
+<p>The pipeline applies <strong>SVD clutter suppression</strong> before the range-Doppler FFT.
+With <span class="math notranslate nohighlight">\(k=2\)</span> singular vectors removed, static reflections (walls, floor, direct
+path) are suppressed and moving targets become visible.</p>
+<p>When the snapshot was built from an <code class="docutils literal notranslate"><span class="pre">rd_windows</span></code> export that includes
+<code class="docutils literal notranslate"><span class="pre">rd_maps_raw</span></code> (clutter=<code class="docutils literal notranslate"><span class="pre">none</span></code>), both maps are present and shown side by side.
+Older snapshots that only store the SVD map show a single panel instead.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_rd_db</span><span class="p">(</span><span class="n">rd</span><span class="p">,</span> <span class="n">floor</span><span class="o">=-</span><span class="mi">30</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">rd</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">d</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">floor</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># Older snapshots (or --rd-windows exports without rd_maps_raw) may omit rd_raw</span>
+<span class="c1"># or duplicate rd_svd2. Only show the side-by-side when the maps actually differ.</span>
+<span class="n">has_raw</span> <span class="o">=</span> <span class="s1">'rd_raw'</span> <span class="ow">in</span> <span class="n">snap</span><span class="o">.</span><span class="n">files</span>
+<span class="k">if</span> <span class="n">has_raw</span><span class="p">:</span>
+    <span class="n">rd_raw</span> <span class="o">=</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'rd_raw'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">has_raw</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">rd_raw</span><span class="p">,</span> <span class="n">rd_ant0</span><span class="p">)</span>
+
+<span class="n">kw</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span>
+          <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="n">range_axis_m</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">range_axis_m</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                  <span class="n">velocity_axis_mps</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">velocity_axis_mps</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span>
+          <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">30</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">has_raw</span><span class="p">:</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">_rd_db</span><span class="p">(</span><span class="n">rd_raw</span><span class="p">),</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Raw (no clutter suppression)'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Range (m)'</span><span class="p">);</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Velocity (m/s)'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">_rd_db</span><span class="p">(</span><span class="n">rd_ant0</span><span class="p">),</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'SVD k=2 suppression'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Range (m)'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s1">'Effect of SVD clutter suppression: static clutter removed,</span><span class="se">\n</span><span class="s1">'</span>
+                 <span class="s1">'moving targets retain energy'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">_rd_db</span><span class="p">(</span><span class="n">rd_ant0</span><span class="p">),</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'SVD k=2 (raw map unavailable in this snapshot)'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Range (m)'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Velocity (m/s)'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Note: snapshot has no distinct rd_raw. Re-run '</span>
+          <span class="s1">'process_rd_video_sync.py from the trace to keep the raw maps.'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/1d06c2a4c8ffa7dee1eadd348393455190ae4f6e5aff4d1ac836b37164fe503d.png" src="../_images/1d06c2a4c8ffa7dee1eadd348393455190ae4f6e5aff4d1ac836b37164fe503d.png" />
+</div>
+</div>
+</section>
+<section id="ground-truth-overlay">
+<span id="3--ground-truth-overlay"></span><h2>3  Ground-Truth Overlay<a class="headerlink" href="#ground-truth-overlay" title="Link to this heading">#</a></h2>
+<p>Ground-truth positions come from video-based labels, projected upstream into RD
+display coordinates with all range-offset corrections applied.  The snapshot
+stores the <strong>final, corrected</strong> label positions directly, so no re-projection is
+needed here.</p>
+<p>Bistatic geometry reminder: delay is referenced to the direct transmitter →
+receiver path, so the range axis carries the <strong>excess</strong> path length
+<span class="math notranslate nohighlight">\(R_{TX} + R_{RX} - b\)</span>, with <span class="math notranslate nohighlight">\(b\)</span> the TX–RX baseline.  The
+<strong>monostatic-equivalent</strong> axis used here plots half of that,
+<span class="math notranslate nohighlight">\((R_{TX} + R_{RX} - b) / 2\)</span>, which converges to the true target range only as
+<span class="math notranslate nohighlight">\(b \to 0\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Okabe-Ito palette, mutually distinct under all common forms of color</span>
+<span class="c1"># blindness. Matches process_rd_video_sync.py, so the notebook and the</span>
+<span class="c1"># annotated video give one track the same color.</span>
+<span class="n">CLASS_COLOR</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'person'</span><span class="p">:</span> <span class="s1">'#d55e00'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">:</span> <span class="s1">'#0072b2'</span><span class="p">,</span> <span class="s1">'ue'</span><span class="p">:</span> <span class="s1">'#009e73'</span><span class="p">}</span>
+<span class="n">EXTRA_TRACK</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'#009e73'</span><span class="p">,</span> <span class="s1">'#f0e442'</span><span class="p">,</span> <span class="s1">'#56b4e9'</span><span class="p">,</span> <span class="s1">'#cc79a7'</span><span class="p">,</span> <span class="s1">'#e69f00'</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">track_color</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="bp">cls</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Class hue for the first track of a class, its own hue for 'Person B'."""</span>
+    <span class="n">tail</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="n">tail</span><span class="p">)</span> <span class="o">-</span> <span class="nb">ord</span><span class="p">(</span><span class="s1">'A'</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tail</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">tail</span><span class="o">.</span><span class="n">isalpha</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">rank</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">EXTRA_TRACK</span><span class="p">[(</span><span class="n">rank</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">EXTRA_TRACK</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">CLASS_COLOR</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="s1">'#cc79a7'</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gt_names</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Readable track names ('Person A'); older snapshots fall back to ids."""</span>
+    <span class="k">if</span> <span class="s1">'gt_name'</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">files</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="s1">'gt_name'</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s1"> #</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'gt_class'</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s1">'gt_track_id'</span><span class="p">])]</span>
+
+<span class="n">gt_range</span> <span class="o">=</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'gt_range_m'</span><span class="p">]</span>
+<span class="n">gt_vel</span>   <span class="o">=</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'gt_velocity_mps'</span><span class="p">]</span>
+<span class="n">gt_cls</span>   <span class="o">=</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'gt_class'</span><span class="p">]</span>
+<span class="n">gt_lbl</span>   <span class="o">=</span> <span class="n">gt_names</span><span class="p">(</span><span class="n">snap</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">_rd_db</span><span class="p">(</span><span class="n">rd_ant0</span><span class="p">),</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span>
+          <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="n">range_axis_m</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">range_axis_m</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                  <span class="n">velocity_axis_mps</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">velocity_axis_mps</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span>
+          <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">30</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">lbl</span><span class="p">,</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">gt_range</span><span class="p">,</span> <span class="n">gt_vel</span><span class="p">,</span> <span class="n">gt_lbl</span><span class="p">,</span> <span class="n">gt_cls</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+        <span class="k">continue</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">track_color</span><span class="p">(</span><span class="n">lbl</span><span class="p">,</span> <span class="bp">cls</span><span class="p">),</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
+            <span class="n">markeredgewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">lbl</span><span class="p">)</span>
+
+<span class="c1"># CA-CFAR observations, when the snapshot was built with detection on.</span>
+<span class="n">has_obs</span> <span class="o">=</span> <span class="s1">'obs_range_m'</span> <span class="ow">in</span> <span class="n">snap</span><span class="o">.</span><span class="n">files</span>
+<span class="k">if</span> <span class="n">has_obs</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">snap</span><span class="p">[</span><span class="s1">'obs_range_m'</span><span class="p">],</span> <span class="n">snap</span><span class="p">[</span><span class="s1">'obs_velocity_mps'</span><span class="p">],</span> <span class="s1">'s'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span>
+            <span class="n">markerfacecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">markeredgecolor</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="s1">'CFAR observation'</span><span class="p">)</span>
+
+<span class="c1"># Deduplicate legend</span>
+<span class="n">handles</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_legend_handles_labels</span><span class="p">()</span>
+<span class="n">by_label</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">handles</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">by_label</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">by_label</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">loc</span><span class="o">=</span><span class="s1">'upper right'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Monostatic-equivalent range (m)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Doppler velocity (m/s)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'SVD k=2 RD map with ground-truth labels'</span>
+             <span class="o">+</span> <span class="p">(</span><span class="s1">' and CFAR observations'</span> <span class="k">if</span> <span class="n">has_obs</span> <span class="k">else</span> <span class="s1">''</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/145d5fb032358eea5ab61011a377c0562af61707fa4fbc87ad3b24e11b449863.png" src="../_images/145d5fb032358eea5ab61011a377c0562af61707fa4fbc87ad3b24e11b449863.png" />
+</div>
+</div>
+</section>
+<section id="sequence-view-object-trajectories-in-rd-space">
+<span id="4--sequence-view-object-trajectories-in-rd-space"></span><h2>4  Sequence View: Object Trajectories in RD Space<a class="headerlink" href="#sequence-view-object-trajectories-in-rd-space" title="Link to this heading">#</a></h2>
+<p>By loading all snapshots we can trace each object’s position in range and
+velocity over the whole recording.  This shows qualitatively how well the RD
+map tracks the scene: people walking show a gradually changing range with small
+velocity, while a car has a distinct velocity signature. Note also that accuracy degrades as targets approach the zero-Doppler bin: when a target is nearly static, its reflected signals are harder to separate from static clutter and from the strong LoS path from the UE.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+
+<span class="n">tracks_r</span>  <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>   <span class="c1"># track_id -&gt; GT range_m</span>
+<span class="n">tracks_v</span>  <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>   <span class="c1"># track_id -&gt; GT velocity_mps</span>
+<span class="n">tracks_tr</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>   <span class="c1"># track_id -&gt; tracked peak range_m</span>
+<span class="n">tracks_tv</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>   <span class="c1"># track_id -&gt; tracked peak velocity_mps</span>
+<span class="n">tracks_t</span>  <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>   <span class="c1"># track_id -&gt; window_time_s (relative)</span>
+<span class="n">tracks_c</span>  <span class="o">=</span> <span class="p">{}</span>                  <span class="c1"># track_id -&gt; class_name</span>
+<span class="n">tracks_n</span>  <span class="o">=</span> <span class="p">{}</span>                  <span class="c1"># track_id -&gt; readable name ('Person A')</span>
+<span class="n">t0</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">snap_paths</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'window_time_s'</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">t0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">t0</span> <span class="o">=</span> <span class="n">t</span>
+    <span class="n">n_obj</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'gt_track_id'</span><span class="p">])</span>
+    <span class="n">trk_r</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s1">'track_peak_range_m'</span><span class="p">]</span>     <span class="k">if</span> <span class="s1">'track_peak_range_m'</span>     <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">files</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_obj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">trk_v</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s1">'track_peak_velocity_mps'</span><span class="p">]</span> <span class="k">if</span> <span class="s1">'track_peak_velocity_mps'</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">files</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_obj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">tr</span><span class="p">,</span> <span class="n">tv</span><span class="p">,</span> <span class="n">tid</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'gt_range_m'</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s1">'gt_velocity_mps'</span><span class="p">],</span>
+                                             <span class="n">trk_r</span><span class="p">,</span> <span class="n">trk_v</span><span class="p">,</span>
+                                             <span class="n">s</span><span class="p">[</span><span class="s1">'gt_track_id'</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s1">'gt_class'</span><span class="p">],</span>
+                                             <span class="n">gt_names</span><span class="p">(</span><span class="n">s</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">v</span><span class="p">)):</span>
+            <span class="k">continue</span>
+        <span class="n">tid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">tid</span><span class="p">)</span>
+        <span class="n">tracks_r</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">))</span>
+        <span class="n">tracks_v</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+        <span class="n">tracks_tr</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">tr</span><span class="p">))</span>
+        <span class="n">tracks_tv</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">tv</span><span class="p">))</span>
+        <span class="n">tracks_t</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span>
+        <span class="n">tracks_c</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="n">tracks_n</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Tracks found: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">tracks_n</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tracks found: ['Car', 'Person A', 'Person B']
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax_r</span><span class="p">,</span> <span class="n">ax_v</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">tid</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">tracks_r</span><span class="p">):</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">tracks_c</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">track_color</span><span class="p">(</span><span class="n">tracks_n</span><span class="p">[</span><span class="n">tid</span><span class="p">],</span> <span class="bp">cls</span><span class="p">)</span>
+    <span class="n">t_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">tracks_t</span><span class="p">[</span><span class="n">tid</span><span class="p">])</span>
+
+    <span class="c1"># GT label, dashed line</span>
+    <span class="n">ax_r</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t_arr</span><span class="p">,</span> <span class="n">tracks_r</span><span class="p">[</span><span class="n">tid</span><span class="p">],</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span>
+              <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">tracks_n</span><span class="p">[</span><span class="n">tid</span><span class="p">])</span>
+    <span class="n">ax_v</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t_arr</span><span class="p">,</span> <span class="n">tracks_v</span><span class="p">[</span><span class="n">tid</span><span class="p">],</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span>
+              <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">tracks_n</span><span class="p">[</span><span class="n">tid</span><span class="p">])</span>
+
+    <span class="c1"># Tracked peak, solid line, skip NaN entries</span>
+    <span class="n">tr_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">tracks_tr</span><span class="p">[</span><span class="n">tid</span><span class="p">])</span>
+    <span class="n">tv_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">tracks_tv</span><span class="p">[</span><span class="n">tid</span><span class="p">])</span>
+    <span class="n">valid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">tr_arr</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">tv_arr</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">valid</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">ax_r</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t_arr</span><span class="p">[</span><span class="n">valid</span><span class="p">],</span> <span class="n">tr_arr</span><span class="p">[</span><span class="n">valid</span><span class="p">],</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span>
+                  <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+        <span class="n">ax_v</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t_arr</span><span class="p">[</span><span class="n">valid</span><span class="p">],</span> <span class="n">tv_arr</span><span class="p">[</span><span class="n">valid</span><span class="p">],</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span>
+                  <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+
+<span class="n">ax_r</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Range (m)'</span><span class="p">)</span>
+<span class="n">ax_r</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'GT label (dashed) vs tracked peak (solid), range over time'</span><span class="p">)</span>
+<span class="n">ax_r</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax_r</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">ax_v</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Velocity (m/s)'</span><span class="p">)</span>
+<span class="n">ax_v</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Time from first snapshot (s)'</span><span class="p">)</span>
+<span class="n">ax_v</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'GT label (dashed) vs tracked peak (solid), velocity over time'</span><span class="p">)</span>
+<span class="n">ax_v</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax_v</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/78a2a3d16c72183d61d17cc8369554eb2d198e3b2c690dcac771448359032a3e.png" src="../_images/78a2a3d16c72183d61d17cc8369554eb2d198e3b2c690dcac771448359032a3e.png" />
+</div>
+</div>
+</section>
+<section id="ca-cfar-detections">
+<span id="5--ca-cfar-detections"></span><h2>5  CA-CFAR Detections<a class="headerlink" href="#ca-cfar-detections" title="Link to this heading">#</a></h2>
+<p>With detection on (the default), <code class="docutils literal notranslate"><span class="pre">process_rd_video_sync.py</span></code> runs every window through the CA-CFAR detection stage, <code class="docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection.detect_observations</span></code>, on the clutter-suppressed map over the whole delay period, and stores the observations inside the plotted view in each snapshot. Here they are set against the labels over the snapshots: dashed lines are the labels, squares the observations. An observation away from every label is not necessarily a false alarm: unlabelled scatterers give genuine returns.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">obs_t</span><span class="p">,</span> <span class="n">obs_r</span><span class="p">,</span> <span class="n">obs_v</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">snap_paths</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s1">'obs_range_m'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">files</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'window_time_s'</span><span class="p">])</span> <span class="o">-</span> <span class="n">t0</span>
+    <span class="n">obs_t</span> <span class="o">+=</span> <span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'obs_range_m'</span><span class="p">])</span>
+    <span class="n">obs_r</span> <span class="o">+=</span> <span class="n">s</span><span class="p">[</span><span class="s1">'obs_range_m'</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="n">obs_v</span> <span class="o">+=</span> <span class="n">s</span><span class="p">[</span><span class="s1">'obs_velocity_mps'</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">obs_t</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'These snapshots carry no observations; re-run process_rd_video_sync.py '</span>
+          <span class="s1">'from the trace with detection on.'</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax_r</span><span class="p">,</span> <span class="n">ax_v</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">tid</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">tracks_r</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">track_color</span><span class="p">(</span><span class="n">tracks_n</span><span class="p">[</span><span class="n">tid</span><span class="p">],</span> <span class="n">tracks_c</span><span class="p">[</span><span class="n">tid</span><span class="p">])</span>
+        <span class="n">ax_r</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tracks_t</span><span class="p">[</span><span class="n">tid</span><span class="p">],</span> <span class="n">tracks_r</span><span class="p">[</span><span class="n">tid</span><span class="p">],</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">tracks_n</span><span class="p">[</span><span class="n">tid</span><span class="p">])</span>
+        <span class="n">ax_v</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tracks_t</span><span class="p">[</span><span class="n">tid</span><span class="p">],</span> <span class="n">tracks_v</span><span class="p">[</span><span class="n">tid</span><span class="p">],</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">tracks_n</span><span class="p">[</span><span class="n">tid</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">((</span><span class="n">ax_r</span><span class="p">,</span> <span class="n">obs_r</span><span class="p">),</span> <span class="p">(</span><span class="n">ax_v</span><span class="p">,</span> <span class="n">obs_v</span><span class="p">)):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">obs_t</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">facecolors</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">'0.2'</span><span class="p">,</span>
+                   <span class="n">linewidths</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'CFAR observation'</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">ax_r</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Range (m)'</span><span class="p">)</span>
+    <span class="n">ax_r</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'GT label (dashed) vs CFAR observations (squares), range over time'</span><span class="p">)</span>
+    <span class="n">ax_v</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Velocity (m/s)'</span><span class="p">)</span>
+    <span class="n">ax_v</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Time from first snapshot (s)'</span><span class="p">)</span>
+    <span class="n">ax_v</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'GT label (dashed) vs CFAR observations (squares), velocity over time'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/b59467f49361a25f124df139b6134f2256e7ba1420452b63d857d56b22dd22f4.png" src="../_images/b59467f49361a25f124df139b6134f2256e7ba1420452b63d857d56b22dd22f4.png" />
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="bistatic_doa_music.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="neural_mti_model_walkthrough.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-rd-sync">1  Video + RD Sync</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rd-processing-walkthrough">2  RD Processing Walkthrough</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ground-truth-overlay">3  Ground-Truth Overlay</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-view-object-trajectories-in-rd-space">4  Sequence View: Object Trajectories in RD Space</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ca-cfar-detections">5  CA-CFAR Detections</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

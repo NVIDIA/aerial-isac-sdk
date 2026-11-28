@@ -1,0 +1,1931 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.rt.run_rt_detection &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.rt.run_rt_detection';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.rt.run_trajectory_sim" href="aerial_isac.pipeline.rt.run_trajectory_sim.html" />
+    <link rel="prev" title="aerial_isac.pipeline.rt.radar_processing" href="aerial_isac.pipeline.rt.radar_processing.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.rt.html" class="nav-link">aerial_isac.pipeline.rt</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.rt.run_rt_detection</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.rt.run_rt_detection">
+<span id="aerial-isac-pipeline-rt-run-rt-detection"></span><h1>aerial_isac.pipeline.rt.run_rt_detection<a class="headerlink" href="#module-aerial_isac.pipeline.rt.run_rt_detection" title="Link to this heading">#</a></h1>
+<p>Per-link CFAR detection along a ray-traced scenario, against its ground truth.</p>
+<p>Ray-traces a bistatic scene holding any number of transmitters, receivers and
+targets – metallic spheres, point scatterers or 3GPP TR 38.901 objects such
+as people, vehicles and UAVs – at each snapshot of a run, sounds <strong>each
+configured TX/RX link</strong> over a CPI around it, runs the CSI through the SRS
+sensing front-end (clutter suppression -&gt; range-Doppler -&gt; CFAR), and reports
+the observations against the ray-traced ground truth. The targets follow the
+trajectories of the world file, so a run is one CPI or a sweep of them, which
+the tracker (<a class="reference internal" href="aerial_isac.pipeline.tracking.html#module-aerial_isac.pipeline.tracking" title="aerial_isac.pipeline.tracking"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.tracking</span></code></a>) and the channel figures
+(<a class="reference internal" href="aerial_isac.pipeline.plot_channel.html#module-aerial_isac.pipeline.plot_channel" title="aerial_isac.pipeline.plot_channel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.plot_channel</span></code></a>) read as they read a measured run’s.</p>
+<p>A run is configured by four dataclasses, each read from its own JSON file and
+merged over its defaults, so a file only has to spell out what it changes
+(<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#module-aerial_isac.pipeline.scenario_config" title="aerial_isac.pipeline.scenario_config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.scenario_config</span></code></a> explains why they are separate):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-n/--network</span></code>: <a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">NetworkConfig</span></code></a> –
+the sensing network: radios, their transmit powers and noise figures, links
+and numerology.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-w/--world</span></code>: <a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorldConfig</span></code></a> – what
+the network senses: the scene and the targets with their trajectories.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--sim</span></code>: <a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SimulationConfig" title="aerial_isac.pipeline.scenario_config.SimulationConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationConfig</span></code></a> – how the
+simulation runs: the master seed, which snapshots, ray tracing and
+evaluation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-c/--config</span></code>: <a class="reference internal" href="aerial_isac.pipeline.detection_config.html#aerial_isac.pipeline.detection_config.DetectionConfig" title="aerial_isac.pipeline.detection_config.DetectionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection_config.DetectionConfig</span></code></a> –
+what is done to the CSI: preprocessing, CFAR, plot and output. The same file
+the measured-data application takes, so a simulated and a measured run can
+be shown to use the same settings by diffing two files.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">--print-network</span></code>, <code class="docutils literal notranslate"><span class="pre">--print-world</span></code>, <code class="docutils literal notranslate"><span class="pre">--print-sim</span></code> and <code class="docutils literal notranslate"><span class="pre">--print-config</span></code>
+print the effective config and exit: with nothing passed, the defaults; with
+a file or an override flag, the merged result – the quickest way to see what
+a partial file resolves to, and a starting point to edit:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">aerial</span><span class="o">-</span><span class="n">isac</span> <span class="n">detect</span><span class="o">-</span><span class="n">simulated</span> <span class="o">--</span><span class="nb">print</span><span class="o">-</span><span class="n">world</span> <span class="o">&gt;</span> <span class="n">world</span><span class="o">.</span><span class="n">json</span>
+<span class="c1"># edit the targets: positions, velocities, models, ...</span>
+<span class="n">aerial</span><span class="o">-</span><span class="n">isac</span> <span class="n">detect</span><span class="o">-</span><span class="n">simulated</span> <span class="o">-</span><span class="n">w</span> <span class="n">world</span><span class="o">.</span><span class="n">json</span> <span class="o">-</span><span class="n">o</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">det</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--link</span> <span class="pre">TX:RX</span></code> processes that node pair instead of the configured links, and
+repeats for more than one. Running with no file uses the defaults end to end,
+the built-in bistatic San Francisco deployment. Unknown keys are rejected
+rather than ignored, so a typo in a file surfaces immediately.</p>
+<p>In Python the configs are the same dataclasses, and any setting is a field
+that can be set by assignment, e.g. <code class="docutils literal notranslate"><span class="pre">world.targets[0].model</span> <span class="pre">=</span> <span class="pre">&quot;point&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">processing.cfar.pfa</span> <span class="pre">=</span> <span class="pre">1e-5</span></code>.</p>
+<section id="which-cpis">
+<h2>Which CPIs<a class="headerlink" href="#which-cpis" title="Link to this heading">#</a></h2>
+<p>The flags are the measured application’s, with the same meanings, on the
+targets’ trajectories’ time scale (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.snapshot_starts" title="aerial_isac.pipeline.rt.run_rt_detection.snapshot_starts"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshot_starts()</span></code></a>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--time-s</span> <span class="pre">T</span></code>: the one CPI whose first sample is at <code class="docutils literal notranslate"><span class="pre">T</span></code>; the default,
+at <code class="xref py py-attr docutils literal notranslate"><span class="pre">SimulationConfig.time_s</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--start-s</span></code> / <code class="docutils literal notranslate"><span class="pre">--end-s</span></code> / <code class="docutils literal notranslate"><span class="pre">--snapshot-interval-s</span></code>: a sweep of CPIs
+lying wholly between the two times, one every interval – by default one
+CPI, so they abut. An end left out is that end of the targets’ trajectories.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--cpi-slots</span></code>: the CPI length of every link, which is otherwise each
+link’s <code class="docutils literal notranslate"><span class="pre">n_slots</span></code>.</p></li>
+</ul>
+<p>The same span can be set in the sim file, and the flags override it.</p>
+</section>
+<section id="how-a-run-is-made">
+<h2>How a run is made<a class="headerlink" href="#how-a-run-is-made" title="Link to this heading">#</a></h2>
+<p>A run is <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.run_from_config" title="aerial_isac.pipeline.rt.run_rt_detection.run_from_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_from_config()</span></code></a>, in two passes:</p>
+<ol class="arabic simple">
+<li><p><strong>Trace.</strong> Each link’s scene is built once (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.build_link_scene" title="aerial_isac.pipeline.rt.run_rt_detection.build_link_scene"><code class="xref py py-func docutils literal notranslate"><span class="pre">build_link_scene()</span></code></a>), and
+at each snapshot the targets are moved to where their trajectories have
+them at the middle of its CPI and the paths solved
+(<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.trace_link_snapshots" title="aerial_isac.pipeline.rt.run_rt_detection.trace_link_snapshots"><code class="xref py py-func docutils literal notranslate"><span class="pre">trace_link_snapshots()</span></code></a>). What is kept of the paths is a
+<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.LinkPaths" title="aerial_isac.pipeline.link_paths.LinkPaths"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinkPaths</span></code></a> per snapshot, tens of kilobytes,
+written as a path archive beside the results.</p></li>
+<li><p><strong>Sound and detect.</strong> Each CPI’s CSI is formed from its snapshot’s paths
+(<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.sound_cpi" title="aerial_isac.pipeline.rt.run_rt_detection.sound_cpi"><code class="xref py py-func docutils literal notranslate"><span class="pre">sound_cpi()</span></code></a>), detected on (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.detect_link" title="aerial_isac.pipeline.rt.run_rt_detection.detect_link"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_link()</span></code></a>) and scored against
+the truth clustered from the same paths (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.score_snapshot" title="aerial_isac.pipeline.rt.run_rt_detection.score_snapshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">score_snapshot()</span></code></a>), and then
+dropped: no more than one CPI’s CSI is held at a time.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">--paths</span> <span class="pre">ARCHIVE</span></code> skips the first pass and repeats the second from an
+archive, with the configs it was traced from: detection, noise realisations
+(<code class="docutils literal notranslate"><span class="pre">--seed</span></code>) and the channel model can be varied without tracing again. The
+repeat writes its own archive beside its results, with its seed.</p>
+<p>The CSI is formed directly from the paths by default (<code class="docutils literal notranslate"><span class="pre">--channel</span> <span class="pre">direct</span></code>,
+<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.synthesize_comb_csi" title="aerial_isac.pipeline.link_paths.synthesize_comb_csi"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.link_paths.synthesize_comb_csi()</span></code></a>), on the GPU when there is
+one (<code class="docutils literal notranslate"><span class="pre">--device</span></code>), with each path’s delay drifting with its Doppler over the
+CPI. <code class="docutils literal notranslate"><span class="pre">--channel</span> <span class="pre">phy</span></code> sends the SRS through Sionna’s PUSCH chain instead, the
+reference the direct form is tested against, at the same link budget and
+without the drift.</p>
+</section>
+<section id="link-budget">
+<h2>Link budget<a class="headerlink" href="#link-budget" title="Link to this heading">#</a></h2>
+<p>The noise is set by the network: each node’s <code class="docutils literal notranslate"><span class="pre">tx_power_dbm</span></code> and
+<code class="docutils literal notranslate"><span class="pre">noise_figure_db</span></code>, against the thermal noise at 290 K in one subcarrier. The
+CSI is in units of the noise, so its power per tone is that tone’s SNR
+(<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.snr_per_tone" title="aerial_isac.pipeline.link_paths.snr_per_tone"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.link_paths.snr_per_tone()</span></code></a>). Sionna RT’s path gains include
+the antenna patterns and the materials, so the SNR is a property of the
+scene as much as of the budget.</p>
+</section>
+<section id="network-layout">
+<h2>Network layout<a class="headerlink" href="#network-layout" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">nodes</span></code></dt><dd><p>Every radio in the deployment, as <code class="docutils literal notranslate"><span class="pre">{&quot;name&quot;,</span> <span class="pre">&quot;pose&quot;,</span> <span class="pre">&quot;array&quot;,</span>
+<span class="pre">&quot;tx_power_dbm&quot;,</span> <span class="pre">&quot;noise_figure_db&quot;}</span></code>. A pose is
+<code class="docutils literal notranslate"><span class="pre">{&quot;position&quot;,</span> <span class="pre">&quot;yaw_pitch_roll_deg&quot;}</span></code>, each a JSON list of three numbers;
+an array is a uniform rectangular array,
+<code class="docutils literal notranslate"><span class="pre">{&quot;n_rows&quot;,</span> <span class="pre">&quot;n_cols&quot;,</span> <span class="pre">&quot;vertical_spacing_m&quot;,</span> <span class="pre">&quot;horizontal_spacing_m&quot;,</span>
+<span class="pre">&quot;pattern&quot;,</span> <span class="pre">&quot;polarization&quot;}</span></code> with the pitch in metres, defaulting to the
+trivial single element a UE carries. Nodes have no fixed role, and <code class="docutils literal notranslate"><span class="pre">links</span></code>
+names which two any given run uses.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">links</span></code></dt><dd><p>A list of <code class="docutils literal notranslate"><span class="pre">{&quot;tx&quot;:</span> <span class="pre">&lt;node</span> <span class="pre">name&gt;,</span> <span class="pre">&quot;rx&quot;:</span> <span class="pre">&lt;node</span> <span class="pre">name&gt;}</span></code> pairs, each with its own
+<code class="docutils literal notranslate"><span class="pre">carrier_frequency_ghz</span></code>, <code class="docutils literal notranslate"><span class="pre">n_slots</span></code> and <code class="docutils literal notranslate"><span class="pre">srs</span></code> reference-signal block.
+Every link is ray-traced, sensed and detected on separately and reports its
+own observations. They cannot share one pass: arrays are per node and
+Sionna-RT holds one per role scene-wide, so each link gets its own scene
+holding just its two endpoints (see <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.build_link_scene" title="aerial_isac.pipeline.rt.run_rt_detection.build_link_scene"><code class="xref py py-func docutils literal notranslate"><span class="pre">build_link_scene()</span></code></a>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">nr</span></code></dt><dd><p>Carrier numerology: PRBs, subcarrier spacing, slot rate, symbols per slot.</p>
+</dd>
+</dl>
+</section>
+<section id="world-layout">
+<h2>World layout<a class="headerlink" href="#world-layout" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">scene</span></code></dt><dd><p>Sionna-RT scene the deployment sits in.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">targets</span></code></dt><dd><p>List of <code class="docutils literal notranslate"><span class="pre">{&quot;name&quot;,</span> <span class="pre">&quot;trajectory&quot;,</span> <span class="pre">&quot;model&quot;,</span> <span class="pre">...}</span></code> targets: a metallic
+sphere (<code class="docutils literal notranslate"><span class="pre">radius_scale</span></code>), a point scatterer (<code class="docutils literal notranslate"><span class="pre">rcs_m2</span></code>) or a 3GPP TR
+38.901 object (<code class="docutils literal notranslate"><span class="pre">rcs_random_*</span></code>); see
+<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.TargetConfig.model" title="aerial_isac.pipeline.scenario_config.TargetConfig.model"><code class="xref py py-attr docutils literal notranslate"><span class="pre">model</span></code></a>. A trajectory is
+<code class="docutils literal notranslate"><span class="pre">{&quot;time_s&quot;,</span> <span class="pre">&quot;position&quot;,</span> <span class="pre">&quot;velocity&quot;,</span> <span class="pre">&quot;yaw_pitch_roll_deg&quot;}</span></code>,
+a value per sample time – one sample for a target standing at a pose –
+with the velocity and the angles optional: left out, the velocity is
+derived from the positions and the target faces where it is going,
+upright. The angles orient a TR 38.901 object, whose radar cross-section
+is defined in its own frame.</p>
+</dd>
+</dl>
+</section>
+<section id="simulation-layout">
+<h2>Simulation layout<a class="headerlink" href="#simulation-layout" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">seed</span></code></dt><dd><p>The master seed, from which every random stage derives its own.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">time_s</span></code>, <code class="docutils literal notranslate"><span class="pre">start_s</span></code>, <code class="docutils literal notranslate"><span class="pre">end_s</span></code>, <code class="docutils literal notranslate"><span class="pre">snapshot_interval_s</span></code></dt><dd><p>Which CPIs; see above.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ray_tracing</span></code></dt><dd><p>The path solver’s budget and propagation mechanisms, and whether it runs
+deterministically.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">evaluation</span></code></dt><dd><p>How observations are scored against the ground truth.</p>
+</dd>
+</dl>
+</section>
+<section id="processing-layout">
+<h2>Processing layout<a class="headerlink" href="#processing-layout" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">preprocessing</span></code></dt><dd><p>Everything that turns comb CSI into the spectrum the detector runs on:
+clutter suppression, windows, FFT sizes, antenna combining, and array
+processing when it arrives. Field names match
+<code class="docutils literal notranslate"><span class="pre">application.isac_rd</span></code> in the isac-dapp-001 dApp’s <code class="docutils literal notranslate"><span class="pre">app_config.json</span></code>, so
+both describe the stage with the same words.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cfar</span></code></dt><dd><p>The CFAR detector – cell averaging or ordered statistic – and the
+grouping of its detections into observations.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">plot</span></code></dt><dd><p>The window observations are reported in, and the figures
+<a class="reference internal" href="aerial_isac.pipeline.plot_channel.html#module-aerial_isac.pipeline.plot_channel" title="aerial_isac.pipeline.plot_channel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.plot_channel</span></code></a> draws.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">output</span></code></dt><dd><p>Where the artifacts go, what they are called, and how many observations
+are reported.</p>
+</dd>
+</dl>
+</section>
+<section id="terminology">
+<h2>Terminology<a class="headerlink" href="#terminology" title="Link to this heading">#</a></h2>
+<p>Following <code class="docutils literal notranslate"><span class="pre">docs/overview.md</span></code> §2: <strong>detection</strong> is the per-link stage this
+script implements, and what it emits is a list of <strong>observations</strong>, measurements
+in link-native coordinates (range, velocity), never target positions, which only a
+tracker fusing several links can resolve. The artifacts are named accordingly.</p>
+<p>Of the fields §2 lists on an observation, this script produces <code class="docutils literal notranslate"><span class="pre">time</span></code> (the
+CPI’s first sample, on the trajectories’ time scale), <code class="docutils literal notranslate"><span class="pre">range</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SNR</span></code>, the <code class="docutils literal notranslate"><span class="pre">uncertainty</span></code> (a standard deviation per axis), the
+<code class="docutils literal notranslate"><span class="pre">ambiguity</span></code> intervals and <code class="docutils literal notranslate"><span class="pre">link_id</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;tx-&gt;rx&quot;</span></code>). Not produced:
+<code class="docutils literal notranslate"><span class="pre">spatial_freq_v</span></code> / <code class="docutils literal notranslate"><span class="pre">spatial_freq_h</span></code> (no array processing yet, see
+<code class="xref py py-class docutils literal notranslate"><span class="pre">PreprocessingConfig</span></code>).</p>
+</section>
+<section id="detection-chain">
+<h2>Detection chain<a class="headerlink" href="#detection-chain" title="Link to this heading">#</a></h2>
+<p>The RD magnitude cube is squared to power and combined <strong>non-coherently</strong> across
+RX antennas, which leaves the background Gamma-distributed, of the order of
+the antenna count, and the CFAR threshold is derived for that.
+<a class="reference internal" href="aerial_isac.sensing.peak.html#aerial_isac.sensing.peak.ca_cfar" title="aerial_isac.sensing.peak.ca_cfar"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.peak.ca_cfar()</span></code></a> (cell averaging, the default) or
+<a class="reference internal" href="aerial_isac.sensing.peak.html#aerial_isac.sensing.peak.os_cfar" title="aerial_isac.sensing.peak.os_cfar"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.peak.os_cfar()</span></code></a> (ordered statistic, <code class="docutils literal notranslate"><span class="pre">&quot;method&quot;:</span> <span class="pre">&quot;os&quot;</span></code>) then
+thresholds every cell, flagged cells are
+grouped to one peak per target return (by default the largest detection within
+a main lobe of it, or the largest of each connected run with
+<code class="docutils literal notranslate"><span class="pre">&quot;grouping&quot;:</span> <span class="pre">&quot;connected_components&quot;</span></code>), and each peak cell is refined to
+sub-bin resolution and mapped to a bistatic range and a range rate. Those
+rows are the <strong>observations</strong> this stage emits.</p>
+<p>Both RD axes are DFT outputs and therefore cyclic (delay aliases with period
+<code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">*</span> <span class="pre">eff_scs)</span></code>, Doppler with the slot rate), so CFAR training windows and
+observation grouping wrap on both by default. Detection runs over the whole map,
+where its noise statistics are the honest ones, and returns everything it finds;
+this script then restricts what it <em>reports</em> to <code class="docutils literal notranslate"><span class="pre">plot.max_range_plot</span></code>, and
+reports every observation inside it
+(<a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.detect_in_window" title="aerial_isac.pipeline.detection.detect_in_window"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection.detect_in_window()</span></code></a>, as the measured application
+does). Note that <code class="docutils literal notranslate"><span class="pre">pfa</span></code> is <em>per cell</em>: the expected false-alarm count over the
+full map is <code class="docutils literal notranslate"><span class="pre">pfa</span> <span class="pre">*</span> <span class="pre">fft_delay</span> <span class="pre">*</span> <span class="pre">fft_doppler</span></code>, which is why the default sits
+well below the textbook 1e-4.</p>
+</section>
+<section id="artifacts">
+<h2>Artifacts<a class="headerlink" href="#artifacts" title="Link to this heading">#</a></h2>
+<p>Written to <code class="docutils literal notranslate"><span class="pre">output.dir</span></code> (<code class="docutils literal notranslate"><span class="pre">--out-dir</span></code> overrides it), with names from the same
+block:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">output.results_name</span></code>    - the detection config, the network, world and
+simulation configs, and one entry per link: its RD axes and, per snapshot,
+its observations, ground truth and matching. The schema the measured
+application writes, so the tracker reads both.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;results</span> <span class="pre">stem&gt;.paths.npz</span></code> - the path archive, for <code class="docutils literal notranslate"><span class="pre">--paths</span></code> and for
+<a class="reference internal" href="aerial_isac.pipeline.plot_channel.html#module-aerial_isac.pipeline.plot_channel" title="aerial_isac.pipeline.plot_channel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.plot_channel</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">network.json</span></code>, <code class="docutils literal notranslate"><span class="pre">world.json</span></code>, <code class="docutils literal notranslate"><span class="pre">sim.json</span></code> - the effective configs, for
+the tools that take them as files.</p></li>
+</ul>
+<p>It draws nothing, as the measured application does not: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span>
+<span class="pre">aerial_isac.pipeline.plot_channel</span> <span class="pre">--paths</span> <span class="pre">&lt;results</span> <span class="pre">stem&gt;.paths.npz</span> <span class="pre">--observations</span>
+<span class="pre">&lt;results&gt;</span></code> draws a run’s range-Doppler maps – a PNG for one snapshot, an
+animated GIF for a sweep – and its Doppler spectrograms, with the same code
+that draws a capture’s.</p>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.PROGRESS_INTERVAL_S" title="aerial_isac.pipeline.rt.run_rt_detection.PROGRESS_INTERVAL_S"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PROGRESS_INTERVAL_S</span></code></a></p></td>
+<td><p>Least time between a long pass's progress lines.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.CHANNELS" title="aerial_isac.pipeline.rt.run_rt_detection.CHANNELS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CHANNELS</span></code></a></p></td>
+<td><p>directly, or through Sionna's PUSCH chain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.NOISELESS_VARIANCE" title="aerial_isac.pipeline.rt.run_rt_detection.NOISELESS_VARIANCE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NOISELESS_VARIANCE</span></code></a></p></td>
+<td><p>The noise variance per resource element a noiseless PHY-chain CPI is formed with: Sionna's AWGN takes no zero, and against the unit noise of the link budget this is none.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.add_obstacles" title="aerial_isac.pipeline.rt.run_rt_detection.add_obstacles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_obstacles</span></code></a>(scene, obstacles)</p></td>
+<td><p>Add each box of <code class="docutils literal notranslate"><span class="pre">obstacles</span></code> to <code class="docutils literal notranslate"><span class="pre">scene</span></code>, in one edit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.build_link_scene" title="aerial_isac.pipeline.rt.run_rt_detection.build_link_scene"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_link_scene</span></code></a>(network, world, link)</p></td>
+<td><p>Load the RT scene and add <code class="docutils literal notranslate"><span class="pre">link</span></code>'s two endpoints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.detect_link" title="aerial_isac.pipeline.rt.run_rt_detection.detect_link"><code class="xref py py-obj docutils literal notranslate"><span class="pre">detect_link</span></code></a>(csi, network, link, processing, *)</p></td>
+<td><p>Detect on the range-Doppler map of one CPI of a link's channel estimate.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.format_run_summary" title="aerial_isac.pipeline.rt.run_rt_detection.format_run_summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">format_run_summary</span></code></a>(links)</p></td>
+<td><p>One line per link, over all its CPIs: direct returns detected, multipath returns observed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.geometric_truth" title="aerial_isac.pipeline.rt.run_rt_detection.geometric_truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometric_truth</span></code></a>(tx_node, rx_node, targets)</p></td>
+<td><p>Per target, by name, the closed-form bistatic geometry of the link.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.is_sweep" title="aerial_isac.pipeline.rt.run_rt_detection.is_sweep"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_sweep</span></code></a>(sim)</p></td>
+<td><p>Whether <code class="docutils literal notranslate"><span class="pre">sim</span></code> asks for a sweep of CPIs rather than the one at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.link_paths" title="aerial_isac.pipeline.rt.run_rt_detection.link_paths"><code class="xref py py-obj docutils literal notranslate"><span class="pre">link_paths</span></code></a>(paths, targets, wavelength, time_s)</p></td>
+<td><p>What a run keeps of a link's solved paths at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>: the arrays <a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.synthesize_comb_csi" title="aerial_isac.pipeline.link_paths.synthesize_comb_csi"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.link_paths.synthesize_comb_csi()</span></code></a> sounds a CPI from, and the target rays the truth is clustered from.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.link_source" title="aerial_isac.pipeline.rt.run_rt_detection.link_source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">link_source</span></code></a>(link, tx_node, rx_node, network, ...)</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">source</span></code> block of a link's <code class="xref py py-func docutils literal notranslate"><span class="pre">link_record()</span></code>: what every one of its snapshots shares.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code>([argv])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.move_targets" title="aerial_isac.pipeline.rt.run_rt_detection.move_targets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">move_targets</span></code></a>(scene, placed, target_specs, time_s)</p></td>
+<td><p>Move the targets <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.place_targets" title="aerial_isac.pipeline.rt.run_rt_detection.place_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">place_targets()</span></code></a> placed in <code class="docutils literal notranslate"><span class="pre">scene</span></code> to where their trajectories have them at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.parse_link_arg" title="aerial_isac.pipeline.rt.run_rt_detection.parse_link_arg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_link_arg</span></code></a>(spec)</p></td>
+<td><p>Parse a <code class="docutils literal notranslate"><span class="pre">--link</span> <span class="pre">TX:RX</span></code> argument into a link at its default settings.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.place_targets" title="aerial_isac.pipeline.rt.run_rt_detection.place_targets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">place_targets</span></code></a>(scene, target_specs, time_s)</p></td>
+<td><p>Place each target of <code class="docutils literal notranslate"><span class="pre">target_specs</span></code> in <code class="docutils literal notranslate"><span class="pre">scene</span></code>, where its trajectory has it at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth" title="aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ray_traced_ground_truth</span></code></a>(paths, targets, ...)</p></td>
+<td><p>Every ray-traced return involving a target, as ground truth.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.run_from_config" title="aerial_isac.pipeline.rt.run_rt_detection.run_from_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_from_config</span></code></a>(network, world, sim, processing)</p></td>
+<td><p>Trace every configured link at each snapshot, detect on each CPI, write the artifacts, and return the run.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.score_snapshot" title="aerial_isac.pipeline.rt.run_rt_detection.score_snapshot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">score_snapshot</span></code></a>(rays, detection, evaluation)</p></td>
+<td><p>A CPI's ground truth -- <code class="docutils literal notranslate"><span class="pre">rays</span></code> clustered in the detection's resolution cell -- and its observations matched against it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.snapshot_starts" title="aerial_isac.pipeline.rt.run_rt_detection.snapshot_starts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapshot_starts</span></code></a>(sim, world, link, slot_rate_hz)</p></td>
+<td><p>When each of <code class="docutils literal notranslate"><span class="pre">link</span></code>'s CPIs starts [s].</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.sound_cpi" title="aerial_isac.pipeline.rt.run_rt_detection.sound_cpi"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sound_cpi</span></code></a>(network, sim, link, paths, *[, ...])</p></td>
+<td><p>One CPI of <code class="docutils literal notranslate"><span class="pre">link</span></code>'s comb CSI around <code class="docutils literal notranslate"><span class="pre">paths</span></code>, at the link budget.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.target_rays" title="aerial_isac.pipeline.rt.run_rt_detection.target_rays"><code class="xref py py-obj docutils literal notranslate"><span class="pre">target_rays</span></code></a>(paths, targets, wavelength)</p></td>
+<td><p>The rays among <code class="docutils literal notranslate"><span class="pre">paths</span></code> that involve one of <code class="docutils literal notranslate"><span class="pre">targets</span></code> and carry power, for <code class="xref py py-func docutils literal notranslate"><span class="pre">cluster_returns()</span></code>; parameters as <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth" title="aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">ray_traced_ground_truth()</span></code></a> takes them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.trace_link" title="aerial_isac.pipeline.rt.run_rt_detection.trace_link"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trace_link</span></code></a>(network, world, sim, link, *[, ...])</p></td>
+<td><p>Build <code class="docutils literal notranslate"><span class="pre">link</span></code>'s scene in <code class="docutils literal notranslate"><span class="pre">world</span></code>, place its targets at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>, and ray-trace it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.trace_link_snapshots" title="aerial_isac.pipeline.rt.run_rt_detection.trace_link_snapshots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trace_link_snapshots</span></code></a>(network, world, sim, ...)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link</span></code>'s paths at the middle of each CPI starting at <code class="docutils literal notranslate"><span class="pre">starts_s</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.track_run" title="aerial_isac.pipeline.rt.run_rt_detection.track_run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">track_run</span></code></a>(run, config)</p></td>
+<td><p>Track the targets of <code class="docutils literal notranslate"><span class="pre">run</span></code> across its links, and score the tracks against the world's trajectories: <a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.run" title="aerial_isac.pipeline.tracking.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.tracking.run()</span></code></a> on the files the run wrote, with <code class="docutils literal notranslate"><span class="pre">config</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.trajectory_span" title="aerial_isac.pipeline.rt.run_rt_detection.trajectory_span"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory_span</span></code></a>(world)</p></td>
+<td><p>The times every target's trajectory covers: from the latest start to the earliest end of those with more than one sample.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection" title="aerial_isac.pipeline.rt.run_rt_detection.LinkDetection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LinkDetection</span></code></a>(observations, axes, axes_mapping)</p></td>
+<td><p>What <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.detect_link" title="aerial_isac.pipeline.rt.run_rt_detection.detect_link"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_link()</span></code></a> found on one CPI of a link.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun" title="aerial_isac.pipeline.rt.run_rt_detection.LinkRun"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LinkRun</span></code></a>(link, tx_node, rx_node, paths, ...)</p></td>
+<td><p>One link of a run: its paths, and what each CPI found.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun" title="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RayTracedRun</span></code></a>(links, network, world, sim, ...)</p></td>
+<td><p>What <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.run_from_config" title="aerial_isac.pipeline.rt.run_rt_detection.run_from_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_from_config()</span></code></a> ran: its links, the configs it ran them on, and where it wrote what.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink" title="aerial_isac.pipeline.rt.run_rt_detection.TracedLink"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TracedLink</span></code></a>(scene, tx_node, rx_node, targets, ...)</p></td>
+<td><p>One link's scene after ray tracing at one instant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.CHANNELS">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">CHANNELS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('direct',</span> <span class="pre">'phy')</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.CHANNELS" title="Link to this definition">#</a></dt>
+<dd><p>directly, or through Sionna’s PUSCH chain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How a CPI’s CSI is formed from its paths</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkDetection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">LinkDetection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">observations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes_mapping</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#LinkDetection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>What <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.detect_link" title="aerial_isac.pipeline.rt.run_rt_detection.detect_link"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_link()</span></code></a> found on one CPI of a link.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>observations</strong> (<a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.ObservationSet" title="aerial_isac.pipeline.detection.ObservationSet"><em>ObservationSet</em></a>)</p></li>
+<li><p><strong>axes</strong> (<a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.RadarCubeAxes" title="aerial_isac.pipeline.detection.RadarCubeAxes"><em>RadarCubeAxes</em></a>)</p></li>
+<li><p><strong>axes_mapping</strong> (<em>dict</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.axes">
+<span class="sig-name descname"><span class="pre">axes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.RadarCubeAxes" title="aerial_isac.pipeline.detection.RadarCubeAxes"><span class="pre">RadarCubeAxes</span></a></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.axes" title="Link to this definition">#</a></dt>
+<dd><p>The map’s axes, whose resolution cell the truth is clustered and
+matched in.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.axes_mapping">
+<span class="sig-name descname"><span class="pre">axes_mapping</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.axes_mapping" title="Link to this definition">#</a></dt>
+<dd><p>The same axes as the results document records them.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.observations">
+<span class="sig-name descname"><span class="pre">observations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.ObservationSet" title="aerial_isac.pipeline.detection.ObservationSet"><span class="pre">ObservationSet</span></a></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.observations" title="Link to this definition">#</a></dt>
+<dd><p>The detector’s output, inside the reported window.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkRun">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">LinkRun</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">link</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_node</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_node</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">snapshots</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">axes_mapping</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">report</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#LinkRun"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One link of a run: its paths, and what each CPI found.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>link</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a>)</p></li>
+<li><p><strong>tx_node</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><em>NodeConfig</em></a>)</p></li>
+<li><p><strong>rx_node</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><em>NodeConfig</em></a>)</p></li>
+<li><p><strong>paths</strong> (<em>list</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.LinkPaths" title="aerial_isac.pipeline.link_paths.LinkPaths"><em>LinkPaths</em></a><em>]</em>)</p></li>
+<li><p><strong>snapshots</strong> (<em>list</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.detection_results.html#aerial_isac.pipeline.detection_results.Snapshot" title="aerial_isac.pipeline.detection_results.Snapshot"><em>Snapshot</em></a><em>]</em>)</p></li>
+<li><p><strong>axes_mapping</strong> (<em>dict</em>)</p></li>
+<li><p><strong>source</strong> (<em>dict</em>)</p></li>
+<li><p><strong>report</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkRun.axes_mapping">
+<span class="sig-name descname"><span class="pre">axes_mapping</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.axes_mapping" title="Link to this definition">#</a></dt>
+<dd><p>The map’s axes, the same for every CPI.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkRun.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.name" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;tx</span> <span class="pre">-&gt;</span> <span class="pre">rx&quot;</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkRun.paths">
+<span class="sig-name descname"><span class="pre">paths</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.LinkPaths" title="aerial_isac.pipeline.link_paths.LinkPaths"><span class="pre">LinkPaths</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.paths" title="Link to this definition">#</a></dt>
+<dd><p>The link’s paths at each snapshot, as traced or read from an archive.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkRun.record">
+<span class="sig-name descname"><span class="pre">record</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#LinkRun.record"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.record" title="Link to this definition">#</a></dt>
+<dd><p>The link’s record in the results document (<code class="xref py py-func docutils literal notranslate"><span class="pre">link_record()</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkRun.report">
+<span class="sig-name descname"><span class="pre">report</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.report" title="Link to this definition">#</a></dt>
+<dd><p>The observation report of a run of one snapshot, as printed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkRun.snapshots">
+<span class="sig-name descname"><span class="pre">snapshots</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="aerial_isac.pipeline.detection_results.html#aerial_isac.pipeline.detection_results.Snapshot" title="aerial_isac.pipeline.detection_results.Snapshot"><span class="pre">Snapshot</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.snapshots" title="Link to this definition">#</a></dt>
+<dd><p>Each CPI’s observations, ground truth and matches.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.LinkRun.source">
+<span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.source" title="Link to this definition">#</a></dt>
+<dd><p>The link’s <code class="docutils literal notranslate"><span class="pre">source</span></code> block in the results document.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.NOISELESS_VARIANCE">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">NOISELESS_VARIANCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1e-20</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.NOISELESS_VARIANCE" title="Link to this definition">#</a></dt>
+<dd><p>The noise variance per resource element a noiseless PHY-chain CPI is
+formed with: Sionna’s AWGN takes no zero, and against the unit noise of the
+link budget this is none.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.PROGRESS_INTERVAL_S">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">PROGRESS_INTERVAL_S</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.PROGRESS_INTERVAL_S" title="Link to this definition">#</a></dt>
+<dd><p>Least time between a long pass’s progress lines.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">RayTracedRun</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">links</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">world</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">processing</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">results_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#RayTracedRun"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>What <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.run_from_config" title="aerial_isac.pipeline.rt.run_rt_detection.run_from_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_from_config()</span></code></a> ran: its links, the configs it ran them on,
+and where it wrote what.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>links</strong> (<em>list</em><em>[</em><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun" title="aerial_isac.pipeline.rt.run_rt_detection.LinkRun"><em>LinkRun</em></a><em>]</em>)</p></li>
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>world</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><em>WorldConfig</em></a>)</p></li>
+<li><p><strong>sim</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SimulationConfig" title="aerial_isac.pipeline.scenario_config.SimulationConfig"><em>SimulationConfig</em></a>)</p></li>
+<li><p><strong>processing</strong> (<a class="reference internal" href="aerial_isac.pipeline.detection_config.html#aerial_isac.pipeline.detection_config.DetectionConfig" title="aerial_isac.pipeline.detection_config.DetectionConfig"><em>DetectionConfig</em></a>)</p></li>
+<li><p><strong>results_path</strong> (<em>Path</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>paths_path</strong> (<em>Path</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.document">
+<span class="sig-name descname"><span class="pre">document</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#RayTracedRun.document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.document" title="Link to this definition">#</a></dt>
+<dd><p>The results document (<code class="xref py py-func docutils literal notranslate"><span class="pre">results_document()</span></code>): every link’s
+<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.record" title="aerial_isac.pipeline.rt.run_rt_detection.LinkRun.record"><code class="xref py py-meth docutils literal notranslate"><span class="pre">LinkRun.record()</span></code></a>, with the network, world and simulation configs
+alongside as extra blocks, since only a ray-traced run has them, so a
+run can be repeated from the document alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.links">
+<span class="sig-name descname"><span class="pre">links</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun" title="aerial_isac.pipeline.rt.run_rt_detection.LinkRun"><span class="pre">LinkRun</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.links" title="Link to this definition">#</a></dt>
+<dd><p>Every configured link, in the network’s order.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.paths_path">
+<span class="sig-name descname"><span class="pre">paths_path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.paths_path" title="Link to this definition">#</a></dt>
+<dd><p>The path archive written, or read with <code class="docutils literal notranslate"><span class="pre">--paths</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.results_path">
+<span class="sig-name descname"><span class="pre">results_path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.results_path" title="Link to this definition">#</a></dt>
+<dd><p>The results document written, <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.document" title="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.document"><code class="xref py py-meth docutils literal notranslate"><span class="pre">document()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">TracedLink</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_node</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_node</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">time_s</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wavelength_m</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#TracedLink"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One link’s scene after ray tracing at one instant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scene</strong> (<em>Any</em>)</p></li>
+<li><p><strong>tx_node</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><em>NodeConfig</em></a>)</p></li>
+<li><p><strong>rx_node</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><em>NodeConfig</em></a>)</p></li>
+<li><p><strong>targets</strong> (<em>list</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget" title="aerial_isac.pipeline.link_paths.PlacedTarget"><em>PlacedTarget</em></a><em>]</em>)</p></li>
+<li><p><strong>paths</strong> (<em>Any</em>)</p></li>
+<li><p><strong>time_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>wavelength_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink.link_paths">
+<span class="sig-name descname"><span class="pre">link_paths</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#TracedLink.link_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.link_paths" title="Link to this definition">#</a></dt>
+<dd><p>What a run keeps of these paths (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.link_paths" title="aerial_isac.pipeline.rt.run_rt_detection.link_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_paths()</span></code></a>), which
+<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.sound_cpi" title="aerial_isac.pipeline.rt.run_rt_detection.sound_cpi"><code class="xref py py-func docutils literal notranslate"><span class="pre">sound_cpi()</span></code></a> sounds a CPI from.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.LinkPaths" title="aerial_isac.pipeline.link_paths.LinkPaths"><em>LinkPaths</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink.paths">
+<span class="sig-name descname"><span class="pre">paths</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.paths" title="Link to this definition">#</a></dt>
+<dd><p>Every solved path, <code class="xref py py-class docutils literal notranslate"><span class="pre">sionna.rt.Paths</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink.rx_node">
+<span class="sig-name descname"><span class="pre">rx_node</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><span class="pre">NodeConfig</span></a></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.rx_node" title="Link to this definition">#</a></dt>
+<dd><p>The link’s receiving node.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink.scene">
+<span class="sig-name descname"><span class="pre">scene</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.scene" title="Link to this definition">#</a></dt>
+<dd><p>The Sionna-RT scene, holding the link’s two endpoints and the targets.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink.targets">
+<span class="sig-name descname"><span class="pre">targets</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget" title="aerial_isac.pipeline.link_paths.PlacedTarget"><span class="pre">PlacedTarget</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.targets" title="Link to this definition">#</a></dt>
+<dd><p>The placed targets, which <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth" title="aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">ray_traced_ground_truth()</span></code></a> recognises a
+target return by.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink.time_s">
+<span class="sig-name descname"><span class="pre">time_s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.time_s" title="Link to this definition">#</a></dt>
+<dd><p>The instant traced, on the trajectories’ time scale.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink.tx_node">
+<span class="sig-name descname"><span class="pre">tx_node</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><span class="pre">NodeConfig</span></a></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.tx_node" title="Link to this definition">#</a></dt>
+<dd><p>The link’s transmitting node.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.TracedLink.wavelength_m">
+<span class="sig-name descname"><span class="pre">wavelength_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.wavelength_m" title="Link to this definition">#</a></dt>
+<dd><p>The link’s carrier wavelength.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.add_obstacles">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">add_obstacles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obstacles</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#add_obstacles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.add_obstacles" title="Link to this definition">#</a></dt>
+<dd><p>Add each box of <code class="docutils literal notranslate"><span class="pre">obstacles</span></code> to <code class="docutils literal notranslate"><span class="pre">scene</span></code>, in one edit.</p>
+<p>A box is a Mitsuba cube scaled to its size, with an ITU material shared
+by every box of that material, then placed at its pose.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>obstacles</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.ObstacleConfig" title="aerial_isac.pipeline.scenario_config.ObstacleConfig"><em>ObstacleConfig</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.build_link_scene">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">build_link_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">link</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#build_link_scene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.build_link_scene" title="Link to this definition">#</a></dt>
+<dd><p>Load the RT scene and add <code class="docutils literal notranslate"><span class="pre">link</span></code>’s two endpoints.</p>
+<p>Sionna-RT holds one transmit array and one receive array scene-wide, so a
+scene can realize only one pair of per-node arrays at a time: the selected
+TX node’s and the selected RX node’s. Only those two nodes are instantiated.</p>
+<p>Nothing physical is lost by leaving the others out, since a Sionna
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Transmitter</span></code> / <code class="xref py py-class docutils literal notranslate"><span class="pre">Receiver</span></code> is an antenna
+mount point with no geometry, so it scatters nothing and cannot alter the
+traced paths; extra ones would only add CIR entries this script does not
+use. Point <code class="docutils literal notranslate"><span class="pre">link</span></code> at a different pair to trace that one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">scene</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">tx_node</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">rx_node</span></code></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>world</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><em>WorldConfig</em></a>)</p></li>
+<li><p><strong>link</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.detect_link">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">detect_link</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">csi</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">link</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">processing</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">time_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">neural_mti</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#detect_link"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.detect_link" title="Link to this definition">#</a></dt>
+<dd><p>Detect on the range-Doppler map of one CPI of a link’s channel estimate.</p>
+<p>Knows nothing of where <code class="docutils literal notranslate"><span class="pre">csi</span></code> came from: the same detection runs on any
+channel estimate of the link’s numerology, a numpy array or a tensor on
+its device. <code class="docutils literal notranslate"><span class="pre">time_s</span></code> is the CPI’s first sample, which the observations
+carry.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">processing.neural_mti</span></code>, <code class="docutils literal notranslate"><span class="pre">neural_mti</span></code> is the stage it names
+(<a class="reference internal" href="aerial_isac.pipeline.neural_mti.stage.html#aerial_isac.pipeline.neural_mti.stage.NeuralMtiStage.for_run" title="aerial_isac.pipeline.neural_mti.stage.NeuralMtiStage.for_run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">for_run()</span></code></a>), and
+the map goes through it ahead of the detector
+(<a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.neural_mti_map" title="aerial_isac.pipeline.detection.neural_mti_map"><code class="xref py py-func docutils literal notranslate"><span class="pre">neural_mti_map()</span></code></a>), on this link’s
+history of earlier CPIs: a link’s CPIs must come in time order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>link</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a>)</p></li>
+<li><p><strong>processing</strong> (<a class="reference internal" href="aerial_isac.pipeline.detection_config.html#aerial_isac.pipeline.detection_config.DetectionConfig" title="aerial_isac.pipeline.detection_config.DetectionConfig"><em>DetectionConfig</em></a>)</p></li>
+<li><p><strong>time_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+<li><p><strong>neural_mti</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.stage.html#aerial_isac.pipeline.neural_mti.stage.NeuralMtiStage" title="aerial_isac.pipeline.neural_mti.stage.NeuralMtiStage"><em>NeuralMtiStage</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection" title="aerial_isac.pipeline.rt.run_rt_detection.LinkDetection">LinkDetection</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.format_run_summary">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">format_run_summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">links</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#format_run_summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.format_run_summary" title="Link to this definition">#</a></dt>
+<dd><p>One line per link, over all its CPIs: direct returns detected,
+multipath returns observed.</p>
+<p>Detection is scored on the direct returns only; a multipath return that is
+not observed is not a miss, since whether its rays add up to anything
+detectable is not known. A multipath return counts as observed only
+through an observation of its own: one inside the gate of a direct
+return’s observation is that return seen again, not a second one.
+Observations matching neither are the ones left unexplained.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>links</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun" title="aerial_isac.pipeline.rt.run_rt_detection.LinkRun"><em>LinkRun</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.geometric_truth">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">geometric_truth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#geometric_truth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.geometric_truth" title="Link to this definition">#</a></dt>
+<dd><p>Per target, by name, the closed-form bistatic geometry of the link.</p>
+<p>The closed-form geometry alongside the ray-traced truth, per target, as a
+cross-check rather than as the truth. It models the sphere return as
+coming from the specular point – a ~2 m correction here – so it and the
+ray tracer can disagree by a fraction of a resolution cell; recording
+both is what makes such a disagreement attributable rather than
+mysterious. A TR 38.901 human scatters from a point on its body rather
+than from its centre, which this geometry does not model either.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_node</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><em>NodeConfig</em></a>)</p></li>
+<li><p><strong>rx_node</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><em>NodeConfig</em></a>)</p></li>
+<li><p><strong>targets</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget" title="aerial_isac.pipeline.link_paths.PlacedTarget"><em>PlacedTarget</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, dict]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.is_sweep">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">is_sweep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#is_sweep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.is_sweep" title="Link to this definition">#</a></dt>
+<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">sim</span></code> asks for a sweep of CPIs rather than the one at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sim</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SimulationConfig" title="aerial_isac.pipeline.scenario_config.SimulationConfig"><em>SimulationConfig</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.link_paths">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">link_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#link_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.link_paths" title="Link to this definition">#</a></dt>
+<dd><p>What a run keeps of a link’s solved paths at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>: the arrays
+<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.synthesize_comb_csi" title="aerial_isac.pipeline.link_paths.synthesize_comb_csi"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.link_paths.synthesize_comb_csi()</span></code></a> sounds a CPI from, and
+the target rays the truth is clustered from.</p>
+<p>The amplitudes are the baseband ones <code class="docutils literal notranslate"><span class="pre">paths.cir</span></code> gives, as the target
+rays’ are, so the channel and its ground truth combine rays alike.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>targets</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget" title="aerial_isac.pipeline.link_paths.PlacedTarget"><em>PlacedTarget</em></a><em>]</em>)</p></li>
+<li><p><strong>wavelength</strong> (<em>float</em>)</p></li>
+<li><p><strong>time_s</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.LinkPaths" title="aerial_isac.pipeline.link_paths.LinkPaths"><em>LinkPaths</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.link_source">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">link_source</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">link</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_node</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_node</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_rx_ant</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_tones</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">device</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths_file</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#link_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.link_source" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">source</span></code> block of a link’s <code class="xref py py-func docutils literal notranslate"><span class="pre">link_record()</span></code>: what every one of
+its snapshots shares. Names the two nodes, which the tracker places the
+link by, and says that the path lengths are true ones: a ray-traced
+delay carries no synchronisation offset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>link</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a>)</p></li>
+<li><p><strong>tx_node</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><em>NodeConfig</em></a>)</p></li>
+<li><p><strong>rx_node</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NodeConfig" title="aerial_isac.pipeline.scenario_config.NodeConfig"><em>NodeConfig</em></a>)</p></li>
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>n_rx_ant</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_tones</strong> (<em>int</em>)</p></li>
+<li><p><strong>channel</strong> (<em>str</em>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+<li><p><strong>paths_file</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.move_targets">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">move_targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">placed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_specs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#move_targets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.move_targets" title="Link to this definition">#</a></dt>
+<dd><p>Move the targets <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.place_targets" title="aerial_isac.pipeline.rt.run_rt_detection.place_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">place_targets()</span></code></a> placed in <code class="docutils literal notranslate"><span class="pre">scene</span></code> to where their
+trajectories have them at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>.</p>
+<p>The scene objects are moved, not rebuilt: setting a position, an
+orientation or a velocity takes milliseconds, where rebuilding the scene
+takes seconds. A sphere is isotropic, so only its position and velocity
+are set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>placed</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget" title="aerial_isac.pipeline.link_paths.PlacedTarget"><em>PlacedTarget</em></a><em>]</em>)</p></li>
+<li><p><strong>target_specs</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.TargetConfig" title="aerial_isac.pipeline.scenario_config.TargetConfig"><em>TargetConfig</em></a><em>]</em>)</p></li>
+<li><p><strong>time_s</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget" title="aerial_isac.pipeline.link_paths.PlacedTarget"><em>PlacedTarget</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.parse_link_arg">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">parse_link_arg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#parse_link_arg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.parse_link_arg" title="Link to this definition">#</a></dt>
+<dd><p>Parse a <code class="docutils literal notranslate"><span class="pre">--link</span> <span class="pre">TX:RX</span></code> argument into a link at its default settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>spec</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.place_targets">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">place_targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_specs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#place_targets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.place_targets" title="Link to this definition">#</a></dt>
+<dd><p>Place each target of <code class="docutils literal notranslate"><span class="pre">target_specs</span></code> in <code class="docutils literal notranslate"><span class="pre">scene</span></code>, where its trajectory has it at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>.</p>
+<p>A sphere gets its own <a class="reference internal" href="aerial_isac.pipeline.rt.scene.html#aerial_isac.pipeline.rt.scene.TargetSphereManager" title="aerial_isac.pipeline.rt.scene.TargetSphereManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetSphereManager</span></code></a>, keyed
+by name, so several spheres coexist in the scene. The other models are
+Sionna-RT sensing targets, which <a class="reference internal" href="aerial_isac.pipeline.rt.scene.html#aerial_isac.pipeline.rt.scene.run_bistatic_path_solver" title="aerial_isac.pipeline.rt.scene.run_bistatic_path_solver"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.scene.run_bistatic_path_solver()</span></code></a>
+traces with the RCS solver; see <code class="xref py py-attr docutils literal notranslate"><span class="pre">TargetConfig.model</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target_specs</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.TargetConfig" title="aerial_isac.pipeline.scenario_config.TargetConfig"><em>TargetConfig</em></a><em>]</em>)</p></li>
+<li><p><strong>time_s</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget" title="aerial_isac.pipeline.link_paths.PlacedTarget"><em>PlacedTarget</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">ray_traced_ground_truth</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_resolution_m</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_resolution_mps</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#ray_traced_ground_truth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth" title="Link to this definition">#</a></dt>
+<dd><p>Every ray-traced return involving a target, as ground truth.</p>
+<p>The truth the <em>channel was built from</em>, rather than a closed-form model of
+it. The path solver reports each path’s delay, Doppler shift and complex
+gain, and the CIR the sensing front-end sees is assembled from exactly
+those, so a return derived here cannot disagree with the data by
+construction. A geometric model can: it has to decide where on a sphere the
+return comes from, and <a class="reference internal" href="aerial_isac.pipeline.rt.radar_processing.html#aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth" title="aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth()</span></code></a>
+places it at the specular point, <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">r</span> <span class="pre">cos(beta/2)</span></code> inside the centre.
+That is a ~2 m correction at the default target, so a few per cent of error
+in it is a visible bias against a 4.98 m resolution cell.</p>
+<p>It also covers what a single-bounce model cannot describe at all. A path
+reflecting off a building <em>and</em> the target is a real return carrying the
+target’s own rate of change, and it appears in the map whether or not the
+truth list admits it exists; unlisted, such a return scores as a false
+alarm, which inverts its meaning.</p>
+<p>Paths are clustered by <strong>resolution cell</strong>, strongest first, because that
+is what decides how many peaks the map has: the solver shoots many rays at
+one sphere and they come back as one return, and two different mechanisms
+landing in one cell likewise appear as one. Clustering by the interaction
+sequence instead would be wrong in both directions – it would merge two
+reflections off the same wall that are 20 m apart in path length, and split
+a cell that two mechanisms share. The sequence is kept only as the label of
+each cluster, taken from its strongest ray.</p>
+<p>A cluster is <strong>direct</strong> when its strongest ray bounced off one target and
+nothing else, and <strong>multipath</strong> otherwise. Detection is scored on the
+direct returns alone: a target’s direct return is always in the channel,
+while whether a multipath return is detectable depends on how its rays
+combine. The multipath rows are listed without any power cut, to explain
+observations – a return via a wall is not a false alarm – rather than as
+returns a detector must find.</p>
+<p>A return’s <code class="docutils literal notranslate"><span class="pre">power</span></code> is the <strong>power of the coherent sum</strong> of its rays,
+not the sum of their powers. The rays off one sphere are centimetres apart
+in path length, so they interfere – the return fades – and how is fixed
+by the geometry rather than random. Each ray is summed in baseband
+(<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.baseband_amplitude" title="aerial_isac.pipeline.link_paths.baseband_amplitude"><code class="xref py py-func docutils literal notranslate"><span class="pre">baseband_amplitude()</span></code></a>), with the
+carrier phase <code class="docutils literal notranslate"><span class="pre">exp(-2j</span> <span class="pre">pi</span> <span class="pre">f_c</span> <span class="pre">tau)</span></code> that Sionna’s passband <code class="docutils literal notranslate"><span class="pre">paths.a</span></code>
+leaves out, at the instant the paths were solved – the middle of the
+CPI – exactly as the channel is formed from them (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.link_paths" title="aerial_isac.pipeline.rt.run_rt_detection.link_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_paths()</span></code></a>),
+and the result is summed over the antenna pairs as the detector’s power
+map is.
+That is the map’s peak only while a cluster’s rays spread over a small
+part of a resolution cell, so that the window responses barely weight
+them apart and their relative phases barely rotate over the window;
+<code class="docutils literal notranslate"><span class="pre">range_spread_m</span></code> says how far that holds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>paths</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sionna.rt.Paths</span></code>) – Solved paths for a scene holding exactly one TX and one RX.</p></li>
+<li><p><strong>targets</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">PlacedTarget</span></code>) – The targets, as <a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.place_targets" title="aerial_isac.pipeline.rt.run_rt_detection.place_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">place_targets()</span></code></a> placed them. A path is a target
+return when its interaction sequence contains one of these.</p></li>
+<li><p><strong>wavelength</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Carrier wavelength [m], converting a Doppler shift to the range rate
+<code class="docutils literal notranslate"><span class="pre">-f_D</span> <span class="pre">*</span> <span class="pre">lambda</span></code> an <a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.Observation" title="aerial_isac.pipeline.detection.Observation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Observation</span></code></a> reports.</p></li>
+<li><p><strong>range_resolution_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – The window-broadened resolution cell rays are clustered within. Two
+returns closer than this are one peak in the map, so listing them
+separately would guarantee a miss.</p></li>
+<li><p><strong>velocity_resolution_mps</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – The window-broadened resolution cell rays are clustered within. Two
+returns closer than this are one peak in the map, so listing them
+separately would guarantee a miss.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One per cluster, direct returns first, then by path length.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">RayTracedReturn</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.run_from_config">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">run_from_config</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">world</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">processing</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">out_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">archive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'direct'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#run_from_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.run_from_config" title="Link to this definition">#</a></dt>
+<dd><p>Trace every configured link at each snapshot, detect on each CPI, write
+the artifacts, and return the run.</p>
+<p><code class="docutils literal notranslate"><span class="pre">out_dir</span></code> overrides <code class="docutils literal notranslate"><span class="pre">processing.output.dir</span></code> when given, which is what
+<code class="docutils literal notranslate"><span class="pre">--out-dir</span></code> does. With <code class="docutils literal notranslate"><span class="pre">archive</span></code>, the paths are its own rather than
+traced, and <code class="docutils literal notranslate"><span class="pre">network</span></code>, <code class="docutils literal notranslate"><span class="pre">world</span></code> and <code class="docutils literal notranslate"><span class="pre">sim</span></code> are the ones it was traced
+from but for the seed, which draws the noise. The archive beside the
+results is written either way, with the configs of this run: what the
+results name, and what draws the noise they were detected in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>world</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><em>WorldConfig</em></a>)</p></li>
+<li><p><strong>sim</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SimulationConfig" title="aerial_isac.pipeline.scenario_config.SimulationConfig"><em>SimulationConfig</em></a>)</p></li>
+<li><p><strong>processing</strong> (<a class="reference internal" href="aerial_isac.pipeline.detection_config.html#aerial_isac.pipeline.detection_config.DetectionConfig" title="aerial_isac.pipeline.detection_config.DetectionConfig"><em>DetectionConfig</em></a>)</p></li>
+<li><p><strong>out_dir</strong> (<em>Path</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>archive</strong> (<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PathArchive" title="aerial_isac.pipeline.link_paths.PathArchive"><em>PathArchive</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>channel</strong> (<em>str</em>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun" title="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun"><em>RayTracedRun</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.score_snapshot">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">score_snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rays</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#score_snapshot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.score_snapshot" title="Link to this definition">#</a></dt>
+<dd><p>A CPI’s ground truth – <code class="docutils literal notranslate"><span class="pre">rays</span></code> clustered in the detection’s
+resolution cell – and its observations matched against it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rays</strong> (<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.TargetRays" title="aerial_isac.pipeline.link_paths.TargetRays"><em>TargetRays</em></a>)</p></li>
+<li><p><strong>detection</strong> (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection" title="aerial_isac.pipeline.rt.run_rt_detection.LinkDetection"><em>LinkDetection</em></a>)</p></li>
+<li><p><strong>evaluation</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.EvaluationConfig" title="aerial_isac.pipeline.scenario_config.EvaluationConfig"><em>EvaluationConfig</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[list[<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.RayTracedReturn" title="aerial_isac.pipeline.link_paths.RayTracedReturn"><em>RayTracedReturn</em></a>], list[dict]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.snapshot_starts">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">snapshot_starts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">link</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slot_rate_hz</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#snapshot_starts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.snapshot_starts" title="Link to this definition">#</a></dt>
+<dd><p>When each of <code class="docutils literal notranslate"><span class="pre">link</span></code>’s CPIs starts [s].</p>
+<p>The one at <code class="docutils literal notranslate"><span class="pre">sim.time_s</span></code>, or a sweep placed by the measured application’s
+clock, <a class="reference internal" href="aerial_isac.pipeline.run_measured_detection.html#aerial_isac.pipeline.run_measured_detection.snapshot_windows" title="aerial_isac.pipeline.run_measured_detection.snapshot_windows"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.run_measured_detection.snapshot_windows()</span></code></a>, on a
+uniform slot grid: snapshot <code class="docutils literal notranslate"><span class="pre">k</span></code> starts at <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">+</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">interval</span></code> and is
+kept when its CPI ends by the end. A sweep’s ends default to those of the
+targets’ trajectories (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.trajectory_span" title="aerial_isac.pipeline.rt.run_rt_detection.trajectory_span"><code class="xref py py-func docutils literal notranslate"><span class="pre">trajectory_span()</span></code></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When a sweep’s end is unbounded, or no CPI fits in it.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>sim</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SimulationConfig" title="aerial_isac.pipeline.scenario_config.SimulationConfig"><em>SimulationConfig</em></a>)</p></li>
+<li><p><strong>world</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><em>WorldConfig</em></a>)</p></li>
+<li><p><strong>link</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a>)</p></li>
+<li><p><strong>slot_rate_hz</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.sound_cpi">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">sound_cpi</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">link</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'direct'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">realisation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">noise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#sound_cpi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.sound_cpi" title="Link to this definition">#</a></dt>
+<dd><p>One CPI of <code class="docutils literal notranslate"><span class="pre">link</span></code>’s comb CSI around <code class="docutils literal notranslate"><span class="pre">paths</span></code>, at the link budget.</p>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;direct&quot;</span></code> forms it from the paths
+(<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.synthesize_comb_csi" title="aerial_isac.pipeline.link_paths.synthesize_comb_csi"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.link_paths.synthesize_comb_csi()</span></code></a>), with the delays
+drifting with the Doppler over the CPI; <code class="docutils literal notranslate"><span class="pre">&quot;phy&quot;</span></code> sends the SRS through
+Sionna’s PUSCH chain, the reference the direct form is tested against,
+with the delays held as Sionna’s CIR holds them. Both are in units of the
+noise, which has unit variance per tone.</p>
+<p>The noise is drawn per slot, each slot from its own seed, derived from
+<code class="docutils literal notranslate"><span class="pre">sim.seed</span></code>, the link, the realisation and the slot’s index on the slot
+grid from time zero (<code class="xref py py-meth docutils literal notranslate"><span class="pre">SimulationConfig.stage_seed()</span></code>): two CPIs that
+overlap carry the same noise in the slots they share, as a channel
+estimate that falls in two snapshots does on air. The same realisation
+gives the same CSI on the same hardware, a different one an independent
+draw. The signal of a shared slot is not quite the same in both, each
+CPI’s being extrapolated from the paths at its own middle. The PUSCH
+chain, <code class="docutils literal notranslate"><span class="pre">&quot;phy&quot;</span></code>, draws its noise per CPI from Sionna’s global generator,
+so its overlapping CPIs do not share their noise; it is the reference
+for one CPI, not for a sweep.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">[n_rx_ant,</span> <span class="pre">n_slots,</span> <span class="pre">n_comb_tones]</span></code> complex64: a numpy array for
+<code class="docutils literal notranslate"><span class="pre">device=&quot;cpu&quot;</span></code>, a tensor on <code class="docutils literal notranslate"><span class="pre">device</span></code> otherwise.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code></p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>sim</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SimulationConfig" title="aerial_isac.pipeline.scenario_config.SimulationConfig"><em>SimulationConfig</em></a>)</p></li>
+<li><p><strong>link</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a>)</p></li>
+<li><p><strong>paths</strong> (<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.LinkPaths" title="aerial_isac.pipeline.link_paths.LinkPaths"><em>LinkPaths</em></a>)</p></li>
+<li><p><strong>channel</strong> (<em>str</em>)</p></li>
+<li><p><strong>realisation</strong> (<em>int</em>)</p></li>
+<li><p><strong>noise</strong> (<em>bool</em>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.target_rays">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">target_rays</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#target_rays"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.target_rays" title="Link to this definition">#</a></dt>
+<dd><p>The rays among <code class="docutils literal notranslate"><span class="pre">paths</span></code> that involve one of <code class="docutils literal notranslate"><span class="pre">targets</span></code> and carry
+power, for <code class="xref py py-func docutils literal notranslate"><span class="pre">cluster_returns()</span></code>; parameters as
+<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth" title="aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">ray_traced_ground_truth()</span></code></a> takes them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>targets</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget" title="aerial_isac.pipeline.link_paths.PlacedTarget"><em>PlacedTarget</em></a><em>]</em>)</p></li>
+<li><p><strong>wavelength</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.TargetRays" title="aerial_isac.pipeline.link_paths.TargetRays"><em>TargetRays</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.trace_link">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">trace_link</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">link</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#trace_link"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.trace_link" title="Link to this definition">#</a></dt>
+<dd><p>Build <code class="docutils literal notranslate"><span class="pre">link</span></code>’s scene in <code class="docutils literal notranslate"><span class="pre">world</span></code>, place its targets at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>, and ray-trace it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">time_s</span></code> is the instant traced, on the trajectories’ time scale; <code class="docutils literal notranslate"><span class="pre">None</span></code>
+is the middle of the CPI starting at <code class="docutils literal notranslate"><span class="pre">sim.time_s</span></code>. A world without
+targets, <code class="docutils literal notranslate"><span class="pre">WorldConfig(scene=world.scene,</span> <span class="pre">targets=[])</span></code>, traces the
+background a detector sees when nothing is there.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>world</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><em>WorldConfig</em></a>)</p></li>
+<li><p><strong>sim</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SimulationConfig" title="aerial_isac.pipeline.scenario_config.SimulationConfig"><em>SimulationConfig</em></a>)</p></li>
+<li><p><strong>link</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a>)</p></li>
+<li><p><strong>time_s</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink" title="aerial_isac.pipeline.rt.run_rt_detection.TracedLink"><em>TracedLink</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.trace_link_snapshots">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">trace_link_snapshots</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">network</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">world</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">link</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">starts_s</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#trace_link_snapshots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.trace_link_snapshots" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">link</span></code>’s paths at the middle of each CPI starting at <code class="docutils literal notranslate"><span class="pre">starts_s</span></code>.</p>
+<p>The scene is built once, and the targets moved between snapshots
+(<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.move_targets" title="aerial_isac.pipeline.rt.run_rt_detection.move_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">move_targets()</span></code></a>), so a snapshot costs one path solve.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>network</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><em>NetworkConfig</em></a>)</p></li>
+<li><p><strong>world</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><em>WorldConfig</em></a>)</p></li>
+<li><p><strong>sim</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SimulationConfig" title="aerial_isac.pipeline.scenario_config.SimulationConfig"><em>SimulationConfig</em></a>)</p></li>
+<li><p><strong>link</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.LinkConfig" title="aerial_isac.pipeline.scenario_config.LinkConfig"><em>LinkConfig</em></a>)</p></li>
+<li><p><strong>starts_s</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.LinkPaths" title="aerial_isac.pipeline.link_paths.LinkPaths"><em>LinkPaths</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.track_run">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">track_run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#track_run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.track_run" title="Link to this definition">#</a></dt>
+<dd><p>Track the targets of <code class="docutils literal notranslate"><span class="pre">run</span></code> across its links, and score the tracks
+against the world’s trajectories: <a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.run" title="aerial_isac.pipeline.tracking.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.tracking.run()</span></code></a> on the
+files the run wrote, with <code class="docutils literal notranslate"><span class="pre">config</span></code>. Writes the tracks beside the results,
+prints the metrics and returns them; <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span>
+<span class="pre">aerial_isac.pipeline.plot_tracks</span></code> draws them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>run</strong> (<a class="reference internal" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun" title="aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun"><em>RayTracedRun</em></a>)</p></li>
+<li><p><strong>config</strong> (<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.TrackingConfig" title="aerial_isac.pipeline.tracking.TrackingConfig"><em>TrackingConfig</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_rt_detection.trajectory_span">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.</span></span><span class="sig-name descname"><span class="pre">trajectory_span</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">world</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_rt_detection.html#trajectory_span"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_rt_detection.trajectory_span" title="Link to this definition">#</a></dt>
+<dd><p>The times every target’s trajectory covers: from the latest start to
+the earliest end of those with more than one sample. <code class="docutils literal notranslate"><span class="pre">None</span></code> for an end
+no target bounds, which a target standing at one pose does not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>world</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><em>WorldConfig</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[float | None, float | None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.rt.radar_processing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.radar_processing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.rt.run_trajectory_sim.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.run_trajectory_sim</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-cpis">Which CPIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-a-run-is-made">How a run is made</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#link-budget">Link budget</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#network-layout">Network layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#world-layout">World layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-layout">Simulation layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#processing-layout">Processing layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#terminology">Terminology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detection-chain">Detection chain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#artifacts">Artifacts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.CHANNELS"><code class="docutils literal notranslate"><span class="pre">CHANNELS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection"><code class="docutils literal notranslate"><span class="pre">LinkDetection</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.axes"><code class="docutils literal notranslate"><span class="pre">axes</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.axes_mapping"><code class="docutils literal notranslate"><span class="pre">axes_mapping</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkDetection.observations"><code class="docutils literal notranslate"><span class="pre">observations</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun"><code class="docutils literal notranslate"><span class="pre">LinkRun</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.axes_mapping"><code class="docutils literal notranslate"><span class="pre">axes_mapping</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.paths"><code class="docutils literal notranslate"><span class="pre">paths</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.record"><code class="docutils literal notranslate"><span class="pre">record()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.report"><code class="docutils literal notranslate"><span class="pre">report</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.snapshots"><code class="docutils literal notranslate"><span class="pre">snapshots</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.LinkRun.source"><code class="docutils literal notranslate"><span class="pre">source</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.NOISELESS_VARIANCE"><code class="docutils literal notranslate"><span class="pre">NOISELESS_VARIANCE</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.PROGRESS_INTERVAL_S"><code class="docutils literal notranslate"><span class="pre">PROGRESS_INTERVAL_S</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun"><code class="docutils literal notranslate"><span class="pre">RayTracedRun</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.document"><code class="docutils literal notranslate"><span class="pre">document()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.links"><code class="docutils literal notranslate"><span class="pre">links</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.paths_path"><code class="docutils literal notranslate"><span class="pre">paths_path</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.RayTracedRun.results_path"><code class="docutils literal notranslate"><span class="pre">results_path</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink"><code class="docutils literal notranslate"><span class="pre">TracedLink</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.link_paths"><code class="docutils literal notranslate"><span class="pre">link_paths()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.paths"><code class="docutils literal notranslate"><span class="pre">paths</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.rx_node"><code class="docutils literal notranslate"><span class="pre">rx_node</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.scene"><code class="docutils literal notranslate"><span class="pre">scene</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.targets"><code class="docutils literal notranslate"><span class="pre">targets</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.time_s"><code class="docutils literal notranslate"><span class="pre">time_s</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.tx_node"><code class="docutils literal notranslate"><span class="pre">tx_node</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.TracedLink.wavelength_m"><code class="docutils literal notranslate"><span class="pre">wavelength_m</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.add_obstacles"><code class="docutils literal notranslate"><span class="pre">add_obstacles()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.build_link_scene"><code class="docutils literal notranslate"><span class="pre">build_link_scene()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.detect_link"><code class="docutils literal notranslate"><span class="pre">detect_link()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.format_run_summary"><code class="docutils literal notranslate"><span class="pre">format_run_summary()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.geometric_truth"><code class="docutils literal notranslate"><span class="pre">geometric_truth()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.is_sweep"><code class="docutils literal notranslate"><span class="pre">is_sweep()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.link_paths"><code class="docutils literal notranslate"><span class="pre">link_paths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.link_source"><code class="docutils literal notranslate"><span class="pre">link_source()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.move_targets"><code class="docutils literal notranslate"><span class="pre">move_targets()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.parse_link_arg"><code class="docutils literal notranslate"><span class="pre">parse_link_arg()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.place_targets"><code class="docutils literal notranslate"><span class="pre">place_targets()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth"><code class="docutils literal notranslate"><span class="pre">ray_traced_ground_truth()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.run_from_config"><code class="docutils literal notranslate"><span class="pre">run_from_config()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.score_snapshot"><code class="docutils literal notranslate"><span class="pre">score_snapshot()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.snapshot_starts"><code class="docutils literal notranslate"><span class="pre">snapshot_starts()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.sound_cpi"><code class="docutils literal notranslate"><span class="pre">sound_cpi()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.target_rays"><code class="docutils literal notranslate"><span class="pre">target_rays()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.trace_link"><code class="docutils literal notranslate"><span class="pre">trace_link()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.trace_link_snapshots"><code class="docutils literal notranslate"><span class="pre">trace_link_snapshots()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.track_run"><code class="docutils literal notranslate"><span class="pre">track_run()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_rt_detection.trajectory_span"><code class="docutils literal notranslate"><span class="pre">trajectory_span()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1837 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aerial_isac.sensing.multilateration &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/aerial_isac/sensing/multilateration';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.sensing.multilateration</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for aerial_isac.sensing.multilateration</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1"># http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="sd">"""Target position from bistatic range measurements over several links.</span>
+
+<span class="sd">Each measurement constrains the target to an ellipsoid with that link's</span>
+<span class="sd">transmitter and receiver at the foci; three or more ellipsoids intersect at</span>
+<span class="sd">the position. Two estimators recover it:</span>
+
+<span class="sd">- :func:`least_squares_position`, a batched Levenberg-Marquardt fit that</span>
+<span class="sd">  iterates on the range residuals from a caller-supplied initial guess --</span>
+<span class="sd">  no voxel grid and no coarse/fine search;</span>
+<span class="sd">- :func:`range_intersection_candidates`, a closed form that returns both</span>
+<span class="sd">  positions consistent with three links, needing no guess at all.</span>
+
+<span class="sd">The ellipsoids generally intersect at two points, mirrored about the plane</span>
+<span class="sd">of the sensing nodes, and both fit the measurements. Choosing between them</span>
+<span class="sd">is the caller's job, which is why the iterative fit takes its seed as a</span>
+<span class="sd">required argument; see its Notes.</span>
+
+<span class="sd">The residual is the forward model of :func:`aerial_isac.sensing.geometry.compute_bistatic_range`,</span>
+<span class="sd">whose broadcasting covers every link layout of interest: several</span>
+<span class="sd">transmitters sharing one receiver, transmitter/receiver pairs placed</span>
+<span class="sd">independently, and monostatic links where the two coincide. For a target</span>
+<span class="sd">of known physical size it is that of</span>
+<span class="sd">:func:`aerial_isac.sensing.geometry.compute_bistatic_range_and_rate` with</span>
+<span class="sd">``target_shape``, the path to the specular point of a sphere.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_bistatic_range</span><span class="p">,</span> <span class="n">compute_bistatic_range_and_rate</span>
+
+<span class="c1"># Floor for the LM damping, so a long run of accepted steps cannot drive it to</span>
+<span class="c1"># zero and leave the solve with no regularization at a rank-deficient point.</span>
+<span class="n">_LAMBDA_MIN</span> <span class="o">=</span> <span class="mf">1e-12</span>
+
+<span class="c1"># Below this the quadratic's leading coefficient is treated as zero, leaving</span>
+<span class="c1"># a linear equation with a single root.</span>
+<span class="n">_EPS</span> <span class="o">=</span> <span class="mf">1e-12</span>
+
+<span class="c1"># Relative singular-value floor below which the three linearized equations are</span>
+<span class="c1"># treated as not determining a solution pair.</span>
+<span class="n">_RANK_TOL</span> <span class="o">=</span> <span class="mf">1e-10</span>
+
+<span class="c1"># Backtracking attempts per iteration. Each one multiplies the damping by 10,</span>
+<span class="c1"># so twelve spans twelve orders of magnitude -- past that the step is a</span>
+<span class="c1"># gradient step of vanishing length and the iteration has converged or stalled.</span>
+<span class="n">_MAX_BACKTRACK</span> <span class="o">=</span> <span class="mi">12</span>
+
+
+<div class="viewcode-block" id="PositionFit">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.multilateration.html#aerial_isac.sensing.multilateration.PositionFit">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PositionFit</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Result of :func:`least_squares_position`.</span>
+
+<span class="sd">    Every field is batched over the leading dimensions of the inputs, so a</span>
+<span class="sd">    call that fits ``B`` frames at once returns ``B`` of each.</span>
+<span class="sd">    """</span>
+
+    <span class="n">position</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Estimated target position, shape ``(..., 3)``: the sphere's centre</span>
+<span class="sd">    when fitted with ``target_radius``."""</span>
+
+    <span class="n">residuals</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""``predicted - measured`` range at ``position``, shape ``(..., N)``,</span>
+<span class="sd">    unweighted, so they keep the unit of ``ranges`` regardless of</span>
+<span class="sd">    ``standard_deviations``."""</span>
+
+    <span class="n">cost</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Final weighted sum of squares, shape ``(...)``: dimensionless when</span>
+<span class="sd">    ``standard_deviations`` is given, squared range unit otherwise."""</span>
+
+    <span class="n">n_iter</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Iterations taken, shape ``(...)``. Elements of a batch converge</span>
+<span class="sd">    independently, so this varies across the batch."""</span>
+
+    <span class="n">converged</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Whether a proposed position update, or the cost reduction predicted</span>
+<span class="sd">    for it, fell below the relative ``tol`` before ``max_iter``, shape</span>
+<span class="sd">    ``(...)``."""</span></div>
+
+
+
+<div class="viewcode-block" id="range_intersection_candidates">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.multilateration.html#aerial_isac.sensing.multilateration.range_intersection_candidates">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">range_intersection_candidates</span><span class="p">(</span>
+    <span class="n">tx_positions</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">rx_position</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">ranges</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The two positions consistent with three bistatic ranges, in closed form.</span>
+
+<span class="sd">    Three ellipsoids generally intersect at two points, and this returns both.</span>
+<span class="sd">    Put the shared receiver at the origin (``p' = p - R``) and let ``b = |p'|``</span>
+<span class="sd">    be a fourth unknown; squaring each range equation linearizes it,</span>
+
+<span class="sd">    ``|p' - T'_i| = r_i - b``  =&gt;  ``2 p' . T'_i - 2 r_i b = |T'_i|^2 - r_i^2``</span>
+
+<span class="sd">    Three links pin ``(p', b)`` to a line in that four-dimensional space, and</span>
+<span class="sd">    imposing the definition ``b = |p'|`` along it gives a quadratic whose (up</span>
+<span class="sd">    to two) roots with non-negative ``b`` are the solutions. No iteration and</span>
+<span class="sd">    no initial guess is involved. Coplanar nodes are fine: the leading 3x3</span>
+<span class="sd">    block is singular there, but the four-column system is not, and the two</span>
+<span class="sd">    solutions come out as exact reflections in the plane.</span>
+
+<span class="sd">    **Choosing between them is the caller's job**, and the reliable rule is</span>
+<span class="sd">    the one the deployment already knows -- which side of the sensing nodes</span>
+<span class="sd">    the target can physically be on. Picking instead by which candidate best</span>
+<span class="sd">    predicts a fourth link's range is tempting but weak whenever that link</span>
+<span class="sd">    lies near the plane of the other three: it is then nearly equidistant</span>
+<span class="sd">    from the two candidates, so the range difference that is supposed to</span>
+<span class="sd">    separate them can fall well below the measurement noise. Lifting that</span>
+<span class="sd">    node out of the plane restores the margin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    tx_positions : array-like, shape (..., 3, 3)</span>
+<span class="sd">        Exactly three transmitter positions.</span>
+<span class="sd">    rx_position : array-like, shape (..., 3)</span>
+<span class="sd">        The receiver shared by the three links.</span>
+<span class="sd">    ranges : array-like, shape (..., 3)</span>
+<span class="sd">        Measured bistatic ranges ``R_TX + R_RX``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray, shape (..., 2, 3)</span>
+<span class="sd">        The two candidate positions, ordered by the root of the quadratic.</span>
+<span class="sd">        Entries are ``nan`` where a root does not exist: a negative</span>
+<span class="sd">        discriminant (which noise can produce), or a root implying a</span>
+<span class="sd">        negative distance to the receiver. Both are ``nan`` where the three</span>
+<span class="sd">        links do not determine a solution pair at all -- nodes on one line,</span>
+<span class="sd">        where the solution set is a circle, or two transmitters at the same</span>
+<span class="sd">        point.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If exactly three links are not supplied, or the shapes do not</span>
+<span class="sd">        broadcast.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    least_squares_position : refines a candidate against all the links.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from aerial_isac.sensing.geometry import compute_bistatic_range</span>
+<span class="sd">    &gt;&gt;&gt; tx = np.array([[12.0, 0.0, 1.5], [0.0, 12.0, 1.5], [-12.0, 0.0, 1.5]])</span>
+<span class="sd">    &gt;&gt;&gt; rx = np.array([0.0, 0.0, 6.0])</span>
+<span class="sd">    &gt;&gt;&gt; target = np.array([3.0, -2.0, 8.0])</span>
+<span class="sd">    &gt;&gt;&gt; ranges = compute_bistatic_range(tx, rx, target)</span>
+<span class="sd">    &gt;&gt;&gt; both = range_intersection_candidates(tx, rx, ranges)</span>
+<span class="sd">    &gt;&gt;&gt; np.round(both, 4)</span>
+<span class="sd">    array([[ 2.6246, -1.7325,  1.0563],</span>
+<span class="sd">           [ 3.    , -2.    ,  8.    ]])</span>
+
+<span class="sd">    The target is known to be above the transmitters, which selects it:</span>
+
+<span class="sd">    &gt;&gt;&gt; both[np.argmax(both[..., 2])]</span>
+<span class="sd">    array([ 3., -2.,  8.])</span>
+<span class="sd">    """</span>
+    <span class="n">tx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">tx_positions</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">rx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rx_position</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">ranges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ranges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">tx</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tx_positions must have shape (..., 3, 3); got </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1"># Ahead of the other checks: with four links every shape is wrong, and</span>
+    <span class="c1"># this is the one that says why.</span>
+    <span class="k">if</span> <span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"the closed form uses exactly 3 links; got </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">. Refine the "</span>
+            <span class="sa">f</span><span class="s2">"chosen candidate against the rest with least_squares_position"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">rx</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rx_position must have shape (..., 3); got </span><span class="si">{</span><span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ranges</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ranges must have shape (..., 3); got </span><span class="si">{</span><span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># The batch dimensions sit in a different position in each argument -- tx</span>
+    <span class="c1"># in shape[:-2], rx and ranges in shape[:-1] -- so they are made explicit</span>
+    <span class="c1"># here rather than left to the operations below, which do not broadcast.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">batch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_shapes</span><span class="p">(</span><span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"the batch shapes of tx_positions </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">, rx_position "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> and ranges </span><span class="si">{</span><span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> do not broadcast"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="n">tx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">batch</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">rx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">rx</span><span class="p">,</span> <span class="n">batch</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,))</span>
+    <span class="n">ranges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">ranges</span><span class="p">,</span> <span class="n">batch</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,))</span>
+
+    <span class="n">offsets</span> <span class="o">=</span> <span class="n">tx</span> <span class="o">-</span> <span class="n">rx</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="c1"># The three linearized equations in the four unknowns (p', b).</span>
+    <span class="n">system</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">offsets</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">ranges</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">offsets</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">ranges</span><span class="o">**</span><span class="mi">2</span>
+
+    <span class="c1"># Solve through the SVD rather than the leading 3x3 block: that block is</span>
+    <span class="c1"># singular whenever the transmitter offsets are coplanar -- which includes</span>
+    <span class="c1"># the common layout of ground-level transmitters and a receiver among</span>
+    <span class="c1"># them -- while the four-column system stays full rank there.</span>
+    <span class="n">basis</span><span class="p">,</span> <span class="n">singular</span><span class="p">,</span> <span class="n">vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">system</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Per element, like a missing root: one degenerate frame must not cost the</span>
+    <span class="c1"># rest of the batch their candidates.</span>
+    <span class="n">degenerate</span> <span class="o">=</span> <span class="n">singular</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">_RANK_TOL</span> <span class="o">*</span> <span class="n">singular</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">singular</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">degenerate</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">singular</span><span class="p">)</span>
+    <span class="c1"># Particular solution (minimum norm) plus the 1-D null direction along</span>
+    <span class="c1"># which every solution of the linear system lies.</span>
+    <span class="n">projected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"...ik,...i-&gt;...k"</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span> <span class="o">/</span> <span class="n">singular</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"...kj,...k-&gt;...j"</span><span class="p">,</span> <span class="n">vectors</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:],</span> <span class="n">projected</span><span class="p">)</span>
+    <span class="n">direction</span> <span class="o">=</span> <span class="n">vectors</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">:]</span>
+
+    <span class="c1"># Walking that line as x = point + t direction, the definition b = |p'|</span>
+    <span class="c1"># closes the system: |p' + t v|^2 = (b + t q)^2 is a quadratic in t.</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">b0</span> <span class="o">=</span> <span class="n">point</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">point</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+    <span class="n">v</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">direction</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">direction</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">v</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">q</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">b_coef</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">b0</span> <span class="o">*</span> <span class="n">q</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">b0</span><span class="o">**</span><span class="mi">2</span>
+
+    <span class="n">discriminant</span> <span class="o">=</span> <span class="n">b_coef</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">c</span>
+    <span class="n">root</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">discriminant</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">discriminant</span><span class="p">))</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([(</span><span class="o">-</span><span class="n">b_coef</span> <span class="o">+</span> <span class="n">root</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="n">b_coef</span> <span class="o">-</span> <span class="n">root</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">a</span><span class="p">)],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="c1"># A vanishing leading coefficient degrades the quadratic to a linear</span>
+        <span class="c1"># equation with the single root -c / b_coef; both slots carry it.</span>
+        <span class="n">linear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">((</span><span class="o">-</span><span class="n">c</span> <span class="o">/</span> <span class="n">b_coef</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">_EPS</span><span class="p">,</span> <span class="n">linear</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+
+    <span class="c1"># b is the distance from the receiver, so a root implying a negative one</span>
+    <span class="c1"># solves the squared equations but not the original ones.</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">b0</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">+</span> <span class="n">q</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">degenerate</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="c1"># Both roots ride the same line, so only the t term differs.</span>
+    <span class="n">origin</span> <span class="o">=</span> <span class="n">rx</span> <span class="o">+</span> <span class="n">p</span>
+    <span class="k">return</span> <span class="n">origin</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+</span> <span class="n">t</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">v</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span></div>
+
+
+
+<div class="viewcode-block" id="range_consensus_scores">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.multilateration.html#aerial_isac.sensing.multilateration.range_consensus_scores">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">range_consensus_scores</span><span class="p">(</span>
+    <span class="n">predicted_ranges</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">measured_ranges</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">],</span>
+    <span class="n">measured_stds</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">gate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">min_links</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How well each candidate position explains the links' ranges, when</span>
+<span class="sd">    which range is the target's is not known.</span>
+
+<span class="sd">    Each link may have measured several ranges, of the target and of clutter,</span>
+<span class="sd">    without saying which is which. A candidate position is supported by a link</span>
+<span class="sd">    when one of the link's ranges lies within ``gate`` standard deviations of</span>
+<span class="sd">    the range the position predicts for it. The score counts the supporting</span>
+<span class="sd">    links first and the residuals second: minus a weight per supporting link</span>
+<span class="sd">    that exceeds what all the residuals can add up to, plus each link's</span>
+<span class="sd">    smallest normalised residual squared, capped at ``gate`` squared. Only</span>
+<span class="sd">    links that measured anything enter. A position supported by fewer than</span>
+<span class="sd">    ``min_links`` links scores ``inf``, so the lowest score is the position</span>
+<span class="sd">    the most links agree on, and the most closely.</span>
+
+<span class="sd">    This is multilateration before association: where</span>
+<span class="sd">    :func:`least_squares_position` and :func:`range_intersection_candidates`</span>
+<span class="sd">    take one range per link, known to be the target's, this searches the</span>
+<span class="sd">    candidates for where the ranges of several links agree. A tracker uses it</span>
+<span class="sd">    to start a track from measurements no track explains.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    predicted_ranges : array-like, shape (L, G)</span>
+<span class="sd">        Each link's bistatic range at each of ``G`` candidate positions.</span>
+<span class="sd">    measured_ranges : sequence of array-like</span>
+<span class="sd">        Per link, the ranges it measured, ``(n_l,)``; empty for none.</span>
+<span class="sd">    measured_stds : sequence of array-like</span>
+<span class="sd">        Their standard deviations, as ``measured_ranges``.</span>
+<span class="sd">    gate : float</span>
+<span class="sd">        The largest normalised residual that supports a position.</span>
+<span class="sd">    min_links : int</span>
+<span class="sd">        The fewest supporting links a position needs.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray, shape (G,)</span>
+<span class="sd">        The score of each candidate position; ``inf`` everywhere when fewer</span>
+<span class="sd">        than ``min_links`` links measured anything.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    It is :func:`nearest_range_residuals` per link and :func:`consensus_scores`</span>
+<span class="sd">    over them. A caller that scores the same candidates again with only some</span>
+<span class="sd">    links' ranges changed can keep the other links' rows::</span>
+
+<span class="sd">        rows[link] = nearest_range_residuals(predicted[link], ranges, stds)  # changed links only</span>
+<span class="sd">        score = consensus_scores(np.stack(rows), gate=gate, min_links=min_links)</span>
+
+<span class="sd">    A row need only be exact up to ``gate``; see :func:`consensus_scores`.</span>
+<span class="sd">    """</span>
+    <span class="n">predicted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">predicted_ranges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">nearest_range_residuals</span><span class="p">(</span><span class="n">predicted</span><span class="p">[</span><span class="n">link</span><span class="p">],</span> <span class="n">ranges</span><span class="p">,</span> <span class="n">stds</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">link</span><span class="p">,</span> <span class="p">(</span><span class="n">ranges</span><span class="p">,</span> <span class="n">stds</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">measured_ranges</span><span class="p">,</span> <span class="n">measured_stds</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">ranges</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="n">consensus_scores</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="n">predicted</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span> <span class="n">gate</span><span class="o">=</span><span class="n">gate</span><span class="p">,</span> <span class="n">min_links</span><span class="o">=</span><span class="n">min_links</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="nearest_range_residuals">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.multilateration.html#aerial_isac.sensing.multilateration.nearest_range_residuals">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">nearest_range_residuals</span><span class="p">(</span>
+    <span class="n">predicted_ranges</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">measured_ranges</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">measured_stds</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Each candidate's normalised residual to the nearest of one link's</span>
+<span class="sd">    measured ranges, ``min |measured - predicted| / std``: one link's row of</span>
+<span class="sd">    :func:`range_consensus_scores`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    predicted_ranges : array-like, shape (..., G)</span>
+<span class="sd">        The link's bistatic range at each candidate position.</span>
+<span class="sd">    measured_ranges : array-like, shape (n,)</span>
+<span class="sd">        The ranges the link measured, at least one.</span>
+<span class="sd">    measured_stds : array-like, shape (n,)</span>
+<span class="sd">        Their standard deviations.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray, shape (..., G)</span>
+<span class="sd">    """</span>
+    <span class="n">predicted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">predicted_ranges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">ranges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">measured_ranges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">predicted</span><span class="o">.</span><span class="n">ndim</span><span class="p">)</span>
+    <span class="n">stds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">measured_stds</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ranges</span> <span class="o">-</span> <span class="n">predicted</span><span class="p">)</span> <span class="o">/</span> <span class="n">stds</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="consensus_scores">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.multilateration.html#aerial_isac.sensing.multilateration.consensus_scores">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">consensus_scores</span><span class="p">(</span><span class="n">residuals</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">gate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">min_links</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The scores of :func:`range_consensus_scores` from the</span>
+<span class="sd">    :func:`nearest_range_residuals` rows of the links that measured anything.</span>
+
+<span class="sd">    Every residual above ``gate`` scores the same: it adds ``gate`` squared and</span>
+<span class="sd">    does not support the position. So ``inf`` is a valid residual, and a row</span>
+<span class="sd">    need only be exact up to ``gate``: a caller can compare</span>
+<span class="sd">    each measured range with just the candidates within ``gate`` standard</span>
+<span class="sd">    deviations of it, e.g. by bisection over the sorted predicted ranges, and</span>
+<span class="sd">    leave the rest at ``inf``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    residuals : array-like, shape (L, G)</span>
+<span class="sd">        One row per link that measured anything; ``L`` may be 0.</span>
+<span class="sd">    gate : float</span>
+<span class="sd">        The largest normalised residual that supports a position.</span>
+<span class="sd">    min_links : int</span>
+<span class="sd">        The fewest supporting links a position needs.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray, shape (G,)</span>
+<span class="sd">        As :func:`range_consensus_scores` returns it.</span>
+<span class="sd">    """</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">min_links</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+    <span class="n">support</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span> <span class="o">&lt;=</span> <span class="n">gate</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">weight</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">gate</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mf">1.0</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">gate</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">support</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">min_links</span> <span class="o">&lt;=</span> <span class="n">support</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="least_squares_position">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.multilateration.html#aerial_isac.sensing.multilateration.least_squares_position">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">least_squares_position</span><span class="p">(</span>
+    <span class="n">tx_positions</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">rx_positions</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">ranges</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">x0</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">standard_deviations</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">target_radius</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-9</span><span class="p">,</span>
+    <span class="n">damping_init</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PositionFit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Maximum-likelihood target position from several bistatic ranges.</span>
+
+<span class="sd">    Minimizes the weighted sum of squared range residuals</span>
+
+<span class="sd">    ``sum_i ((|p - T_i| + |p - R_i| - r_i) / sigma_i)^2``</span>
+
+<span class="sd">    over the position ``p`` -- optionally within a box, and optionally for a</span>
+<span class="sd">    spherical target, whose ranges are to its specular point rather than its</span>
+<span class="sd">    centre -- by Levenberg-Marquardt, which interpolates</span>
+<span class="sd">    between Gauss-Newton (fast near the solution) and gradient descent (safe</span>
+<span class="sd">    when the initial guess is poor). Under independent Gaussian range errors</span>
+<span class="sd">    of standard deviation ``sigma_i`` this sum is the negative log-likelihood</span>
+<span class="sd">    up to a constant, so its minimizer is the maximum-likelihood estimate.</span>
+
+<span class="sd">    The fit is batched: leading dimensions of the inputs are fitted</span>
+<span class="sd">    independently and simultaneously, with no Python-level loop over them.</span>
+<span class="sd">    Each batch element carries its own damping and stops on its own</span>
+<span class="sd">    convergence, so an easy geometry is not held back by a hard one.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    tx_positions : array-like, shape (..., N, 3)</span>
+<span class="sd">        Transmitter position per link.</span>
+<span class="sd">    rx_positions : array-like, shape (..., N, 3) or (3,)</span>
+<span class="sd">        Receiver position per link, broadcast against ``tx_positions``.</span>
+<span class="sd">        A single ``(3,)`` receiver is the shared-receiver multi-UE case;</span>
+<span class="sd">        passing ``tx_positions`` itself makes every link monostatic.</span>
+<span class="sd">    ranges : array-like, shape (..., N)</span>
+<span class="sd">        Measured bistatic ranges ``R_TX + R_RX``. A caller holding</span>
+<span class="sd">        monostatic-equivalent ranges ``(R_TX + R_RX) / 2`` must scale them up</span>
+<span class="sd">        first (see :func:`aerial_isac.sensing.geometry.range_mode_scale`).</span>
+<span class="sd">    x0 : array-like, shape (..., 3)</span>
+<span class="sd">        Initial position guess. Required, because no default is right for</span>
+<span class="sd">        every geometry and a wrong one fails quietly -- the fit converges to</span>
+<span class="sd">        a mirror solution that is consistent with the measurements (see</span>
+<span class="sd">        Notes). Reasonable sources are a previous estimate when tracking a</span>
+<span class="sd">        target across frames, a point placed on the correct side of the nodes</span>
+<span class="sd">        from knowledge of where the target can physically be, or the</span>
+<span class="sd">        appropriate root of :func:`range_intersection_candidates`.</span>
+<span class="sd">    standard_deviations : array-like, shape (..., N), optional</span>
+<span class="sd">        Range measurement uncertainty ``sigma_i``, in the unit of ``ranges``.</span>
+<span class="sd">        ``None`` is uniform, which reduces the fit to ordinary least squares.</span>
+<span class="sd">        Relative magnitude is what matters for the estimate; the absolute</span>
+<span class="sd">        scale only sets the scale of ``cost``. In weight terms the fit uses</span>
+<span class="sd">        ``w_i = 1 / sigma_i^2``, so ``sigma_i = inf`` drops a measurement</span>
+<span class="sd">        entirely and a halved sigma quadruples a measurement's influence.</span>
+<span class="sd">        At least three measurements must be left undropped.</span>
+<span class="sd">    target_radius : float or array-like, shape (..., N), optional</span>
+<span class="sd">        Radius of a spherical target, in the unit of ``ranges``, broadcast</span>
+<span class="sd">        against the links. The ranges are then modelled to the sphere's</span>
+<span class="sd">        specular point, which depends on the position being fitted -- so the</span>
+<span class="sd">        correction cannot be applied to the measurements beforehand -- and</span>
+<span class="sd">        ``position`` is the sphere's centre. The forward model and its exact</span>
+<span class="sd">        Jacobian are those of :func:`aerial_isac.sensing.geometry.compute_bistatic_range_and_rate`.</span>
+<span class="sd">        ``None``, or all zeros, is a point target and costs nothing extra.</span>
+<span class="sd">    bounds : (array-like, array-like), optional</span>
+<span class="sd">        ``(lower, upper)`` limits on the position, each of shape ``(..., 3)``</span>
+<span class="sd">        and broadcast against the batch; ``-inf`` / ``inf`` leave a</span>
+<span class="sd">        coordinate unbounded, so ``([-inf, -inf, 0], [inf, inf, 40])`` bounds</span>
+<span class="sd">        only the height. ``x0`` outside the box is moved onto it. Each step</span>
+<span class="sd">        holds a coordinate that sits on a bound with the descent direction</span>
+<span class="sd">        pointing out of the box, and solves for the others (see Notes).</span>
+<span class="sd">        ``None``, or all-infinite limits, is unbounded and costs nothing</span>
+<span class="sd">        extra.</span>
+<span class="sd">    max_iter : int, default=100</span>
+<span class="sd">        Maximum LM iterations per batch element.</span>
+<span class="sd">    tol : float, default=1e-9</span>
+<span class="sd">        Relative convergence threshold. The fit ends when a proposed position</span>
+<span class="sd">        update is below ``tol`` times the size of the problem (half the mean</span>
+<span class="sd">        of ``ranges``, roughly the distance from the nodes to the target), or</span>
+<span class="sd">        when the cost reduction the linearized model predicts for it is below</span>
+<span class="sd">        ``tol`` times the cost -- whether or not the update is accepted, since</span>
+<span class="sd">        the cost can then no longer resolve it. The first ends a fit whose</span>
+<span class="sd">        residuals vanish; the second one whose residuals do not, and it stops</span>
+<span class="sd">        each coordinate in proportion to how well it is determined.</span>
+<span class="sd">    damping_init : float, default=1e-3</span>
+<span class="sd">        Initial LM damping, relative to the mean diagonal of ``J^T S^-1 J``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    PositionFit</span>
+<span class="sd">        Position, residuals, cost, iteration count and convergence flag; see</span>
+<span class="sd">        :class:`PositionFit`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If fewer than three measurements are given, or fewer than three are</span>
+<span class="sd">        left once ``standard_deviations`` of ``inf`` have dropped theirs (a</span>
+<span class="sd">        3-D position has three degrees of freedom); if ``ranges``,</span>
+<span class="sd">        ``standard_deviations``, ``target_radius``, ``bounds`` or ``x0`` do</span>
+<span class="sd">        not match the link geometry; if ``target_radius`` is negative, or a</span>
+<span class="sd">        lower bound exceeds its upper bound; or if any input is non-finite</span>
+<span class="sd">        (infinite bounds excepted).</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    **Outliers.** The quadratic cost gives every residual unbounded</span>
+<span class="sd">    leverage, so a single multipath-dominated measurement -- which typically</span>
+<span class="sd">    sits many resolution cells off while the rest agree to within one</span>
+<span class="sd">    -- drags the fit. Replacing the quadratic with a robust norm (Huber,</span>
+<span class="sd">    Cauchy) applied by iteratively reweighted least squares would make the</span>
+<span class="sd">    solver tolerate such measurements directly; this is **not implemented**.</span>
+<span class="sd">    Until it is, rejection is the caller's responsibility, and ``residuals``</span>
+<span class="sd">    is what it inspects.</span>
+
+<span class="sd">    **Mirror solutions.** When every node is coplanar the problem is exactly</span>
+<span class="sd">    symmetric about that plane: a target and its reflection produce identical</span>
+<span class="sd">    ranges. Both are true minima, so ``converged`` and a zero residual say</span>
+<span class="sd">    nothing about which was found -- only the seed does, and which side the</span>
+<span class="sd">    target is on is deployment knowledge rather than something the</span>
+<span class="sd">    measurements contain. This is the main reason ``x0`` is required.</span>
+
+<span class="sd">    Nodes that are merely *near*-coplanar -- transmitters at similar heights,</span>
+<span class="sd">    the usual deployment -- keep spurious minima near the reflection that</span>
+<span class="sd">    still trap the iteration. A seed lying in the plane of the nodes, such as</span>
+<span class="sd">    their centroid, is the worst case, and adding links does not rescue it.</span>
+
+<span class="sd">    What governs this is the nodes' extent *out* of their common plane, not</span>
+<span class="sd">    how regular their layout is within it: making the transmitters irregular</span>
+<span class="sd">    in azimuth, in radius, or in both leaves the wrong basin just as</span>
+<span class="sd">    attractive, while spreading them in height removes it once that spread</span>
+<span class="sd">    becomes comparable to the target's distance from the plane. Geometries</span>
+<span class="sd">    whose nodes span all three dimensions are correspondingly forgiving.</span>
+
+<span class="sd">    The residuals are a weak guard against any of this. Given</span>
+<span class="sd">    ``standard_deviations``, ``cost`` at the true solution is a chi-square</span>
+<span class="sd">    statistic with ``N - 3`` degrees of freedom, and a wrong basin is only</span>
+<span class="sd">    distinguishable while the geometry it has to bend costs more than the</span>
+<span class="sd">    noise already explains. For a near-coplanar layout that mismatch is</span>
+<span class="sd">    small, so beyond very low range noise the two fit equally well and the</span>
+<span class="sd">    cost stops discriminating -- even though the positions remain metres</span>
+<span class="sd">    apart. Only the seed decides, which is why</span>
+<span class="sd">    :func:`range_intersection_candidates` is the more dependable route: it</span>
+<span class="sd">    returns both solutions explicitly, leaving the caller to keep the one on</span>
+<span class="sd">    the physically possible side.</span>
+
+<span class="sd">    **Bounds.** A box keeps the estimate physically possible -- a ground</span>
+<span class="sd">    target is not underground -- but does not pick the basin; that is still</span>
+<span class="sd">    the seed's job. Clipping each step to the box is not enough when the</span>
+<span class="sd">    minimum lies on a bound: the step's other coordinates are computed as if</span>
+<span class="sd">    the clipped one could still move, so the iteration circles the optimum</span>
+<span class="sd">    without settling. Holding such a coordinate fixed and solving for the</span>
+<span class="sd">    rest (an active set) converges there in a few iterations instead.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Four ground-level transmitters around a co-located receiver, with the</span>
+<span class="sd">    target overhead -- every node coplanar, the worst case for the seed:</span>
+
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from aerial_isac.sensing.geometry import compute_bistatic_range</span>
+<span class="sd">    &gt;&gt;&gt; tx = np.array([[10.0, 0.0, 0.0], [0.0, 10.0, 0.0],</span>
+<span class="sd">    ...                [-10.0, 0.0, 0.0], [0.0, -10.0, 0.0]])</span>
+<span class="sd">    &gt;&gt;&gt; rx = np.array([0.0, 0.0, 0.0])</span>
+<span class="sd">    &gt;&gt;&gt; target = np.array([2.0, 1.0, 5.0])</span>
+<span class="sd">    &gt;&gt;&gt; ranges = compute_bistatic_range(tx, rx, target)</span>
+
+<span class="sd">    Solve three of the links in closed form for the pair of positions</span>
+<span class="sd">    consistent with them, and keep the one on the side the target can</span>
+<span class="sd">    physically be on:</span>
+
+<span class="sd">    &gt;&gt;&gt; both = range_intersection_candidates(tx[:3], rx, ranges[:3])</span>
+<span class="sd">    &gt;&gt;&gt; np.round(both, 6)</span>
+<span class="sd">    array([[ 2.,  1.,  5.],</span>
+<span class="sd">           [ 2.,  1., -5.]])</span>
+<span class="sd">    &gt;&gt;&gt; x0 = both[np.argmax(both[..., 2])]</span>
+
+<span class="sd">    Refining that seed against every link recovers the target:</span>
+
+<span class="sd">    &gt;&gt;&gt; fit = least_squares_position(tx, rx, ranges, x0)</span>
+<span class="sd">    &gt;&gt;&gt; bool(fit.converged), np.allclose(fit.position, target, atol=1e-6)</span>
+<span class="sd">    (True, True)</span>
+
+<span class="sd">    Seeding from the other candidate converges to the mirror image instead,</span>
+<span class="sd">    which matches the measurements exactly as well -- the residuals cannot</span>
+<span class="sd">    tell the two apart, so only the choice of side decides:</span>
+
+<span class="sd">    &gt;&gt;&gt; lower = both[np.argmin(both[..., 2])]</span>
+<span class="sd">    &gt;&gt;&gt; mirrored = least_squares_position(tx, rx, ranges, lower)</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.allclose(mirrored.residuals, 0.0, atol=1e-6))</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; np.round(mirrored.position, 6)</span>
+<span class="sd">    array([ 2.,  1., -5.])</span>
+<span class="sd">    """</span>
+    <span class="n">tx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">tx_positions</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">rx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rx_positions</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">ranges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ranges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">tx</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tx_positions must have shape (..., N, 3); got </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rx</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"rx_positions must have shape (..., N, 3) or (3,); got </span><span class="si">{</span><span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Link layout: the broadcast of the node arrays (minus their xyz axis)</span>
+    <span class="c1"># with the measurements. Taking `ranges` into account here is what lets</span>
+    <span class="c1"># one fixed geometry be fitted against a whole stack of frames, which is</span>
+    <span class="c1"># the common batched call.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">links</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_shapes</span><span class="p">(</span><span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"tx_positions </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, rx_positions </span><span class="si">{</span><span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> and ranges "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> do not broadcast against each other"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="n">n_meas</span> <span class="o">=</span> <span class="n">links</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="c1"># Three unknowns need three measurements. Fewer leaves the normal</span>
+    <span class="c1"># equations rank-deficient, where LM still returns a number -- the</span>
+    <span class="c1"># damping makes the solve succeed -- but that number is determined by the</span>
+    <span class="c1"># damping rather than by the geometry, which is worse than an error.</span>
+    <span class="k">if</span> <span class="n">n_meas</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"need at least 3 range measurements for a 3-D position fix; got </span><span class="si">{</span><span class="n">n_meas</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># `ranges` may broadcast, but it must not be the array that silently</span>
+    <span class="c1"># supplies a missing measurement axis: a caller passing N-1 ranges for N</span>
+    <span class="c1"># links has made a mistake, not expressed a broadcast.</span>
+    <span class="k">if</span> <span class="n">ranges</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n_meas</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"ranges has shape </span><span class="si">{</span><span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, whose last axis does not match "</span>
+            <span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="n">n_meas</span><span class="si">}</span><span class="s2"> links given by tx_positions </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> and "</span>
+            <span class="sa">f</span><span class="s2">"rx_positions </span><span class="si">{</span><span class="n">rx</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="n">ranges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">ranges</span><span class="p">,</span> <span class="n">links</span><span class="p">)</span>
+
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">links</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">arr</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"tx_positions"</span><span class="p">,</span> <span class="n">tx</span><span class="p">),</span> <span class="p">(</span><span class="s2">"rx_positions"</span><span class="p">,</span> <span class="n">rx</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ranges"</span><span class="p">,</span> <span class="n">ranges</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">arr</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> contains non-finite values"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">standard_deviations</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Uniform sigma: the weights cancel out of the normal equations, so</span>
+        <span class="c1"># skipping them entirely saves two multiplies per iteration.</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">standard_deviations</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">sigma</span><span class="p">))</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">sigma</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"standard_deviations must be positive (inf is allowed, and "</span>
+                <span class="s2">"drops the measurement)"</span>
+            <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">links</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"standard_deviations has shape </span><span class="si">{</span><span class="n">sigma</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, which does not "</span>
+                <span class="sa">f</span><span class="s2">"broadcast against the link geometry </span><span class="si">{</span><span class="n">links</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+        <span class="c1"># The measurement count above, re-applied now that the weights say</span>
+        <span class="c1"># which measurements actually carry information: sigma = inf drops</span>
+        <span class="c1"># one, and dropping enough of them leaves the normal equations</span>
+        <span class="c1"># rank-deficient again. The failure is silent rather than loud --</span>
+        <span class="c1"># two links in three unknowns are satisfiable exactly, so the fit</span>
+        <span class="c1"># reports convergence and a zero cost while its position follows the</span>
+        <span class="c1"># seed over metres. Checked per batch element, since a batch may mix</span>
+        <span class="c1"># elements that keep enough links with elements that do not.</span>
+        <span class="n">informative</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">weights</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">informative</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"need at least 3 measurements with finite standard_deviations "</span>
+                <span class="sa">f</span><span class="s2">"for a 3-D position fix; got </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">informative</span><span class="p">))</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"(sigma = inf drops a measurement)"</span>
+            <span class="p">)</span>
+
+    <span class="n">radius</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">target_radius</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">radius</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">target_radius</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">radius</span><span class="p">))</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">radius</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"target_radius must be finite and non-negative"</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">radius</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">links</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"target_radius has shape </span><span class="si">{</span><span class="n">radius</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, which does not "</span>
+                <span class="sa">f</span><span class="s2">"broadcast against the link geometry </span><span class="si">{</span><span class="n">links</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="c1"># A zero radius is the point model; the sphere arithmetic would only</span>
+        <span class="c1"># reproduce it more slowly.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="mf">0.0</span> <span class="o">&lt;</span> <span class="n">radius</span><span class="p">):</span>
+            <span class="n">radius</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="n">tx_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">links</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,))</span>
+    <span class="n">rx_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">rx</span><span class="p">,</span> <span class="n">links</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,))</span>
+
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">pos</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"x0 contains non-finite values"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">batch</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,))</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x0 has shape </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, expected </span><span class="si">{</span><span class="n">batch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+    <span class="n">lower</span> <span class="o">=</span> <span class="n">upper</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bounds</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bounds must be a (lower, upper) pair; got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bounds</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries"</span><span class="p">)</span>
+        <span class="n">limits</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">limit</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="s2">"lower"</span><span class="p">,</span> <span class="s2">"upper"</span><span class="p">),</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">limit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">limit</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> bound contains NaN"</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">limits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span> <span class="n">batch</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,)))</span>
+            <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> bound has shape </span><span class="si">{</span><span class="n">limit</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, expected (3,) or "</span>
+                    <span class="sa">f</span><span class="s2">"one broadcasting to </span><span class="si">{</span><span class="n">batch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,)</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">limits</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">upper</span> <span class="o">&lt;</span> <span class="n">lower</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a lower bound exceeds its upper bound"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isneginf</span><span class="p">(</span><span class="n">lower</span><span class="p">))</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isposinf</span><span class="p">(</span><span class="n">upper</span><span class="p">)):</span>
+            <span class="n">lower</span> <span class="o">=</span> <span class="n">upper</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_levenberg_marquardt</span><span class="p">(</span>
+        <span class="n">tx_b</span><span class="p">,</span> <span class="n">rx_b</span><span class="p">,</span> <span class="n">ranges</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="n">damping_init</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_levenberg_marquardt</span><span class="p">(</span>
+    <span class="n">tx_b</span><span class="p">,</span> <span class="n">rx_b</span><span class="p">,</span> <span class="n">ranges</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="n">damping_init</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Batched LM on the range residuals, from a fully broadcast problem.</span>
+
+<span class="sd">    Split out of :func:`least_squares_position` to keep the validation and</span>
+<span class="sd">    the iteration separable: ``pos`` sets the batch</span>
+<span class="sd">    shape, and the link arrays broadcast against it. ``radius`` is ``None``</span>
+<span class="sd">    for a point target, and ``lower`` / ``upper`` are ``None`` when unbounded,</span>
+<span class="sd">    so neither costs anything when unused.</span>
+<span class="sd">    """</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">pos</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">links</span> <span class="o">=</span> <span class="n">batch</span> <span class="o">+</span> <span class="p">(</span><span class="n">ranges</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],)</span>
+    <span class="n">tx_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">tx_b</span><span class="p">,</span> <span class="n">links</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,))</span>
+    <span class="n">rx_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">rx_b</span><span class="p">,</span> <span class="n">links</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,))</span>
+    <span class="n">ranges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">ranges</span><span class="p">,</span> <span class="n">links</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">links</span><span class="p">)</span>
+
+    <span class="c1"># Reused across iterations, so the loop allocates nothing that scales</span>
+    <span class="c1"># with the batch beyond the candidate step it has to keep.</span>
+    <span class="n">jac</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">links</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_residuals</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">jacobian</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Range residual at ``p``, optionally filling the Jacobian buffer."""</span>
+        <span class="k">if</span> <span class="n">radius</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">predicted</span> <span class="o">=</span> <span class="n">compute_bistatic_range</span><span class="p">(</span><span class="n">tx_b</span><span class="p">,</span> <span class="n">rx_b</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:],</span> <span class="n">jacobian</span><span class="o">=</span><span class="n">jacobian</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">predicted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">links</span><span class="p">)</span>
+            <span class="n">compute_bistatic_range_and_rate</span><span class="p">(</span>
+                <span class="n">tx_b</span><span class="p">,</span>
+                <span class="n">rx_b</span><span class="p">,</span>
+                <span class="n">p</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:],</span>
+                <span class="n">target_shape</span><span class="o">=</span><span class="n">radius</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span>
+                <span class="n">bistatic_range</span><span class="o">=</span><span class="n">predicted</span><span class="p">,</span>
+                <span class="n">range_jacobian</span><span class="o">=</span><span class="n">jacobian</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">predicted</span> <span class="o">-</span> <span class="n">ranges</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_cost</span><span class="p">(</span><span class="n">res</span><span class="p">):</span>
+        <span class="n">sq</span> <span class="o">=</span> <span class="n">res</span><span class="o">**</span><span class="mi">2</span> <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">weights</span> <span class="o">*</span> <span class="n">res</span><span class="o">**</span><span class="mi">2</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">sq</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># The size of the problem, roughly the distance from the nodes to the</span>
+    <span class="c1"># target, which makes `tol` independent of the unit and of the origin.</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ranges</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">_residuals</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+    <span class="n">cost</span> <span class="o">=</span> <span class="n">_cost</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">damping_init</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">n_iter</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">converged</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="c1"># `active` is what makes the batch independent: an element drops out as</span>
+    <span class="c1"># soon as it converges or stalls, and later iterations neither update it</span>
+    <span class="c1"># nor count against it.</span>
+    <span class="n">active</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">max_iter</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">active</span><span class="p">):</span>
+            <span class="k">break</span>
+        <span class="n">n_iter</span> <span class="o">+=</span> <span class="n">active</span>
+
+        <span class="n">res</span> <span class="o">=</span> <span class="n">_residuals</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">jacobian</span><span class="o">=</span><span class="n">jac</span><span class="p">)</span>
+        <span class="n">jw</span> <span class="o">=</span> <span class="n">jac</span> <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">jac</span> <span class="o">*</span> <span class="n">weights</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+        <span class="c1"># Normal equations, batched: (..., 3, 3) and (..., 3).</span>
+        <span class="n">jtj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"...ni,...nj-&gt;...ij"</span><span class="p">,</span> <span class="n">jw</span><span class="p">,</span> <span class="n">jac</span><span class="p">)</span>
+        <span class="n">jtr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"...ni,...n-&gt;...i"</span><span class="p">,</span> <span class="n">jw</span><span class="p">,</span> <span class="n">res</span><span class="p">)</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">jtj</span><span class="p">,</span> <span class="n">axis1</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis2</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="n">_LAMBDA_MIN</span>
+        <span class="p">)</span>
+
+        <span class="n">eye</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">damping</span> <span class="o">=</span> <span class="n">eye</span>
+        <span class="k">if</span> <span class="n">lower</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Active set: a coordinate on a bound whose descent direction</span>
+            <span class="c1"># points out of the box stays there, and the step is solved for</span>
+            <span class="c1"># the free coordinates alone (see Notes in least_squares_position).</span>
+            <span class="c1"># Backtracking changes neither `pos` nor `jtr`, so this holds for</span>
+            <span class="c1"># every attempt below.</span>
+            <span class="n">pinned</span> <span class="o">=</span> <span class="p">((</span><span class="n">pos</span> <span class="o">&lt;=</span> <span class="n">lower</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="mf">0.0</span> <span class="o">&lt;</span> <span class="n">jtr</span><span class="p">))</span> <span class="o">|</span> <span class="p">((</span><span class="n">upper</span> <span class="o">&lt;=</span> <span class="n">pos</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">jtr</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">))</span>
+            <span class="n">free</span> <span class="o">=</span> <span class="o">~</span><span class="n">pinned</span>
+            <span class="n">jtj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">free</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">free</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:],</span> <span class="n">jtj</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">jtj</span> <span class="o">=</span> <span class="n">jtj</span> <span class="o">+</span> <span class="n">pinned</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">eye</span>
+            <span class="n">jtr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">free</span><span class="p">,</span> <span class="n">jtr</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">damping</span> <span class="o">=</span> <span class="n">eye</span> <span class="o">*</span> <span class="n">free</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="n">stepped</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_MAX_BACKTRACK</span><span class="p">):</span>
+            <span class="n">pending</span> <span class="o">=</span> <span class="n">active</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">stepped</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">pending</span><span class="p">):</span>
+                <span class="k">break</span>
+            <span class="n">damped</span> <span class="o">=</span> <span class="n">jtj</span> <span class="o">+</span> <span class="p">(</span><span class="n">lam</span> <span class="o">*</span> <span class="n">scale</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">damping</span>
+            <span class="c1"># Retired elements get the identity so one stalled geometry</span>
+            <span class="c1"># cannot make the whole batch's solve singular.</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">delta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">pending</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">damped</span><span class="p">,</span> <span class="n">eye</span><span class="p">),</span>
+                    <span class="o">-</span><span class="n">jtr</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span>
+                <span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+            <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+                <span class="c1"># A singular damped system means the damping is still too</span>
+                <span class="c1"># small to regularize this geometry. Raise it and retry</span>
+                <span class="c1"># rather than propagating a garbage step.</span>
+                <span class="n">lam</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">pending</span><span class="p">,</span> <span class="n">lam</span> <span class="o">*</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span>
+                <span class="k">continue</span>
+
+            <span class="c1"># A non-finite step is unusable, but zeroing it would make the</span>
+            <span class="c1"># candidate equal the current point, whose cost trivially ties</span>
+            <span class="c1"># and would be misread below as a converged zero-length step.</span>
+            <span class="c1"># Zero it only to keep the cost evaluation finite, and exclude</span>
+            <span class="c1"># it from acceptance explicitly.</span>
+            <span class="n">usable</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">delta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">usable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">delta</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+            <span class="n">cand</span> <span class="o">=</span> <span class="n">pos</span> <span class="o">+</span> <span class="n">delta</span>
+            <span class="k">if</span> <span class="n">lower</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">cand</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">cand</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+            <span class="n">cand_res</span> <span class="o">=</span> <span class="n">_residuals</span><span class="p">(</span><span class="n">cand</span><span class="p">)</span>
+            <span class="n">cand_cost</span> <span class="o">=</span> <span class="n">_cost</span><span class="p">(</span><span class="n">cand_res</span><span class="p">)</span>
+
+            <span class="c1"># Accept only a genuine decrease, which is what makes LM</span>
+            <span class="c1"># monotone: the returned point is the lowest-cost one visited.</span>
+            <span class="n">accept</span> <span class="o">=</span> <span class="n">pending</span> <span class="o">&amp;</span> <span class="n">usable</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">cand_cost</span> <span class="o">&lt;=</span> <span class="n">cost</span><span class="p">)</span>
+            <span class="c1"># A proposal below tol ends the fit even when rejected: near the</span>
+            <span class="c1"># minimum the cost differences fall to rounding level, so whether</span>
+            <span class="c1"># such a step "decreases" the cost is noise, and the position</span>
+            <span class="c1"># cannot usefully move any further. Two relative measures of</span>
+            <span class="c1"># "small": the step against the size of the problem, which is what</span>
+            <span class="c1"># ends an exact (zero-residual) fit, and the cost reduction the</span>
+            <span class="c1"># linearized model predicts for it against the cost, which is</span>
+            <span class="c1"># what ends a large-residual one -- there the cost stops resolving</span>
+            <span class="c1"># steps well before they shrink to the first threshold. Both</span>
+            <span class="c1"># measure the proposal itself, before any clipping: a clipped</span>
+            <span class="c1"># step need not descend the model, and its predicted reduction</span>
+            <span class="c1"># can then be negative and pass for convergence far from it.</span>
+            <span class="n">step_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">predicted</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span>
+                <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">jtr</span> <span class="o">*</span> <span class="n">delta</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"...i,...ij,...j-&gt;..."</span><span class="p">,</span> <span class="n">delta</span><span class="p">,</span> <span class="n">jtj</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">settled</span> <span class="o">=</span> <span class="n">pending</span> <span class="o">&amp;</span> <span class="n">usable</span> <span class="o">&amp;</span> <span class="p">((</span><span class="n">step_norm</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="o">*</span> <span class="n">length</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">predicted</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="o">*</span> <span class="n">cost</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">accept</span><span class="p">):</span>
+                <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">accept</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">cand</span><span class="p">,</span> <span class="n">pos</span><span class="p">)</span>
+                <span class="n">cost</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">accept</span><span class="p">,</span> <span class="n">cand_cost</span><span class="p">,</span> <span class="n">cost</span><span class="p">)</span>
+                <span class="n">lam</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">accept</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">lam</span> <span class="o">*</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">_LAMBDA_MIN</span><span class="p">),</span> <span class="n">lam</span><span class="p">)</span>
+            <span class="n">converged</span> <span class="o">|=</span> <span class="n">settled</span>
+            <span class="n">stepped</span> <span class="o">|=</span> <span class="n">accept</span> <span class="o">|</span> <span class="n">settled</span>
+            <span class="n">reject</span> <span class="o">=</span> <span class="n">pending</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">accept</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">settled</span>
+            <span class="n">lam</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">reject</span><span class="p">,</span> <span class="n">lam</span> <span class="o">*</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span>
+
+        <span class="c1"># An element that could neither improve its cost nor settle in any of</span>
+        <span class="c1"># the backtracking attempts has stalled: further iterations would</span>
+        <span class="c1"># repeat the same work, so retire it with converged=False.</span>
+        <span class="n">active</span> <span class="o">&amp;=</span> <span class="n">stepped</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">converged</span>
+
+    <span class="n">res</span> <span class="o">=</span> <span class="n">_residuals</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">PositionFit</span><span class="p">(</span>
+        <span class="n">position</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span>
+        <span class="n">residuals</span><span class="o">=</span><span class="n">res</span><span class="p">,</span>
+        <span class="n">cost</span><span class="o">=</span><span class="n">_cost</span><span class="p">(</span><span class="n">res</span><span class="p">),</span>
+        <span class="n">n_iter</span><span class="o">=</span><span class="n">n_iter</span><span class="p">,</span>
+        <span class="n">converged</span><span class="o">=</span><span class="n">converged</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+<div class="bd-sidebar-secondary"></div>
+
+
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

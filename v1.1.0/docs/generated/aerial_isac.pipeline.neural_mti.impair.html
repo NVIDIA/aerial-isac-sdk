@@ -1,0 +1,1367 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.neural_mti.impair &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.neural_mti.impair';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.neural_mti.inference" href="aerial_isac.pipeline.neural_mti.inference.html" />
+    <link rel="prev" title="aerial_isac.pipeline.neural_mti.export_training_data" href="aerial_isac.pipeline.neural_mti.export_training_data.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.neural_mti.html" class="nav-link">aerial_isac.pipeline.neural_mti</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.neural_mti.impair</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.neural_mti.impair">
+<span id="aerial-isac-pipeline-neural-mti-impair"></span><h1>aerial_isac.pipeline.neural_mti.impair<a class="headerlink" href="#module-aerial_isac.pipeline.neural_mti.impair" title="Link to this heading">#</a></h1>
+<p>The hardware the ray tracer does not have.</p>
+<p>Sionna RT hands back a channel that is perfect in exactly the way that matters
+here: a path touching nothing that moves has a coefficient constant to the last
+bit, so its slow-time signature is the all-ones vector. Every static path shares
+that one vector, so an entire ray-traced city block is a <em>single</em> rank-1 term and
+<code class="docutils literal notranslate"><span class="pre">svd_num_clutter=1</span></code> deletes all of it. There is then no residue and a clutter
+remover has nothing to remove.</p>
+<p>Real hardware is not perfect and its clutter is not rank-1: the OTA capture in
+<code class="docutils literal notranslate"><span class="pre">runs/ota1</span></code> has an effective rank of twelve. This module adds the impairments
+that account for the difference.</p>
+<section id="which-impairments-raise-rank-and-which-cannot">
+<h2>Which impairments raise rank, and which cannot<a class="headerlink" href="#which-impairments-raise-rank-and-which-cannot" title="Link to this heading">#</a></h2>
+<p>The suppressor takes the SVD of the slot-by-tone matrix <code class="docutils literal notranslate"><span class="pre">H[s,</span> <span class="pre">m]</span></code>, one per
+antenna, so “rank” means the number of dimensions <em>that</em> matrix occupies. Sorting
+the candidate impairments by that criterion is not a detail, it is the whole
+design, and the answer is less obvious than it looks.</p>
+<p><strong>A per-slot phase cannot change the singular values. At all, and not only for a
+rank-1 scene.</strong> A carrier frequency offset, oscillator phase noise, any per-slot
+phase: each multiplies row <code class="docutils literal notranslate"><span class="pre">s</span></code> of <code class="docutils literal notranslate"><span class="pre">H[s,</span> <span class="pre">m]</span></code> by a unit scalar <code class="docutils literal notranslate"><span class="pre">p[s]</span></code>, which
+is <code class="docutils literal notranslate"><span class="pre">diag(p)</span> <span class="pre">H</span></code>. A diagonal unitary is a unitary, and unitaries leave singular
+values <em>exactly</em> where they were – so the whole spectrum is invariant, not just
+the count of non-zero terms. It holds for a rank-12 capture as surely as for a
+rank-1 ray trace, and it holds whether the phase is shared across antennas or
+drawn independently per antenna, since the SVD is taken one antenna at a time.
+No amount of phase noise lifts a single decibel of clutter above the rank-1 term.</p>
+<p>Two corollaries worth having in writing. First, the shipped inter-slot phase
+compensation estimates one scalar per slot, so <em>it</em> cannot change the spectrum
+either: the rank measured before and after that correction is identical, and a
+badly estimated correction is no worse for rank than a good one. Second, the
+window-median timing correction applies the same tone ramp to every slot, which
+is <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">diag(q)</span></code> – unitary on the other side, and equally invariant. The entire
+correction stage is spectrum-preserving.</p>
+<p>This is worth stating bluntly because the intuition runs the other way – more
+noise ought to mean more rank – and because the correction chain’s own comments
+describe drift as changing “the RD floor”, which is easy to read as spreading
+rank. It does not. It moves the clutter ridge off zero Doppler and smears it,
+which is a real nuisance and is why <code class="docutils literal notranslate"><span class="pre">sensing/corrections.py</span></code> exists, but the
+ridge keeps the dimensions it had. <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.verify_phase_rank_neutrality" title="aerial_isac.pipeline.neural_mti.impair.verify_phase_rank_neutrality"><code class="xref py py-func docutils literal notranslate"><span class="pre">verify_phase_rank_neutrality()</span></code></a> asserts
+all of this.</p>
+<p><strong>A per-slot timing error does raise the rank,</strong> because a delay is a phase that
+<em>depends on the tone</em>: <code class="docutils literal notranslate"><span class="pre">exp(-2j*pi*df*tau_s*m)</span></code>. Two indices, not separable,
+so a delay that wanders from slot to slot spans many dimensions.</p>
+<p>And it is uncorrected. The shipped chain sets <code class="docutils literal notranslate"><span class="pre">timing_advance.mode:</span> <span class="pre">window_median</span></code>, which
+<code class="xref py py-func docutils literal notranslate"><span class="pre">sensing.corrections.window_median_ta()</span></code> implements by subtracting one
+constant from the whole window; variation <em>within</em> the window passes straight
+through to the suppressor. So the physical mechanism is present in every real
+capture, survives the correction by design, and is absent from the ray tracer.</p>
+<p><strong>But timing jitter alone cannot reproduce a real capture’s spectrum,</strong> and this
+is what the per-path knobs below are for. Jitter is one scalar per slot, so the
+perturbed matrix is a rank-1 base plus the Taylor orders of a single parameter,
+and its singular values fall away geometrically: a sweep against <code class="docutils literal notranslate"><span class="pre">runs/ota1</span></code>
+produced 0, -10, -24, -40 dB where the capture reads 0, -18, -26, -34, -37, -39.
+A staircase against a gentle slope. Turning the knob harder buys more steps of
+staircase, never the slope, because the number of degrees of freedom is one no
+matter how large the parameter is.</p>
+<p>The capture’s gentle decay is the signature of <em>many</em> independent contributions,
+and its origin is not the hardware: windows of <code class="docutils literal notranslate"><span class="pre">runs/ota1</span></code> in which the video
+labels show nothing moving still read an effective rank of twelve, marginally
+higher than the windows containing tracked pedestrians. So the rank is the static
+scene not being static – foliage, traffic, and everything else a ray tracer
+freezes – and it has to enter as one degree of freedom per scatterer.</p>
+<p>That is what <code class="docutils literal notranslate"><span class="pre">clutter_doppler_spread_hz</span></code> and <code class="docutils literal notranslate"><span class="pre">clutter_decorr_hz</span></code> do, and why
+they are applied to the per-path coefficients <em>before</em> the paths are summed,
+which is the only place the individual scatterers still exist.</p>
+</section>
+<section id="how-much-the-prediction">
+<h2>How much: the prediction<a class="headerlink" href="#how-much-the-prediction" title="Link to this heading">#</a></h2>
+<p>For a small enough phase that <code class="docutils literal notranslate"><span class="pre">exp(j*x)</span> <span class="pre">~</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">j*x</span></code>, projecting out the leading
+component leaves the part of the perturbation that varies <em>both</em> across slots and
+across tones. Writing <code class="docutils literal notranslate"><span class="pre">theta_s</span> <span class="pre">=</span> <span class="pre">2*pi*df*tau_s</span></code> for the delay’s phase slope,
+that residue is <code class="docutils literal notranslate"><span class="pre">(theta_s</span> <span class="pre">-</span> <span class="pre">mean_s)</span> <span class="pre">*</span> <span class="pre">(m</span> <span class="pre">-</span> <span class="pre">mean_m)</span></code>, so</p>
+<blockquote>
+<div><p>sigma_2 / sigma_1  ~  std(theta)  *  sqrt((M^2 - 1) / 12)</p>
+</div></blockquote>
+<p>over <code class="docutils literal notranslate"><span class="pre">M</span></code> tones. A random walk of per-slot step <code class="docutils literal notranslate"><span class="pre">sigma_tau</span></code> accumulates
+variance <code class="docutils literal notranslate"><span class="pre">sigma_tau^2</span> <span class="pre">*</span> <span class="pre">W</span></code> across a window of <code class="docutils literal notranslate"><span class="pre">W</span></code> slots, and a Brownian
+path’s mean-square deviation about its own average is a sixth of its terminal
+variance, so <code class="docutils literal notranslate"><span class="pre">std(theta)</span> <span class="pre">=</span> <span class="pre">2*pi*df*sigma_tau*sqrt(W/6)</span></code>.</p>
+<p>Both factors matter and the tone count dominates: at 816 comb tones of 60 kHz
+each, half a nanosecond of per-slot jitter is already -18 dB of rank spread,
+which is what the OTA capture shows. <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.jitter_for_rank_spread" title="aerial_isac.pipeline.neural_mti.impair.jitter_for_rank_spread"><code class="xref py py-func docutils literal notranslate"><span class="pre">jitter_for_rank_spread()</span></code></a> inverts the
+formula so the calibration sweep starts next to the answer instead of bisecting
+blind, and <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.verify_rank_spread" title="aerial_isac.pipeline.neural_mti.impair.verify_rank_spread"><code class="xref py py-func docutils literal notranslate"><span class="pre">verify_rank_spread()</span></code></a> checks that the formula is not a lie.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.apply" title="aerial_isac.pipeline.neural_mti.impair.apply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">apply</span></code></a>(csi_sam, phase[, delay, freq_bin_hz])</p></td>
+<td><p>Impair one stream: <code class="docutils literal notranslate"><span class="pre">[S,</span> <span class="pre">A,</span> <span class="pre">M]</span></code> complex in, same shape out.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.apply_paths" title="aerial_isac.pipeline.neural_mti.impair.apply_paths"><code class="xref py py-obj docutils literal notranslate"><span class="pre">apply_paths</span></code></a>(a, cfg, *[, mover_mask, inplace])</p></td>
+<td><p>Impair path coefficients: <code class="docutils literal notranslate"><span class="pre">[...,</span> <span class="pre">P,</span> <span class="pre">T]</span></code> in, same shape, dtype and device.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.jitter_for_rank_spread" title="aerial_isac.pipeline.neural_mti.impair.jitter_for_rank_spread"><code class="xref py py-obj docutils literal notranslate"><span class="pre">jitter_for_rank_spread</span></code></a>(target_db, ...)</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">ta_jitter_ns</span></code> predicted to reach <code class="docutils literal notranslate"><span class="pre">target_db</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.path_phase" title="aerial_isac.pipeline.neural_mti.impair.path_phase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">path_phase</span></code></a>(n_paths, n_steps, cfg, dt_s, rng)</p></td>
+<td><p>Unit-modulus per-path slow-time phase <code class="docutils literal notranslate"><span class="pre">[P,</span> <span class="pre">T]</span></code>, or None when disabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.per_path_phase_rad" title="aerial_isac.pipeline.neural_mti.impair.per_path_phase_rad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">per_path_phase_rad</span></code></a>(cfg, window_span_s)</p></td>
+<td><p>How far each knob turns a scatterer's phase across one window, in radians.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.predict_rank_spread" title="aerial_isac.pipeline.neural_mti.impair.predict_rank_spread"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict_rank_spread</span></code></a>(cfg, window_size, ...)</p></td>
+<td><p>Expected <code class="docutils literal notranslate"><span class="pre">sigma_2</span> <span class="pre">/</span> <span class="pre">sigma_1</span></code> in dB, from the timing jitter alone.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.slot_delay" title="aerial_isac.pipeline.neural_mti.impair.slot_delay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slot_delay</span></code></a>(n_slots, cfg, rng)</p></td>
+<td><p>Per-slot timing error in seconds <code class="docutils literal notranslate"><span class="pre">[n_slots]</span></code>, or None when disabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.slot_phase" title="aerial_isac.pipeline.neural_mti.impair.slot_phase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slot_phase</span></code></a>(n_slots, cfg, slot_rate_hz, rng)</p></td>
+<td><p>Unit-modulus per-slot carrier phase <code class="docutils literal notranslate"><span class="pre">[n_slots]</span></code>, complex128.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.verify_path_dynamics" title="aerial_isac.pipeline.neural_mti.impair.verify_path_dynamics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">verify_path_dynamics</span></code></a>(*[, n_paths, ...])</p></td>
+<td><p>Assert per-path dynamics give a gentle spectrum where jitter gives a stair.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.verify_phase_rank_neutrality" title="aerial_isac.pipeline.neural_mti.impair.verify_phase_rank_neutrality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">verify_phase_rank_neutrality</span></code></a>(*[, ...])</p></td>
+<td><p>Assert no per-slot phase moves a singular value, on high-rank input.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.verify_rank_spread" title="aerial_isac.pipeline.neural_mti.impair.verify_rank_spread"><code class="xref py py-obj docutils literal notranslate"><span class="pre">verify_rank_spread</span></code></a>(*[, window_size, ...])</p></td>
+<td><p>Assert the model does what the docstring claims, on synthetic rank-1 input.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig" title="aerial_isac.pipeline.neural_mti.impair.ImpairConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ImpairConfig</span></code></a>([clutter_doppler_spread_hz, ...])</p></td>
+<td><p>Local-oscillator and sampling impairments of one radio.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">ImpairConfig</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter_doppler_spread_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter_decorr_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mover_gain_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ta_jitter_ns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">phase_random_walk_deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfo_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfo_drift_hz_per_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">per_lap_realization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#ImpairConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Local-oscillator and sampling impairments of one radio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>clutter_doppler_spread_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>clutter_decorr_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>mover_gain_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>ta_jitter_ns</strong> (<em>float</em>)</p></li>
+<li><p><strong>phase_random_walk_deg</strong> (<em>float</em>)</p></li>
+<li><p><strong>cfo_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>cfo_drift_hz_per_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>per_lap_realization</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.clutter_doppler_spread_hz">
+<span class="sig-name descname"><span class="pre">clutter_doppler_spread_hz</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.clutter_doppler_spread_hz" title="Link to this definition">#</a></dt>
+<dd><p>Standard deviation of a per-scatterer constant Doppler, in Hz. Each
+static path gets its own draw, so the static scene stops being one
+slow-time vector and becomes as many as there are paths. <strong>A rank knob,</strong>
+and the one that can reproduce a real capture’s gentle spectrum rather
+than a staircase. Interpretable: a path’s Doppler is roughly <code class="docutils literal notranslate"><span class="pre">2v/lambda</span></code>,
+so 20 Hz at 3.6 GHz is a scatterer drifting about 0.8 m/s. Rank starts to
+grow once the spread clears one Doppler bin, <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">window_span_s</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.clutter_decorr_hz">
+<span class="sig-name descname"><span class="pre">clutter_decorr_hz</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.clutter_decorr_hz" title="Link to this definition">#</a></dt>
+<dd><p>Diffusion rate of an independent phase random walk per static path, in
+Hz, defined so that after one second the accumulated phase has standard
+deviation <code class="docutils literal notranslate"><span class="pre">2*pi*clutter_decorr_hz</span></code> radians. The other rank knob, and
+the stochastic counterpart of the one above: a constant Doppler per path
+is structure a model could in principle learn to null, whereas a walk
+decorrelates and leaves residue no algorithm can predict.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.mover_gain_db">
+<span class="sig-name descname"><span class="pre">mover_gain_db</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.mover_gain_db" title="Link to this definition">#</a></dt>
+<dd><p>Gain applied to the mover paths only, so a simulated target can be put
+at the same peak-over-noise as a recorded one without touching the link
+budget that sets the clutter-to-noise. Zero leaves the ray tracer’s own
+amplitudes alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.ta_jitter_ns">
+<span class="sig-name descname"><span class="pre">ta_jitter_ns</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.ta_jitter_ns" title="Link to this definition">#</a></dt>
+<dd><p>Standard deviation of the per-slot timing random walk, in nanoseconds.
+A rank knob, but a low-order one: see the module docstring for why it
+cannot match a capture’s spectrum shape on its own.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.phase_random_walk_deg">
+<span class="sig-name descname"><span class="pre">phase_random_walk_deg</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.phase_random_walk_deg" title="Link to this definition">#</a></dt>
+<dd><p>Standard deviation of the per-slot carrier phase increment, in degrees.
+Realism, not rank: it cannot change the rank. What it does is smear
+the clutter ridge in Doppler and give the shipped phase compensation
+something to correct.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.cfo_hz">
+<span class="sig-name descname"><span class="pre">cfo_hz</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.cfo_hz" title="Link to this definition">#</a></dt>
+<dd><p>Constant carrier frequency offset, which shifts the whole clutter ridge
+off zero Doppler. Also rank-preserving.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.cfo_drift_hz_per_s">
+<span class="sig-name descname"><span class="pre">cfo_drift_hz_per_s</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.cfo_drift_hz_per_s" title="Link to this definition">#</a></dt>
+<dd><p>Linear drift of that offset, chirping the ridge. Rank-preserving too, for
+the same reason: it is still one phase per slot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.per_lap_realization">
+<span class="sig-name descname"><span class="pre">per_lap_realization</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.per_lap_realization" title="Link to this definition">#</a></dt>
+<dd><p>Draw a fresh realization for each noise lap of the same solve. True by
+design – laps exist to give one geometry independent nuisance, and a
+frozen impairment would put identical residue in every lap, which the
+network could average away for reasons that have nothing to do with the
+real problem.</p>
+<p>It governs the per-slot knobs only. The per-path knobs are drawn once per
+solve whatever this says, because they enter before the paths are summed
+and re-drawing them would mean re-rendering all three streams for every
+lap – and because scatterer motion belongs to the scene, which is the
+thing a lap holds fixed while the noise changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.enabled">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">enabled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.enabled" title="Link to this definition">#</a></dt>
+<dd><p>Is anything applied after the paths are summed?</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.ImpairConfig.per_path_enabled">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">per_path_enabled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.per_path_enabled" title="Link to this definition">#</a></dt>
+<dd><p>Is anything applied to the path coefficients before they are summed?</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.apply">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">csi_sam</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">freq_bin_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.apply" title="Link to this definition">#</a></dt>
+<dd><p>Impair one stream: <code class="docutils literal notranslate"><span class="pre">[S,</span> <span class="pre">A,</span> <span class="pre">M]</span></code> complex in, same shape out.</p>
+<p><code class="docutils literal notranslate"><span class="pre">phase</span></code> multiplies every antenna and tone of a slot alike. <code class="docutils literal notranslate"><span class="pre">delay</span></code> adds
+the tone ramp <code class="docutils literal notranslate"><span class="pre">exp(-2j*pi*k*df*tau_s)</span></code>, signed so that
+<code class="xref py py-func docutils literal notranslate"><span class="pre">sensing.torch_ops.apply_ta_correction_torch()</span></code> – which applies
+<code class="docutils literal notranslate"><span class="pre">exp(+j</span> <span class="pre">2pi</span> <span class="pre">k</span> <span class="pre">df</span> <span class="pre">ta)</span></code> – undoes it when handed the same numbers, which is
+what makes it meaningful to report the injected delay as the run’s measured
+<code class="docutils literal notranslate"><span class="pre">slot_toa_us</span></code> and let the shipped chain do what it can with it.</p>
+<p>Both factors are unit modulus, and that is what licenses applying this
+<em>after</em> noise has been added rather than re-rendering the solve: circularly
+symmetric complex Gaussian noise is invariant in distribution under a
+deterministic phase rotation, so impair-then-noise and noise-then-impair have
+the same law. Exact, not an approximation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>csi_sam</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>phase</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>delay</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>freq_bin_hz</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.apply_paths">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">apply_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mover_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#apply_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.apply_paths" title="Link to this definition">#</a></dt>
+<dd><p>Impair path coefficients: <code class="docutils literal notranslate"><span class="pre">[...,</span> <span class="pre">P,</span> <span class="pre">T]</span></code> in, same shape, dtype and device.</p>
+<p>The per-path counterpart of <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.apply" title="aerial_isac.pipeline.neural_mti.impair.apply"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply()</span></code></a>, and it has to run <em>before</em> the
+paths are summed, which is the only reason it takes Sionna’s array layout
+rather than the <code class="docutils literal notranslate"><span class="pre">[S,</span> <span class="pre">A,</span> <span class="pre">M]</span></code> the rest of this module speaks.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mover_mask</span></code> is a per-path boolean marking the paths that touch something
+already moving. The scatterer dynamics go to the static paths only – a
+pedestrian does not need help drifting – and <code class="docutils literal notranslate"><span class="pre">mover_gain_db</span></code> goes to the
+movers only. Pass the mask computed on the <em>unimpaired</em> coefficients: a
+static path given a Doppler looks exactly like a mover path to any
+Doppler-based classifier, so classifying afterwards would
+quietly move the scene into the movers-only stream and destroy the very
+reference the training target is made of.</p>
+<p><code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> multiplies into <code class="docutils literal notranslate"><span class="pre">a</span></code> itself instead of making a copy; for a
+CPI with many paths <code class="docutils literal notranslate"><span class="pre">a</span></code> is gigabytes and the copy is what runs a GPU out of
+memory. Only for callers that do not use the unimpaired <code class="docutils literal notranslate"><span class="pre">a</span></code> afterwards.</p>
+<p>Applying this to one array and deriving all three streams from it by masking
+is what keeps <code class="docutils literal notranslate"><span class="pre">full</span> <span class="pre">=</span> <span class="pre">clean</span> <span class="pre">+</span> <span class="pre">clutter</span></code> exact, which the post-sum path can
+only approximate by applying the same factor three times.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig" title="aerial_isac.pipeline.neural_mti.impair.ImpairConfig"><em>ImpairConfig</em></a>)</p></li>
+<li><p><strong>dt_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>rng</strong> (<em>Generator</em>)</p></li>
+<li><p><strong>inplace</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.jitter_for_rank_spread">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">jitter_for_rank_spread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_tones</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">freq_bin_hz</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#jitter_for_rank_spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.jitter_for_rank_spread" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">ta_jitter_ns</span></code> predicted to reach <code class="docutils literal notranslate"><span class="pre">target_db</span></code>.</p>
+<p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.predict_rank_spread" title="aerial_isac.pipeline.neural_mti.impair.predict_rank_spread"><code class="xref py py-func docutils literal notranslate"><span class="pre">predict_rank_spread()</span></code></a> inverted, which is the direction the calibration
+sweep wants: it knows the OTA capture’s spread and needs the knob that gets
+there.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>window_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_tones</strong> (<em>int</em>)</p></li>
+<li><p><strong>freq_bin_hz</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.path_phase">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">path_phase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#path_phase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.path_phase" title="Link to this definition">#</a></dt>
+<dd><p>Unit-modulus per-path slow-time phase <code class="docutils literal notranslate"><span class="pre">[P,</span> <span class="pre">T]</span></code>, or None when disabled.</p>
+<p>One independent process per scatterer, which is the whole point: summed over
+paths this turns a static scene from a single slow-time vector into as many
+as there are illuminated scatterers, and the singular spectrum inherits its
+shape from how the path powers are distributed rather than from the Taylor
+orders of one parameter.</p>
+<p>Two components, both optional and additive in phase:</p>
+<ul class="simple">
+<li><p>a constant Doppler per path, <code class="docutils literal notranslate"><span class="pre">2*pi*f_p*t</span></code> with <code class="docutils literal notranslate"><span class="pre">f_p</span></code> drawn at
+<code class="docutils literal notranslate"><span class="pre">clutter_doppler_spread_hz</span></code>. Stationary, and a bounded perturbation: a
+path’s contribution stays on one Doppler line.</p></li>
+<li><p>a random walk per path, diffusing at <code class="docutils literal notranslate"><span class="pre">clutter_decorr_hz</span></code>. Unbounded, and
+it decorrelates – the residue it leaves is not predictable from the
+window’s own history.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">t</span></code> runs on the CIR’s own time grid, so <code class="docutils literal notranslate"><span class="pre">dt_s</span></code> is the OFDM symbol period
+rather than the slot period; the despread picks one symbol per slot out of it
+and the slow-time sampling follows from that rather than being assumed here.</p>
+<p>The walk is anchored at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code> for the same reason <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.slot_phase" title="aerial_isac.pipeline.neural_mti.impair.slot_phase"><code class="xref py py-func docutils literal notranslate"><span class="pre">slot_phase()</span></code></a>
+anchors its own: a constant phase per path is indistinguishable from that
+path’s coefficient having a different argument, which the ray tracer already
+chose arbitrarily.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_paths</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_steps</strong> (<em>int</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig" title="aerial_isac.pipeline.neural_mti.impair.ImpairConfig"><em>ImpairConfig</em></a>)</p></li>
+<li><p><strong>dt_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>rng</strong> (<em>Generator</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.per_path_phase_rad">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">per_path_phase_rad</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_span_s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#per_path_phase_rad"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.per_path_phase_rad" title="Link to this definition">#</a></dt>
+<dd><p>How far each knob turns a scatterer’s phase across one window, in radians.</p>
+<p>The knobs are in hertz and the two hertz do not mean the same thing, which is
+exactly the trap this exists to close. <code class="docutils literal notranslate"><span class="pre">clutter_doppler_spread_hz</span></code> is a
+frequency, so its phase excursion is <code class="docutils literal notranslate"><span class="pre">2*pi*f*T</span></code> and grows <em>linearly</em> in the
+window; <code class="docutils literal notranslate"><span class="pre">clutter_decorr_hz</span></code> is a diffusion rate, so its excursion is
+<code class="docutils literal notranslate"><span class="pre">2*pi*rate*sqrt(T)</span></code> and grows as the square root. Comparing either number
+to a Doppler bin is right for one and badly wrong for the other – 0.55 Hz of
+diffusion looks like a twentieth of a bin and in fact turns a scatterer
+through a radian.</p>
+<p>Radians is the common currency because it is what the rank responds to. Below
+a quarter of a radian a window cannot tell the scatterers apart and their sum
+stays rank-1; around one radian the measured effective rank is ten.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig" title="aerial_isac.pipeline.neural_mti.impair.ImpairConfig"><em>ImpairConfig</em></a>)</p></li>
+<li><p><strong>window_span_s</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.predict_rank_spread">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">predict_rank_spread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_tones</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">freq_bin_hz</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#predict_rank_spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.predict_rank_spread" title="Link to this definition">#</a></dt>
+<dd><p>Expected <code class="docutils literal notranslate"><span class="pre">sigma_2</span> <span class="pre">/</span> <span class="pre">sigma_1</span></code> in dB, from the timing jitter alone.</p>
+<p>The small-angle formula from the module docstring. The phase knobs are
+absent on purpose and their absence is the model’s main claim: a common-mode
+phase is an outer-product factor and cannot appear in a rank prediction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig" title="aerial_isac.pipeline.neural_mti.impair.ImpairConfig"><em>ImpairConfig</em></a>)</p></li>
+<li><p><strong>window_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_tones</strong> (<em>int</em>)</p></li>
+<li><p><strong>freq_bin_hz</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.slot_delay">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">slot_delay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_slots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#slot_delay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.slot_delay" title="Link to this definition">#</a></dt>
+<dd><p>Per-slot timing error in seconds <code class="docutils literal notranslate"><span class="pre">[n_slots]</span></code>, or None when disabled.</p>
+<p>A random walk rather than white jitter, because the sampling instant is
+tracked by a loop: its error is correlated from one slot to the next. The
+distinction is not cosmetic. White jitter would be independent per slot and
+the residue it produced would average away over a window, whereas a walk
+stays where it drifts to, which is what makes it survive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_slots</strong> (<em>int</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig" title="aerial_isac.pipeline.neural_mti.impair.ImpairConfig"><em>ImpairConfig</em></a>)</p></li>
+<li><p><strong>rng</strong> (<em>Generator</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.slot_phase">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">slot_phase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_slots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slot_rate_hz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#slot_phase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.slot_phase" title="Link to this definition">#</a></dt>
+<dd><p>Unit-modulus per-slot carrier phase <code class="docutils literal notranslate"><span class="pre">[n_slots]</span></code>, complex128.</p>
+<p>One oscillator, so one scalar per slot: common-mode across antennas and
+across tones. Per-antenna would model an array whose elements each had their
+own LO, which this radio does not have, and it would destroy the
+inter-antenna phase the coherent combine downstream depends on.</p>
+<p>The walk starts at zero. A window’s absolute phase is unobservable – it
+multiplies every slot alike and lands entirely in the leading singular
+component – so anchoring it costs nothing and makes runs comparable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_slots</strong> (<em>int</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig" title="aerial_isac.pipeline.neural_mti.impair.ImpairConfig"><em>ImpairConfig</em></a>)</p></li>
+<li><p><strong>slot_rate_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>rng</strong> (<em>Generator</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.verify_path_dynamics">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">verify_path_dynamics</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_tones</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_ant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">freq_bin_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60000.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slot_rate_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">400.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">spread_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">jitter_ns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_drop_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">min_rank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#verify_path_dynamics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.verify_path_dynamics" title="Link to this definition">#</a></dt>
+<dd><p>Assert per-path dynamics give a gentle spectrum where jitter gives a stair.</p>
+<p>Runs a miniature of the real pipeline – <code class="docutils literal notranslate"><span class="pre">P</span></code> paths at their own delays, each
+with its own slow-time phase, summed into <code class="docutils literal notranslate"><span class="pre">H[s,</span> <span class="pre">a,</span> <span class="pre">m]</span></code> – because the claim
+being checked is about what survives the <em>sum</em>, and a check on the per-path
+array before summation could not see it.</p>
+<p>Four checks:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">rank1_before</span></code></dt><dd><p>The unimpaired sum of static paths is rank-1, however many paths went
+into it. The premise of the whole module: path count is not rank.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">rank_rises</span></code></dt><dd><p>Per-path dynamics take the effective rank to at least <code class="docutils literal notranslate"><span class="pre">min_rank</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">decay_is_gentle</span></code></dt><dd><p>The mean fall per singular value over the leading indices stays under
+<code class="docutils literal notranslate"><span class="pre">max_drop_db</span></code>, and is smaller than timing jitter’s. This is the
+property that matters and the reason these knobs exist: matching a
+capture needs the <em>shape</em> of the decay, and one scalar per slot can only
+produce steps of about 25 dB whatever its size.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mover_gain_isolated</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">mover_gain_db</span></code> moves the mover paths and leaves the static ones alone.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">power_ratio</span></code> is reported and deliberately <em>not</em> checked. Unlike
+<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.apply" title="aerial_isac.pipeline.neural_mti.impair.apply"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply()</span></code></a>, this is not a unitary on the summed matrix: giving each path an
+independent phase changes how the paths interfere, so the total moves. That is
+physics, not a defect – but it does mean the clutter-to-noise ratio shifts
+when these knobs are turned, so <code class="docutils literal notranslate"><span class="pre">ebno_db</span></code> has to be set jointly with the
+spread rather than after it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_paths</strong> (<em>int</em>)</p></li>
+<li><p><strong>window_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_tones</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_ant</strong> (<em>int</em>)</p></li>
+<li><p><strong>freq_bin_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>slot_rate_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>spread_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>jitter_ns</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_drop_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>min_rank</strong> (<em>int</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.verify_phase_rank_neutrality">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">verify_phase_rank_neutrality</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_tones</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_ant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">freq_bin_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60000.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">trials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-09</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#verify_phase_rank_neutrality"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.verify_phase_rank_neutrality" title="Link to this definition">#</a></dt>
+<dd><p>Assert no per-slot phase moves a singular value, on high-rank input.</p>
+<p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.verify_rank_spread" title="aerial_isac.pipeline.neural_mti.impair.verify_rank_spread"><code class="xref py py-func docutils literal notranslate"><span class="pre">verify_rank_spread()</span></code></a> makes the weaker claim on a rank-1 scene, where
+“still rank-1” could be read as an artefact of starting there. The claim the
+calibration rests on is the general one, so the input here is deliberately
+rank-<code class="docutils literal notranslate"><span class="pre">rank</span></code> – the OTA capture’s rank, not the ray tracer’s – and the
+assertion is on the whole spectrum rather than on a count.</p>
+<p>Four checks:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">common_mode_phase</span></code></dt><dd><p>A per-slot phase shared by every antenna and tone leaves every singular
+value where it was. Why no phase model, however elaborate, can supply
+residual clutter for a suppressor to learn on.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">per_antenna_phase</span></code></dt><dd><p>The same when each antenna gets its own independent phase. Worth its own
+check because per-antenna structure is the obvious next thing to reach
+for once common-mode is ruled out, and it is equally powerless: the SVD
+is taken per antenna, so a phase constant across one antenna’s slots is
+still a diagonal unitary on that antenna’s matrix.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window_median_ta</span></code></dt><dd><p>One tone ramp applied to every slot – what <code class="docutils literal notranslate"><span class="pre">timing_advance.mode:</span> <span class="pre">window_median</span></code>
+does – is also invariant. Together with the check above this says the
+shipped correction stage cannot change the rank it hands the suppressor.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">per_slot_delay_moves_it</span></code></dt><dd><p>A delay that differs from slot to slot <em>does</em> move the spectrum. Present
+so that a bug making the comparison insensitive fails the suite instead
+of passing three checks for free.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>window_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_tones</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_ant</strong> (<em>int</em>)</p></li>
+<li><p><strong>freq_bin_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>rank</strong> (<em>int</em>)</p></li>
+<li><p><strong>trials</strong> (<em>int</em>)</p></li>
+<li><p><strong>tol</strong> (<em>float</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.impair.verify_rank_spread">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.impair.</span></span><span class="sig-name descname"><span class="pre">verify_rank_spread</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_tones</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">816</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_ant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">freq_bin_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60000.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">jitter_ns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">walk_deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfo_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slot_rate_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">400.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">trials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tol_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/impair.html#verify_rank_spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.impair.verify_rank_spread" title="Link to this definition">#</a></dt>
+<dd><p>Assert the model does what the docstring claims, on synthetic rank-1 input.</p>
+<p>Five checks, in the style of
+<a class="reference internal" href="aerial_isac.pipeline.neural_mti.rdchain.html#aerial_isac.pipeline.neural_mti.rdchain.assert_fft_order_equivalence" title="aerial_isac.pipeline.neural_mti.rdchain.assert_fft_order_equivalence"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.neural_mti.rdchain.assert_fft_order_equivalence()</span></code></a>:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">rank1_before</span></code></dt><dd><p>The synthetic static scene really is rank-1 before impairment. Without
+it the rest could pass on input that was never the thing being modelled.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">power</span></code></dt><dd><p>Total power is unchanged, both factors being unit modulus. This is the
+check that licenses applying the impairment after noise rather than
+re-rendering the solve.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">phase_is_rank1</span></code></dt><dd><p>A phase random walk, however large, leaves the matrix rank-1. The
+module’s central and least intuitive claim, and the one whose failure
+would send a calibration sweep after a knob that does nothing.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cfo_is_rank1</span></code></dt><dd><p>The same for a constant frequency offset.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">jitter_predicted</span></code></dt><dd><p>Timing jitter raises <code class="docutils literal notranslate"><span class="pre">sigma_2/sigma_1</span></code> from nothing to within
+<code class="docutils literal notranslate"><span class="pre">tol_db</span></code> of <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.impair.predict_rank_spread" title="aerial_isac.pipeline.neural_mti.impair.predict_rank_spread"><code class="xref py py-func docutils literal notranslate"><span class="pre">predict_rank_spread()</span></code></a>. A formula nobody checks is a
+comment.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>window_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_tones</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_ant</strong> (<em>int</em>)</p></li>
+<li><p><strong>freq_bin_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>jitter_ns</strong> (<em>float</em>)</p></li>
+<li><p><strong>walk_deg</strong> (<em>float</em>)</p></li>
+<li><p><strong>cfo_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>slot_rate_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>trials</strong> (<em>int</em>)</p></li>
+<li><p><strong>tol_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.neural_mti.export_training_data.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.export_training_data</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.neural_mti.inference.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.inference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-impairments-raise-rank-and-which-cannot">Which impairments raise rank, and which cannot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-the-prediction">How much: the prediction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig"><code class="docutils literal notranslate"><span class="pre">ImpairConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.clutter_doppler_spread_hz"><code class="docutils literal notranslate"><span class="pre">clutter_doppler_spread_hz</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.clutter_decorr_hz"><code class="docutils literal notranslate"><span class="pre">clutter_decorr_hz</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.mover_gain_db"><code class="docutils literal notranslate"><span class="pre">mover_gain_db</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.ta_jitter_ns"><code class="docutils literal notranslate"><span class="pre">ta_jitter_ns</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.phase_random_walk_deg"><code class="docutils literal notranslate"><span class="pre">phase_random_walk_deg</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.cfo_hz"><code class="docutils literal notranslate"><span class="pre">cfo_hz</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.cfo_drift_hz_per_s"><code class="docutils literal notranslate"><span class="pre">cfo_drift_hz_per_s</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.per_lap_realization"><code class="docutils literal notranslate"><span class="pre">per_lap_realization</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.enabled"><code class="docutils literal notranslate"><span class="pre">enabled</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.ImpairConfig.per_path_enabled"><code class="docutils literal notranslate"><span class="pre">per_path_enabled</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.apply"><code class="docutils literal notranslate"><span class="pre">apply()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.apply_paths"><code class="docutils literal notranslate"><span class="pre">apply_paths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.jitter_for_rank_spread"><code class="docutils literal notranslate"><span class="pre">jitter_for_rank_spread()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.path_phase"><code class="docutils literal notranslate"><span class="pre">path_phase()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.per_path_phase_rad"><code class="docutils literal notranslate"><span class="pre">per_path_phase_rad()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.predict_rank_spread"><code class="docutils literal notranslate"><span class="pre">predict_rank_spread()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.slot_delay"><code class="docutils literal notranslate"><span class="pre">slot_delay()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.slot_phase"><code class="docutils literal notranslate"><span class="pre">slot_phase()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.verify_path_dynamics"><code class="docutils literal notranslate"><span class="pre">verify_path_dynamics()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.verify_phase_rank_neutrality"><code class="docutils literal notranslate"><span class="pre">verify_phase_rank_neutrality()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.impair.verify_rank_spread"><code class="docutils literal notranslate"><span class="pre">verify_rank_spread()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.rt.run_trajectory_sim &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.rt.run_trajectory_sim';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.rt.scene" href="aerial_isac.pipeline.rt.scene.html" />
+    <link rel="prev" title="aerial_isac.pipeline.rt.run_rt_detection" href="aerial_isac.pipeline.rt.run_rt_detection.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.rt.html" class="nav-link">aerial_isac.pipeline.rt</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.rt.run_trajectory_sim</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.rt.run_trajectory_sim">
+<span id="aerial-isac-pipeline-rt-run-trajectory-sim"></span><h1>aerial_isac.pipeline.rt.run_trajectory_sim<a class="headerlink" href="#module-aerial_isac.pipeline.rt.run_trajectory_sim" title="Link to this heading">#</a></h1>
+<p>Standalone, JSON-driven bistatic trajectory simulation (no Jupyter).</p>
+<p>The notebooks under <code class="docutils literal notranslate"><span class="pre">examples</span></code> own the radio configuration; they
+serialize it to a <code class="docutils literal notranslate"><span class="pre">traj_config.json</span></code> and spawn this script, which rebuilds the
+scene, runs the per-step sensing loop, and writes back everything needed to draw
+the trajectory plots and the animation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">traj_results.msgpack</span></code>      - the <code class="xref py py-func docutils literal notranslate"><span class="pre">run_trajectory_simulation()</span></code> return
+dict minus <code class="docutils literal notranslate"><span class="pre">csi_per_rx</span></code> (positions, times, ground truth, estimates, MUSIC
+azimuths, R-D axes, and the <code class="docutils literal notranslate"><span class="pre">animation</span></code> capture).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trajectory_anim_frames/</span></code>   - per-step Sionna RT scene renders referenced by
+<code class="docutils literal notranslate"><span class="pre">animation[&quot;frame_paths&quot;]</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">channel_estimates.trace</span></code>   - the concatenated per-step noisy SRS-LS comb CSI
+as an E3 replay trace, in the same format as <code class="docutils literal notranslate"><span class="pre">gen_srs_trace.py</span></code>.</p></li>
+</ul>
+<p>The R-D front-end knobs live in a <code class="docutils literal notranslate"><span class="pre">isac_rd</span></code> block whose keys mirror
+<code class="docutils literal notranslate"><span class="pre">application.isac_rd</span></code> in the isac-dapp-001 dApp’s <code class="docutils literal notranslate"><span class="pre">app_config.json</span></code>,
+so an offline sweep and a live deployment are described the same way. Scene,
+trajectory, and ray-tracing fields stay at the top level. Configs written before
+that block existed still load through the flat-key fallback in <a class="reference internal" href="#aerial_isac.pipeline.rt.run_trajectory_sim.rd_knob" title="aerial_isac.pipeline.rt.run_trajectory_sim.rd_knob"><code class="xref py py-func docutils literal notranslate"><span class="pre">rd_knob()</span></code></a>.</p>
+<p>Running the loop out-of-process is what keeps it usable: the Sionna RT ray
+tracing takes many minutes and Jupyter frontends tend to drop the kernel
+WebSocket mid-run (the kernel keeps going, but the UI looks frozen at ~90-95%).
+Here the progress goes to stdout, unaffected by UI disconnects.</p>
+<blockquote>
+<div><p>cd examples
+aerial-isac simulate-trajectory         –config analysis_outputs/doa_music/traj_config.json         –out-dir analysis_outputs/doa_music</p>
+</div></blockquote>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--max-steps</span></code> for a quick smoke test.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_trajectory_sim.build_antenna_array" title="aerial_isac.pipeline.rt.run_trajectory_sim.build_antenna_array"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_antenna_array</span></code></a>(spec)</p></td>
+<td><p>Build a Sionna-RT array from a JSON-serializable descriptor.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_trajectory_sim.export_channel_trace" title="aerial_isac.pipeline.rt.run_trajectory_sim.export_channel_trace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_channel_trace</span></code></a>(h_csi, out_path, *, ...)</p></td>
+<td><p>Write comb CSI <code class="docutils literal notranslate"><span class="pre">[n_rx,</span> <span class="pre">n_slots,</span> <span class="pre">M_sc]</span></code> as an E3 .trace with <a class="reference internal" href="aerial_isac.pipeline.e3_trace.html#aerial_isac.pipeline.e3_trace.write_channel_trace" title="aerial_isac.pipeline.e3_trace.write_channel_trace"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.e3_trace.write_channel_trace()</span></code></a>, scaled first to an RMS of <code class="docutils literal notranslate"><span class="pre">amp_scale</span></code> when <code class="docutils literal notranslate"><span class="pre">normalize</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_trajectory_sim.rd_knob" title="aerial_isac.pipeline.rt.run_trajectory_sim.rd_knob"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rd_knob</span></code></a>(cfg, key[, default])</p></td>
+<td><p>Read one R-D knob from <code class="docutils literal notranslate"><span class="pre">cfg[&quot;isac_rd&quot;]</span></code>, falling back to legacy keys.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_trajectory_sim.resolve_scene" title="aerial_isac.pipeline.rt.run_trajectory_sim.resolve_scene"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_scene</span></code></a>(name)</p></td>
+<td><p>Map a scene name onto a built-in Sionna scene, or fall back to a path.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_trajectory_sim.run_from_config" title="aerial_isac.pipeline.rt.run_trajectory_sim.run_from_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_from_config</span></code></a>(cfg, out_dir, *[, ...])</p></td>
+<td><p>Rebuild the scene from <code class="docutils literal notranslate"><span class="pre">cfg</span></code>, run the trajectory loop, write artifacts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.run_trajectory_sim.srs_knob" title="aerial_isac.pipeline.rt.run_trajectory_sim.srs_knob"><code class="xref py py-obj docutils literal notranslate"><span class="pre">srs_knob</span></code></a>(cfg, key[, default])</p></td>
+<td><p>Read one SRS pilot field from <code class="docutils literal notranslate"><span class="pre">cfg[&quot;isac_rd&quot;][&quot;srs&quot;]</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_trajectory_sim.build_antenna_array">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_trajectory_sim.</span></span><span class="sig-name descname"><span class="pre">build_antenna_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_trajectory_sim.html#build_antenna_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_trajectory_sim.build_antenna_array" title="Link to this definition">#</a></dt>
+<dd><p>Build a Sionna-RT array from a JSON-serializable descriptor.</p>
+<p>Two layouts are supported so both notebooks reconstruct their own geometry:
+<code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;planar&quot;,</span> <span class="pre">...}</span></code> for a regular URA and <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;custom&quot;,</span> <span class="pre">...}</span></code>
+for explicit per-element offsets in wavelengths.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_trajectory_sim.export_channel_trace">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_trajectory_sim.</span></span><span class="sig-name descname"><span class="pre">export_channel_trace</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">h_csi</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">out_path</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_config_idx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_sequence_id</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_comb_size</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_comb_offset</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_cyclic_shift</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_band_start_sc</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slot_rate_hz</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slots_per_frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_sym_buf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sym_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wideband_snr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">amp_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_trajectory_sim.html#export_channel_trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_trajectory_sim.export_channel_trace" title="Link to this definition">#</a></dt>
+<dd><p>Write comb CSI <code class="docutils literal notranslate"><span class="pre">[n_rx,</span> <span class="pre">n_slots,</span> <span class="pre">M_sc]</span></code> as an E3 .trace with
+<a class="reference internal" href="aerial_isac.pipeline.e3_trace.html#aerial_isac.pipeline.e3_trace.write_channel_trace" title="aerial_isac.pipeline.e3_trace.write_channel_trace"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.e3_trace.write_channel_trace()</span></code></a>, scaled first to an
+RMS of <code class="docutils literal notranslate"><span class="pre">amp_scale</span></code> when <code class="docutils literal notranslate"><span class="pre">normalize</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_trajectory_sim.rd_knob">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_trajectory_sim.</span></span><span class="sig-name descname"><span class="pre">rd_knob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;object</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_trajectory_sim.html#rd_knob"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_trajectory_sim.rd_knob" title="Link to this definition">#</a></dt>
+<dd><p>Read one R-D knob from <code class="docutils literal notranslate"><span class="pre">cfg[&quot;isac_rd&quot;]</span></code>, falling back to legacy keys.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<em>dict</em>)</p></li>
+<li><p><strong>key</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_trajectory_sim.resolve_scene">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_trajectory_sim.</span></span><span class="sig-name descname"><span class="pre">resolve_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_trajectory_sim.html#resolve_scene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_trajectory_sim.resolve_scene" title="Link to this definition">#</a></dt>
+<dd><p>Map a scene name onto a built-in Sionna scene, or fall back to a path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_trajectory_sim.run_from_config">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_trajectory_sim.</span></span><span class="sig-name descname"><span class="pre">run_from_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">write_trace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_trajectory_sim.html#run_from_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_trajectory_sim.run_from_config" title="Link to this definition">#</a></dt>
+<dd><p>Rebuild the scene from <code class="docutils literal notranslate"><span class="pre">cfg</span></code>, run the trajectory loop, write artifacts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<em>dict</em>)</p></li>
+<li><p><strong>out_dir</strong> (<em>Path</em>)</p></li>
+<li><p><strong>write_trace</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.run_trajectory_sim.srs_knob">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.run_trajectory_sim.</span></span><span class="sig-name descname"><span class="pre">srs_knob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;object</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/run_trajectory_sim.html#srs_knob"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.run_trajectory_sim.srs_knob" title="Link to this definition">#</a></dt>
+<dd><p>Read one SRS pilot field from <code class="docutils literal notranslate"><span class="pre">cfg[&quot;isac_rd&quot;][&quot;srs&quot;]</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">key</span></code> uses the e3 <code class="docutils literal notranslate"><span class="pre">seq</span></code> names (<code class="docutils literal notranslate"><span class="pre">config_idx</span></code>, <code class="docutils literal notranslate"><span class="pre">comb_size</span></code>, …); the
+legacy flat spelling was <code class="docutils literal notranslate"><span class="pre">srs_&lt;key&gt;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<em>dict</em>)</p></li>
+<li><p><strong>key</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.rt.run_rt_detection.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.run_rt_detection</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.rt.scene.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.scene</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_trajectory_sim.build_antenna_array"><code class="docutils literal notranslate"><span class="pre">build_antenna_array()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_trajectory_sim.export_channel_trace"><code class="docutils literal notranslate"><span class="pre">export_channel_trace()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_trajectory_sim.rd_knob"><code class="docutils literal notranslate"><span class="pre">rd_knob()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_trajectory_sim.resolve_scene"><code class="docutils literal notranslate"><span class="pre">resolve_scene()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_trajectory_sim.run_from_config"><code class="docutils literal notranslate"><span class="pre">run_from_config()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.run_trajectory_sim.srs_knob"><code class="docutils literal notranslate"><span class="pre">srs_knob()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1141 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ISAC dApp 001: Range-Doppler Sensing &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dapps/isac-dapp-001/README';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ISAC dApp 002: Multi-UE Sensing and Tracking" href="../isac-dapp-002/README.html" />
+    <link rel="prev" title="ISAC dApps" href="../README.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../README.html">ISAC dApps</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ISAC dApp 001: Range-Doppler Sensing</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="isac-dapp-001-range-doppler-sensing">
+<h1>ISAC dApp 001: Range-Doppler Sensing<a class="headerlink" href="#isac-dapp-001-range-doppler-sensing" title="Link to this heading">#</a></h1>
+<p>DSP-based bistatic Range-Doppler sensing from <strong>raw SRS I/Q</strong>. The dApp
+subscribes to SRS I/Q telemetry via E3, LS-despreads the SRS pilot to a
+per-slot channel estimate, slides a frame buffer over slots, and runs an
+FFT-based range-Doppler and power delay profile (PDP) pipeline in the Triton model.
+It publishes per-antenna RD + PDP maps over ZMQ and serves a web visualizer.
+Optional binary capture of <code class="docutils literal notranslate"><span class="pre">rd.cdat</span></code> supports offline replay/analysis.</p>
+<section id="layout">
+<h2>Layout<a class="headerlink" href="#layout" title="Link to this heading">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>.
+├── isac_app.cpp / .h             # E3 indication handler + Triton glue
+├── capture/                      # Async binary RD capture
+├── triton_integration/           # Triton C API engine (in-process)
+├── visualizer/                   # Flask web app
+├── scripts/                      # Model source + deploy + read_capture.py
+├── config/                       # e3_config.json (dApp) + app_config.json (DSP knobs)
+├── compose.yml / Dockerfile      # Container service + image
+├── start_services.sh             # Container entrypoint: deploy models + dApp + visualizer
+└── restart_script.sh             # Host-side rebuild/restart helper
+</pre></div>
+</div>
+</section>
+<section id="run">
+<h2>Run<a class="headerlink" href="#run" title="Link to this heading">#</a></h2>
+<p>The dApp loads two configs: <code class="docutils literal notranslate"><span class="pre">config/e3_config.json</span></code> (deployment, E3 agents,
+logging) and <code class="docutils literal notranslate"><span class="pre">config/app_config.json</span></code> (DSP knobs, visualizer), linked by
+<code class="docutils literal notranslate"><span class="pre">app_config_file</span></code>. Adjust them and <code class="docutils literal notranslate"><span class="pre">compose.yml</span></code> for your setup (IPC mode,
+GPU/MIG device, ports, E3 Manager core overrides) before running.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./restart_script.sh<span class="w">      </span><span class="c1"># start (builds the image on first run)</span>
+./restart_script.sh<span class="w"> </span>-b<span class="w">   </span><span class="c1"># rebuild after source changes</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">config/</span></code> is mounted into the container, so config edits apply on the next start
+without rebuilding. Options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-b,</span> <span class="pre">--build</span></code> rebuild the image; needed after C++/source changes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-c,</span> <span class="pre">--config</span> <span class="pre">PATH</span></code> select the E3 config (a bare name resolves under <code class="docutils literal notranslate"><span class="pre">config/</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-a,</span> <span class="pre">--app-config</span> <span class="pre">PATH</span></code> select the application config (a bare name resolves under
+<code class="docutils literal notranslate"><span class="pre">config/</span></code>, a path elsewhere is staged into it).</p></li>
+</ul>
+<p>The dApp auto-subscribes to the SRS telemetry recipe on startup
+(<code class="docutils literal notranslate"><span class="pre">e3_manager.e3_agents[].subscription_options</span></code>). Endpoints once up:</p>
+<ul class="simple">
+<li><p>Visualizer: <code class="docutils literal notranslate"><span class="pre">http://&lt;host&gt;:5001/</span></code></p></li>
+<li><p>RD/PDP results ZMQ pub: <code class="docutils literal notranslate"><span class="pre">tcp://&lt;host&gt;:5559</span></code></p></li>
+<li><p>E3 dApp endpoint: <code class="docutils literal notranslate"><span class="pre">tcp://&lt;host&gt;:5558</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">compose.yml</span></code> uses the <code class="docutils literal notranslate"><span class="pre">nvidia</span></code> Docker runtime. If <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">info</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">-i</span> <span class="pre">runtimes</span></code>
+does not list it, register it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nvidia-ctk<span class="w"> </span>runtime<span class="w"> </span>configure<span class="w"> </span>--runtime<span class="o">=</span>docker<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>docker
+</pre></div>
+</div>
+<p>The page loads Plotly from a CDN, so the machine running the browser needs
+internet access, the dApp host does not.</p>
+</section>
+<section id="config-profiles">
+<h2>Config profiles<a class="headerlink" href="#config-profiles" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config/app_config.json</span></code> is the default profile (live gNB SRS at 400 Hz /
+3.62499 GHz). Edit it in place to change DSP knobs, or keep alternates and select
+one with <code class="docutils literal notranslate"><span class="pre">-a</span></code>.</p>
+<p>Two ready-to-use profiles for replaying <code class="docutils literal notranslate"><span class="pre">.trace</span></code> captures live, one under
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/examples/ota"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/ota/</span></code></span></a> and one under
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/examples/simulation"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/simulation/</span></code></span></a>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile</p></th>
+<th class="head"><p>Data source</p></th>
+<th class="head"><p>Highlights</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/ota/dapp-001-trace-replay.json"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ota/dapp-001-trace-replay.json</span></code></span></a></p></td>
+<td><p>Over-the-air gNB SRS capture</p></td>
+<td><p>40 m monostatic, stride 20, <code class="docutils literal notranslate"><span class="pre">svd_num_clutter</span></code> 2</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/simulation/dapp-001-trace-replay.json"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">simulation/dapp-001-trace-replay.json</span></code></span></a></p></td>
+<td><p>Simulated trace</p></td>
+<td><p>2000 Hz, 3.75 GHz, stride = window, corrections off</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run one live with <code class="docutils literal notranslate"><span class="pre">restart_script.sh</span> <span class="pre">-a</span> <span class="pre">../../examples/ota/dapp-001-trace-replay.json</span></code>;
+the same files also drive <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/scripts/process_rd_video_sync.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">examples/scripts/process_rd_video_sync.py</span></code></span></a>.
+Replaying a dataset run is in
+<a class="reference internal" href="../../docs/replaying-traces-with-e3agent-standalone.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/replaying-traces-with-e3agent-standalone.md</span></code></span></a>,
+and generating a trace in <a class="reference internal" href="../../docs/generating-traces.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/generating-traces.md</span></code></span></a>.</p>
+</section>
+<section id="configuration-config-app-config-json-application-isac-rd">
+<span id="configuration-configapp_configjson--applicationisac_rd"></span><h2>Configuration (<code class="docutils literal notranslate"><span class="pre">config/app_config.json</span> <span class="pre">::</span> <span class="pre">application.isac_rd</span></code>)<a class="headerlink" href="#configuration-config-app-config-json-application-isac-rd" title="Link to this heading">#</a></h2>
+<p><strong>Default</strong> is the value used when a key is absent. The shipped <code class="docutils literal notranslate"><span class="pre">app_config.json</span></code>
+sets several keys to other values, tuned on the demo trace, noted as <em>shipped</em>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_ant</span></code></p></td>
+<td><p>4</p></td>
+<td><p>RX antennas</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">window_size</span></code></p></td>
+<td><p>40</p></td>
+<td><p>Slots per RD frame</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">window_stride</span></code></p></td>
+<td><p>50</p></td>
+<td><p>Emit every N slots (shipped: 20, 50 % overlap)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fft_size_delay</span></code></p></td>
+<td><p>16384</p></td>
+<td><p>Range-axis FFT (shipped: 8192)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fft_size_doppler</span></code></p></td>
+<td><p>256</p></td>
+<td><p>Doppler-axis FFT (shipped: 512)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clutter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;svd&quot;</span></code></p></td>
+<td><p>Clutter removal (<code class="docutils literal notranslate"><span class="pre">gram</span></code> / <code class="docutils literal notranslate"><span class="pre">svd</span></code> / <code class="docutils literal notranslate"><span class="pre">mti</span></code> / <code class="docutils literal notranslate"><span class="pre">mti_svd</span></code> / <code class="docutils literal notranslate"><span class="pre">subspace_projection</span></code> / <code class="docutils literal notranslate"><span class="pre">none</span></code>). <code class="docutils literal notranslate"><span class="pre">gram</span></code> gives the same result as <code class="docutils literal notranslate"><span class="pre">svd</span></code>, about an order of magnitude faster (shipped: <code class="docutils literal notranslate"><span class="pre">gram</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svd_num_clutter</span></code></p></td>
+<td><p>2</p></td>
+<td><p>Dominant components to subtract (<code class="docutils literal notranslate"><span class="pre">gram</span></code>, <code class="docutils literal notranslate"><span class="pre">svd</span></code>, <code class="docutils literal notranslate"><span class="pre">mti_svd</span></code>) (shipped: 1)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gram_fp64</span></code></p></td>
+<td><p>false</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gram</span></code> only: Gram and eigendecomposition in FP64, at least as accurate as <code class="docutils literal notranslate"><span class="pre">svd</span></code>; slower on GPUs with low FP64 throughput</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cuda_graph</span></code></p></td>
+<td><p>true</p></td>
+<td><p>Replay the emit as CUDA graphs captured at model load: the same maps at lower latency, for some extra GPU memory. Applies with <code class="docutils literal notranslate"><span class="pre">clutter:</span> <span class="pre">gram</span></code> on a GPU</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slow_time_window</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;blackman&quot;</span></code></p></td>
+<td><p>Slow-time (Doppler) taper (<code class="docutils literal notranslate"><span class="pre">none</span></code> / <code class="docutils literal notranslate"><span class="pre">hann</span></code> / <code class="docutils literal notranslate"><span class="pre">hamming</span></code> / <code class="docutils literal notranslate"><span class="pre">blackman</span></code> / <code class="docutils literal notranslate"><span class="pre">kaiser6</span></code> / <code class="docutils literal notranslate"><span class="pre">kaiser12</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">range_window</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;hann&quot;</span></code></p></td>
+<td><p>Frequency-domain (range) taper</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">velocity_notch_bins</span></code></p></td>
+<td><p>0</p></td>
+<td><p>Bins notched around zero-Doppler (<code class="docutils literal notranslate"><span class="pre">-1</span></code> = off; shipped: -1)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">range_max_m</span></code></p></td>
+<td><p>150.0</p></td>
+<td><p>Range crop, in <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> units. The Doppler FFT and the PDP run only on the kept bins, so a longer range costs more emit time (shipped: 40)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">range_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;monostatic&quot;</span></code></p></td>
+<td><p>Range axis convention: <code class="docutils literal notranslate"><span class="pre">monostatic</span></code> = <code class="docutils literal notranslate"><span class="pre">(R_TX+R_RX)/2</span></code>, <code class="docutils literal notranslate"><span class="pre">bistatic</span></code> = <code class="docutils literal notranslate"><span class="pre">c·τ</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">carrier_freq_hz</span></code></p></td>
+<td><p>3.65e9</p></td>
+<td><p>For velocity-to-Doppler (shipped: 3.62499e9)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">subcarrier_spacing_hz</span></code></p></td>
+<td><p>30000</p></td>
+<td><p>SCS</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bistatic_angle_deg</span></code></p></td>
+<td><p>0.0</p></td>
+<td><p>Bistatic geometry for velocity axis</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slot_rate_hz</span></code></p></td>
+<td><p>400.0</p></td>
+<td><p>Slow-time grid rate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_slot_gap</span></code></p></td>
+<td><p>5</p></td>
+<td><p>Reset the frame buffer if the slot gap exceeds this, so a window never straddles a scheduling gap</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Per-slot stdout lines</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each SRS slot is LS-despread into a rolling buffer of <code class="docutils literal notranslate"><span class="pre">window_size</span></code> slots, and a
+map is emitted every <code class="docutils literal notranslate"><span class="pre">window_stride</span></code> slots. The model publishes one map per
+antenna, RD <code class="docutils literal notranslate"><span class="pre">[n_ant,</span> <span class="pre">n_doppler,</span> <span class="pre">n_range]</span></code> (magnitude) and PDP <code class="docutils literal notranslate"><span class="pre">[n_ant,</span> <span class="pre">n_range]</span></code>
+(power). The velocity axis is Doppler-anchored, so an approaching target
+(positive Doppler) reads positive, as in the simulation and the recorded video.</p>
+<p>The page shows either the power sum, the default, or the antennas, one column
+each. The power sum is <code class="docutils literal notranslate"><span class="pre">sqrt(Σ_a</span> <span class="pre">|x_a|²)</span></code> for RD and <code class="docutils literal notranslate"><span class="pre">Σ_a</span> <span class="pre">|h_a|²</span></code> for PDP,
+computed by the visualizer server. It needs no inter-antenna calibration and
+never cancels a return. Combining antennas coherently would need calibration
+and a steering direction. The antennas share one colour scale and the power
+sum has its own.</p>
+<section id="srs-pilot-isac-rd-srs">
+<span id="srs-pilot-isac_rdsrs"></span><h3>SRS pilot (<code class="docutils literal notranslate"><span class="pre">...isac_rd.srs</span></code>)<a class="headerlink" href="#srs-pilot-isac-rd-srs" title="Link to this heading">#</a></h3>
+<p>The SRS Zadoff-Chu sequence is regenerated in the model to LS-despread each
+slot. Keep these aligned with the gNB SRS configuration.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_sym_buf</span></code></p></td>
+<td><p>6</p></td>
+<td><p>SRS symbols buffered per slot</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">select_start_sym</span></code></p></td>
+<td><p>-1</p></td>
+<td><p>SRS start symbol of the UE to sense; <code class="docutils literal notranslate"><span class="pre">-1</span></code> locks onto one automatically (<a class="reference internal" href="#ue-selection">UE selection</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seq.sequence_id</span></code></p></td>
+<td><p>0</p></td>
+<td><p>SRS sequence ID (shipped: 40)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seq.config_idx</span></code></p></td>
+<td><p>0</p></td>
+<td><p>SRS bandwidth config index (shipped: 61)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seq.comb_size</span></code></p></td>
+<td><p>2</p></td>
+<td><p>Transmission comb size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seq.comb_offset</span></code></p></td>
+<td><p>0</p></td>
+<td><p>Comb offset</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seq.cyclic_shift</span></code></p></td>
+<td><p>0</p></td>
+<td><p>Cyclic shift</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seq.band_start_sc</span></code></p></td>
+<td><p>0</p></td>
+<td><p>First subcarrier of the SRS band</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ue-selection">
+<h3>UE selection<a class="headerlink" href="#ue-selection" title="Link to this heading">#</a></h3>
+<p>You can choose which UE the dApp senses, by the OFDM symbol its SRS starts on, or let it
+pick one. Either way every window is built from that UE’s slots only.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">select_start_sym</span></code> &gt;= 0: the UE on that OFDM symbol (with <code class="docutils literal notranslate"><span class="pre">seq.comb_offset</span></code> and
+<code class="docutils literal notranslate"><span class="pre">seq.cyclic_shift</span></code>). A re-attach can move a UE to another symbol.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> (default): locks onto the first UE on that comb and shift and follows it by
+RNTI; re-locks after 400 SRS slots without it (about 1 s at a 2.5 ms SRS period).</p></li>
+</ul>
+<p>Both modes despread with <code class="docutils literal notranslate"><span class="pre">seq.comb_offset</span></code> and <code class="docutils literal notranslate"><span class="pre">seq.cyclic_shift</span></code>, so these must match
+the UE’s SRS configuration; auto mode only chooses the start symbol.</p>
+<p>Needs telemetry IDs 52, 66, 67 and 68 (already in <code class="docutils literal notranslate"><span class="pre">e3_config.json</span></code>); without them slots
+are skipped.</p>
+</section>
+<section id="corrections-isac-rd-corrections">
+<span id="corrections-isac_rdcorrections"></span><h3>Corrections (<code class="docutils literal notranslate"><span class="pre">...isac_rd.corrections</span></code>)<a class="headerlink" href="#corrections-isac-rd-corrections" title="Link to this heading">#</a></h3>
+<p>The same block as isac-dapp-002’s, read by <code class="docutils literal notranslate"><span class="pre">aerial_isac.sensing.corrections.Corrections</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_advance.mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;per_slot&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;per_slot&quot;</span></code> (each slot’s TA removed, slot-to-slot timing jitter included) or <code class="docutils literal notranslate"><span class="pre">&quot;window_median&quot;</span></code> (one median TA per window: range registered, jitter left) (shipped: <code class="docutils literal notranslate"><span class="pre">&quot;window_median&quot;</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timing_advance.max_abs_us</span></code></p></td>
+<td><p>10.0</p></td>
+<td><p>A slot whose TA lies outside ±this (µs) is left uncorrected; with <code class="docutils literal notranslate"><span class="pre">&quot;window_median&quot;</span></code>, the whole window is left uncorrected when its median TA lies outside</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">phase.mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;band_xcorr_common&quot;</span></code></p></td>
+<td><p>Inter-slot phase correction (UL/DL switch jumps) before RD: <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;band_xcorr_common&quot;</span></code> (one correction for every antenna, keeping the inter-antenna phase) or <code class="docutils literal notranslate"><span class="pre">&quot;band_xcorr&quot;</span></code> (per antenna)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">phase.zero_doppler_anchor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Anchor the correction on the zero-Doppler component</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">phase.gamma_gate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Correct a slot boundary only where the two slots are at least <code class="docutils literal notranslate"><span class="pre">coherence_threshold</span></code> coherent</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">phase.coherence_threshold</span></code></p></td>
+<td><p>0.8</p></td>
+<td><p>Coherence threshold for the gate</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="capture-isac-rd-capture">
+<span id="capture-isac_rdcapture"></span><h3>Capture (<code class="docutils literal notranslate"><span class="pre">...isac_rd.capture</span></code>)<a class="headerlink" href="#capture-isac-rd-capture" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Off = zero overhead</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/logs/captures</span></code></p></td>
+<td><p>Parent directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">suffix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Optional tag appended to the timestamp, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;run1&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">include_rd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Write <code class="docutils literal notranslate"><span class="pre">rd.cdat</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each run writes <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/&lt;YYYY-MM-DD_HH-MM-SS&gt;[_&lt;suffix&gt;]/</span></code> with <code class="docutils literal notranslate"><span class="pre">config.json</span></code>, a
+snapshot of the app config, and <code class="docutils literal notranslate"><span class="pre">rd.cdat</span></code>, little-endian with one record per
+successful inference:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>File header :  magic[4]="CSRD"  version u32  n_ant u32  n_doppler u32  n_range u32
+Per record  :  EmitHdr (16 B)  blob[n_ant × n_doppler × n_range × 4]
+
+EmitHdr {
+    uint64 ts_ns
+    uint16 sfn, slot
+    uint32 inference_us
+}
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/read_capture.py</span></code> is the canonical decoder; the reference C++ layout is
+in <code class="docutils literal notranslate"><span class="pre">capture/capture.h</span></code> (“Binary contract” block).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/read_capture.py<span class="w"> </span>&lt;session_dir&gt;<span class="w">            </span><span class="c1"># summary + first records</span>
+python3<span class="w"> </span>scripts/read_capture.py<span class="w"> </span>&lt;session_dir&gt;<span class="w"> </span>--rd-out<span class="w">   </span><span class="c1"># also dump → &lt;session_dir&gt;/rd.npz</span>
+python3<span class="w"> </span>scripts/read_capture.py<span class="w"> </span>&lt;session_dir&gt;<span class="w"> </span>--compress<span class="w"> </span><span class="c1"># deflate npz (slower)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">rd.npz[&quot;rd&quot;]</span></code> has shape <code class="docutils literal notranslate"><span class="pre">(N_emits,</span> <span class="pre">n_ant,</span> <span class="pre">n_doppler,</span> <span class="pre">n_range)</span></code> and loads
+straight into NumPy.</p>
+</section>
+<section id="visualizer-isac-rd-visualizer">
+<span id="visualizer-isac_rdvisualizer"></span><h3>Visualizer (<code class="docutils literal notranslate"><span class="pre">...isac_rd.visualizer</span></code>)<a class="headerlink" href="#visualizer-isac-rd-visualizer" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Spawned by <code class="docutils literal notranslate"><span class="pre">start_services.sh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">web_port</span></code></p></td>
+<td><p>5001</p></td>
+<td><p>Browser URL <code class="docutils literal notranslate"><span class="pre">http://&lt;host&gt;:5001/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rsrp_ema_alpha</span></code></p></td>
+<td><p>0.01</p></td>
+<td><p>EMA weight for RSRP-anchored dB normalization (used when <code class="docutils literal notranslate"><span class="pre">norm_mode</span></code> is <code class="docutils literal notranslate"><span class="pre">rsrp</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">norm_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;rsrp&quot;</span></code></p></td>
+<td><p>dB reference. <code class="docutils literal notranslate"><span class="pre">rsrp</span></code> anchors the scale to an EMA of the reported RSRP, so it holds still across breathing; <code class="docutils literal notranslate"><span class="pre">peak</span></code> normalizes each frame to its own maximum, as the offline snapshots do, and defaults its RD floor to -30 dB; <code class="docutils literal notranslate"><span class="pre">background</span></code> puts each antenna map in dB above its own median</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rd_db_floor</span></code> / <code class="docutils literal notranslate"><span class="pre">rd_db_ceil</span></code></p></td>
+<td><p>-40 / 0</p></td>
+<td><p>RD map colour scale (dB) (shipped: -60 / 0)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdp_db_floor</span></code> / <code class="docutils literal notranslate"><span class="pre">pdp_db_ceil</span></code></p></td>
+<td><p>-60 / 5</p></td>
+<td><p>PDP colour scale (dB)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rd_smooth</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Bilinear heatmap interpolation; set it to <code class="docutils literal notranslate"><span class="pre">false</span></code> if the browser cannot hold the emit rate</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dashboard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><strong>Power sum</strong> tab becomes the dashboard below; <code class="docutils literal notranslate"><span class="pre">false</span></code> keeps the plain RD + PDP pair</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">history_s</span></code></p></td>
+<td><p>20</p></td>
+<td><p>Length of the velocity-time and range-time history</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">history_range_db_floor</span></code> / <code class="docutils literal notranslate"><span class="pre">history_range_db_ceil</span></code></p></td>
+<td><p>5 / 25</p></td>
+<td><p>Fixed colour scale of the range-time plot, in dB above the background, so a strong target does not hide weaker ones. Clamped to 0..60, with the ceiling at least 1 dB above the floor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">history_velocity_db_floor</span></code> / <code class="docutils literal notranslate"><span class="pre">history_velocity_db_ceil</span></code></p></td>
+<td><p>15 / 45</p></td>
+<td><p>Same for the velocity-time plot</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">det_threshold_db</span></code></p></td>
+<td><p>15</p></td>
+<td><p>Detection threshold above the median of the detection’s own range bin</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_velocity_mps</span></code></p></td>
+<td><p>0.3</p></td>
+<td><p>Detections and profiles ignore <code class="docutils literal notranslate"><span class="pre">|v|</span></code> below this (static clutter) (shipped: 0.2)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">range_from_m</span></code> / <code class="docutils literal notranslate"><span class="pre">range_to_m</span></code></p></td>
+<td><p>2 / 40</p></td>
+<td><p>Range gate for detections, the Doppler profile and the displayed range; <code class="docutils literal notranslate"><span class="pre">range_to_m</span></code> at most <code class="docutils literal notranslate"><span class="pre">range_max_m</span></code> (shipped: 3 / 40)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">track</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Follow one target on the page (visualizer only). It locks on a strong detection by itself, or on the one you click</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">track_acquire_db</span></code></p></td>
+<td><p>20</p></td>
+<td><p>How strong a detection must be, in dB above the map background, for the track to lock on it by itself. The Target panel shows this level as Margin</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">track_gate_range_m</span></code> / <code class="docutils literal notranslate"><span class="pre">track_gate_velocity_mps</span></code></p></td>
+<td><p>2.0 / 1.5</p></td>
+<td><p>Gate around the track, as half-widths. Only detections inside it move the track. The box drawn on the map is a fixed-size marker</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color_range_db</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rd_db_ceil</span> <span class="pre">-</span> <span class="pre">rd_db_floor</span></code></p></td>
+<td><p>Initial colour span of both views (the rail slider): antenna maps cover <code class="docutils literal notranslate"><span class="pre">[rd_db_ceil</span> <span class="pre">-</span> <span class="pre">span,</span> <span class="pre">rd_db_ceil]</span></code>, the power sum the span below its smoothed peak; 35 in <code class="docutils literal notranslate"><span class="pre">background</span></code> mode (shipped: 40)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color_fade_db</span></code></p></td>
+<td><p>0</p></td>
+<td><p>Bottom of the Viridis scale blended into the plot background; 0 is plain Viridis</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">persistence</span></code></p></td>
+<td><p>0.5</p></td>
+<td><p>Dashboard map persistence (EMA weight)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dashboard_layout</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;side&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">side</span></code> puts the controls in a right column, <code class="docutils literal notranslate"><span class="pre">dock</span></code> in a row above the plots; <code class="docutils literal notranslate"><span class="pre">?layout=</span></code> in the URL overrides it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gpu_index</span></code></p></td>
+<td><p>0</p></td>
+<td><p>NVML device for the system panel (NVML ignores <code class="docutils literal notranslate"><span class="pre">CUDA_VISIBLE_DEVICES</span></code>); on unified-memory parts (DGX Spark) GPU memory is the sum over its compute processes against system memory</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the page, <strong>Reset scale</strong> re-anchors the colour scale on the next valid frame;
+it is hidden unless <code class="docutils literal notranslate"><span class="pre">norm_mode</span></code> is <code class="docutils literal notranslate"><span class="pre">rsrp</span></code>. Freeze and snapshot sit in the top bar.
+The view, colour span, persistence and the Detections toggle are kept in the
+browser across reloads. A browser that cannot keep up gets the newest frame, not
+a backlog.</p>
+<p>The dashboard shows the antenna power sum (hover reads dB above its own median)
+and its PDP, with the detections (<code class="docutils literal notranslate"><span class="pre">+</span></code>, click one to lock the track) and the
+track gate. Next to it are the velocity-time and range-time histories, the map
+latency against the SRS period, and the GPU and per-process CPU load. Display knobs act in the browser
+only; detection knobs (<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/knobs</span></code>) and the track (<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/track</span></code>) are shared
+by every open page. <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/dashboard?since=&lt;frame_id&gt;</span></code> returns the history and
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/system</span></code> returns the load.</p>
+<p>The detections and the track are for the visualizer only. The visualizer
+computes them from the maps it receives, to follow one target on the page.
+The dApp does not compute or use them, and nothing else consumes them.</p>
+<div align="center">
+  <img src="visualizer/isac-dapp-001-visualizer.png" alt="ISAC dApp 001 visualizer" width="1000">
+  <p><em>Power-sum Range-Doppler map with the tracked target, its velocity and range history, PDP and map latency</em></p>
+</div>
+</section>
+</section>
+<section id="outputs-zmq-port-results-pub-port">
+<span id="outputs-zmq-port-results_pub_port"></span><h2>Outputs (ZMQ, port <code class="docutils literal notranslate"><span class="pre">results_pub_port</span></code>)<a class="headerlink" href="#outputs-zmq-port-results-pub-port" title="Link to this heading">#</a></h2>
+<p>Each emit is a three-part message:</p>
+<ol class="arabic simple">
+<li><p>A metadata line, <code class="docutils literal notranslate"><span class="pre">isac_rd|sfn|slot|n_ant|n_dop|n_range|latency|ts|rsrp|sinr|cell_id|rnti</span></code>.</p></li>
+<li><p>The RD tensor, float32 <code class="docutils literal notranslate"><span class="pre">[n_ant,</span> <span class="pre">n_doppler,</span> <span class="pre">n_range]</span></code>.</p></li>
+<li><p>The PDP tensor, float32 <code class="docutils literal notranslate"><span class="pre">[n_ant,</span> <span class="pre">n_range]</span></code>.</p></li>
+</ol>
+</section>
+<section id="e3-manager-core">
+<h2>E3 Manager core<a class="headerlink" href="#e3-manager-core" title="Link to this heading">#</a></h2>
+<p>The dApp links the E3 Manager core from the reference NVIDIA dApp implementation
+in <a class="reference external" href="https://github.com/NVIDIA/aerial-sample-apps">aerial-sample-apps</a>, which
+connects to the RAN’s E3 Agent, handles the E3AP protocol and delivers the
+subscribed telemetry. The image build fetches it at the version pinned in
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>, so there is nothing to install separately. To build against a
+fork or another branch, export <code class="docutils literal notranslate"><span class="pre">AERIAL_DAPP_CORE_REPO</span></code>/<code class="docutils literal notranslate"><span class="pre">AERIAL_DAPP_CORE_TAG</span></code>
+before <code class="docutils literal notranslate"><span class="pre">./restart_script.sh</span> <span class="pre">-b</span></code>. The core’s client scripts, at
+<code class="docutils literal notranslate"><span class="pre">/opt/src/common/client</span></code> in the image, are not needed to run the dApp; the
+<a class="reference external" href="https://github.com/NVIDIA/aerial-sample-apps/blob/main/dapps/docs/application_development_guide.md">application development guide</a>
+covers manual agent and subscription control.</p>
+</section>
+<section id="package-dependencies">
+<h2>Package dependencies<a class="headerlink" href="#package-dependencies" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">isac_rd_model.py</span></code> is the Triton Python backend. It imports <code class="docutils literal notranslate"><span class="pre">aerial_isac.sensing</span></code>
+directly; the pipeline, <code class="docutils literal notranslate"><span class="pre">aerial_isac.pipeline</span></code>, is not installed at runtime.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../README.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">ISAC dApps</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../isac-dapp-002/README.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ISAC dApp 002: Multi-UE Sensing and Tracking</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layout">Layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run">Run</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config-profiles">Config profiles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-config-app-config-json-application-isac-rd">Configuration (<code class="docutils literal notranslate"><span class="pre">config/app_config.json</span> <span class="pre">::</span> <span class="pre">application.isac_rd</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#srs-pilot-isac-rd-srs">SRS pilot (<code class="docutils literal notranslate"><span class="pre">...isac_rd.srs</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ue-selection">UE selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corrections-isac-rd-corrections">Corrections (<code class="docutils literal notranslate"><span class="pre">...isac_rd.corrections</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#capture-isac-rd-capture">Capture (<code class="docutils literal notranslate"><span class="pre">...isac_rd.capture</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizer-isac-rd-visualizer">Visualizer (<code class="docutils literal notranslate"><span class="pre">...isac_rd.visualizer</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs-zmq-port-results-pub-port">Outputs (ZMQ, port <code class="docutils literal notranslate"><span class="pre">results_pub_port</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#e3-manager-core">E3 Manager core</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#package-dependencies">Package dependencies</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

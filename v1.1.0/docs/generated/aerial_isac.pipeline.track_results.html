@@ -1,0 +1,940 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.track_results &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.track_results';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.tracking" href="aerial_isac.pipeline.tracking.html" />
+    <link rel="prev" title="aerial_isac.pipeline.score_observations" href="aerial_isac.pipeline.score_observations.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.track_results</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.track_results">
+<span id="aerial-isac-pipeline-track-results"></span><h1>aerial_isac.pipeline.track_results<a class="headerlink" href="#module-aerial_isac.pipeline.track_results" title="Link to this heading">#</a></h1>
+<p>What tracking writes out, and reads back as given associations.</p>
+<p>The counterpart of <a class="reference internal" href="aerial_isac.pipeline.detection_results.html#module-aerial_isac.pipeline.detection_results" title="aerial_isac.pipeline.detection_results"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection_results</span></code></a> one stage on: that
+module owns the observations a detection run writes, this one the tracks a
+tracking run makes of them. A track is the observations taken to be one
+target’s together with the states estimated from them, so the tracks file
+(<code class="docutils literal notranslate"><span class="pre">&lt;stem&gt;.tracks.json</span></code>, laid out below) has two parts, with two uses:</p>
+<ol class="arabic simple">
+<li><p><strong>The associations</strong>: which observations are taken to be which
+target’s, as each track’s <code class="docutils literal notranslate"><span class="pre">track_id</span></code> and <code class="docutils literal notranslate"><span class="pre">observations</span></code>, with an
+optional <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">classification</span></code>. A file of the associations
+alone is complete. Given to the tracker (<code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">track</span>
+<span class="pre">--associations</span></code>), it replaces the tracker’s own association, so that
+fusion can be run and evaluated on a given association. It may come from
+the tracker, from an offline matcher
+(<a class="reference internal" href="aerial_isac.pipeline.association.html#module-aerial_isac.pipeline.association" title="aerial_isac.pipeline.association"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.association</span></code></a>), or from a person who edited a
+file from one of those two.</p></li>
+<li><p><strong>The tracking results</strong>: what fusing the associated observations gave,
+as each track’s <code class="docutils literal notranslate"><span class="pre">states</span></code> and <code class="docutils literal notranslate"><span class="pre">end_reason</span></code> and the run’s
+<code class="docutils literal notranslate"><span class="pre">tracking_config</span></code>, <code class="docutils literal notranslate"><span class="pre">range_offsets_m</span></code>, <code class="docutils literal notranslate"><span class="pre">clutter_map</span></code> and
+<code class="docutils literal notranslate"><span class="pre">frame_times_s</span></code>. The tracker
+(<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.tracks_to_json" title="aerial_isac.pipeline.tracking.tracks_to_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">tracks_to_json()</span></code></a>) writes them
+beside the associations, to report its output and to evaluate the
+tracking performance. It reads none of them back.</p></li>
+</ol>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aerial-isac-tracks/2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"observations_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"tracking_config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"frame_s"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.32</span><span class="p">,</span><span class="w"> </span><span class="nt">"score_death_rate_hz"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"range_offsets_m"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"ue_1-&gt;ru"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="mf">-13.14</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">]]},</span>
+<span class="w">  </span><span class="nt">"clutter_map"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="p">{}},</span>
+<span class="w">  </span><span class="nt">"frame_times_s"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">5.6</span><span class="p">,</span><span class="w"> </span><span class="mf">5.92</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"tracks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"track_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"target car"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"classification"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"car"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"observations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"link_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"snapshot"</span><span class="p">:</span><span class="w"> </span><span class="mi">412</span><span class="p">,</span><span class="w"> </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"weight"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"wraps"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"velocity"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"range"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"weight"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">}]}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"states"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"time_s"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.6</span><span class="p">,</span><span class="w"> </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"P"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confirmed"</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">21.3</span><span class="p">,</span><span class="w"> </span><span class="nt">"log_lr"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.1</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"window"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"times_s"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"P"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"P_next"</span><span class="p">:</span><span class="w"> </span><span class="p">[]}}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"end_reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"score fell to drop_score"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">track_id</span></code> is identity – which target hypothesis a track is – and
+<code class="docutils literal notranslate"><span class="pre">classification</span></code> an assessment of what the target is, as class
+probabilities; <code class="docutils literal notranslate"><span class="pre">name</span></code> is for people. An observation is keyed by its place in
+the results file the header names; <code class="docutils literal notranslate"><span class="pre">weight</span></code> (1 by default) is how much of it
+the track takes, so one observation can be shared among tracks, and <code class="docutils literal notranslate"><span class="pre">wraps</span></code>
+(none by default) the range and velocity wrap it takes in this track, with
+alternatives while unresolved. The tracker reads only hard associations for
+now: weight 1, no wrap, an observation in one track at most.</p>
+<p>The header’s <code class="docutils literal notranslate"><span class="pre">observations_sha256</span></code> is
+<a class="reference internal" href="aerial_isac.pipeline.detection_results.html#aerial_isac.pipeline.detection_results.observations_sha256" title="aerial_isac.pipeline.detection_results.observations_sha256"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection_results.observations_sha256()</span></code></a> of the results file:
+a rerun of detection renumbers the observations even where it keeps the
+timestamps, and the digest is what tells.</p>
+<p>The associations need the header too, for its <code class="docutils literal notranslate"><span class="pre">observations_sha256</span></code>. The
+tracking results are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tracking_config</span></code>: the run’s
+<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.TrackingConfig" title="aerial_isac.pipeline.tracking.TrackingConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrackingConfig</span></code></a> in full.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_offsets_m</span></code>: per link, the range offsets the tracker removed from
+the observations’ <code class="docutils literal notranslate"><span class="pre">range_m</span></code> to make them bistatic path lengths: the
+distinct <code class="docutils literal notranslate"><span class="pre">[offset,</span> <span class="pre">std]</span></code> pairs of its segments, rounded to the
+millimetre and sorted by value, which say neither where a segment begins
+nor in what order they came; <code class="docutils literal notranslate"><span class="pre">&quot;per</span> <span class="pre">snapshot&quot;</span></code> where every snapshot had
+its own.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">clutter_map</span></code>: which clutter map the scores used, not the map itself:
+its file’s <code class="docutils literal notranslate"><span class="pre">path</span></code> and <code class="docutils literal notranslate"><span class="pre">sha256</span></code>, and the <code class="docutils literal notranslate"><span class="pre">source</span></code> it was built from;
+<code class="docutils literal notranslate"><span class="pre">null</span></code> for none.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">frame_times_s</span></code>: the tracker’s frames, empty ones included.</p></li>
+<li><p>per track, <code class="docutils literal notranslate"><span class="pre">end_reason</span></code>: why it ended, in words, or <code class="docutils literal notranslate"><span class="pre">null</span></code> where no
+reason was recorded: a track still alive, or one a fusion run on given
+associations (<code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">track</span> <span class="pre">--associations</span></code>) ended past its last
+observation.</p></li>
+<li><p>per track, <code class="docutils literal notranslate"><span class="pre">states</span></code>: one per frame the track was alive, in time order, on
+the observations’ clock. <code class="docutils literal notranslate"><span class="pre">x</span></code> is <code class="docutils literal notranslate"><span class="pre">[x</span> <span class="pre">y</span> <span class="pre">z</span> <span class="pre">vx</span> <span class="pre">vy</span> <span class="pre">vz]</span></code>, in metres and
+metres per second in the network’s frame, and <code class="docutils literal notranslate"><span class="pre">P</span></code> its <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">x</span> <span class="pre">6</span></code>
+covariance. They are what the tracker reported at the frame’s time
+<code class="docutils literal notranslate"><span class="pre">time_s</span></code>, from the scans up to it: its <code class="docutils literal notranslate"><span class="pre">window</span></code> read at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>.
+<code class="docutils literal notranslate"><span class="pre">status</span></code> is <code class="docutils literal notranslate"><span class="pre">tentative</span></code>, <code class="docutils literal notranslate"><span class="pre">confirmed</span></code>, <code class="docutils literal notranslate"><span class="pre">coasting</span></code> (no detection
+taken that frame) or <code class="docutils literal notranslate"><span class="pre">terminated</span></code> (the last state of a track that
+ended). A track merged into another is the exception: it ends after its
+last state is recorded, so that state keeps its earlier status and is
+reported if its score allows. <code class="docutils literal notranslate"><span class="pre">score</span></code> is the existence score, the
+log-odds that the track follows a target, and <code class="docutils literal notranslate"><span class="pre">log_lr</span></code> the frame’s
+log-likelihood ratio, target against clutter, that moved it there.</p></li>
+<li><p>per state, <code class="docutils literal notranslate"><span class="pre">window</span></code>: the trajectory the tracker held for the track at
+that frame (<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.StateWindow" title="aerial_isac.pipeline.tracking.StateWindow"><code class="xref py py-class docutils literal notranslate"><span class="pre">StateWindow</span></code></a>), as knots:
+their times <code class="docutils literal notranslate"><span class="pre">times_s</span></code>, each knot’s state <code class="docutils literal notranslate"><span class="pre">x</span></code> and covariance <code class="docutils literal notranslate"><span class="pre">P</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">P_next</span></code>, the cross-covariance of each knot with the next. An EKF’s
+window is one knot, the state itself. The window estimator’s holds a knot
+every <code class="docutils literal notranslate"><span class="pre">window_knot_interval_s</span></code> (by default a frame) over the last
+<code class="docutils literal notranslate"><span class="pre">window_s</span></code>, all re-estimated with every frame, so the older knots are
+smoothed by the scans after them; its state at <code class="docutils literal notranslate"><span class="pre">time_s</span></code> is the newest
+knot where the knots fall on the frames, and interpolated between the two
+knots around <code class="docutils literal notranslate"><span class="pre">time_s</span></code> otherwise. Each state carries its own window, so
+the windows of neighbouring states share most of their knots.</p></li>
+</ul>
+<p>The state at a time <code class="docutils literal notranslate"><span class="pre">t</span></code> between two knots <code class="docutils literal notranslate"><span class="pre">t_k</span> <span class="pre">&lt;</span> <span class="pre">t</span> <span class="pre">&lt;</span> <span class="pre">t_{k+1}</span></code> follows from
+them by the constant-velocity motion model, whose white-noise acceleration
+makes the trajectory a Gaussian process
+(<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.StateWindow.at" title="aerial_isac.pipeline.tracking.StateWindow.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a>,
+<a class="reference internal" href="aerial_isac.sensing.tracking.html#aerial_isac.sensing.tracking.constant_velocity_interpolation" title="aerial_isac.sensing.tracking.constant_velocity_interpolation"><code class="xref py py-func docutils literal notranslate"><span class="pre">constant_velocity_interpolation()</span></code></a>). With
+<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">t</span> <span class="pre">-</span> <span class="pre">t_k</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">t_{k+1}</span> <span class="pre">-</span> <span class="pre">t</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">=</span> <span class="n">Lam</span> <span class="n">x_k</span> <span class="o">+</span> <span class="n">Psi</span> <span class="n">x_</span><span class="p">{</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">}</span>
+<span class="n">P</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">=</span> <span class="p">[</span><span class="n">Lam</span> <span class="n">Psi</span><span class="p">]</span> <span class="p">[[</span><span class="n">P_k</span><span class="p">,</span> <span class="n">P_next_k</span><span class="p">],</span> <span class="p">[</span><span class="n">P_next_k</span><span class="o">^</span><span class="n">T</span><span class="p">,</span> <span class="n">P_</span><span class="p">{</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">}]]</span> <span class="p">[</span><span class="n">Lam</span> <span class="n">Psi</span><span class="p">]</span><span class="o">^</span><span class="n">T</span> <span class="o">+</span> <span class="n">Q_c</span>
+<span class="n">Psi</span> <span class="o">=</span> <span class="n">Q</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="n">F</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">^</span><span class="n">T</span> <span class="n">Q</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span><span class="o">^-</span><span class="mi">1</span><span class="p">,</span>  <span class="n">Lam</span> <span class="o">=</span> <span class="n">F</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">-</span> <span class="n">Psi</span> <span class="n">F</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">),</span>  <span class="n">Q_c</span> <span class="o">=</span> <span class="n">Q</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">-</span> <span class="n">Psi</span> <span class="n">F</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="n">Q</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">F(dt)</span></code> is the constant-velocity transition, the identity with
+<code class="docutils literal notranslate"><span class="pre">dt</span></code> in the position-velocity blocks, and <code class="docutils literal notranslate"><span class="pre">Q(dt)</span></code> its process noise,
+per axis <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">[[dt^3</span> <span class="pre">/</span> <span class="pre">3,</span> <span class="pre">dt^2</span> <span class="pre">/</span> <span class="pre">2],</span> <span class="pre">[dt^2</span> <span class="pre">/</span> <span class="pre">2,</span> <span class="pre">dt]]</span></code> on that axis’s
+position and velocity, with <code class="docutils literal notranslate"><span class="pre">q</span></code> the acceleration’s spectral density:
+<code class="docutils literal notranslate"><span class="pre">tracking_config</span></code>’s <code class="docutils literal notranslate"><span class="pre">accel_psd</span></code> on x and y, <code class="docutils literal notranslate"><span class="pre">vertical_accel_psd</span></code> on z.
+The mean is per axis the cubic through the two positions with the two
+velocities as its slopes; <code class="docutils literal notranslate"><span class="pre">Q_c</span></code> vanishes at the knots.</p>
+<p>A stitched chain is one track: each piece’s states until the next was born,
+and its last piece’s <code class="docutils literal notranslate"><span class="pre">end_reason</span></code>.</p>
+<p>Every track the tracker held is written, unlikely ones too, so which states
+are reported is the reader’s call, at a report score <code class="docutils literal notranslate"><span class="pre">R</span></code>
+(<code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">track</span> <span class="pre">--report-score</span></code>):</p>
+<ul>
+<li><p>Read as they came, a state is reported where its <code class="docutils literal notranslate"><span class="pre">score</span></code> is at least
+<code class="docutils literal notranslate"><span class="pre">R</span></code> and its <code class="docutils literal notranslate"><span class="pre">status</span></code> is not <code class="docutils literal notranslate"><span class="pre">terminated</span></code>
+(<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.reported_states" title="aerial_isac.pipeline.tracking.reported_states"><code class="xref py py-func docutils literal notranslate"><span class="pre">reported_states()</span></code></a>).</p></li>
+<li><p>Read <code class="docutils literal notranslate"><span class="pre">L</span></code> seconds behind the newest data (<code class="docutils literal notranslate"><span class="pre">--lag-s</span></code>;
+<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.lagged_tracks" title="aerial_isac.pipeline.tracking.lagged_tracks"><code class="xref py py-func docutils literal notranslate"><span class="pre">lagged_tracks()</span></code></a>), a track’s state at a
+frame <code class="docutils literal notranslate"><span class="pre">s</span></code> of <code class="docutils literal notranslate"><span class="pre">frame_times_s</span></code> is the one held for <code class="docutils literal notranslate"><span class="pre">s</span></code> in the
+<code class="docutils literal notranslate"><span class="pre">window</span></code> of its last state at or before <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">+</span> <span class="pre">L</span></code>; between knots, the
+constant-velocity model interpolates
+(<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.StateWindow.at" title="aerial_isac.pipeline.tracking.StateWindow.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a>), and where the
+window does not reach back to <code class="docutils literal notranslate"><span class="pre">s</span></code> there is none. Its score is the
+<code class="docutils literal notranslate"><span class="pre">score</span></code> of the state at <code class="docutils literal notranslate"><span class="pre">s</span></code> plus <code class="docutils literal notranslate"><span class="pre">b</span></code>, a backward pass over the
+<code class="docutils literal notranslate"><span class="pre">log_lr</span></code> of the states after <code class="docutils literal notranslate"><span class="pre">s</span></code> up to the one read, taken from the
+last back with <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">0</span></code> before the first step
+(<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.existence_backward" title="aerial_isac.pipeline.tracking.existence_backward"><code class="xref py py-func docutils literal notranslate"><span class="pre">existence_backward()</span></code></a>):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">logaddexp</span><span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">+</span> <span class="n">log_lr</span> <span class="o">+</span> <span class="n">b</span><span class="p">,</span> <span class="n">log</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
+<span class="n">d</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">score_death_rate_hz</span> <span class="o">*</span> <span class="n">frame_s</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">d</span></code> is the chance per frame that the target ends. A frame between
+a chain’s pieces, which has no state of its own, is <code class="docutils literal notranslate"><span class="pre">coasting</span></code> with the
+score of the state read. The state is reported as above.</p>
+</li>
+</ul>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.track_results.TRACKS_SCHEMA" title="aerial_isac.pipeline.track_results.TRACKS_SCHEMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TRACKS_SCHEMA</span></code></a></p></td>
+<td><p>Identifies the document shape.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.track_results.load_associations" title="aerial_isac.pipeline.track_results.load_associations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_associations</span></code></a>(path, document)</p></td>
+<td><p>The tracks of a tracks document as their observations' keys, by <code class="docutils literal notranslate"><span class="pre">track_id</span></code>, with each track's <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">classification</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.track_results.observation_record" title="aerial_isac.pipeline.track_results.observation_record"><code class="xref py py-obj docutils literal notranslate"><span class="pre">observation_record</span></code></a>(key, link_ids)</p></td>
+<td><p>A track's entry for one observation, hard and unwrapped: the defaults of <code class="docutils literal notranslate"><span class="pre">weight</span></code> and <code class="docutils literal notranslate"><span class="pre">wraps</span></code> are left out.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.track_results.observations_header" title="aerial_isac.pipeline.track_results.observations_header"><code class="xref py py-obj docutils literal notranslate"><span class="pre">observations_header</span></code></a>(path, document)</p></td>
+<td><p>What a tracks document records of the results file its observation keys point into: the file, its schema and its <code class="docutils literal notranslate"><span class="pre">observations_sha256</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.track_results.tracks_document" title="aerial_isac.pipeline.track_results.tracks_document"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tracks_document</span></code></a>(tracks[, observations])</p></td>
+<td><p>The whole tracks document: the header, any further blocks (a tracking run's config, say), and <code class="docutils literal notranslate"><span class="pre">tracks</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.track_results.ObservationKey" title="aerial_isac.pipeline.track_results.ObservationKey"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ObservationKey</span></code></a>(link, snapshot, index)</p></td>
+<td><p>Where an observation is in a detection results file: its link, by index among the file's links, the snapshot of that link, and its index among the snapshot's observations.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.ObservationKey">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.track_results.</span></span><span class="sig-name descname"><span class="pre">ObservationKey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/track_results.html#ObservationKey"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.track_results.ObservationKey" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></p>
+<p>Where an observation is in a detection results file: its link, by index
+among the file’s links, the snapshot of that link, and its index among the
+snapshot’s observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>link</strong> (<em>int</em>)</p></li>
+<li><p><strong>snapshot</strong> (<em>int</em>)</p></li>
+<li><p><strong>index</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.ObservationKey.index">
+<span class="sig-name descname"><span class="pre">index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.track_results.ObservationKey.index" title="Link to this definition">#</a></dt>
+<dd><p>Alias for field number 2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.ObservationKey.link">
+<span class="sig-name descname"><span class="pre">link</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.track_results.ObservationKey.link" title="Link to this definition">#</a></dt>
+<dd><p>Alias for field number 0</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.ObservationKey.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.track_results.ObservationKey.snapshot" title="Link to this definition">#</a></dt>
+<dd><p>Alias for field number 1</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.TRACKS_SCHEMA">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.track_results.</span></span><span class="sig-name descname"><span class="pre">TRACKS_SCHEMA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'aerial-isac-tracks/2'</span></span><a class="headerlink" href="#aerial_isac.pipeline.track_results.TRACKS_SCHEMA" title="Link to this definition">#</a></dt>
+<dd><p>Identifies the document shape. Schema 2 lists each track’s observations and
+writes a stitched chain as one track; schema 1 wrote every piece of a chain on
+its own, without its observations.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.load_associations">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.track_results.</span></span><span class="sig-name descname"><span class="pre">load_associations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">document</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/track_results.html#load_associations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.track_results.load_associations" title="Link to this definition">#</a></dt>
+<dd><p>The tracks of a tracks document as their observations’ keys, by
+<code class="docutils literal notranslate"><span class="pre">track_id</span></code>, with each track’s <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">classification</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">document</span></code> is the results file the observations must be keys into: the
+tracks document’s <code class="docutils literal notranslate"><span class="pre">observations_sha256</span></code> has to be its.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the document is not a <a class="reference internal" href="#aerial_isac.pipeline.track_results.TRACKS_SCHEMA" title="aerial_isac.pipeline.track_results.TRACKS_SCHEMA"><code class="xref py py-data docutils literal notranslate"><span class="pre">TRACKS_SCHEMA</span></code></a> one, its observations
+    are not <code class="docutils literal notranslate"><span class="pre">document</span></code>’s, a <code class="docutils literal notranslate"><span class="pre">track_id</span></code> repeats, an observation names a
+    link the results file does not have or is in two tracks, or a weight
+    or wrap asks for what the tracker does not do yet.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>document</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[dict[int, list[<a class="reference internal" href="#aerial_isac.pipeline.track_results.ObservationKey" title="aerial_isac.pipeline.track_results.ObservationKey"><em>ObservationKey</em></a>]], dict[int, dict]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.observation_record">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.track_results.</span></span><span class="sig-name descname"><span class="pre">observation_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">link_ids</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/track_results.html#observation_record"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.track_results.observation_record" title="Link to this definition">#</a></dt>
+<dd><p>A track’s entry for one observation, hard and unwrapped: the defaults
+of <code class="docutils literal notranslate"><span class="pre">weight</span></code> and <code class="docutils literal notranslate"><span class="pre">wraps</span></code> are left out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<a class="reference internal" href="#aerial_isac.pipeline.track_results.ObservationKey" title="aerial_isac.pipeline.track_results.ObservationKey"><em>ObservationKey</em></a>)</p></li>
+<li><p><strong>link_ids</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.observations_header">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.track_results.</span></span><span class="sig-name descname"><span class="pre">observations_header</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">document</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/track_results.html#observations_header"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.track_results.observations_header" title="Link to this definition">#</a></dt>
+<dd><p>What a tracks document records of the results file its observation keys
+point into: the file, its schema and its <code class="docutils literal notranslate"><span class="pre">observations_sha256</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>document</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.track_results.tracks_document">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.track_results.</span></span><span class="sig-name descname"><span class="pre">tracks_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tracks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">blocks</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/track_results.html#tracks_document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.track_results.tracks_document" title="Link to this definition">#</a></dt>
+<dd><p>The whole tracks document: the header, any further blocks (a tracking
+run’s config, say), and <code class="docutils literal notranslate"><span class="pre">tracks</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tracks</strong> (<em>Sequence</em><em>[</em><em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>observations</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>blocks</strong> (<em>Any</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.score_observations.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.score_observations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.tracking.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.tracking</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.ObservationKey"><code class="docutils literal notranslate"><span class="pre">ObservationKey</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.ObservationKey.index"><code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.ObservationKey.link"><code class="docutils literal notranslate"><span class="pre">link</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.ObservationKey.snapshot"><code class="docutils literal notranslate"><span class="pre">snapshot</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.TRACKS_SCHEMA"><code class="docutils literal notranslate"><span class="pre">TRACKS_SCHEMA</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.load_associations"><code class="docutils literal notranslate"><span class="pre">load_associations()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.observation_record"><code class="docutils literal notranslate"><span class="pre">observation_record()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.observations_header"><code class="docutils literal notranslate"><span class="pre">observations_header()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.track_results.tracks_document"><code class="docutils literal notranslate"><span class="pre">tracks_document()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

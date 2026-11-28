@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<!-- The per-link detection stage, as examples/detection_intro.ipynb walks through it. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="350" viewBox="0 0 990 350"
+     font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .box { fill: #eef3f9; stroke: #4c78a8; stroke-width: 1.5; }
+      .out { fill: #fff4e5; stroke: #ff9f1c; stroke-width: 1.5; }
+      .ext { fill: #ffffff; stroke: #999; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .title { font-size: 13px; font-weight: bold; fill: #222; text-anchor: middle; }
+      .what { font-size: 11px; fill: #444; text-anchor: middle; }
+      .data { font-size: 11px; font-style: italic; fill: #666; text-anchor: middle; }
+      .row { font-size: 12px; font-weight: bold; fill: #4c78a8; }
+      .fn { font-size: 11px; font-family: DejaVu Sans Mono, Menlo, Consolas, monospace; fill: #333; text-anchor: middle; }
+      .link { stroke: #555; stroke-width: 1.5; fill: none; }
+      .head { fill: #555; }
+      .bracket { stroke: #888; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Row 1: from channel estimate to power map -->
+  <text class="row" x="20" y="30">Channel estimate, then preprocessing (PreprocessingConfig)</text>
+
+  <rect class="box" x="20" y="42" width="170" height="78" rx="6"/>
+  <text class="title" x="105" y="64">Channel estimate</text>
+  <text class="fn" x="105" y="83">estimate_link_csi</text>
+  <text class="data" x="105" y="104">comb CSI [ant × slot × tone]</text>
+
+  <rect class="box" x="215" y="42" width="170" height="78" rx="6"/>
+  <text class="title" x="300" y="64">Clutter suppression</text>
+  <text class="what" x="300" y="83">SVD or subspace projection</text>
+  <text class="data" x="300" y="104">static paths removed</text>
+
+  <rect class="box" x="410" y="42" width="170" height="78" rx="6"/>
+  <text class="title" x="495" y="64">Tapers and FFTs</text>
+  <text class="what" x="495" y="83">delay IFFT, Doppler FFT</text>
+  <text class="data" x="495" y="104">radar cube [Dop × delay × ant]</text>
+
+  <rect class="box" x="605" y="42" width="170" height="78" rx="6"/>
+  <text class="title" x="690" y="64">Antenna combining</text>
+  <text class="fn" x="690" y="83">combine_antennas</text>
+  <text class="data" x="690" y="104">power map [Dop × delay]</text>
+
+  <path class="link" d="M 190 81 L 206 81"/>
+  <path class="link" d="M 385 81 L 401 81"/>
+  <path class="link" d="M 580 81 L 596 81"/>
+
+  <path class="bracket" d="M 220 128 L 220 133 L 575 133 L 575 128"/>
+  <text class="fn" x="397" y="148">compute_rd_cube</text>
+
+  <!-- Wrap from the power map to the detector -->
+  <path class="link" d="M 690 120 L 690 160 L 185 160 L 185 193"/>
+
+  <!-- Row 2: from power map to observations, and on to the tracker -->
+  <text class="row" x="20" y="186">Detection (CfarConfig)</text>
+
+  <rect class="box" x="20" y="200" width="170" height="78" rx="6"/>
+  <text class="title" x="105" y="222">CA-CFAR</text>
+  <text class="what" x="105" y="241">threshold vs. local noise</text>
+  <text class="data" x="105" y="262">flagged cells</text>
+
+  <rect class="box" x="215" y="200" width="170" height="78" rx="6"/>
+  <text class="title" x="300" y="222">Grouping</text>
+  <text class="what" x="300" y="241">one peak per target</text>
+  <text class="data" x="300" y="262">peak cells</text>
+
+  <rect class="box" x="410" y="200" width="170" height="78" rx="6"/>
+  <text class="title" x="495" y="222">Refinement</text>
+  <text class="what" x="495" y="241">sub-bin peak, SNR, σ</text>
+  <text class="data" x="495" y="262">one observation per peak</text>
+
+  <rect class="out" x="605" y="200" width="170" height="78" rx="6"/>
+  <text class="title" x="690" y="222">Observations</text>
+  <text class="fn" x="690" y="241">ObservationSet</text>
+  <text class="data" x="690" y="262">per link, per CPI</text>
+
+  <rect class="ext" x="800" y="200" width="170" height="78" rx="6"/>
+  <text class="title" x="885" y="222">Tracker</text>
+  <text class="what" x="885" y="241">not in this notebook</text>
+  <text class="data" x="885" y="262">all links, over time</text>
+
+  <path class="link" d="M 190 239 L 206 239"/>
+  <path class="link" d="M 385 239 L 401 239"/>
+  <path class="link" d="M 580 239 L 596 239"/>
+  <path class="link" d="M 775 239 L 791 239"/>
+
+  <path class="bracket" d="M 25 286 L 25 291 L 380 291 L 380 286"/>
+  <text class="fn" x="202" y="306">cfar_stage</text>
+  <path class="bracket" d="M 25 314 L 25 319 L 575 319 L 575 314"/>
+  <text class="fn" x="300" y="334">detect_observations</text>
+
+  <!-- Arrowheads, drawn rather than as markers so that every renderer shows them -->
+  <path class="head" d="M 213 81 L 205 77 L 205 85 z"/>
+  <path class="head" d="M 408 81 L 400 77 L 400 85 z"/>
+  <path class="head" d="M 603 81 L 595 77 L 595 85 z"/>
+  <path class="head" d="M 213 239 L 205 235 L 205 243 z"/>
+  <path class="head" d="M 408 239 L 400 235 L 400 243 z"/>
+  <path class="head" d="M 603 239 L 595 235 L 595 243 z"/>
+  <path class="head" d="M 798 239 L 790 235 L 790 243 z"/>
+  <path class="head" d="M 185 200 L 181 192 L 189 192 z"/>
+</svg>

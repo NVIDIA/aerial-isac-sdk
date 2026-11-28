@@ -1,0 +1,1603 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.neural_mti.train &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.neural_mti.train';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.neural_mti.warp" href="aerial_isac.pipeline.neural_mti.warp.html" />
+    <link rel="prev" title="aerial_isac.pipeline.neural_mti.stage" href="aerial_isac.pipeline.neural_mti.stage.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.neural_mti.html" class="nav-link">aerial_isac.pipeline.neural_mti</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.neural_mti.train</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.neural_mti.train">
+<span id="aerial-isac-pipeline-neural-mti-train"></span><h1>aerial_isac.pipeline.neural_mti.train<a class="headerlink" href="#module-aerial_isac.pipeline.neural_mti.train" title="Link to this heading">#</a></h1>
+<p>Train NeuralMTI on one run, or on every run of a dataset.</p>
+<blockquote>
+<div><p>python -m aerial_isac.pipeline.neural_mti.train –export runs/sim1 –epochs 40</p>
+</div></blockquote>
+<section id="two-terms-and-why-each-is-there">
+<h2>Two terms, and why each is there<a class="headerlink" href="#two-terms-and-why-each-is-there" title="Link to this heading">#</a></h2>
+<p><strong>Charbonnier in dB, over the worst few percent of cells rather than all of
+them.</strong> Charbonnier is a smooth approximation to L1. L2 would be wrong twice
+over: it is dominated by the few cells with the largest residual, and it drives
+the answer toward the conditional mean, which under any ambiguity is a blur. In
+dB rather than linear because the useful dynamic range spans fifty of them and a
+linear loss would ignore everything below a target’s shoulder.</p>
+<p>That the loss is a <em>tail</em> and not a mean was learned twice. A single weighted
+average put 90.4% of its weight on cells whose correct answer is the noise floor,
+because that is how much of an RD map is empty, so emitting the floor everywhere
+scored 90% of the objective and the network collapsed to silence. Splitting the
+average into “keep what the target shows” and “flatten everything else” fixed
+that and produced the next version of it: the model smoothed the floor, improved
+its stratum by 4.4 dB, and left a 34 dB error on a clutter ridge covering 1% of
+the map, which took detection to zero while barely moving an average.</p>
+<p>The lesson is that reweighting a mean cannot express what a detector cares about.
+Whatever multiplier the bright cells get, they remain a vanishing fraction of the
+average, and the multiplier, the threshold that picks them out and the share they
+receive are all constants with no source outside the dataset they were tuned on –
+the last thing to rely on when the destination is recorded data.</p>
+<p>So <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cvar" title="aerial_isac.pipeline.neural_mti.train.cvar"><code class="xref py py-func docutils literal notranslate"><span class="pre">cvar()</span></code></a> averages the worst <code class="docutils literal notranslate"><span class="pre">cvar_frac</span></code> of cells and nothing else. Both
+failure modes are large per-cell errors, a dropped mover being the model far
+below the target and a surviving ridge being it far above, so one tail covers
+both without being told which is which or how bright, crowded or empty the scene
+is. It also re-aims: fixing the worst failure lowers the tail’s threshold until
+the next is inside it, so the movers need no term of their own. <code class="docutils literal notranslate"><span class="pre">keep_bias_db</span></code>
+remains the collapse detector and the <code class="docutils literal notranslate"><span class="pre">tail_*</span></code> shares in the log say which
+failure the objective is working on at any moment.</p>
+<p>Nothing in it mentions a target count, so the same expression covers an empty
+window and a crowded one.</p>
+<p><strong>Shear consistency, as a rollout.</strong> The denoised map at one window, warped
+forward by the analytic shear, should agree with the next. Run over
+<code class="docutils literal notranslate"><span class="pre">rollout</span></code> consecutive windows rather than a pair, so that consistency is asked
+of the whole span the temporal channels read, not only of neighbouring windows.
+Weighted low deliberately – pushed hard, it
+buys consistency by making the output constant in time, which is a perfect score
+and a useless denoiser.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.baseline_score" title="aerial_isac.pipeline.neural_mti.train.baseline_score"><code class="xref py py-obj docutils literal notranslate"><span class="pre">baseline_score</span></code></a>(export, cfg, tc[, vs])</p></td>
+<td><p>What the loss reads for the identity map, the score to beat.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cell_weight" title="aerial_isac.pipeline.neural_mti.train.cell_weight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cell_weight</span></code></a>(clutter_db, target_db, *[, ...])</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">gain</span></code> where something is happening, <code class="docutils literal notranslate"><span class="pre">1</span></code> where nothing is.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.charbonnier" title="aerial_isac.pipeline.neural_mti.train.charbonnier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">charbonnier</span></code></a>(a, b[, eps, w])</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sqrt((a-b)^2</span> <span class="pre">+</span> <span class="pre">eps^2)</span></code>, optionally weighted, then averaged.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.check_init_processing" title="aerial_isac.pipeline.neural_mti.train.check_init_processing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_init_processing</span></code></a>(init_state, cfg, name)</p></td>
+<td><p>Fail when a fine-tune would feed a checkpoint maps it was not trained on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cvar" title="aerial_isac.pipeline.neural_mti.train.cvar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cvar</span></code></a>(o, y, *[, frac, eps])</p></td>
+<td><p>Worst-<code class="docutils literal notranslate"><span class="pre">frac</span></code> Charbonnier, taken separately above and below the target.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.default_workers" title="aerial_isac.pipeline.neural_mti.train.default_workers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_workers</span></code></a>()</p></td>
+<td><p>Loader processes to use when nobody says otherwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">evaluate</span></code>(model, loader, tc, dev[, cfg])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.keep_bias_db" title="aerial_isac.pipeline.neural_mti.train.keep_bias_db"><code class="xref py py-obj docutils literal notranslate"><span class="pre">keep_bias_db</span></code></a>(o, y[, keep_db])</p></td>
+<td><p>Mean signed error over the cells that must survive, in dB.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.keep_mask" title="aerial_isac.pipeline.neural_mti.train.keep_mask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">keep_mask</span></code></a>(target_db, keep_db)</p></td>
+<td><p>Cells whose target stands <code class="docutils literal notranslate"><span class="pre">keep_db</span></code> above the floor: what must survive.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code>([argv])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.peak_footprint" title="aerial_isac.pipeline.neural_mti.train.peak_footprint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">peak_footprint</span></code></a>(cfg)</p></td>
+<td><p>(Doppler, range) window spanning one resolution cell either side, in cells.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.peak_keep" title="aerial_isac.pipeline.neural_mti.train.peak_keep"><code class="xref py py-obj docutils literal notranslate"><span class="pre">peak_keep</span></code></a>(o, y, *[, keep_db, footprint, ...])</p></td>
+<td><p>Mean under-shoot of the output at each target peak, one term per peak.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.rollout" title="aerial_isac.pipeline.neural_mti.train.rollout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rollout</span></code></a>(model, xs, dts, cfg)</p></td>
+<td><p>Run the model over consecutive windows and score their shear consistency.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.score_maps" title="aerial_isac.pipeline.neural_mti.train.score_maps"><code class="xref py py-obj docutils literal notranslate"><span class="pre">score_maps</span></code></a>(o, y, c, counts, tc, *[, tp, ...])</p></td>
+<td><p>The objective, what its tail is made of, and the readings around them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.tail_composition" title="aerial_isac.pipeline.neural_mti.train.tail_composition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tail_composition</span></code></a>(o, y, c, *[, frac, ...])</p></td>
+<td><p>What the cells <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cvar" title="aerial_isac.pipeline.neural_mti.train.cvar"><code class="xref py py-func docutils literal notranslate"><span class="pre">cvar()</span></code></a> is optimising are, and how bad they are.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.train" title="aerial_isac.pipeline.neural_mti.train.train"><code class="xref py py-obj docutils literal notranslate"><span class="pre">train</span></code></a>(export, cfg, tc, *[, device, out, ...])</p></td>
+<td><p>Train on one export (split by time blocks) or a <code class="xref py py-class docutils literal notranslate"><span class="pre">TrainData</span></code> (e.g. <a class="reference internal" href="aerial_isac.pipeline.neural_mti.corpus.html#aerial_isac.pipeline.neural_mti.corpus.load_corpus" title="aerial_isac.pipeline.neural_mti.corpus.load_corpus"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.neural_mti.corpus.load_corpus()</span></code></a>, split as its dataset says).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.train_data" title="aerial_isac.pipeline.neural_mti.train.train_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">train_data</span></code></a>(source, cfg, tc[, vs])</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source</span></code> as <code class="xref py py-class docutils literal notranslate"><span class="pre">TrainData</span></code>: an export is split by time blocks.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.window_tail" title="aerial_isac.pipeline.neural_mti.train.window_tail"><code class="xref py py-obj docutils literal notranslate"><span class="pre">window_tail</span></code></a>(o, y, *[, frac, eps])</p></td>
+<td><p>Worst <code class="docutils literal notranslate"><span class="pre">frac</span></code> of each window's over-prediction, averaged over windows.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig" title="aerial_isac.pipeline.neural_mti.train.TrainConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrainConfig</span></code></a>([span, channels, variants, ...])</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">TrainConfig</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">9</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">channels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">variants</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'tuple[str,</span> <span class="pre">...]'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">40</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">40</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">batch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">workers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0003</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">weight_gain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">keep_db</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cvar_frac</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">consistency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">consistency_batch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rollout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">shear_lag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">temporal_span</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">temporal_fallback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">lambda_floor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">traj_weight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">traj_threshold_db</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">neardc_weight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">neardc_vel_mps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">lr_schedule</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'onecycle'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">plateau_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">plateau_patience</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">plateau_min_lr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-06</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_decays</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">init_checkpoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">thin_runs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">thin_stride</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">patience</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">peak_weight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">peak_margin_db</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">peak_footprint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'tuple[int,</span> <span class="pre">int]</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tail_window_weight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tail_window_frac</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">attenuate_only</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">amp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#TrainConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>span</strong> (<em>int</em>)</p></li>
+<li><p><strong>channels</strong> (<em>int</em>)</p></li>
+<li><p><strong>variants</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>base</strong> (<em>int</em>)</p></li>
+<li><p><strong>epochs</strong> (<em>int</em>)</p></li>
+<li><p><strong>batch</strong> (<em>int</em>)</p></li>
+<li><p><strong>workers</strong> (<em>int</em>)</p></li>
+<li><p><strong>lr</strong> (<em>float</em>)</p></li>
+<li><p><strong>weight_decay</strong> (<em>float</em>)</p></li>
+<li><p><strong>weight_gain</strong> (<em>float</em>)</p></li>
+<li><p><strong>keep_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>cvar_frac</strong> (<em>float</em>)</p></li>
+<li><p><strong>consistency</strong> (<em>float</em>)</p></li>
+<li><p><strong>consistency_batch</strong> (<em>int</em>)</p></li>
+<li><p><strong>rollout</strong> (<em>int</em>)</p></li>
+<li><p><strong>shear_lag</strong> (<em>int</em>)</p></li>
+<li><p><strong>temporal_span</strong> (<em>int</em>)</p></li>
+<li><p><strong>temporal_fallback</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>lambda_floor</strong> (<em>float</em>)</p></li>
+<li><p><strong>traj_weight</strong> (<em>float</em>)</p></li>
+<li><p><strong>traj_threshold_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>neardc_weight</strong> (<em>float</em>)</p></li>
+<li><p><strong>neardc_vel_mps</strong> (<em>float</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>lr_schedule</strong> (<em>str</em>)</p></li>
+<li><p><strong>plateau_factor</strong> (<em>float</em>)</p></li>
+<li><p><strong>plateau_patience</strong> (<em>int</em>)</p></li>
+<li><p><strong>plateau_min_lr</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_decays</strong> (<em>int</em>)</p></li>
+<li><p><strong>init_checkpoint</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>thin_runs</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>thin_stride</strong> (<em>int</em>)</p></li>
+<li><p><strong>patience</strong> (<em>int</em>)</p></li>
+<li><p><strong>peak_weight</strong> (<em>float</em>)</p></li>
+<li><p><strong>peak_margin_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>peak_footprint</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>tail_window_weight</strong> (<em>float</em>)</p></li>
+<li><p><strong>tail_window_frac</strong> (<em>float</em>)</p></li>
+<li><p><strong>attenuate_only</strong> (<em>bool</em>)</p></li>
+<li><p><strong>amp</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.amp">
+<span class="sig-name descname"><span class="pre">amp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'none'</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.amp" title="Link to this definition">#</a></dt>
+<dd><p>“none” or “bf16” (the
+objective is always computed in fp32).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Mixed precision for the network’s forward pass</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.attenuate_only">
+<span class="sig-name descname"><span class="pre">attenuate_only</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.attenuate_only" title="Link to this definition">#</a></dt>
+<dd><p>the output never exceeds channel 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NeuralMTI</span></code> <code class="docutils literal notranslate"><span class="pre">attenuate_only</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.init_checkpoint">
+<span class="sig-name descname"><span class="pre">init_checkpoint</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.init_checkpoint" title="Link to this definition">#</a></dt>
+<dd><p>initialize model weights from this checkpoint’s state
+dict instead of from scratch. None (default) is unchanged behaviour.
+Recorded here (not passed as a separate train() arg) so it is saved
+into the output checkpoint’s own train_config, the same provenance
+every other training choice already gets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Fine-tuning</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.lambda_floor">
+<span class="sig-name descname"><span class="pre">lambda_floor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.1</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.lambda_floor" title="Link to this definition">#</a></dt>
+<dd><p>Weight on the mean noise-floor penalty (all cells above target, not just
+the worst-5% CVaR tail). Directly addresses goal (1): reduce noise.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.lr_schedule">
+<span class="sig-name descname"><span class="pre">lr_schedule</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'onecycle'</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.lr_schedule" title="Link to this definition">#</a></dt>
+<dd><p>step once per
+epoch on val_cvar_db, decaying by plateau_factor after plateau_patience
+epochs with no improvement, and stopping once max_decays decays have
+happened with no further improvement since the last one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>“onecycle” (default, unchanged behaviour) or “plateau”</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.neardc_vel_mps">
+<span class="sig-name descname"><span class="pre">neardc_vel_mps</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.neardc_vel_mps" title="Link to this definition">#</a></dt>
+<dd><p>Velocity cutoff (m/s) defining “near DC” Doppler rows for L_neardc.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.neardc_weight">
+<span class="sig-name descname"><span class="pre">neardc_weight</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.neardc_weight" title="Link to this definition">#</a></dt>
+<dd><p>λ for the near-DC trajectory-prior loss; 0 = disabled.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.patience">
+<span class="sig-name descname"><span class="pre">patience</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.patience" title="Link to this definition">#</a></dt>
+<dd><p>Stop once <code class="docutils literal notranslate"><span class="pre">val_cvar_db</span></code> has not improved for this many epochs; 0 runs
+every epoch. The best checkpoint is saved either way, so this only saves
+the epochs after it.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_footprint">
+<span class="sig-name descname"><span class="pre">peak_footprint</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_footprint" title="Link to this definition">#</a></dt>
+<dd><p>(Doppler, range) cells of one resolution cell either side, from the DSP
+config; set by <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.train" title="aerial_isac.pipeline.neural_mti.train.train"><code class="xref py py-func docutils literal notranslate"><span class="pre">train()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_margin_db">
+<span class="sig-name descname"><span class="pre">peak_margin_db</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_margin_db" title="Link to this definition">#</a></dt>
+<dd><p>Under-shoot at a peak that costs nothing, in dB.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_weight">
+<span class="sig-name descname"><span class="pre">peak_weight</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_weight" title="Link to this definition">#</a></dt>
+<dd><p>each target peak’s under-shoot, averaged
+over peaks rather than cells. 0 = disabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Weight on <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.peak_keep" title="aerial_isac.pipeline.neural_mti.train.peak_keep"><code class="xref py py-func docutils literal notranslate"><span class="pre">peak_keep()</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.tail_window_weight">
+<span class="sig-name descname"><span class="pre">tail_window_weight</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.tail_window_weight" title="Link to this definition">#</a></dt>
+<dd><p>the worst <code class="docutils literal notranslate"><span class="pre">tail_window_frac</span></code> of each
+window’s over-prediction, averaged over windows. 0 = disabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Weight on <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.window_tail" title="aerial_isac.pipeline.neural_mti.train.window_tail"><code class="xref py py-func docutils literal notranslate"><span class="pre">window_tail()</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.temporal_fallback">
+<span class="sig-name descname"><span class="pre">temporal_fallback</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.temporal_fallback" title="Link to this definition">#</a></dt>
+<dd><p>“repeat” the current frame (how every checkpoint
+before this field was trained) or stack only the “real” ones. None picks
+by channel count, see <a class="reference internal" href="aerial_isac.pipeline.neural_mti.dataset.html#aerial_isac.pipeline.neural_mti.dataset.default_fallback" title="aerial_isac.pipeline.neural_mti.dataset.default_fallback"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.neural_mti.dataset.default_fallback()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Missing predecessors</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.temporal_span">
+<span class="sig-name descname"><span class="pre">temporal_span</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.temporal_span" title="Link to this definition">#</a></dt>
+<dd><p>Predecessors averaged for channel 2 (temporal mean). Windows fewer than
+temporal_span into a segment silently fall back to the current frame.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.thin_runs">
+<span class="sig-name descname"><span class="pre">thin_runs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.thin_runs" title="Link to this definition">#</a></dt>
+<dd><p>Dataset runs whose tag matches <code class="docutils literal notranslate"><span class="pre">thin_runs</span></code> keep every <code class="docutils literal notranslate"><span class="pre">thin_stride</span></code>-th
+train anchor (<code class="docutils literal notranslate"><span class="pre">load_corpus(thin=...)</span></code>); None keeps every anchor.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.traj_threshold_db">
+<span class="sig-name descname"><span class="pre">traj_threshold_db</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.traj_threshold_db" title="Link to this definition">#</a></dt>
+<dd><p>Gate centre in dB above noise floor for the target-weighted keep term.
+Cells where the clutter-free target exceeds this threshold activate the
+penalty.  5 dB focuses on the mover main lobe; lower values include
+weaker sidelobes.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.traj_weight">
+<span class="sig-name descname"><span class="pre">traj_weight</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.traj_weight" title="Link to this definition">#</a></dt>
+<dd><p>Weight on the trajectory-coherence preservation term.  0 = disabled
+(default, backward-compat).  Try 0.20–0.50 for near-DC mover recovery.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.TrainConfig.workers">
+<span class="sig-name descname"><span class="pre">workers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.workers" title="Link to this definition">#</a></dt>
+<dd><p>DataLoader worker processes. 0 keeps everything in this process, which is
+what made the GPU idle; <code class="docutils literal notranslate"><span class="pre">default_workers()</span></code> picks from the machine.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.baseline_score">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">baseline_score</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#baseline_score"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.baseline_score" title="Link to this definition">#</a></dt>
+<dd><p>What the loss reads for the identity map, the score to beat.</p>
+<p>Without this a validation figure is uninterpretable: it is the distance from
+input to target that the network is being asked to close, and a model that
+does nothing already achieves it. Since the target here is the clutter-free
+map, this number is also a direct statement of how much clutter the SVD left
+behind.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>export</strong> (<em>Path</em><em> | </em><a class="reference internal" href="aerial_isac.pipeline.neural_mti.corpus.html#aerial_isac.pipeline.neural_mti.corpus.TrainData" title="aerial_isac.pipeline.neural_mti.corpus.TrainData"><em>TrainData</em></a>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>tc</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig" title="aerial_isac.pipeline.neural_mti.train.TrainConfig"><em>TrainConfig</em></a>)</p></li>
+<li><p><strong>vs</strong> (<em>list</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.cell_weight">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">cell_weight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clutter_db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_db</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#cell_weight"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.cell_weight" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">gain</span></code> where something is happening, <code class="docutils literal notranslate"><span class="pre">1</span></code> where nothing is.</p>
+<p>“Something” is either clutter to remove or signal to keep, taken as the
+larger of the two after each is normalised over <code class="docutils literal notranslate"><span class="pre">scale_db</span></code> above the dB
+floor. Using the maximum rather than the sum keeps the two from competing:
+a mover sitting on top of a clutter ridge should not be weighted twice as
+heavily as one in clear space, because the answer required at that cell is
+no more important, only harder.</p>
+<p>A map is mostly empty, so without this the average is dominated by cells
+whose correct answer is the noise floor – which a network can satisfy while
+getting every cell anyone cares about wrong. The floor still carries weight
+<code class="docutils literal notranslate"><span class="pre">1</span></code>, because “leave the empty part empty” is a real requirement and the
+one that false alarms violate.</p>
+<p>Kept for the diagnostics only. It is not enough on its own, and
+<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cvar" title="aerial_isac.pipeline.neural_mti.train.cvar"><code class="xref py py-func docutils literal notranslate"><span class="pre">cvar()</span></code></a> says why: a weight of <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">gain</span></code> on a small enough minority of
+cells is still a minority of a mean.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>clutter_db</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>target_db</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>gain</strong> (<em>float</em>)</p></li>
+<li><p><strong>scale_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.charbonnier">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">charbonnier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#charbonnier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.charbonnier" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">sqrt((a-b)^2</span> <span class="pre">+</span> <span class="pre">eps^2)</span></code>, optionally weighted, then averaged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>b</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>eps</strong> (<em>float</em>)</p></li>
+<li><p><strong>w</strong> (<em>Tensor</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.check_init_processing">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">check_init_processing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#check_init_processing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.check_init_processing" title="Link to this definition">#</a></dt>
+<dd><p>Fail when a fine-tune would feed a checkpoint maps it was not trained on.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--init-checkpoint</span></code> copies weights only; the processing comes from
+<code class="docutils literal notranslate"><span class="pre">--config</span></code> or the export, and nothing else ties the two together.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>init_state</strong> (<em>dict</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.cvar">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">cvar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">frac</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#cvar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.cvar" title="Link to this definition">#</a></dt>
+<dd><p>Worst-<code class="docutils literal notranslate"><span class="pre">frac</span></code> Charbonnier, taken separately above and below the target.</p>
+<p>The objective, and the mean it replaced is worth describing because both of
+the failures this pipeline has had were failures of averaging.</p>
+<p>A mean over an RD map is a mean over the floor: 87% of cells are floor here,
+so emitting the floor everywhere scores most of the objective, and the first
+network trained on a weighted mean did exactly that. Stratifying the mean
+fixed that one and then produced the next: the model smoothed the floor,
+improved its stratum by 4.4 dB, and left a 34 dB error on a clutter ridge
+that occupies 1% of the map – enough to take detection to zero, not enough
+to matter to an average. Reweighting cannot escape this. Whatever multiplier
+the bright cells are given they remain a vanishing fraction of a mean, and
+the multiplier, the dB threshold that selects them and the share they are
+given are all numbers with no source outside the dataset they were tuned on.</p>
+<p>So this does not average over cells. But a single tail was not enough, and
+the reason is worth stating because it is the same failure a third time. A
+tail is still an average, over a subset, and the two failures do not enter it
+on equal terms: residual clutter is worth 30 dB and a lost mover about 16, so
+clutter fills the tail and the movers never reach it. Measured on the model a
+single tail produced, which suppressed clutter 12.7 dB better than the SVD
+and drove detection to zero, its own worst 5% of cells were 98.1% clutter and
+0.63% mover. The objective could not see what it was destroying.</p>
+<p>What separates them is the <em>sign</em>. A lost mover is the model below the
+target and surviving clutter is the model above it, so taking the tail of
+each side separately gives each failure its own budget. Nothing is
+thresholded to do it – the sign of the error is in the data, unlike a dB
+level or a weight – and on the same collapsed model it moves the movers from
+0.63% of one tail to 22.3% of theirs:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>worst 5% of cells</p></th>
+<th class="head"><p>mover</p></th>
+<th class="head"><p>bright clutter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>combined</p></td>
+<td><p>0.63%</p></td>
+<td><p>98.1%</p></td>
+</tr>
+<tr class="row-odd"><td><p>over-prediction only</p></td>
+<td><p>0.00%</p></td>
+<td><p>98.7%</p></td>
+</tr>
+<tr class="row-even"><td><p>under-prediction only</p></td>
+<td><p>22.26%</p></td>
+<td><p>3.2%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">frac</span></code> and not a plain maximum, because the target carries matched noise on
+purpose and its single worst cell can be speckle nothing can predict. The
+split is what let this number come <em>down</em>: it was 20% when one tail had to
+reach past every clutter error before it found a mover, and a branch that
+contains only under-predictions finds them immediately. Over the crops
+training sees, in the under-prediction branch:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>frac</p></th>
+<th class="head"><p>tail edge</p></th>
+<th class="head"><p>mover</p></th>
+<th class="head"><p>bright clutter</p></th>
+<th class="head"><p>of dropped movers, caught</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0.2%</p></td>
+<td><p>15.7 dB</p></td>
+<td><p>60.0%</p></td>
+<td><p>3.7%</p></td>
+<td><p>5.6%</p></td>
+</tr>
+<tr class="row-odd"><td><p>1%</p></td>
+<td><p>12.5 dB</p></td>
+<td><p>29.0%</p></td>
+<td><p>4.0%</p></td>
+<td><p>13.5%</p></td>
+</tr>
+<tr class="row-even"><td><p>5%</p></td>
+<td><p>8.5 dB</p></td>
+<td><p>22.3%</p></td>
+<td><p>3.2%</p></td>
+<td><p>51.8%</p></td>
+</tr>
+<tr class="row-odd"><td><p>10%</p></td>
+<td><p>6.4 dB</p></td>
+<td><p>20.0%</p></td>
+<td><p>2.9%</p></td>
+<td><p>93.1%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>5% is where the edge meets the noise and not before it. Floor speckle in the
+target reaches 9 dB at its 99.9th percentile, so an under-prediction branch
+reaching to 8.5 dB is asking the model to recover everything down to, and
+only just into, what is irreducible; at 10% the edge is 6.4 dB and most of
+what is added is noise the model would have to hallucinate to satisfy. Half
+the dropped movers is enough to price the collapse, since a model cannot lose
+the other half without the first half’s cells rising into the tail.</p>
+<p>Summed rather than maximised. A maximum would hand the entire gradient to
+whichever branch is worse and let the other drift, which is how the
+single-tail run lost its movers in the first place; a sum keeps both priced
+at once. They are directly comparable because <code class="xref py py-func docutils literal notranslate"><span class="pre">_tail()</span></code> measures both
+against the same denominator.</p>
+<p>Taken over the whole batch rather than per window, so the hardest windows
+can own the tail. That is the point of a tail: a window with nothing
+difficult in it has nothing to contribute, and per-window normalisation
+would give it an equal say.</p>
+<p>No <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cell_weight" title="aerial_isac.pipeline.neural_mti.train.cell_weight"><code class="xref py py-func docutils literal notranslate"><span class="pre">cell_weight()</span></code></a> here, deliberately. Selecting the worst cells <em>is</em> the
+emphasis, and a weight in front of the error would decide which cells count
+as worst – reintroducing the invented multiplier this is meant to remove.
+The weight is still computed for the diagnostics, where being comparable
+with earlier runs is worth more than being principled.</p>
+<p>What this is <em>not</em> is a fix for target speckle, and one measurement is worth
+recording so it is not attempted again. Pooling the error over a resolution
+cell before taking the tail looks like it should suppress speckle while a
+mover’s mainlobe survives. It does not: these maps are oversampled 8 times in
+range and 24 in Doppler, so the noise is band-limited by the same point
+spread function as a mover and the two blur together. The margin between a
+dropped mover and the floor gets <em>worse</em> with pooling – 7.6 dB per cell,
+7.1 dB over one resolution cell, 5.8 dB over four – so spatial extent cannot
+tell them apart at any scale. The sign can.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>o</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>y</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>frac</strong> (<em>float</em>)</p></li>
+<li><p><strong>eps</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.default_workers">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">default_workers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#default_workers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.default_workers" title="Link to this definition">#</a></dt>
+<dd><p>Loader processes to use when nobody says otherwise.</p>
+<p>Capped well below the core count. Each worker holds its own copy of the
+variant arrays’ page cache and its own crop cache, and the loader only has to
+stay ahead of one GPU, not saturate the machine; past that point the extra
+processes cost memory and contend for the same pages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.keep_bias_db">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">keep_bias_db</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#keep_bias_db"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.keep_bias_db" title="Link to this definition">#</a></dt>
+<dd><p>Mean signed error over the cells that must survive, in dB.</p>
+<p>Signed, unlike everything else here, and that is the point: a collapse is not
+a large error but a systematically <em>negative</em> one, the model placing the
+floor where a target belongs. It shows up in this number within a few epochs,
+where the loss itself only says the score is poor and not which way it is
+wrong. Zero is unbiased, strongly negative is a collapse in progress, and
+positive means peaks are being invented.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>o</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>y</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>keep_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.keep_mask">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">keep_mask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_db</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#keep_mask"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.keep_mask" title="Link to this definition">#</a></dt>
+<dd><p>Cells whose target stands <code class="docutils literal notranslate"><span class="pre">keep_db</span></code> above the floor: what must survive.</p>
+<p>12 dB, and the number is set by the target’s own noise rather than by taste.
+The target carries matched thermal noise on purpose (see
+<a class="reference internal" href="aerial_isac.pipeline.neural_mti.dataset.html#module-aerial_isac.pipeline.neural_mti.dataset" title="aerial_isac.pipeline.neural_mti.dataset"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.neural_mti.dataset</span></code></a>), so a threshold low enough to admit the Rayleigh
+tail fills this stratum with speckle nobody can predict – and on a window
+with no mover it fills it with <em>nothing but</em> speckle. Measured on one
+simulated run: the share of cells above the threshold in windows with one
+mover against windows with none, and beside each the bias an identity mapping
+scores over the stratum.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>dB</p></th>
+<th class="head"><p>mover</p></th>
+<th class="head"><p>empty</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>0.77%  -4.2 dB</p></td>
+<td><p>0.387%  -7.7 dB</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>0.33%  -0.8 dB</p></td>
+<td><p>0.016%  -9.2 dB</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>0.26%  -0.3 dB</p></td>
+<td><p>0.000%       –</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>0.21%  -0.2 dB</p></td>
+<td><p>0.000%       –</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Read the empty column first, because it is pure noise by construction and so
+is a direct readout of contamination: at 12 dB the matched-noise tail no
+longer reaches the stratum at all. The mover column then says what that costs
+– 12 dB holds four fifths of the cells 10 dB does – and the identity bias
+says the cells it dropped were the contamination and not signal, falling from
+-0.8 dB to -0.3 dB as they go. Above 12 dB the bias keeps creeping toward zero
+while coverage keeps falling, which is the trade turning bad: those cells are
+real movers, only the weak ones, and they are the ones a collapse costs most.</p>
+<p>Deliberately <em>not</em> the 6 dB margin
+<a class="reference internal" href="aerial_isac.pipeline.neural_mti.metrics.html#aerial_isac.pipeline.neural_mti.metrics.clutter_cells" title="aerial_isac.pipeline.neural_mti.metrics.clutter_cells"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.clutter_cells()</span></code></a> uses. That one thresholds the
+clutter stream, which is rendered noiseless, so it has no tail to clear.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target_db</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>keep_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.peak_footprint">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">peak_footprint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#peak_footprint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.peak_footprint" title="Link to this definition">#</a></dt>
+<dd><p>(Doppler, range) window spanning one resolution cell either side, in cells.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[int, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.peak_keep">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">peak_keep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">footprint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(3,</span> <span class="pre">3)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#peak_keep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.peak_keep" title="Link to this definition">#</a></dt>
+<dd><p>Mean under-shoot of the output at each target peak, one term per peak.</p>
+<p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cvar" title="aerial_isac.pipeline.neural_mti.train.cvar"><code class="xref py py-func docutils literal notranslate"><span class="pre">cvar()</span></code></a>’s under-prediction branch is a share of cells, and at
+convergence three quarters of it is floor speckle; a mover a few cells wide
+near zero Doppler barely reaches it, and a per-cell mean favours large
+targets the same way. Here every peak counts once whatever its size. The
+output is taken as its maximum within one resolution cell of the peak, the
+gate a detection is scored in, so a peak kept one cell over is not punished.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>o</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>y</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>keep_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>footprint</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>margin_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.rollout">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">rollout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#rollout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.rollout" title="Link to this definition">#</a></dt>
+<dd><p>Run the model over consecutive windows and score their shear consistency.</p>
+<p><code class="docutils literal notranslate"><span class="pre">xs</span></code> is <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">S,</span> <span class="pre">C,</span> <span class="pre">D,</span> <span class="pre">R]</span></code> oldest first and <code class="docutils literal notranslate"><span class="pre">dts</span></code> is <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">S-1]</span></code> with
+<code class="docutils literal notranslate"><span class="pre">dts[:,</span> <span class="pre">k]</span></code> the shear that takes step <code class="docutils literal notranslate"><span class="pre">k</span></code> into step <code class="docutils literal notranslate"><span class="pre">k+1</span></code>. Returns the
+per-step outputs and the mean consistency penalty between each warped step
+and the next.</p>
+<p>Validity comes from <a class="reference internal" href="aerial_isac.pipeline.neural_mti.inference.html#aerial_isac.pipeline.neural_mti.inference.shear_map" title="aerial_isac.pipeline.neural_mti.inference.shear_map"><code class="xref py py-func docutils literal notranslate"><span class="pre">shear_map()</span></code></a>’s own mask,
+the same one the dataset feeds the network as a channel. Two definitions of “this cell was
+pulled in from beyond the map edge” would eventually disagree, and the
+disagreement would show up as a loss term the network could not reduce.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xs</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>dts</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[list[<em>Tensor</em>], <em>Tensor</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.score_maps">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">score_maps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">counts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tc</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#score_maps"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.score_maps" title="Link to this definition">#</a></dt>
+<dd><p>The objective, what its tail is made of, and the readings around them.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cvar_db</span></code> is what is optimised and what selects the checkpoint. The means
+beside it – <code class="docutils literal notranslate"><span class="pre">db</span></code>, <code class="docutils literal notranslate"><span class="pre">weighted_db</span></code>, and the keep/flat pair – are
+diagnostics and stay for continuity with runs from before the objective
+changed; they are the quantities that could be improved while detection went
+to zero, so they are read and not optimised. <code class="docutils literal notranslate"><span class="pre">keep_bias_db</span></code> is the collapse
+detector and the <code class="docutils literal notranslate"><span class="pre">tail_*</span></code> shares say which failure the objective is
+currently working on.</p>
+<p>The empty-scene number is the anti-hallucination reading and the crowded one
+is where the hard cases live; an average over all windows hides a regression
+confined to either. Both fall out of the mover count the dataset already
+carries, so stratifying costs nothing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tp</span></code>, <code class="docutils literal notranslate"><span class="pre">ref_db</span></code> and <code class="docutils literal notranslate"><span class="pre">cfg</span></code> are what <code class="xref py py-func docutils literal notranslate"><span class="pre">_objective()</span></code> needs for its
+near-DC term. Without them <code class="docutils literal notranslate"><span class="pre">cvar_db</span></code> leaves that term out, which is the
+reading that selects the checkpoint: a run trained with <code class="docutils literal notranslate"><span class="pre">neardc_weight</span></code>
+would then be selected blind to the objective it was trained on.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>tc</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig" title="aerial_isac.pipeline.neural_mti.train.TrainConfig"><em>TrainConfig</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.tail_composition">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">tail_composition</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">o</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">c</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">frac</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">keep_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">bright_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#tail_composition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.tail_composition" title="Link to this definition">#</a></dt>
+<dd><p>What the cells <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cvar" title="aerial_isac.pipeline.neural_mti.train.cvar"><code class="xref py py-func docutils literal notranslate"><span class="pre">cvar()</span></code></a> is optimising are, and how bad they are.</p>
+<p>The objective names no categories, which is its whole advantage and also the
+one thing it gives up: a single number cannot say <em>what</em> the model is
+currently worst at. This puts that back without letting it into the loss.</p>
+<p>One reading per branch, each answering the question that branch exists to
+answer. Above the target: how much clutter is still standing, and how far
+above the target an error has to be before the branch prices it
+(<code class="docutils literal notranslate"><span class="pre">tail_over_db</span></code>). Below it: whether the branch is holding movers the model
+is losing (<code class="docutils literal notranslate"><span class="pre">tail_mover_frac</span></code>), how far down it now reaches
+(<code class="docutils literal notranslate"><span class="pre">tail_under_db</span></code>), and what share is neither mover nor clutter
+(<code class="docutils literal notranslate"><span class="pre">tail_floor_frac</span></code>) – the contamination to watch, since that is target
+speckle and dim clutter, and a branch that fills up with it is asking the
+model to invent noise.</p>
+<p>The two thresholds are for reading only. Nothing here is differentiated and
+nothing selects a checkpoint, so being approximate costs nothing, which is
+exactly why the loss should not be the place they live.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>o</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>y</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>c</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>frac</strong> (<em>float</em>)</p></li>
+<li><p><strong>keep_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>bright_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>eps</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.train">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">train</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">export</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tc</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">vs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#train"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.train" title="Link to this definition">#</a></dt>
+<dd><p>Train on one export (split by time blocks) or a <code class="xref py py-class docutils literal notranslate"><span class="pre">TrainData</span></code>
+(e.g. <a class="reference internal" href="aerial_isac.pipeline.neural_mti.corpus.html#aerial_isac.pipeline.neural_mti.corpus.load_corpus" title="aerial_isac.pipeline.neural_mti.corpus.load_corpus"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.neural_mti.corpus.load_corpus()</span></code></a>, split as its dataset says).</p>
+<p>Under <code class="docutils literal notranslate"><span class="pre">torchrun</span> <span class="pre">--nproc_per_node</span> <span class="pre">N</span></code> it trains data-parallel: each process
+takes <code class="docutils literal notranslate"><span class="pre">tc.batch</span></code> maps per step (so the effective batch is <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">*</span> <span class="pre">tc.batch</span></code>),
+every process validates on the whole val split (so all reach the same
+decisions) and only rank 0 prints and saves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>export</strong> (<em>Path</em><em> | </em><a class="reference internal" href="aerial_isac.pipeline.neural_mti.corpus.html#aerial_isac.pipeline.neural_mti.corpus.TrainData" title="aerial_isac.pipeline.neural_mti.corpus.TrainData"><em>TrainData</em></a>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>tc</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig" title="aerial_isac.pipeline.neural_mti.train.TrainConfig"><em>TrainConfig</em></a>)</p></li>
+<li><p><strong>device</strong> (<em>str</em>)</p></li>
+<li><p><strong>out</strong> (<em>Path</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+<li><p><strong>vs</strong> (<em>list</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.train_data">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">train_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#train_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.train_data" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">source</span></code> as <code class="xref py py-class docutils literal notranslate"><span class="pre">TrainData</span></code>: an export is split by time blocks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<em>Path</em><em> | </em><a class="reference internal" href="aerial_isac.pipeline.neural_mti.corpus.html#aerial_isac.pipeline.neural_mti.corpus.TrainData" title="aerial_isac.pipeline.neural_mti.corpus.TrainData"><em>TrainData</em></a>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>tc</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig" title="aerial_isac.pipeline.neural_mti.train.TrainConfig"><em>TrainConfig</em></a>)</p></li>
+<li><p><strong>vs</strong> (<em>list</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="aerial_isac.pipeline.neural_mti.corpus.html#aerial_isac.pipeline.neural_mti.corpus.TrainData" title="aerial_isac.pipeline.neural_mti.corpus.TrainData"><em>TrainData</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.train.window_tail">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.train.</span></span><span class="sig-name descname"><span class="pre">window_tail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">frac</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/train.html#window_tail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.train.window_tail" title="Link to this definition">#</a></dt>
+<dd><p>Worst <code class="docutils literal notranslate"><span class="pre">frac</span></code> of each window’s over-prediction, averaged over windows.</p>
+<p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.train.cvar" title="aerial_isac.pipeline.neural_mti.train.cvar"><code class="xref py py-func docutils literal notranslate"><span class="pre">cvar()</span></code></a> pools its tail over the batch, so a window with a few bright
+outliers can hide behind a harder one. A detector’s threshold at a low
+false-alarm rate is set per map by exactly those outliers, so each window
+pays for its own.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>o</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>y</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>frac</strong> (<em>float</em>)</p></li>
+<li><p><strong>eps</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.neural_mti.stage.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.stage</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.neural_mti.warp.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.warp</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-terms-and-why-each-is-there">Two terms, and why each is there</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig"><code class="docutils literal notranslate"><span class="pre">TrainConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.amp"><code class="docutils literal notranslate"><span class="pre">amp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.attenuate_only"><code class="docutils literal notranslate"><span class="pre">attenuate_only</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.init_checkpoint"><code class="docutils literal notranslate"><span class="pre">init_checkpoint</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.lambda_floor"><code class="docutils literal notranslate"><span class="pre">lambda_floor</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.lr_schedule"><code class="docutils literal notranslate"><span class="pre">lr_schedule</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.neardc_vel_mps"><code class="docutils literal notranslate"><span class="pre">neardc_vel_mps</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.neardc_weight"><code class="docutils literal notranslate"><span class="pre">neardc_weight</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.patience"><code class="docutils literal notranslate"><span class="pre">patience</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_footprint"><code class="docutils literal notranslate"><span class="pre">peak_footprint</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_margin_db"><code class="docutils literal notranslate"><span class="pre">peak_margin_db</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.peak_weight"><code class="docutils literal notranslate"><span class="pre">peak_weight</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.tail_window_weight"><code class="docutils literal notranslate"><span class="pre">tail_window_weight</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.temporal_fallback"><code class="docutils literal notranslate"><span class="pre">temporal_fallback</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.temporal_span"><code class="docutils literal notranslate"><span class="pre">temporal_span</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.thin_runs"><code class="docutils literal notranslate"><span class="pre">thin_runs</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.traj_threshold_db"><code class="docutils literal notranslate"><span class="pre">traj_threshold_db</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.traj_weight"><code class="docutils literal notranslate"><span class="pre">traj_weight</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.TrainConfig.workers"><code class="docutils literal notranslate"><span class="pre">workers</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.baseline_score"><code class="docutils literal notranslate"><span class="pre">baseline_score()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.cell_weight"><code class="docutils literal notranslate"><span class="pre">cell_weight()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.charbonnier"><code class="docutils literal notranslate"><span class="pre">charbonnier()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.check_init_processing"><code class="docutils literal notranslate"><span class="pre">check_init_processing()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.cvar"><code class="docutils literal notranslate"><span class="pre">cvar()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.default_workers"><code class="docutils literal notranslate"><span class="pre">default_workers()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.keep_bias_db"><code class="docutils literal notranslate"><span class="pre">keep_bias_db()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.keep_mask"><code class="docutils literal notranslate"><span class="pre">keep_mask()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.peak_footprint"><code class="docutils literal notranslate"><span class="pre">peak_footprint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.peak_keep"><code class="docutils literal notranslate"><span class="pre">peak_keep()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.rollout"><code class="docutils literal notranslate"><span class="pre">rollout()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.score_maps"><code class="docutils literal notranslate"><span class="pre">score_maps()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.tail_composition"><code class="docutils literal notranslate"><span class="pre">tail_composition()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.train"><code class="docutils literal notranslate"><span class="pre">train()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.train_data"><code class="docutils literal notranslate"><span class="pre">train_data()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.train.window_tail"><code class="docutils literal notranslate"><span class="pre">window_tail()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

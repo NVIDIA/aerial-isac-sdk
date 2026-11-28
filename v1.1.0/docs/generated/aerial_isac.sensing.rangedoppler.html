@@ -1,0 +1,1275 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.sensing.rangedoppler &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.sensing.rangedoppler';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.sensing.srs_pilot" href="aerial_isac.sensing.srs_pilot.html" />
+    <link rel="prev" title="aerial_isac.sensing.preproc" href="aerial_isac.sensing.preproc.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.sensing.html" class="nav-link">aerial_isac.sensing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.sensing.rangedoppler</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.sensing.rangedoppler">
+<span id="aerial-isac-sensing-rangedoppler"></span><h1>aerial_isac.sensing.rangedoppler<a class="headerlink" href="#module-aerial_isac.sensing.rangedoppler" title="Link to this heading">#</a></h1>
+<p>Range-Doppler, clutter suppression, and Power-Delay-Profile pipeline (pure numpy).</p>
+<p>This module is the numpy source of truth for the channel -&gt; range-Doppler
+chain. It provides:</p>
+<ul class="simple">
+<li><p>slow-time clutter suppression primitives (<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.mti_filter" title="aerial_isac.sensing.rangedoppler.mti_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">mti_filter()</span></code></a>,
+<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.svd_clutter_suppression" title="aerial_isac.sensing.rangedoppler.svd_clutter_suppression"><code class="xref py py-func docutils literal notranslate"><span class="pre">svd_clutter_suppression()</span></code></a>, <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.gram_clutter_suppression" title="aerial_isac.sensing.rangedoppler.gram_clutter_suppression"><code class="xref py py-func docutils literal notranslate"><span class="pre">gram_clutter_suppression()</span></code></a>,
+<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.clutter_subspace_projection" title="aerial_isac.sensing.rangedoppler.clutter_subspace_projection"><code class="xref py py-func docutils literal notranslate"><span class="pre">clutter_subspace_projection()</span></code></a>, <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.doppler_band_stop" title="aerial_isac.sensing.rangedoppler.doppler_band_stop"><code class="xref py py-func docutils literal notranslate"><span class="pre">doppler_band_stop()</span></code></a>),</p></li>
+<li><p>the basic FFT-based range-Doppler helpers (<code class="docutils literal notranslate"><span class="pre">compute_range_doppler</span></code> and
+the clutter-aware variants),</p></li>
+<li><p>the canonical per-antenna pipeline <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_rd" title="aerial_isac.sensing.rangedoppler.compute_rd"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_rd()</span></code></a>, its slow-time taper
+<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.apply_slow_time_window" title="aerial_isac.sensing.rangedoppler.apply_slow_time_window"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_slow_time_window()</span></code></a>, and the incoherent/coherent PDP helper
+<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_pdp" title="aerial_isac.sensing.rangedoppler.compute_pdp"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_pdp()</span></code></a>, and</p></li>
+<li><p>the range and velocity axes of an SRS comb’s map, <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_srs_rd_axes" title="aerial_isac.sensing.rangedoppler.compute_srs_rd_axes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_srs_rd_axes()</span></code></a>.</p></li>
+</ul>
+<p>The ordering implemented by <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_rd" title="aerial_isac.sensing.rangedoppler.compute_rd"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_rd()</span></code></a> is, per antenna:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">clutter</span> <span class="o">-&gt;</span> <span class="n">slow</span><span class="o">-</span><span class="n">time</span> <span class="n">taper</span> <span class="o">-&gt;</span> <span class="n">fftshift</span><span class="p">(</span><span class="n">SC</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ifft</span><span class="p">(</span><span class="nb">range</span><span class="p">)</span>
+        <span class="o">-&gt;</span> <span class="n">fft</span><span class="p">(</span><span class="n">Doppler</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">fftshift</span><span class="p">(</span><span class="n">Doppler</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">abs</span>
+</pre></div>
+</div>
+<p>with clutter removal applied to the <em>raw</em> (untapered) window so the filter
+nulls the true rectangular-window time mean.</p>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.DOPPLER_BAND_TOLERANCE" title="aerial_isac.sensing.rangedoppler.DOPPLER_BAND_TOLERANCE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DOPPLER_BAND_TOLERANCE</span></code></a></p></td>
+<td><p>Singular values of the band dictionary kept by <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.doppler_band_basis" title="aerial_isac.sensing.rangedoppler.doppler_band_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">doppler_band_basis()</span></code></a>, relative to the largest.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.apply_slow_time_window" title="aerial_isac.sensing.rangedoppler.apply_slow_time_window"><code class="xref py py-obj docutils literal notranslate"><span class="pre">apply_slow_time_window</span></code></a>(h, window)</p></td>
+<td><p>Apply a tapering window along the slow-time (time) axis of h.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.clutter_subspace_projection" title="aerial_isac.sensing.rangedoppler.clutter_subspace_projection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clutter_subspace_projection</span></code></a>(h_channel[, ...])</p></td>
+<td><p>Clutter suppression by projecting out the zero-Doppler (time-mean) subspace.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_pdp" title="aerial_isac.sensing.rangedoppler.compute_pdp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_pdp</span></code></a>(window, fft_size_delay[, ...])</p></td>
+<td><p>Per-antenna Power Delay Profile -- both incoherent and coherent.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler" title="aerial_isac.sensing.rangedoppler.compute_range_doppler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_range_doppler</span></code></a>(h_channel, ...[, ...])</p></td>
+<td><p>Compute range-Doppler spectrum from channel frequency response.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_raw" title="aerial_isac.sensing.rangedoppler.compute_range_doppler_raw"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_range_doppler_raw</span></code></a>(h_channel, ...)</p></td>
+<td><p>Compute range-Doppler spectrum WITHOUT normalization.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_clutter_projection" title="aerial_isac.sensing.rangedoppler.compute_range_doppler_with_clutter_projection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_range_doppler_with_clutter_projection</span></code></a>(...)</p></td>
+<td><p>Compute range-Doppler spectrum with clutter-subspace projection (zero-Doppler removal).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_mti" title="aerial_isac.sensing.rangedoppler.compute_range_doppler_with_mti"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_range_doppler_with_mti</span></code></a>(h_channel, ...)</p></td>
+<td><p>Compute range-Doppler spectrum with MTI pre-filtering.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_svd" title="aerial_isac.sensing.rangedoppler.compute_range_doppler_with_svd"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_range_doppler_with_svd</span></code></a>(h_channel, ...)</p></td>
+<td><p>Compute range-Doppler spectrum with SVD clutter suppression.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_rd" title="aerial_isac.sensing.rangedoppler.compute_rd"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_rd</span></code></a>(h, fft_size_delay, ...[, ...])</p></td>
+<td><p>h: (num_time, num_subcarriers) complex64 -&gt; (num_doppler, num_range) float32 magnitude.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.compute_srs_rd_axes" title="aerial_isac.sensing.rangedoppler.compute_srs_rd_axes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_srs_rd_axes</span></code></a>(fft_size_delay, ...[, ...])</p></td>
+<td><p>SRS comb range / Doppler axis bins and true resolution cells.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.doppler_band_basis" title="aerial_isac.sensing.rangedoppler.doppler_band_basis"><code class="xref py py-obj docutils literal notranslate"><span class="pre">doppler_band_basis</span></code></a>(num_slots, half_width)</p></td>
+<td><p>Orthonormal basis of the slow-time sequences within a Doppler band around zero.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.doppler_band_stop" title="aerial_isac.sensing.rangedoppler.doppler_band_stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">doppler_band_stop</span></code></a>(h_channel, half_width)</p></td>
+<td><p>Remove every slow-time component within a Doppler band around zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.gram_clutter_suppression" title="aerial_isac.sensing.rangedoppler.gram_clutter_suppression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gram_clutter_suppression</span></code></a>(h_channel[, ...])</p></td>
+<td><p>Same suppression as <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.svd_clutter_suppression" title="aerial_isac.sensing.rangedoppler.svd_clutter_suppression"><code class="xref py py-func docutils literal notranslate"><span class="pre">svd_clutter_suppression()</span></code></a>, reached without an SVD.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.mti_filter" title="aerial_isac.sensing.rangedoppler.mti_filter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mti_filter</span></code></a>(h_channel[, order])</p></td>
+<td><p>Apply MTI (Moving Target Indication) filter before Doppler FFT.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.svd_clutter_suppression" title="aerial_isac.sensing.rangedoppler.svd_clutter_suppression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svd_clutter_suppression</span></code></a>(h_channel[, ...])</p></td>
+<td><p>SVD-based clutter suppression (eigenspace method).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.rangedoppler.zero_doppler_notch_filter" title="aerial_isac.sensing.rangedoppler.zero_doppler_notch_filter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zero_doppler_notch_filter</span></code></a>(rd_spectrum[, ...])</p></td>
+<td><p>Remove zero-Doppler bins to suppress static clutter.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.DOPPLER_BAND_TOLERANCE">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">DOPPLER_BAND_TOLERANCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.01</span></span><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.DOPPLER_BAND_TOLERANCE" title="Link to this definition">#</a></dt>
+<dd><p>Singular values of the band dictionary kept by <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.doppler_band_basis" title="aerial_isac.sensing.rangedoppler.doppler_band_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">doppler_band_basis()</span></code></a>,
+relative to the largest.</p>
+<p>Sets where the stopband ends. Each further singular vector is less
+concentrated in the band than the last and reaches further outside it, so a
+smaller tolerance cancels the band more deeply and widens it: at <code class="docutils literal notranslate"><span class="pre">1e-2</span></code> a
+return inside the band is attenuated by some 40 dB or more – zero Doppler
+exactly, whatever the tolerance – and one past its edge by under 1 dB from a
+cell and a half past for a band up to a cell wide, from two cells past for a
+wider one: the transition a CPI’s own Doppler resolution allows, a Nyquist
+cell being <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code> cycles per slot. At <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> the attenuation reaches some
+13 dB two cells past the edge, so the band the width names is no longer the
+band removed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.apply_slow_time_window">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">apply_slow_time_window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#apply_slow_time_window"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.apply_slow_time_window" title="Link to this definition">#</a></dt>
+<dd><p>Apply a tapering window along the slow-time (time) axis of h.</p>
+<p>h: (num_time, num_subcarriers). The window suppresses Doppler sidelobes
+of strong static paths (e.g. LOS) whose phase drifts slowly across the
+coherent-integration window. Without it, a rectangular Doppler FFT
+produces sinc-shaped sidelobes that decay only as 1/df, smearing static
+energy across many Doppler bins.</p>
+<p>Supported <code class="docutils literal notranslate"><span class="pre">window</span></code> names: <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">hann</span></code>, <code class="docutils literal notranslate"><span class="pre">hamming</span></code>, <code class="docutils literal notranslate"><span class="pre">blackman</span></code>,
+<code class="docutils literal notranslate"><span class="pre">kaiser6</span></code>, <code class="docutils literal notranslate"><span class="pre">kaiser12</span></code> (the last four mirror the torch pipeline so the
+numpy and GPU RD paths stay numerically in parity).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>window</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.clutter_subspace_projection">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">clutter_subspace_projection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">svd_fallback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#clutter_subspace_projection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.clutter_subspace_projection" title="Link to this definition">#</a></dt>
+<dd><p>Clutter suppression by projecting out the zero-Doppler (time-mean) subspace.</p>
+<p>Preserves moving-target phase structure; removes only the DC component.
+Optionally applies 1-component SVD on the result (svd_fallback=True).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response [num_time, num_subcarriers] (or [B, T, F] for batch).</p></li>
+<li><p><strong>svd_fallback</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True, apply 1-component SVD to the projected result.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>h_filtered</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Filtered channel, same shape as h_channel.</p></li>
+<li><p><strong>clutter_power</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Squared norm of clutter vector per batch element (shape [B] or scalar).</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.compute_pdp">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">compute_pdp</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">window</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">freq_centered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#compute_pdp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.compute_pdp" title="Link to this definition">#</a></dt>
+<dd><p>Per-antenna Power Delay Profile – both incoherent and coherent.</p>
+<p>Returns two arrays so they can be overlaid for comparison:</p>
+<p><em>Incoherent</em> (matches the live dApp pipeline): per-slot IFFT -&gt; <code class="docutils literal notranslate"><span class="pre">|.|^2</span></code>
+-&gt; mean over slots.  Preserves all scatterers (static + moving).</p>
+<p><em>Coherent</em>: mean of complex CSI over slots -&gt; IFFT -&gt; <code class="docutils literal notranslate"><span class="pre">|.|^2</span></code>.
+Acts as a Doppler low-pass around v=0, suppressing moving targets and
+revealing the static multipath structure with ~10*log10(W) dB gain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>window</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">(W</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">A</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">SC)</span> <span class="pre">complex64</span></code>)</p></li>
+<li><p><strong>fft_size_delay</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">IFFT</span> <span class="pre">length</span> <span class="pre">(number</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">delay</span> <span class="pre">bins).</span></code>)</p></li>
+<li><p><strong>range_keep</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">optional</span> <span class="pre">index</span> <span class="pre">array</span></code> to <code class="xref py py-class docutils literal notranslate"><span class="pre">crop</span></code> to <code class="xref py py-class docutils literal notranslate"><span class="pre">the</span> <span class="pre">same</span> <span class="pre">range</span> <span class="pre">bins</span> <span class="pre">as</span> <span class="pre">the</span> <span class="pre">RD</span> <span class="pre">map.</span></code>)</p></li>
+<li><p><strong>freq_centered</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True (default), <code class="docutils literal notranslate"><span class="pre">fftshift</span></code> the subcarrier axis before the delay
+IFFT (DC-centered layouts). Set False for an SRS comb that runs
+naturally from DC, matching the live dApp PDP.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>pdp_incoh, pdp_coh</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">each</span> <span class="pre">(A</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">len(range_keep))</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">(A</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">fft_size_delay)</span> <span class="pre">float32.</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.compute_range_doppler">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">compute_range_doppler</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#compute_range_doppler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler" title="Link to this definition">#</a></dt>
+<dd><p>Compute range-Doppler spectrum from channel frequency response.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response. Shape can be:
+- [num_time, num_subcarriers] for single RX
+- [num_rx, num_time, num_subcarriers] for multiple RX</p></li>
+<li><p><strong>fft_size_delay</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for delay (range) dimension</p></li>
+<li><p><strong>fft_size_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for Doppler (velocity) dimension</p></li>
+<li><p><strong>normalize</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>optional</em>) – Whether to normalize output to [0, 1]. Default True.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Range-Doppler spectra, one per RX. Each has shape [num_doppler, num_range].</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.compute_range_doppler_raw">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">compute_range_doppler_raw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#compute_range_doppler_raw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_raw" title="Link to this definition">#</a></dt>
+<dd><p>Compute range-Doppler spectrum WITHOUT normalization.</p>
+<p>Returns the raw magnitude spectrum for clutter suppression processing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response [num_rx, num_time, num_subcarriers]
+or [num_time, num_subcarriers]</p></li>
+<li><p><strong>fft_size_delay</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for delay (range) dimension</p></li>
+<li><p><strong>fft_size_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for Doppler (velocity) dimension</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Raw range-Doppler spectra (magnitude, not normalized)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.compute_range_doppler_with_clutter_projection">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">compute_range_doppler_with_clutter_projection</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_fallback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">return_complex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">freq_centered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#compute_range_doppler_with_clutter_projection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_clutter_projection" title="Link to this definition">#</a></dt>
+<dd><p>Compute range-Doppler spectrum with clutter-subspace projection (zero-Doppler removal).</p>
+<p>Preserves velocity estimation vs top-K SVD.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response [num_time, num_subcarriers]</p></li>
+<li><p><strong>fft_size_delay</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for delay dimension</p></li>
+<li><p><strong>fft_size_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for Doppler dimension</p></li>
+<li><p><strong>svd_fallback</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True, apply 1-component SVD after projection.</p></li>
+<li><p><strong>normalize</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – Whether to normalize output</p></li>
+<li><p><strong>return_complex</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True, return complex range-Doppler; if False, return magnitude (real).</p></li>
+<li><p><strong>freq_centered</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True (default), fftshift the subcarrier axis before the delay IFFT
+(DC-centered wideband grids). Set False for an SRS comb from DC.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>rd_spectrum</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Range-Doppler spectrum after clutter projection (real or complex)</p></li>
+<li><p><strong>clutter_power</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Squared norm of clutter vector</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.compute_range_doppler_with_mti">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">compute_range_doppler_with_mti</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mti_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#compute_range_doppler_with_mti"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_mti" title="Link to this definition">#</a></dt>
+<dd><p>Compute range-Doppler spectrum with MTI pre-filtering.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response [num_time, num_subcarriers]</p></li>
+<li><p><strong>fft_size_delay</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for delay dimension</p></li>
+<li><p><strong>fft_size_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for Doppler dimension</p></li>
+<li><p><strong>mti_order</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – MTI filter order</p></li>
+<li><p><strong>normalize</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – Whether to normalize output</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Range-Doppler spectrum after MTI filtering</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.compute_range_doppler_with_svd">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">compute_range_doppler_with_svd</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_clutter_components</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">return_complex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">freq_centered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#compute_range_doppler_with_svd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_svd" title="Link to this definition">#</a></dt>
+<dd><p>Compute range-Doppler spectrum with SVD clutter suppression.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response [num_time, num_subcarriers]</p></li>
+<li><p><strong>fft_size_delay</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for delay dimension</p></li>
+<li><p><strong>fft_size_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – FFT size for Doppler dimension</p></li>
+<li><p><strong>num_clutter_components</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of singular values to remove</p></li>
+<li><p><strong>normalize</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – Whether to normalize output</p></li>
+<li><p><strong>return_complex</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True, return complex range-Doppler; if False, return magnitude (real).</p></li>
+<li><p><strong>freq_centered</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True (default), fftshift the subcarrier axis before the delay IFFT
+(DC-centered wideband grids). Set False for an SRS comb from DC.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>rd_spectrum</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Range-Doppler spectrum after SVD filtering (real or complex)</p></li>
+<li><p><strong>singular_values</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Original singular values</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.compute_rd">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">compute_rd</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_num_clutter</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hann'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mti_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#compute_rd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.compute_rd" title="Link to this definition">#</a></dt>
+<dd><p>h: (num_time, num_subcarriers) complex64 -&gt; (num_doppler, num_range) float32 magnitude.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>fft_size_delay</strong> (<em>int</em>)</p></li>
+<li><p><strong>fft_size_doppler</strong> (<em>int</em>)</p></li>
+<li><p><strong>clutter</strong> (<em>str</em>)</p></li>
+<li><p><strong>svd_num_clutter</strong> (<em>int</em>)</p></li>
+<li><p><strong>slow_time_window</strong> (<em>str</em>)</p></li>
+<li><p><strong>mti_order</strong> (<em>int</em>)</p></li>
+<li><p><strong>slow_time_idx</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.compute_srs_rd_axes">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">compute_srs_rd_axes</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">scs</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">comb_size</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_fs</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_tones</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_slots</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">bistatic_angle_deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_max_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#compute_srs_rd_axes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.compute_srs_rd_axes" title="Link to this definition">#</a></dt>
+<dd><p>SRS comb range / Doppler axis bins and true resolution cells.</p>
+<p>Range bins use <code class="docutils literal notranslate"><span class="pre">eff_scs</span> <span class="pre">=</span> <span class="pre">scs</span> <span class="pre">*</span> <span class="pre">comb_size</span></code> (comb tone spacing).
+Doppler bins use slot-rate <code class="docutils literal notranslate"><span class="pre">slow_time_fs</span></code> (one SRS sample per slot).</p>
+<p><code class="docutils literal notranslate"><span class="pre">range_mode</span></code> selects the range-axis convention:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;monostatic&quot;</span></code> (default): <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">*</span> <span class="pre">tau</span> <span class="pre">/</span> <span class="pre">2</span></code> monostatic-equivalent</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;bistatic&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">*</span> <span class="pre">tau</span></code> = <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">velocity_mode</span></code> selects the Doppler-axis convention:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;monostatic&quot;</span></code> (default): <code class="docutils literal notranslate"><span class="pre">f_D</span> <span class="pre">*</span> <span class="pre">lambda</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">cos(beta</span> <span class="pre">/</span> <span class="pre">2))</span></code>
+monostatic-equivalent velocity, <code class="docutils literal notranslate"><span class="pre">beta</span></code> the <code class="docutils literal notranslate"><span class="pre">bistatic_angle_deg</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;range_rate&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">-f_D</span> <span class="pre">*</span> <span class="pre">lambda</span></code>, the rate <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code> changes
+(<a class="reference internal" href="aerial_isac.sensing.geometry.html#aerial_isac.sensing.geometry.compute_bistatic_range_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.geometry.compute_bistatic_range_rate()</span></code></a>). The map’s Doppler
+rows stay in FFT order, so this axis <em>descends</em>.</p></li>
+</ul>
+<p>When <code class="docutils literal notranslate"><span class="pre">num_tones</span></code> / <code class="docutils literal notranslate"><span class="pre">num_slots</span></code> are given, <code class="docutils literal notranslate"><span class="pre">range_resolution</span></code> /
+<code class="docutils literal notranslate"><span class="pre">velocity_resolution</span></code> are the <em>window-broadened</em> Rayleigh cells of the
+occupied aperture (not the zero-padded FFT bin spacing). The bin spacing
+remains available as <code class="docutils literal notranslate"><span class="pre">range_bin_spacing</span></code> / <code class="docutils literal notranslate"><span class="pre">velocity_bin_spacing</span></code>.
+Omitting the aperture sizes uses the FFT sizes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">n_range</span></code> is the number of leading range bins up to <code class="docutils literal notranslate"><span class="pre">range_max_m</span></code>, in
+the <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> convention; all <code class="docutils literal notranslate"><span class="pre">fft_size_delay</span></code> bins when it is
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fft_size_delay</strong> (<em>int</em>)</p></li>
+<li><p><strong>fft_size_doppler</strong> (<em>int</em>)</p></li>
+<li><p><strong>scs</strong> (<em>float</em>)</p></li>
+<li><p><strong>comb_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>slow_time_fs</strong> (<em>float</em>)</p></li>
+<li><p><strong>wavelength</strong> (<em>float</em>)</p></li>
+<li><p><strong>range_mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>num_tones</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>num_slots</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>range_window</strong> (<em>str</em>)</p></li>
+<li><p><strong>slow_time_window</strong> (<em>str</em>)</p></li>
+<li><p><strong>velocity_mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>bistatic_angle_deg</strong> (<em>float</em>)</p></li>
+<li><p><strong>range_max_m</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, <em>Any</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.doppler_band_basis">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">doppler_band_basis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_slots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_width</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#doppler_band_basis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.doppler_band_basis" title="Link to this definition">#</a></dt>
+<dd><p>Orthonormal basis of the slow-time sequences within a Doppler band around zero.</p>
+<p>Spans <code class="docutils literal notranslate"><span class="pre">exp(2j</span> <span class="pre">pi</span> <span class="pre">f</span> <span class="pre">n)</span></code> for every Doppler <code class="docutils literal notranslate"><span class="pre">|f|</span> <span class="pre">&lt;=</span> <span class="pre">half_width</span></code> cycles per
+slot, on a grid dense enough that a frequency <em>between</em> the DFT bins is
+spanned as well as the bins themselves: nulling the bins alone leaves the
+leakage of a sub-bin Doppler untouched.</p>
+<p>The band is a frequency, independent of the CPI, but how sharply its edge
+can be drawn is not: the transition is about one Nyquist resolution cell,
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">num_slots</span></code> cycles per slot, wide (<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.DOPPLER_BAND_TOLERANCE" title="aerial_isac.sensing.rangedoppler.DOPPLER_BAND_TOLERANCE"><code class="xref py py-data docutils literal notranslate"><span class="pre">DOPPLER_BAND_TOLERANCE</span></code></a>).</p>
+<p>The constant sequence, zero Doppler, is the first column whatever the
+width, and the rest of the band is spanned orthogonally to it. A band
+therefore removes a static return exactly, as the slow-time mean does,
+rather than to the tolerance its truncation leaves elsewhere in the band:
+some 40 dB, which a direct path stronger than that above the noise
+survives.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_slots</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Slow-time samples <code class="docutils literal notranslate"><span class="pre">T</span></code>.</p></li>
+<li><p><strong>half_width</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Half-width of the band in cycles per slot: a Doppler in Hz over the
+slot rate. <code class="docutils literal notranslate"><span class="pre">0</span></code> is the constant sequence alone, zero Doppler.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(num_slots,</span> <span class="pre">rank)</span></code> complex128, orthonormal columns.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">half_width</span></code> is negative or reaches past the Nyquist frequency.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.doppler_band_stop">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">doppler_band_stop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_width</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#doppler_band_stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.doppler_band_stop" title="Link to this definition">#</a></dt>
+<dd><p>Remove every slow-time component within a Doppler band around zero.</p>
+<p>Projects each subcarrier’s slow-time sequence onto the complement of
+<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.doppler_band_basis" title="aerial_isac.sensing.rangedoppler.doppler_band_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">doppler_band_basis()</span></code></a>, so whatever lies within the band is removed at
+every delay, whatever its delay signature – unlike
+<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.svd_clutter_suppression" title="aerial_isac.sensing.rangedoppler.svd_clutter_suppression"><code class="xref py py-func docutils literal notranslate"><span class="pre">svd_clutter_suppression()</span></code></a>, which removes chosen delay signatures at
+every Doppler. A target inside the band is removed with the clutter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code>) – Channel frequency response <code class="docutils literal notranslate"><span class="pre">[...,</span> <span class="pre">T,</span> <span class="pre">F]</span></code>.</p></li>
+<li><p><strong>half_width</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Half-width of the band in cycles per slot; see
+<a class="reference internal" href="#aerial_isac.sensing.rangedoppler.doppler_band_basis" title="aerial_isac.sensing.rangedoppler.doppler_band_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">doppler_band_basis()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Filtered channel, <code class="docutils literal notranslate"><span class="pre">h_channel</span></code>’s shape, complex of its precision: a
+real input is promoted, since the band’s basis is complex.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.gram_clutter_suppression">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">gram_clutter_suppression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_clutter_components</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#gram_clutter_suppression"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.gram_clutter_suppression" title="Link to this definition">#</a></dt>
+<dd><p>Same suppression as <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.svd_clutter_suppression" title="aerial_isac.sensing.rangedoppler.svd_clutter_suppression"><code class="xref py py-func docutils literal notranslate"><span class="pre">svd_clutter_suppression()</span></code></a>, reached without an SVD.</p>
+<p>Zeroing the top <code class="docutils literal notranslate"><span class="pre">k</span></code> singular values and rebuilding is identical to
+projecting the slow-time axis off the top-<code class="docutils literal notranslate"><span class="pre">k</span></code> left singular subspace,
+because <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">-</span> <span class="pre">h_filtered</span> <span class="pre">=</span> <span class="pre">sum_{i&lt;k}</span> <span class="pre">s_i</span> <span class="pre">u_i</span> <span class="pre">v_i^H</span> <span class="pre">=</span> <span class="pre">U_k</span> <span class="pre">(U_k^H</span> <span class="pre">h)</span></code>. Those
+left singular vectors are the eigenvectors of the Gram matrix <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">h^H</span></code>, so
+a <code class="docutils literal notranslate"><span class="pre">[num_time,</span> <span class="pre">num_subcarriers]</span></code> decomposition collapses to a
+<code class="docutils literal notranslate"><span class="pre">[num_time,</span> <span class="pre">num_time]</span></code> Hermitian one: 40 x 40 rather than 40 x 1632 on
+the shipped geometry. Exact, not approximate.</p>
+<p>The torch twin is <code class="xref py py-func docutils literal notranslate"><span class="pre">sensing.torch_ops.gram_clutter_suppression_torch()</span></code>,
+where the speedup matters; this one keeps the numpy reference covering the
+same set of modes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response [num_time, num_subcarriers]</p></li>
+<li><p><strong>num_clutter_components</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of dominant components to remove</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>h_filtered</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Filtered channel response</p></li>
+<li><p><strong>singular_values</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Square roots of the Gram eigenvalues, descending. The leading values
+match the SVD’s; forming the Gram squares the condition number, so the
+tail is coarser than what <a class="reference internal" href="#aerial_isac.sensing.rangedoppler.svd_clutter_suppression" title="aerial_isac.sensing.rangedoppler.svd_clutter_suppression"><code class="xref py py-func docutils literal notranslate"><span class="pre">svd_clutter_suppression()</span></code></a> reports.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.mti_filter">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">mti_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#mti_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.mti_filter" title="Link to this definition">#</a></dt>
+<dd><p>Apply MTI (Moving Target Indication) filter before Doppler FFT.</p>
+<p>MTI is a high-pass filter in slow-time that cancels static returns.
+Implemented as a binomial filter: y[n] = sum(C(k,n) * (-1)^k * x[n-k])</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response [num_time, num_subcarriers]</p></li>
+<li><p><strong>order</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – MTI filter order (1 = single canceler, 2 = double canceler)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Filtered channel response (shorter in time by ‘order’ samples)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.svd_clutter_suppression">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">svd_clutter_suppression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_clutter_components</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#svd_clutter_suppression"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.svd_clutter_suppression" title="Link to this definition">#</a></dt>
+<dd><p>SVD-based clutter suppression (eigenspace method).</p>
+<p>Decomposes the channel matrix using SVD and removes the dominant
+singular values (assumed to be clutter, which is typically low-rank).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Channel frequency response [num_time, num_subcarriers]</p></li>
+<li><p><strong>num_clutter_components</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of dominant singular values to remove</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>h_filtered</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Filtered channel response</p></li>
+<li><p><strong>singular_values</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Original singular values (for analysis)</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.rangedoppler.zero_doppler_notch_filter">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.rangedoppler.</span></span><span class="sig-name descname"><span class="pre">zero_doppler_notch_filter</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_spectrum</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">notch_width_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/rangedoppler.html#zero_doppler_notch_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.rangedoppler.zero_doppler_notch_filter" title="Link to this definition">#</a></dt>
+<dd><p>Remove zero-Doppler bins to suppress static clutter.</p>
+<p>This is the simplest clutter suppression technique. It removes bins
+around 0 m/s velocity where static clutter is concentrated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd_spectrum</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Range-Doppler spectrum [num_doppler, num_range]</p></li>
+<li><p><strong>notch_width_bins</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of bins on each side of zero-Doppler to remove</p></li>
+<li><p><strong>normalize</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – Whether to normalize output to [0, 1]</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Filtered range-Doppler spectrum</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.sensing.preproc.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.sensing.preproc</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.sensing.srs_pilot.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.sensing.srs_pilot</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.DOPPLER_BAND_TOLERANCE"><code class="docutils literal notranslate"><span class="pre">DOPPLER_BAND_TOLERANCE</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.apply_slow_time_window"><code class="docutils literal notranslate"><span class="pre">apply_slow_time_window()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.clutter_subspace_projection"><code class="docutils literal notranslate"><span class="pre">clutter_subspace_projection()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.compute_pdp"><code class="docutils literal notranslate"><span class="pre">compute_pdp()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler"><code class="docutils literal notranslate"><span class="pre">compute_range_doppler()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_raw"><code class="docutils literal notranslate"><span class="pre">compute_range_doppler_raw()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_clutter_projection"><code class="docutils literal notranslate"><span class="pre">compute_range_doppler_with_clutter_projection()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_mti"><code class="docutils literal notranslate"><span class="pre">compute_range_doppler_with_mti()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_svd"><code class="docutils literal notranslate"><span class="pre">compute_range_doppler_with_svd()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.compute_rd"><code class="docutils literal notranslate"><span class="pre">compute_rd()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.compute_srs_rd_axes"><code class="docutils literal notranslate"><span class="pre">compute_srs_rd_axes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.doppler_band_basis"><code class="docutils literal notranslate"><span class="pre">doppler_band_basis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.doppler_band_stop"><code class="docutils literal notranslate"><span class="pre">doppler_band_stop()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.gram_clutter_suppression"><code class="docutils literal notranslate"><span class="pre">gram_clutter_suppression()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.mti_filter"><code class="docutils literal notranslate"><span class="pre">mti_filter()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.svd_clutter_suppression"><code class="docutils literal notranslate"><span class="pre">svd_clutter_suppression()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.rangedoppler.zero_doppler_notch_filter"><code class="docutils literal notranslate"><span class="pre">zero_doppler_notch_filter()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

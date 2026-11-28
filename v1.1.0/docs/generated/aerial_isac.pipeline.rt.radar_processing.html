@@ -1,0 +1,1394 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.rt.radar_processing &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.rt.radar_processing';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.rt.run_rt_detection" href="aerial_isac.pipeline.rt.run_rt_detection.html" />
+    <link rel="prev" title="aerial_isac.pipeline.rt.nr_models" href="aerial_isac.pipeline.rt.nr_models.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.rt.html" class="nav-link">aerial_isac.pipeline.rt</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.rt.radar_processing</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.rt.radar_processing">
+<span id="aerial-isac-pipeline-rt-radar-processing"></span><h1>aerial_isac.pipeline.rt.radar_processing<a class="headerlink" href="#module-aerial_isac.pipeline.rt.radar_processing" title="Link to this heading">#</a></h1>
+<p>CIR/SRS channel estimation, range-Doppler axes, and DOA signal processing.</p>
+<p>Glue for the notebook-facing pipelines: CIR extraction, SRS LS despread,
+range-Doppler cube construction, peak search, and steering, beamforming and
+MUSIC DOA.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.beamform_with_steering" title="aerial_isac.pipeline.rt.radar_processing.beamform_with_steering"><code class="xref py py-obj docutils literal notranslate"><span class="pre">beamform_with_steering</span></code></a>(h_clean, steering)</p></td>
+<td><p>Beamform clutter-suppressed per-antenna channel estimates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth" title="aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bistatic_rd_ground_truth</span></code></a>(tx_pos, rx_pos, ...)</p></td>
+<td><p>Range and R-D-map velocity for a single TX/RX/target geometry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.build_srs_model" title="aerial_isac.pipeline.rt.radar_processing.build_srs_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_srs_model</span></code></a>(channel_model, num_prb, ...)</p></td>
+<td><p>Construct an <a class="reference internal" href="aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel" title="aerial_isac.pipeline.rt.nr_models.SRSModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SRSModel</span></code></a> for SRS LS sensing.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.compute_virtual_array_geometry" title="aerial_isac.pipeline.rt.radar_processing.compute_virtual_array_geometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_virtual_array_geometry</span></code></a>(tx_positions, ...)</p></td>
+<td><p>Compute virtual array positions and parameters for MIMO radar.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.doa_beamforming_geometry" title="aerial_isac.pipeline.rt.radar_processing.doa_beamforming_geometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">doa_beamforming_geometry</span></code></a>(h_channel_list, ...)</p></td>
+<td><p>DOA via conventional beamforming using actual array geometry (e.g. 2×2 panel).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_1d" title="aerial_isac.pipeline.rt.radar_processing.doa_music_1d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">doa_music_1d</span></code></a>(R, steering_matrix[, num_signals])</p></td>
+<td><p>1D MUSIC (azimuth-only) pseudo-spectrum.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_2d" title="aerial_isac.pipeline.rt.radar_processing.doa_music_2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">doa_music_2d</span></code></a>(R, steering_matrix_2d, ...[, ...])</p></td>
+<td><p>2D MUSIC (azimuth × elevation) pseudo-spectrum.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_from_complex_rd_cube" title="aerial_isac.pipeline.rt.radar_processing.doa_music_from_complex_rd_cube"><code class="xref py py-obj docutils literal notranslate"><span class="pre">doa_music_from_complex_rd_cube</span></code></a>(cube_complex, ...)</p></td>
+<td><p>MUSIC DOA from complex R-D cube at a given range-Doppler bin.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.estimate_spatial_covariance" title="aerial_isac.pipeline.rt.radar_processing.estimate_spatial_covariance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_spatial_covariance</span></code></a>(cube_complex, ...)</p></td>
+<td><p>Estimate spatial covariance matrix from complex R-D cube at target bin(s).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.estimate_srs_csi" title="aerial_isac.pipeline.rt.radar_processing.estimate_srs_csi"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_srs_csi</span></code></a>(rd_model, x, channel_model, ...)</p></td>
+<td><p>Run SRS injection + LS despread; return comb CSI as numpy.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.extract_cir" title="aerial_isac.pipeline.rt.radar_processing.extract_cir"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extract_cir</span></code></a>(paths, sampling_frequency, ...)</p></td>
+<td><p>Extract time-varying CIR covering <code class="docutils literal notranslate"><span class="pre">num_srs_slots</span></code> slots.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.find_rd_peak" title="aerial_isac.pipeline.rt.radar_processing.find_rd_peak"><code class="xref py py-obj docutils literal notranslate"><span class="pre">find_rd_peak</span></code></a>(rd_map, range_bins, velocity_bins)</p></td>
+<td><p>Windowed peak search on a magnitude R-D map with optional parabolic refine.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_cfar_estimator" title="aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_cfar_estimator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_per_antenna_rd_cfar_estimator</span></code></a>(...[, ...])</p></td>
+<td><p>CFAR counterpart of <a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator" title="aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_per_antenna_rd_peak_estimator()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator" title="aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_per_antenna_rd_peak_estimator</span></code></a>(...[, ...])</p></td>
+<td><p>Build a per-antenna R-D peak estimator closure for Monte Carlo runs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.make_unshuffled_channel_models" title="aerial_isac.pipeline.rt.radar_processing.make_unshuffled_channel_models"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_unshuffled_channel_models</span></code></a>(a, tau, ...)</p></td>
+<td><p>Build ordered <code class="xref py py-class docutils literal notranslate"><span class="pre">UnshuffledCIRDataset</span></code> channel model(s) from CIR.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.music_and_conv_at_bin" title="aerial_isac.pipeline.rt.radar_processing.music_and_conv_at_bin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">music_and_conv_at_bin</span></code></a>(...[, ...])</p></td>
+<td><p>1D MUSIC pseudo-spectra and conventional-beam responses at given R-D bins.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.refine_doa_at_bin" title="aerial_isac.pipeline.rt.radar_processing.refine_doa_at_bin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">refine_doa_at_bin</span></code></a>(radar_cube_doa, vel_idx, ...)</p></td>
+<td><p>Parabolic-refined DOA (azimuth, elevation) [deg] at a given R-D bin.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.BistaticGroundTruth" title="aerial_isac.pipeline.rt.radar_processing.BistaticGroundTruth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BistaticGroundTruth</span></code></a></p></td>
+<td><p>The geometry <a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth" title="aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">bistatic_rd_ground_truth()</span></code></a> returns; see there for the conventions.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.BistaticGroundTruth">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">BistaticGroundTruth</span></span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#BistaticGroundTruth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.BistaticGroundTruth" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TypedDict</span></code></p>
+<p>The geometry <a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth" title="aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">bistatic_rd_ground_truth()</span></code></a> returns; see there for the
+conventions.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.beamform_with_steering">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">beamform_with_steering</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_clean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steering</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#beamform_with_steering"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.beamform_with_steering" title="Link to this definition">#</a></dt>
+<dd><p>Beamform clutter-suppressed per-antenna channel estimates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_clean</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code>) – Shape <code class="docutils literal notranslate"><span class="pre">[num_ant,</span> <span class="pre">num_time,</span> <span class="pre">num_freq]</span></code>, complex.</p></li>
+<li><p><strong>steering</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code>) – Shape <code class="docutils literal notranslate"><span class="pre">[num_angles,</span> <span class="pre">num_ant]</span></code>, complex. May live on CPU while
+<code class="docutils literal notranslate"><span class="pre">h_clean</span></code> is on GPU.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shape <code class="docutils literal notranslate"><span class="pre">[num_time,</span> <span class="pre">num_freq,</span> <span class="pre">num_angles]</span></code>, complex.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">bistatic_rd_ground_truth</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_vel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#bistatic_rd_ground_truth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth" title="Link to this definition">#</a></dt>
+<dd><p>Range and R-D-map velocity for a single TX/RX/target geometry.</p>
+<p><code class="docutils literal notranslate"><span class="pre">gt_bistatic_vel</span></code> uses the monostatic-equivalent map convention
+<code class="docutils literal notranslate"><span class="pre">v_map</span> <span class="pre">=</span> <span class="pre">-cos(β/2)</span> <span class="pre">*</span> <span class="pre">v_r_bistatic</span></code> (negative when receding).</p>
+<p><code class="docutils literal notranslate"><span class="pre">gt_bistatic_range</span></code> / <code class="docutils literal notranslate"><span class="pre">gt_range</span></code> follow <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> (default
+monostatic-equivalent <code class="docutils literal notranslate"><span class="pre">(R_TX+R_RX)/2</span></code>). When <code class="docutils literal notranslate"><span class="pre">target_radius_m</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>,
+the path length is measured to the specular point on the sphere surface
+(shorter than the center path by <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">r</span> <span class="pre">cos(β/2)</span></code>); the center-based path
+remains available as <code class="docutils literal notranslate"><span class="pre">gt_path_length_center</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>range_mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>target_radius_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.BistaticGroundTruth" title="aerial_isac.pipeline.rt.radar_processing.BistaticGroundTruth"><em>BistaticGroundTruth</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.build_srs_model">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">build_srs_model</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">channel_model</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_prb</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">subcarrier_spacing</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mcs_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">14</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mcs_table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_tx_ant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_config_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">61</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_comb_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_comb_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_band_start_sc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_sequence_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_cyclic_shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_sym_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">13</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#build_srs_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.build_srs_model" title="Link to this definition">#</a></dt>
+<dd><p>Construct an <a class="reference internal" href="aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel" title="aerial_isac.pipeline.rt.nr_models.SRSModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SRSModel</span></code></a> for SRS LS sensing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">detector=&quot;lmmse&quot;</span></code> is required by the PUSCH-stack constructor but is
+<strong>not</strong> used by the SRS LS despreading path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_prb</strong> (<em>int</em>)</p></li>
+<li><p><strong>subcarrier_spacing</strong> (<em>float</em>)</p></li>
+<li><p><strong>mcs_index</strong> (<em>int</em>)</p></li>
+<li><p><strong>mcs_table</strong> (<em>int</em>)</p></li>
+<li><p><strong>num_layers</strong> (<em>int</em>)</p></li>
+<li><p><strong>num_tx_ant</strong> (<em>int</em>)</p></li>
+<li><p><strong>srs_config_idx</strong> (<em>int</em>)</p></li>
+<li><p><strong>srs_comb_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>srs_comb_offset</strong> (<em>int</em>)</p></li>
+<li><p><strong>srs_band_start_sc</strong> (<em>int</em>)</p></li>
+<li><p><strong>srs_sequence_id</strong> (<em>int</em>)</p></li>
+<li><p><strong>srs_cyclic_shift</strong> (<em>int</em>)</p></li>
+<li><p><strong>srs_sym_idx</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel" title="aerial_isac.pipeline.rt.nr_models.SRSModel"><em>SRSModel</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.compute_virtual_array_geometry">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">compute_virtual_array_geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_positions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#compute_virtual_array_geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.compute_virtual_array_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Compute virtual array positions and parameters for MIMO radar.</p>
+<p>Currently supports the single-TX case only: the virtual array equals the
+physical RX array. Multi-TX (non-colocated) virtual-array geometry is not
+implemented; callers with <code class="docutils literal notranslate"><span class="pre">num_tx</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> get a fail-fast error rather than
+a silently incorrect RX-only baseline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – TX antenna positions, shape [num_tx, 3]</p></li>
+<li><p><strong>rx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – RX antenna positions, shape [num_rx, 3]</p></li>
+<li><p><strong>wavelength</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Signal wavelength in meters</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dictionary containing:
+- ‘virtual_positions’: Virtual array element positions [num_virtual, 3]
+- ‘num_tx’: Number of TX antennas
+- ‘num_rx’: Number of RX antennas
+- ‘num_virtual’: Number of virtual elements
+- ‘baseline’: Maximum baseline in meters
+- ‘baseline_wavelengths’: Maximum baseline in wavelengths</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.doa_beamforming_geometry">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">doa_beamforming_geometry</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">h_channel_list</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_center</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_yaw_rad</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_angles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_angles_el</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_clutter_components</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'subspace_projection'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_fallback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">freq_centered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#doa_beamforming_geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.doa_beamforming_geometry" title="Link to this definition">#</a></dt>
+<dd><p>DOA via conventional beamforming using actual array geometry (e.g. 2×2 panel).
+Clutter suppression is applied per-antenna first, then beamforming, then range-Doppler
+(no second clutter step). Supports azimuth-only (num_angles_el None/0) or
+azimuth+elevation (num_angles_el &gt; 0).</p>
+<p>Pipeline: h per antenna -&gt; clutter suppression -&gt; beamform cleaned data -&gt; range-Doppler FFT.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_channel_list</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Per-antenna channel: list of [num_time, num_subcarriers] complex, or single array
+[num_ant, num_time, num_subcarriers].</p></li>
+<li><p><strong>rx_center</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – RX center in world coords, shape (3,).</p></li>
+<li><p><strong>rx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Antenna positions in world coords, shape (num_antennas, 3). Order must match channels.</p></li>
+<li><p><strong>wavelength</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Wavelength in meters.</p></li>
+<li><p><strong>rx_yaw_rad</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – RX yaw in radians (panel boresight direction in world).</p></li>
+<li><p><strong>fft_size_delay</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Range-Doppler FFT sizes.</p></li>
+<li><p><strong>fft_size_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Range-Doppler FFT sizes.</p></li>
+<li><p><strong>num_angles</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of DOA azimuth angle bins.</p></li>
+<li><p><strong>num_angles_el</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>optional</em>) – Number of elevation bins. If None or 0, azimuth-only (cube shape [D, R, num_angles]).
+If &gt; 0, 2D DOA (cube shape [D, R, num_el, num_az]); elevation in [-90°, +90°].</p></li>
+<li><p><strong>num_clutter_components</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – SVD clutter components to remove per antenna when clutter_method=’svd’.</p></li>
+<li><p><strong>normalize</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – Whether to normalize the DOA cube.</p></li>
+<li><p><strong>clutter_method</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – ‘subspace_projection’ (zero-Doppler projection) or ‘svd’ (top-K SVD).</p></li>
+<li><p><strong>svd_fallback</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True and clutter_method=’subspace_projection’, apply 1-component SVD after projection.</p></li>
+<li><p><strong>freq_centered</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True, <code class="docutils literal notranslate"><span class="pre">fftshift</span></code> the subcarrier axis before the delay IFFT (DC-centered
+wideband grids, e.g. DMRS/PUSCH). Set False for SRS comb CSI, which runs
+naturally from DC; shifting would mis-map range bins.</p></li>
+<li><p><strong>slow_time_window</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – Named symmetric tapers forwarded to the range-Doppler FFT.</p></li>
+<li><p><strong>range_window</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – Named symmetric tapers forwarded to the range-Doppler FFT.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">If</span> <span class="pre">num_angles_el</span> <span class="pre">is</span> <span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span></code> – radar_cube_doa : np.ndarray [num_doppler, num_range, num_angles]
+doa_angles_rad : np.ndarray [num_angles] (azimuth only)</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">If</span> <span class="pre">num_angles_el</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> – radar_cube_doa : np.ndarray [num_doppler, num_range, num_el, num_az]
+doa_azimuth_rad : np.ndarray [num_angles]
+doa_elevation_rad : np.ndarray [num_angles_el]</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.doa_music_1d">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">doa_music_1d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steering_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_signals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#doa_music_1d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_1d" title="Link to this definition">#</a></dt>
+<dd><p>1D MUSIC (azimuth-only) pseudo-spectrum.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>R</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Spatial covariance matrix [N, N], complex.</p></li>
+<li><p><strong>steering_matrix</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Steering matrix [num_angles, N], each row is a(theta) for one angle.</p></li>
+<li><p><strong>num_signals</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of signal subspace dimensions (sources).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>spectrum</strong> – MUSIC pseudo-spectrum [num_angles], real non-negative.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.doa_music_2d">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">doa_music_2d</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">R</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">steering_matrix_2d</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_angles_el</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_angles_az</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_signals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#doa_music_2d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_2d" title="Link to this definition">#</a></dt>
+<dd><p>2D MUSIC (azimuth × elevation) pseudo-spectrum.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>R</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Spatial covariance matrix [N, N], complex.</p></li>
+<li><p><strong>steering_matrix_2d</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Steering matrix [num_angles_el * num_angles_az, N], row-major (el, then az).</p></li>
+<li><p><strong>num_angles_el</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Grid dimensions.</p></li>
+<li><p><strong>num_angles_az</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Grid dimensions.</p></li>
+<li><p><strong>num_signals</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of signal subspace dimensions.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>spectrum</strong> – MUSIC pseudo-spectrum [num_angles_el, num_angles_az], real.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.doa_music_from_complex_rd_cube">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">doa_music_from_complex_rd_cube</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">cube_complex</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doppler_idx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_idx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_center</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_yaw_rad</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_angles_az</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_angles_el</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_signals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">k_doppler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">k_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">forward_backward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">diagonal_loading</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#doa_music_from_complex_rd_cube"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_from_complex_rd_cube" title="Link to this definition">#</a></dt>
+<dd><p>MUSIC DOA from complex R-D cube at a given range-Doppler bin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cube_complex</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – [num_doppler, num_range, num_antennas], complex.</p></li>
+<li><p><strong>doppler_idx</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Target bin indices.</p></li>
+<li><p><strong>range_idx</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Target bin indices.</p></li>
+<li><p><strong>rx_center</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – RX center (3,).</p></li>
+<li><p><strong>rx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Antenna positions [num_antennas, 3].</p></li>
+<li><p><strong>wavelength</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Wavelength in meters.</p></li>
+<li><p><strong>rx_yaw_rad</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – RX yaw in radians.</p></li>
+<li><p><strong>num_angles_az</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of azimuth bins for 1D; azimuth grid size for 2D.</p></li>
+<li><p><strong>num_angles_el</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>optional</em>) – If None, 1D MUSIC (azimuth-only). If int, 2D MUSIC with this many elevation bins.</p></li>
+<li><p><strong>num_signals</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Number of sources (default 1).</p></li>
+<li><p><strong>k_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Neighbor window for covariance estimation.</p></li>
+<li><p><strong>k_range</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Neighbor window for covariance estimation.</p></li>
+<li><p><strong>forward_backward</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – Use forward-backward averaging.</p></li>
+<li><p><strong>diagonal_loading</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Diagonal load for covariance (default 1e-6).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>spectrum</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – 1D: [num_angles_az]. 2D: [num_angles_el, num_angles_az].</p></li>
+<li><p><strong>doa_azimuth_rad</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Azimuth axis in radians.</p></li>
+<li><p><strong>doa_elevation_rad</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code>) – Elevation axis in radians (2D only); else None.</p></li>
+<li><p><strong>peak_az_rad</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Azimuth of peak (radians).</p></li>
+<li><p><strong>peak_el_rad</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code>) – Elevation of peak (2D only); else None.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.estimate_spatial_covariance">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">estimate_spatial_covariance</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">cube_complex</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doppler_idx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_idx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">k_doppler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">k_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">forward_backward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">diagonal_loading</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#estimate_spatial_covariance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.estimate_spatial_covariance" title="Link to this definition">#</a></dt>
+<dd><p>Estimate spatial covariance matrix from complex R-D cube at target bin(s).</p>
+<p>Extracts spatial snapshots at (doppler_idx, range_idx) and optionally
+neighboring bins, then computes sample covariance with optional
+forward-backward averaging and diagonal loading.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cube_complex</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Complex radar cube, shape [num_doppler, num_range, num_antennas].</p></li>
+<li><p><strong>doppler_idx</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Center bin indices for the target.</p></li>
+<li><p><strong>range_idx</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Center bin indices for the target.</p></li>
+<li><p><strong>k_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Half-extent of window (total window size (2*k_doppler+1) * (2*k_range+1)).
+Bins are taken in [doppler_idx - k_doppler, doppler_idx + k_doppler] and
+similarly for range (clipped to valid indices).</p></li>
+<li><p><strong>k_range</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Half-extent of window (total window size (2*k_doppler+1) * (2*k_range+1)).
+Bins are taken in [doppler_idx - k_doppler, doppler_idx + k_doppler] and
+similarly for range (clipped to valid indices).</p></li>
+<li><p><strong>forward_backward</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True, apply forward-backward averaging (R_fb = (R + J R* J) / 2).</p></li>
+<li><p><strong>diagonal_loading</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – If &gt; 0, add diagonal_loading * trace(R)/N to diagonal for stability.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>R</strong> – Covariance matrix [num_antennas, num_antennas], complex.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.estimate_srs_csi">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">estimate_srs_csi</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_model</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">channel_model</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ebno_db</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sub_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">no</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#estimate_srs_csi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.estimate_srs_csi" title="Link to this definition">#</a></dt>
+<dd><p>Run SRS injection + LS despread; return comb CSI as numpy.</p>
+<p><code class="docutils literal notranslate"><span class="pre">no</span></code> sets the noise variance per resource element and leaves the channel
+unnormalized, as <code class="xref py py-meth docutils literal notranslate"><span class="pre">SRSModel.channel_estimate_from_signal()</span></code> describes;
+<code class="docutils literal notranslate"><span class="pre">ebno_db</span></code> is then unused.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Comb CSI <code class="docutils literal notranslate"><span class="pre">[num_rx_ant,</span> <span class="pre">num_slots,</span> <span class="pre">M_sc]</span></code>, complex64.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd_model</strong> (<a class="reference internal" href="aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel" title="aerial_isac.pipeline.rt.nr_models.SRSModel"><em>SRSModel</em></a>)</p></li>
+<li><p><strong>ebno_db</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>sub_batch_size</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>no</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.extract_cir">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">extract_cir</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sampling_frequency</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_srs_slots</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">symbols_per_slot</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">out_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'torch'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#extract_cir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.extract_cir" title="Link to this definition">#</a></dt>
+<dd><p>Extract time-varying CIR covering <code class="docutils literal notranslate"><span class="pre">num_srs_slots</span></code> slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>paths</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sionna.rt.Paths</span></code>) – Ray-traced paths from the path solver.</p></li>
+<li><p><strong>sampling_frequency</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Rate the CIR time axis is sampled at [Hz]. Slow time runs at the OFDM
+symbol rate, i.e. <code class="docutils literal notranslate"><span class="pre">slot_rate</span> <span class="pre">*</span> <span class="pre">symbols_per_slot</span></code>.</p></li>
+<li><p><strong>num_srs_slots</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Slots to cover. With <code class="docutils literal notranslate"><span class="pre">symbols_per_slot</span></code> it sets the number of time
+steps requested from <code class="docutils literal notranslate"><span class="pre">paths.cir</span></code>.</p></li>
+<li><p><strong>symbols_per_slot</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – OFDM symbols per slot (14 for NR normal cyclic prefix).</p></li>
+<li><p><strong>out_type</strong> (<code class="docutils literal notranslate"><span class="pre">{'torch',</span> <span class="pre">'numpy'}</span></code>) – Array type of returned data. <code class="docutils literal notranslate"><span class="pre">'numpy'</span></code> avoids Sionna’s torch/dlpack
+path, which needs a working CUDA driver.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path coefficients and delays, as returned by <code class="docutils literal notranslate"><span class="pre">paths.cir</span></code> in
+<code class="docutils literal notranslate"><span class="pre">out_type</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">a</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">tau</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.find_rd_peak">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">find_rd_peak</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_map</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_vel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">refine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#find_rd_peak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.find_rd_peak" title="Link to this definition">#</a></dt>
+<dd><p>Windowed peak search on a magnitude R-D map with optional parabolic refine.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd_map</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – Shape <code class="docutils literal notranslate"><span class="pre">[num_doppler,</span> <span class="pre">num_range]</span></code>.</p></li>
+<li><p><strong>max_range</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_vel</strong> (<em>float</em>)</p></li>
+<li><p><strong>refine</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bin indices, coarse and refined physical estimates, and window masks.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_cfar_estimator">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">make_per_antenna_rd_cfar_estimator</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'subspace_projection'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_fallback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_num_clutter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_vel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#make_per_antenna_rd_cfar_estimator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_cfar_estimator" title="Link to this definition">#</a></dt>
+<dd><p>CFAR counterpart of <a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator" title="aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_per_antenna_rd_peak_estimator()</span></code></a>.</p>
+<p>Same R-D maps, same <code class="docutils literal notranslate"><span class="pre">(range_m,</span> <span class="pre">vel_mps)</span></code>-per-antenna contract, but each
+antenna’s power map goes through
+<a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.detect_observations" title="aerial_isac.pipeline.detection.detect_observations"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection.detect_observations()</span></code></a> over the whole map, and
+the estimate is the strongest observation inside the same window
+(<code class="docutils literal notranslate"><span class="pre">range</span> <span class="pre">&lt;=</span> <span class="pre">max_range</span></code>, <code class="docutils literal notranslate"><span class="pre">|velocity|</span> <span class="pre">&lt;=</span> <span class="pre">max_vel</span></code>). Where CFAR finds
+nothing in the window the estimate is <code class="docutils literal notranslate"><span class="pre">(nan,</span> <span class="pre">nan)</span></code>: a miss, which the
+argmax estimator cannot report since it always returns its largest cell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>axes</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>) – <code class="xref py py-func docutils literal notranslate"><span class="pre">compute_srs_rd_axes()</span></code> output for these FFT sizes and windows, in
+any <code class="docutils literal notranslate"><span class="pre">range_mode</span></code>; estimates come back in that mode.</p></li>
+<li><p><strong>cfar</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">CfarConfig</span></code>, <em>optional</em>) – Detector settings; <code class="xref py py-class docutils literal notranslate"><span class="pre">CfarConfig</span></code> defaults when omitted.</p></li>
+<li><p><strong>fft_size_delay</strong> (<em>int</em>)</p></li>
+<li><p><strong>fft_size_doppler</strong> (<em>int</em>)</p></li>
+<li><p><strong>clutter_method</strong> (<em>str</em>)</p></li>
+<li><p><strong>svd_fallback</strong> (<em>bool</em>)</p></li>
+<li><p><strong>svd_num_clutter</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_range</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_vel</strong> (<em>float</em>)</p></li>
+<li><p><strong>slow_time_window</strong> (<em>str</em>)</p></li>
+<li><p><strong>range_window</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em>[[<em>Any</em>], list[tuple[float, float]]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">make_per_antenna_rd_peak_estimator</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'subspace_projection'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_fallback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_num_clutter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_vel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#make_per_antenna_rd_peak_estimator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator" title="Link to this definition">#</a></dt>
+<dd><p>Build a per-antenna R-D peak estimator closure for Monte Carlo runs.</p>
+<p>The returned callable maps comb CSI <code class="docutils literal notranslate"><span class="pre">[num_rx_ant,</span> <span class="pre">num_slots,</span> <span class="pre">M_sc]</span></code> to a
+list of <code class="docutils literal notranslate"><span class="pre">(range_m,</span> <span class="pre">vel_mps)</span></code> per antenna, using the windowed R-D peak with
+parabolic sub-bin refinement. Bins / masks / clutter parameters are captured
+once so repeated trials stay cheap and consistent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fft_size_delay</strong> (<em>int</em>)</p></li>
+<li><p><strong>fft_size_doppler</strong> (<em>int</em>)</p></li>
+<li><p><strong>clutter_method</strong> (<em>str</em>)</p></li>
+<li><p><strong>svd_fallback</strong> (<em>bool</em>)</p></li>
+<li><p><strong>svd_num_clutter</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_range</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_vel</strong> (<em>float</em>)</p></li>
+<li><p><strong>slow_time_window</strong> (<em>str</em>)</p></li>
+<li><p><strong>range_window</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em>[[<em>Any</em>], list[tuple[float, float]]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.make_unshuffled_channel_models">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">make_unshuffled_channel_models</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">batch_size</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">symbols_per_slot</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">per_rx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#make_unshuffled_channel_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.make_unshuffled_channel_models" title="Link to this definition">#</a></dt>
+<dd><p>Build ordered <code class="xref py py-class docutils literal notranslate"><span class="pre">UnshuffledCIRDataset</span></code> channel model(s) from CIR.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> – Full CIR tensors from <a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.extract_cir" title="aerial_isac.pipeline.rt.radar_processing.extract_cir"><code class="xref py py-func docutils literal notranslate"><span class="pre">extract_cir()</span></code></a>.</p></li>
+<li><p><strong>tau</strong> – Full CIR tensors from <a class="reference internal" href="#aerial_isac.pipeline.rt.radar_processing.extract_cir" title="aerial_isac.pipeline.rt.radar_processing.extract_cir"><code class="xref py py-func docutils literal notranslate"><span class="pre">extract_cir()</span></code></a>.</p></li>
+<li><p><strong>batch_size</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Dataset batch size (= number of slots requested per <code class="docutils literal notranslate"><span class="pre">next()</span></code>).</p></li>
+<li><p><strong>symbols_per_slot</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – OFDM symbols per slot (typically 14).</p></li>
+<li><p><strong>per_rx</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True (DOA notebook), slice one model per RX device.
+If False (Monte Carlo), wrap the full tensor as a single model at key 0.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dicts keyed by RX index.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">cir_generators</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">channel_models</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.music_and_conv_at_bin">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">music_and_conv_at_bin</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">radar_cubes_complex_per_rx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">radar_cube_doa_per_rx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">vel_idx_per_rx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_idx_per_rx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_center</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">panel_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_yaw</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_angles_music</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_signals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">k_doppler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">k_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">forward_backward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">diagonal_loading</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">needs_disambiguation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#music_and_conv_at_bin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.music_and_conv_at_bin" title="Link to this definition">#</a></dt>
+<dd><p>1D MUSIC pseudo-spectra and conventional-beam responses at given R-D bins.</p>
+<p>Used for both the ground-truth-bin and detected-peak DOA comparisons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">music_results[rx]</span></code> has <code class="docutils literal notranslate"><span class="pre">spectrum</span></code>, <code class="docutils literal notranslate"><span class="pre">doa_azimuth_rad</span></code>,
+<code class="docutils literal notranslate"><span class="pre">peak_az_rad</span></code> and <code class="docutils literal notranslate"><span class="pre">peak_az_deg</span></code>; <code class="docutils literal notranslate"><span class="pre">conv_beam_1d_per_rx[rx]</span></code> is the
+conventional beamforming azimuth response at that bin.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">music_results</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">conv_beam_1d_per_rx</span></code></p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vel_idx_per_rx</strong> (<em>Sequence</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>range_idx_per_rx</strong> (<em>Sequence</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>wavelength</strong> (<em>float</em>)</p></li>
+<li><p><strong>rx_yaw</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_angles_music</strong> (<em>int</em>)</p></li>
+<li><p><strong>num_signals</strong> (<em>int</em>)</p></li>
+<li><p><strong>k_doppler</strong> (<em>int</em>)</p></li>
+<li><p><strong>k_range</strong> (<em>int</em>)</p></li>
+<li><p><strong>forward_backward</strong> (<em>bool</em>)</p></li>
+<li><p><strong>diagonal_loading</strong> (<em>float</em>)</p></li>
+<li><p><strong>needs_disambiguation</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.radar_processing.refine_doa_at_bin">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.radar_processing.</span></span><span class="sig-name descname"><span class="pre">refine_doa_at_bin</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">radar_cube_doa</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">vel_idx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_idx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doa_azimuth_rad</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doa_elevation_rad</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">needs_disambiguation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/radar_processing.html#refine_doa_at_bin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.radar_processing.refine_doa_at_bin" title="Link to this definition">#</a></dt>
+<dd><p>Parabolic-refined DOA (azimuth, elevation) [deg] at a given R-D bin.</p>
+<p>Accepts a beamformed DOA cube (numpy) of shape <code class="docutils literal notranslate"><span class="pre">[doppler,</span> <span class="pre">range,</span> <span class="pre">az]</span></code>
+(azimuth-only) or <code class="docutils literal notranslate"><span class="pre">[doppler,</span> <span class="pre">range,</span> <span class="pre">el,</span> <span class="pre">az]</span></code> (2D DOA).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vel_idx</strong> (<em>int</em>)</p></li>
+<li><p><strong>range_idx</strong> (<em>int</em>)</p></li>
+<li><p><strong>needs_disambiguation</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[float, float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.rt.nr_models.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.nr_models</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.rt.run_rt_detection.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.run_rt_detection</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.BistaticGroundTruth"><code class="docutils literal notranslate"><span class="pre">BistaticGroundTruth</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.beamform_with_steering"><code class="docutils literal notranslate"><span class="pre">beamform_with_steering()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth"><code class="docutils literal notranslate"><span class="pre">bistatic_rd_ground_truth()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.build_srs_model"><code class="docutils literal notranslate"><span class="pre">build_srs_model()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.compute_virtual_array_geometry"><code class="docutils literal notranslate"><span class="pre">compute_virtual_array_geometry()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.doa_beamforming_geometry"><code class="docutils literal notranslate"><span class="pre">doa_beamforming_geometry()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_1d"><code class="docutils literal notranslate"><span class="pre">doa_music_1d()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_2d"><code class="docutils literal notranslate"><span class="pre">doa_music_2d()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.doa_music_from_complex_rd_cube"><code class="docutils literal notranslate"><span class="pre">doa_music_from_complex_rd_cube()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.estimate_spatial_covariance"><code class="docutils literal notranslate"><span class="pre">estimate_spatial_covariance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.estimate_srs_csi"><code class="docutils literal notranslate"><span class="pre">estimate_srs_csi()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.extract_cir"><code class="docutils literal notranslate"><span class="pre">extract_cir()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.find_rd_peak"><code class="docutils literal notranslate"><span class="pre">find_rd_peak()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_cfar_estimator"><code class="docutils literal notranslate"><span class="pre">make_per_antenna_rd_cfar_estimator()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.make_per_antenna_rd_peak_estimator"><code class="docutils literal notranslate"><span class="pre">make_per_antenna_rd_peak_estimator()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.make_unshuffled_channel_models"><code class="docutils literal notranslate"><span class="pre">make_unshuffled_channel_models()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.music_and_conv_at_bin"><code class="docutils literal notranslate"><span class="pre">music_and_conv_at_bin()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.radar_processing.refine_doa_at_bin"><code class="docutils literal notranslate"><span class="pre">refine_doa_at_bin()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

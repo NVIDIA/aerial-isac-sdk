@@ -1,0 +1,1474 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ISAC Pipeline Overview &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/overview';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Running on the Public Dataset (Scene B)" href="../examples/ota/README.html" />
+    <link rel="prev" title="NVIDIA Aerial™ ISAC SDK" href="../README.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ISAC Pipeline Overview</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="isac-pipeline-overview">
+<h1>ISAC Pipeline Overview<a class="headerlink" href="#isac-pipeline-overview" title="Link to this heading">#</a></h1>
+<p>The overview defines the terms the SDK uses for Integrated Sensing and Communication
+(ISAC) processing, the interface between detection and tracking and how results are
+evaluated, and states which part of the chain the SDK implements. The code is
+described in <a class="reference internal" href="../src/aerial_isac/sensing/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">src/aerial_isac/sensing/README.md</span></code></span></a>,
+<a class="reference internal" href="../src/aerial_isac/pipeline/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">src/aerial_isac/pipeline/README.md</span></code></span></a> and the
+dApps, <a class="reference internal" href="../dapps/isac-dapp-001/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">isac-dapp-001</span></code></span></a> and
+<a class="reference internal" href="../dapps/isac-dapp-002/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">isac-dapp-002</span></code></span></a>.</p>
+<p><strong>Scope.</strong> The SDK implements the per-link detection chain on bistatic SRS links and
+the multistatic tracker that fuses them (<a class="reference internal" href="#what-the-sdk-implements">what it covers</a>).
+Detection uses path length and range rate only, so the spatial-frequency fields of an
+observation are unset and the tracker uses no angle. Consolidation and where each level
+runs in the network are architecture, not code in this repository.</p>
+<section id="basics">
+<span id="1-basics"></span><h2>1. Basics<a class="headerlink" href="#basics" title="Link to this heading">#</a></h2>
+<section id="nodes">
+<span id="11-nodes"></span><h3>1.1 Nodes<a class="headerlink" href="#nodes" title="Link to this heading">#</a></h3>
+<p>A cellular ISAC deployment senses with the radio nodes it already has. A <strong>BS</strong> has a
+radio unit (<strong>RU</strong>) with the transmit and receive chains and the antenna array, and a
+distributed unit (<strong>DU</strong>) for baseband, which typically serves several RUs. A <strong>UE</strong> is
+the device. Either node can transmit, receive or both, and neither is a radar, since
+both handle reference signals (RS) that are also processed for sensing. A communication
+RS such as SRS comes with the cadence and bandwidth the scheduler gives it, while a
+sensing-specific RS has them chosen for sensing, at the cost of the resources it takes.</p>
+</section>
+<section id="links">
+<span id="12-links"></span><h3>1.2 Links<a class="headerlink" href="#links" title="Link to this heading">#</a></h3>
+<p>A <strong>link</strong> is one transmitter–receiver pair carrying an RS. It is the unit of sensing
+processing, and every observation comes from exactly one link.</p>
+<ul class="simple">
+<li><p><strong>Monostatic.</strong> TX and RX are co-located, which needs full duplex or pulsed operation.</p></li>
+<li><p><strong>Bistatic.</strong> TX and RX are apart, as when a UE sends SRS to a BS.</p></li>
+</ul>
+<p>Both are described by the <strong>path length</strong> <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>, the measured delay times the
+speed of light (twice the range on a monostatic link), and the <strong>range rate</strong>, its rate
+of change, which Doppler measures. When the TX and RX clocks are not synchronized, the
+path length carries a <strong>bias</strong>, constant while the synchronization holds, which has to
+be estimated before links are combined. A path length places the target on an
+ellipsoid with TX and RX at the foci (a sphere when monostatic), so one link localizes
+a target only with an angle of arrival, and otherwise position comes from several links.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Link (TX–RX)</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>UE–BS</p></td>
+<td><p>Bistatic</p></td>
+<td><p>Uplink RS, received by a BS</p></td>
+</tr>
+<tr class="row-odd"><td><p>BS–UE</p></td>
+<td><p>Bistatic</p></td>
+<td><p>Downlink RS, received by a UE</p></td>
+</tr>
+<tr class="row-even"><td><p>BS–BS</p></td>
+<td><p>Bistatic</p></td>
+<td><p>One BS illuminates, a different BS receives</p></td>
+</tr>
+<tr class="row-odd"><td><p>BS–self</p></td>
+<td><p>Monostatic</p></td>
+<td><p>One BS transmits and receives its own signal</p></td>
+</tr>
+<tr class="row-even"><td><p>UE–UE</p></td>
+<td><p>Bistatic</p></td>
+<td><p>One UE illuminates, a different UE receives (sidelink)</p></td>
+</tr>
+<tr class="row-odd"><td><p>UE–self</p></td>
+<td><p>Monostatic</p></td>
+<td><p>One UE transmits and receives its own signal</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A receiver handles one link per transmitter it hears, as <code class="docutils literal notranslate"><span class="pre">isac-dapp-002</span></code> does for the
+SRS of each UE.</p>
+</section>
+<section id="three-levels-of-processing">
+<span id="13-three-levels-of-processing"></span><h3>1.3 Three levels of processing<a class="headerlink" href="#three-levels-of-processing" title="Link to this heading">#</a></h3>
+<pre  class="mermaid">
+        flowchart LR
+    D1[&quot;Detection&quot;] --&gt; T1[&quot;Tracking&quot;]
+    D2[&quot;Detection&quot;] --&gt; T1
+    D3[&quot;Detection&quot;] --&gt; T1
+    D4[&quot;Detection&quot;] --&gt; T2[&quot;Tracking&quot;]
+    D5[&quot;Detection&quot;] --&gt; T2
+    T1 --&gt; AG[&quot;Consolidation&quot;]
+    T2 --&gt; AG
+    </pre><p><em>Figure 1. The three processing levels. Several links’ detections fuse in one
+tracker; several trackers’ trajectories are consolidated into network-wide ones.</em></p>
+<ul class="simple">
+<li><p><strong>Detection</strong> (per link) turns one link’s received signal into observations, with no
+notion of target identity, other links, or time beyond its coherent processing
+interval (CPI), the window of channel estimates processed together. It is named
+after its deciding step, peak detection, but covers the whole per-link chain from
+channel estimation on.</p></li>
+<li><p><strong>Tracking</strong> (across the links of one sensing area) associates observations over
+time and across links into target states and trajectories. Multistatic fusion
+happens here.</p></li>
+<li><p><strong>Consolidation</strong> (across sensing areas) hands tracks over between the areas’ trackers
+and stitches local trajectories into network-wide ones.</p></li>
+</ul>
+<p>In classical radar terms, detection is the signal processing, which ends in
+observations, and tracking and consolidation are the data processing. Tracking fuses
+observations from several sensors, and consolidation fuses tracks from several
+trackers, as in hierarchical fusion. The interfaces between the levels let each one
+scale on its own, detection with the number of links, tracking with the targets in an
+area and consolidation with the areas.</p>
+</section>
+<section id="where-each-level-runs">
+<span id="14-where-each-level-runs"></span><h3>1.4 Where each level runs<a class="headerlink" href="#where-each-level-runs" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>Scope</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Output</p></th>
+<th class="head"><p>Where it can run</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Detection</strong></p></td>
+<td><p>One link</p></td>
+<td><p>Reference-signal I/Q</p></td>
+<td><p>Observations (path length, range rate, spatial frequencies)</p></td>
+<td><p>Where the link’s I/Q is (the RU or DU, or the UE for device-received links)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Tracking</strong></p></td>
+<td><p>Multiple links, one sensing area</p></td>
+<td><p>Observations</p></td>
+<td><p>Target states and trajectories</p></td>
+<td><p>The RAN (beside the DU or CU) or the core network, one tracker per sensing area</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Consolidation</strong></p></td>
+<td><p>Multiple sensing areas</p></td>
+<td><p>Local trajectories</p></td>
+<td><p>Network-wide object trajectories</p></td>
+<td><p>The RAN for neighbouring areas, the core network for a wide area</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only detection is tied to a place, the receiver, since it needs the I/Q. A tracker
+needs the observations of every link that sees its <strong>sensing area</strong>, and a sensing
+area is defined by geography, not by the cells one DU serves, so the links that see
+it are typically received by several DUs. An interface must therefore carry
+observations from the nodes that detect to the node that tracks. Observations are
+sparse, so that transport scales with the number of targets. Tracking and
+consolidation can run in the RAN, close to the links and with low latency, or further
+up in the network, where links across many gNBs meet; the levels and the interfaces
+between them are the same either way. <code class="docutils literal notranslate"><span class="pre">isac-dapp-002</span></code> runs detection and tracking
+together beside the DU, for the UE links of one cell.</p>
+</section>
+</section>
+<section id="interfaces">
+<span id="2-interfaces"></span><h2>2. Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">#</a></h2>
+<p>Detection reads each link’s RS I/Q with its metadata (RS configuration, slot
+timestamps, timing advance), here the E3 stream of SRS I/Q
+(<a class="reference internal" href="running-ota-with-oai.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/running-ota-with-oai.md</span></code></span></a>) or a recorded trace of it.
+Per link and per CPI it emits a <strong>scan</strong>, an unordered set of observations, never
+target positions, since resolving position needs several links. An observation is a
+measurement before positioning, in the link’s <strong>measurement space</strong> (path length,
+range rate and spatial frequencies). Producing it needs no global frame and no
+knowledge of where the nodes are or how their arrays are oriented. The tracker holds
+that geometry, and its measurement model maps the target state into each link’s
+measurement space. An observation carries:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
+<td><p>Timestamp of the CPI (network time, shared across links)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link_id</span></code></p></td>
+<td><p>Which TX/RX pair produced it (implies the geometry)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">path_length</span></code></p></td>
+<td><p>Delay-domain estimate of <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>, biased where the link’s clocks are not synchronized. A monostatic-equivalent <code class="docutils literal notranslate"><span class="pre">(R_TX</span> <span class="pre">+</span> <span class="pre">R_RX)/2</span></code> is also in use, so the convention must be declared, not assumed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">range_rate</span></code></p></td>
+<td><p>Doppler-domain estimate of the rate of change of the path length, positive when it lengthens</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spatial_freq_v</span></code></p></td>
+<td><p>Vertical spatial frequency at the receive array</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spatial_freq_h</span></code></p></td>
+<td><p>Horizontal spatial frequency at the receive array</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">power</span></code> / <code class="docutils literal notranslate"><span class="pre">SNR</span></code></p></td>
+<td><p>Peak power, and its ratio to the estimated noise level</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uncertainty</span></code></p></td>
+<td><p>Per-dimension variance or covariance for the estimates</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ambiguity</span></code></p></td>
+<td><p>Unambiguous interval of each dimension</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Detection reports spatial frequency rather than angle, because the conversion depends
+on the array’s geometry and orientation, which the tracker holds. Every dimension may
+wrap (path length at the delay window, range rate at the RS cadence, spatial frequency
+with the element spacing). Detection resolves what the link itself can. Staggered RS
+cadences or comb offsets, combined as a radar combines staggered PRFs, extend the
+unambiguous interval, and only detection has the raw signal of each. The tracker can
+remove the remaining ambiguity as part of tracking. Its prediction carries each
+target’s wrap count from one CPI to the next, and the geometry of several links rules
+out counts that fit one link but not the others. Each observation reports the
+unambiguous interval it is left with. The SDK does neither yet, and observations are
+reported in the first period. Each link reports its static configuration and geometry
+out of band (TX and RX positions, array orientation, carrier, resolution cells) for
+the tracker’s measurement model. Tracking outputs trajectories with identity, state,
+covariance and lifecycle status.</p>
+</section>
+<section id="detection-per-link">
+<span id="3-detection-per-link"></span><h2>3. Detection (per link)<a class="headerlink" href="#detection-per-link" title="Link to this heading">#</a></h2>
+<p>Detection runs the same chain on every link its receiver handles, from the RS resources
+of one link over a CPI to observations.</p>
+<pre  class="mermaid">
+        flowchart TD
+    A[&quot;Per-RS channel estimation&quot;] --&gt; B[&quot;Synchronization&lt;br/&gt;(time and phase)&quot;]
+    B --&gt; C[&quot;Clutter suppression&quot;]
+    C --&gt; D[&quot;Windowing&quot;]
+    D --&gt; E[&quot;(I)FFTs&quot;]
+    E --&gt; F[&quot;Range-Doppler map&quot;]
+    F --&gt; G[&quot;Peak detection&quot;]
+    G --&gt; H[&quot;Observations&quot;]
+    </pre><p><em>Figure 2. Per-link detection chain.</em></p>
+<section id="channel-estimation">
+<span id="31-channel-estimation"></span><h3>3.1 Channel estimation<a class="headerlink" href="#channel-estimation" title="Link to this heading">#</a></h3>
+<p>Each SRS instance gives a channel estimate per receive antenna by least-squares
+estimation against the known pilot, with the cyclic shifts of UEs that share a comb
+separated in the delay domain (<code class="docutils literal notranslate"><span class="pre">sensing.srs_pilot</span></code>). Stacked over slots, the estimates
+form slow time, where the RS cadence sets the unambiguous range-rate window and the RS
+bandwidth sets the path-length resolution. A smoothing estimator tuned for communication
+can attenuate the weak, long-delay echoes sensing looks for.</p>
+</section>
+<section id="synchronization">
+<span id="32-synchronization"></span><h3>3.2 Synchronization<a class="headerlink" href="#synchronization" title="Link to this heading">#</a></h3>
+<p>Timing-advance updates, residual carrier offset and inter-slot phase jumps shift each
+estimate in time and phase, which smears the Doppler spectrum. The correction measures
+the shift of a stationary part of the channel and aligns every estimate to the first of
+the window, with one rotator for all antennas so that the inter-antenna phase survives
+(<code class="docutils literal notranslate"><span class="pre">sensing.corrections</span></code>, chosen by the <code class="docutils literal notranslate"><span class="pre">corrections</span></code> config block).</p>
+</section>
+<section id="clutter-suppression">
+<span id="33-clutter-suppression"></span><h3>3.3 Clutter suppression<a class="headerlink" href="#clutter-suppression" title="Link to this heading">#</a></h3>
+<p>Static returns sit at zero Doppler. A method that estimates the clutter from the CPI
+itself leaves a Doppler blind zone there. Another link can recover a target in it only
+if that link still sees the target outside its own Doppler blind zone, and a target
+still on every link gives no observation.</p>
+<ul class="simple">
+<li><p><strong>DC removal</strong> removes a band around zero Doppler at every range, not only 0 Hz. At
+zero width it removes the slow-time mean, enough for a static scene, while a measured
+capture with phase drift needs a wider band. The Extensive Cancellation Algorithm
+(ECA) of passive bistatic radar is the same notch restricted to the clutter’s
+delays, and its batched form (ECA-B) widens it.</p></li>
+<li><p><strong>Delay-profile projection</strong> estimates the static channel’s delay profiles and
+projects them out of every slow-time sample, so a target whose delay profile
+overlaps them loses SNR at any velocity. <strong>Subspace projection</strong> takes one profile,
+the slow-time mean, and <strong>principal-component removal</strong> the K dominant ones, from
+an SVD of the slow-time × subcarrier matrix (<code class="docutils literal notranslate"><span class="pre">svd</span></code>) or, with the same result and an
+order of magnitude faster, from the eigendecomposition of its Gram matrix (<code class="docutils literal notranslate"><span class="pre">gram</span></code>).</p></li>
+<li><p><strong>MTI</strong> filters across slow time, cheaply but with a wide roll-off that attenuates
+slow targets.</p></li>
+<li><p><strong>Background subtraction</strong> has no notch but goes stale as the scene drifts.</p></li>
+</ul>
+<p>The pipeline offers DC removal, on by default at zero width, with subspace projection
+or principal-component removal as an option ahead of it. The sensing library also has
+the faster <code class="docutils literal notranslate"><span class="pre">gram</span></code> solver for principal-component removal, MTI, and MTI followed by
+principal-component removal, which <code class="docutils literal notranslate"><span class="pre">isac-dapp-001</span></code> uses, and
+<a class="reference internal" href="../src/aerial_isac/pipeline/neural_mti/README.html"><span class="std std-doc">NeuralMTI</span></a> is a learned suppressor
+after principal-component removal.</p>
+</section>
+<section id="range-doppler-transform">
+<span id="34-range-doppler-transform"></span><h3>3.4 Range-Doppler transform<a class="headerlink" href="#range-doppler-transform" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Transform</p></th>
+<th class="head"><p>Yields</p></th>
+<th class="head"><p>Resolution set by</p></th>
+<th class="head"><p>Unambiguous extent set by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>IFFT over subcarriers</p></td>
+<td><p>delay, so <strong>path length</strong></p></td>
+<td><p>occupied bandwidth</p></td>
+<td><p>subcarrier spacing (comb spacing)</p></td>
+</tr>
+<tr class="row-odd"><td><p>FFT over slow time</p></td>
+<td><p>Doppler, so <strong>range rate</strong></p></td>
+<td><p>CPI duration</p></td>
+<td><p>RS cadence</p></td>
+</tr>
+<tr class="row-even"><td><p>FFT over the array rows and columns</p></td>
+<td><p><strong>spatial frequencies</strong> (not in the SDK)</p></td>
+<td><p>aperture</p></td>
+<td><p>element spacing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each axis is tapered against sidelobes before its transform. The SDK’s chain is
+<code class="docutils literal notranslate"><span class="pre">sensing.rangedoppler</span></code> in NumPy and <code class="docutils literal notranslate"><span class="pre">sensing.torch_ops.range_doppler_pipeline_torch</span></code> on
+the GPU.</p>
+</section>
+<section id="peak-detection">
+<span id="35-peak-detection"></span><h3>3.5 Peak detection<a class="headerlink" href="#peak-detection" title="Link to this heading">#</a></h3>
+<p>A CFAR threshold estimated from the local background keeps the false-alarm rate
+predictable. The cells of one target are grouped into one peak, whose parameters are
+refined below the bin by fitting the main lobe, which needs each axis oversampled by
+zero-padding; a modest factor suffices (1.5 in the example configuration). The
+threshold is kept low on purpose, since the tracker rejects false alarms but nothing
+recovers a missed target. <code class="docutils literal notranslate"><span class="pre">sensing.peak</span></code> holds CA-CFAR, OS-CFAR,
+grouping and refinement, and <code class="docutils literal notranslate"><span class="pre">pipeline.detection</span></code> builds the observations.</p>
+</section>
+</section>
+<section id="tracking-across-links">
+<span id="4-tracking-across-links"></span><h2>4. Tracking (across links)<a class="headerlink" href="#tracking-across-links" title="Link to this heading">#</a></h2>
+<p>Tracking turns anonymous per-link, per-CPI observations into target states with an
+identity that persists across CPIs.</p>
+<pre  class="mermaid">
+        flowchart TD
+    A1[&quot;Observations&lt;br/&gt;link 1&quot;] --&gt; B[&quot;Gating&lt;br/&gt;predicted state → plausible observations&quot;]
+    A2[&quot;Observations&lt;br/&gt;link 2&quot;] --&gt; B
+    A3[&quot;Observations&lt;br/&gt;link N&quot;] --&gt; B
+    B --&gt; C[&quot;Data association&lt;br/&gt;each observation → existing track,&lt;br/&gt;new target or false alarm&quot;]
+    C --&gt;|existing track| E[&quot;State update&lt;br/&gt;recursive (Kalman) or sliding window (factor graph)&quot;]
+    C --&gt;|new target| N[&quot;Track initiation&lt;br/&gt;tentative track&quot;]
+    C --&gt;|false alarm| X[&quot;Discarded&quot;]
+    E --&gt; L[&quot;Track management&lt;br/&gt;confirm / coast / terminate&quot;]
+    N --&gt; L
+    L --&gt; F[&quot;Track output&lt;br/&gt;target trajectories&quot;]
+    L -.-&gt;|feedback: predicted tracks;&lt;br/&gt;re-gate, re-associate| B
+    </pre><p><em>Figure 3. Tracking loop.</em></p>
+<section id="the-tracking-loop">
+<span id="41-the-tracking-loop"></span><h3>4.1 The tracking loop<a class="headerlink" href="#the-tracking-loop" title="Link to this heading">#</a></h3>
+<p>The tracker maps its state to each link’s path length and range rate through that
+link’s geometry. The ellipsoids of different links cross at the target, so fusing them
+localizes it and also exposes wraps that fit one link but not the others.</p>
+<ul class="simple">
+<li><p><strong>Gating</strong> keeps the observations inside a validation region around each predicted
+track.</p></li>
+<li><p><strong>Data association</strong> assigns each gated observation to a track, a new target or a
+false alarm, by the single best assignment or by soft (JPDA) or multiple-hypothesis
+(MHT) schemes.</p></li>
+<li><p><strong>Track initiation</strong> starts a tentative track from observations no track took. A
+single link places them only on ellipsoids, so a multistatic tracker starts a track
+where several links agree on a position.</p></li>
+<li><p><strong>Track management</strong> runs the lifecycle (tentative, confirmed, coasting, terminated).
+A false observation rarely repeats where other links agree, so it dies tentative,
+which is what lets detection run a low threshold.</p></li>
+<li><p><strong>State update</strong> keeps a Cartesian state, recursively by an extended Kalman filter,
+or over a sliding window of the recent trajectory, such as by a factor graph, with
+one motion model or multiple (IMM).</p></li>
+<li><p><strong>Feedback</strong> re-runs association when later observations change the picture, and can
+lower the detection threshold where a track predicts a target.</p></li>
+</ul>
+</section>
+<section id="what-the-sdk-implements">
+<span id="42-what-the-sdk-implements"></span><h3>4.2 What the SDK implements<a class="headerlink" href="#what-the-sdk-implements" title="Link to this heading">#</a></h3>
+<p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/tracking.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">aerial_isac.pipeline.tracking</span></code></span></a> runs on the
+observations of a capture or a simulation, and
+<a class="reference internal" href="../dapps/isac-dapp-002/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">isac-dapp-002</span></code></span></a> runs it live beside the DU, on every
+UE link of the cell.</p>
+<ul class="simple">
+<li><p><strong>Collect.</strong> Observations of several bistatic links, each with its own TX/RX geometry.
+Each link’s path-length bias is estimated from its direct path and held constant
+between re-synchronizations.</p></li>
+<li><p><strong>Gating and data association.</strong> A chi-square gate, then global nearest neighbour,
+with one observation to one track.</p></li>
+<li><p><strong>Track initiation and management.</strong> Tracks start where several links agree on a
+position and are confirmed by hits from several links. Track stitching continues a
+lost track’s identity in a new one confirmed nearby.</p></li>
+<li><p><strong>State update.</strong> A state <code class="docutils literal notranslate"><span class="pre">[x</span> <span class="pre">y</span> <span class="pre">z</span> <span class="pre">vx</span> <span class="pre">vy</span> <span class="pre">vz]</span></code> with a near-constant-velocity model and
+a height prior, by an extended Kalman filter or an experimental sliding-window factor
+graph that re-solves the recent trajectory at every scan and can re-associate the
+observations inside its window.</p></li>
+<li><p><strong>Track output.</strong> Tracks with identity, state history, covariance and lifecycle
+status, written as a file. <code class="docutils literal notranslate"><span class="pre">isac-dapp-002</span></code> publishes them over ZMQ.</p></li>
+</ul>
+<p>It does not cover angle of arrival (height is a prior), estimating the bias in the
+tracker’s state, soft or multiple-hypothesis association (association is hard, revised
+only inside the sliding window), multiple motion models, wrap resolution, or feedback to
+detection.</p>
+<p><strong>Conventions.</strong> Positions and velocities are in one global frame. Path length is
+<code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>, range rate is positive when the path lengthens, and the observations of
+all links are timestamped on one time base with their CPI’s first sample. The tracker
+places each snapshot at its CPI’s midpoint.</p>
+</section>
+</section>
+<section id="evaluating-performance">
+<span id="5-evaluating-performance"></span><h2>5. Evaluating performance<a class="headerlink" href="#evaluating-performance" title="Link to this heading">#</a></h2>
+<p>A figure only means something next to the operating point and conditions it was
+measured under. <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/evaluation.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">pipeline.evaluation</span></code></span></a> runs
+the detection trials and scores tracks against the truth by the GOSPA assignment
+(<code class="docutils literal notranslate"><span class="pre">sensing.evaluation</span></code>).</p>
+<ul class="simple">
+<li><p><strong>Detection</strong> is <code class="docutils literal notranslate"><span class="pre">Pd</span></code> at a stated <code class="docutils literal notranslate"><span class="pre">Pfa</span></code>, target, geometry and CPI, and detectors are
+compared at equal <code class="docutils literal notranslate"><span class="pre">Pfa</span></code>, never at equal threshold. Detection runs at a high <code class="docutils literal notranslate"><span class="pre">Pfa</span></code> on
+purpose, so the figures that matter for the system are the track-level ones.</p></li>
+<li><p><strong>Accuracy</strong> is conditioned on correct tracks and reported with the <code class="docutils literal notranslate"><span class="pre">Pd</span></code> and
+false-track rate it was obtained at. Position error is the measurement error mapped
+through the link geometry, so it varies over the area at constant SNR, and an
+extended target’s echo comes from its strongest scatterer, which sets a floor.</p></li>
+<li><p><strong>Height</strong> is weakly constrained by path lengths when the nodes sit at similar
+heights, so the tracker relies on a height prior, and horizontal and vertical errors
+are reported separately.</p></li>
+</ul>
+<p>Report:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Pd</span></code> and <code class="docutils literal notranslate"><span class="pre">Pfa</span></code> per link, with the target, geometry, CPI and SNR.</p></li>
+<li><p>The false-track rate, the fraction of time a target is tracked, and track continuity
+(breaks and identity swaps).</p></li>
+<li><p>Horizontal, vertical and velocity error as distributions (median and a high
+percentile), not only the RMS.</p></li>
+<li><p>A combined metric such as GOSPA next to these figures, not instead of them.</p></li>
+<li><p>Whether the data is simulated or measured, since a simulated channel contains only
+the scatterers it was given.</p></li>
+</ul>
+</section>
+<section id="read-more">
+<h2>Read more<a class="headerlink" href="#read-more" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../src/aerial_isac/sensing/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">src/aerial_isac/sensing/README.md</span></code></span></a>, the DSP
+library implementing the detection chain (channel estimation, corrections, clutter
+suppression, range-Doppler, peak detection).</p></li>
+<li><p><a class="reference internal" href="../src/aerial_isac/pipeline/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">src/aerial_isac/pipeline/README.md</span></code></span></a>, the
+detection and tracking pipeline, its commands and modules.</p></li>
+<li><p><a class="reference internal" href="../examples/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">examples/README.md</span></code></span></a>, notebooks running detection and
+tracking end to end on simulated and measured data, with the ray-traced scenarios and
+their results in <a class="reference internal" href="../examples/simulation/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">examples/simulation/README.md</span></code></span></a>.</p></li>
+<li><p><a class="reference internal" href="../dapps/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">dapps/README.md</span></code></span></a>, the dApps, with <code class="docutils literal notranslate"><span class="pre">isac-dapp-002</span></code> running
+detection and tracking live.</p></li>
+<li><p><a class="reference internal" href="running-ota-with-oai.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/running-ota-with-oai.md</span></code></span></a>, running the detection
+stage over the air, and how the scheduler’s RS cadence sets the sensing parameters.</p></li>
+</ul>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>F. Liu, Y. Cui, C. Masouros, J. Xu, T. X. Han, Y. C. Eldar and S. Buzzi, “Integrated
+sensing and communications: Toward dual-functional wireless networks for 6G and
+beyond,” <em>IEEE J. Sel. Areas Commun.</em>, vol. 40, no. 6, pp. 1728–1767, 2022.</p></li>
+<li><p>3GPP TR 22.837, “Study on integrated sensing and communication,” Release 19.</p></li>
+<li><p>3GPP TS 38.211, “NR; Physical channels and modulation.”</p></li>
+<li><p>3GPP TR 38.901, “Study on channel model for frequencies from 0.5 to 100 GHz,”
+Release 19, clause 7.9 (ISAC channel model).</p></li>
+<li><p>N. J. Willis, <em>Bistatic Radar</em>, 2nd ed. SciTech Publishing, 2005.</p></li>
+<li><p>M. A. Richards, <em>Fundamentals of Radar Signal Processing</em>, 2nd ed. McGraw-Hill, 2014.</p></li>
+<li><p>Y. Bar-Shalom, X. R. Li and T. Kirubarajan, <em>Estimation with Applications to
+Tracking and Navigation</em>. Wiley, 2001.</p></li>
+<li><p>A. S. Rahmathullah, Á. F. García-Fernández and L. Svensson, “Generalized optimal
+sub-pattern assignment metric,” in <em>Proc. 20th Int. Conf. Information Fusion</em>, 2017.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../README.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">NVIDIA Aerial™ ISAC SDK</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../examples/ota/README.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Running on the Public Dataset (Scene B)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basics">1. Basics</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nodes">1.1 Nodes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#links">1.2 Links</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#three-levels-of-processing">1.3 Three levels of processing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-each-level-runs">1.4 Where each level runs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interfaces">2. Interfaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detection-per-link">3. Detection (per link)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#channel-estimation">3.1 Channel estimation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronization">3.2 Synchronization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clutter-suppression">3.3 Clutter suppression</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#range-doppler-transform">3.4 Range-Doppler transform</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#peak-detection">3.5 Peak detection</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tracking-across-links">4. Tracking (across links)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tracking-loop">4.1 The tracking loop</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-sdk-implements">4.2 What the SDK implements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-performance">5. Evaluating performance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-more">Read more</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

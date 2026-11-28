@@ -1,0 +1,1921 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aerial_isac.pipeline.evaluation &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/aerial_isac/pipeline/evaluation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.evaluation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for aerial_isac.pipeline.evaluation</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1"># http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="sd">"""Measuring how well the detection and tracking stages perform.</span>
+
+<span class="sd">Two questions are asked of a detector, over many realisations, and each has</span>
+<span class="sd">its experiment here:</span>
+
+<span class="sd">* **How often does it raise a false alarm?** :func:`count_false_alarms` runs</span>
+<span class="sd">  the CFAR stage on maps with nothing in them and counts what it flags, at</span>
+<span class="sd">  every false-alarm probability asked for, so the measured rate can be put</span>
+<span class="sd">  next to the configured one.</span>
+<span class="sd">* **How often does it find a target, and how accurately?**</span>
+<span class="sd">  :func:`run_detection_trials` runs a caller-supplied detection over a grid of</span>
+<span class="sd">  operating points (an SNR, say) and noise realisations, and scores every run</span>
+<span class="sd">  against known truth with</span>
+<span class="sd">  :func:`match_observations_to_truth`.</span>
+<span class="sd">  The resulting :class:`DetectionTrials` gives the detection probability and</span>
+<span class="sd">  the spread of the estimates, next to the uncertainty the observations</span>
+<span class="sd">  reported.</span>
+
+<span class="sd">Detections already made -- a measured run's, which cannot be repeated with a</span>
+<span class="sd">fresh noise draw -- are scored with :func:`score_snapshots`, one snapshot at a</span>
+<span class="sd">time against the truth at that snapshot: the same matching, the targets found,</span>
+<span class="sd">and every observation no target claims counted as a false alarm.</span>
+
+<span class="sd">A tracker's output is scored with :func:`score_tracks`, frame by frame: the</span>
+<span class="sd">estimates it reports are assigned to the targets present by the GOSPA</span>
+<span class="sd">assignment (:func:`aerial_isac.sensing.evaluation.gospa`), which counts the targets</span>
+<span class="sd">tracked, the false tracks -- ghosts, or a second track on a target -- and the</span>
+<span class="sd">errors of the assigned estimates. :func:`target_errors` keeps those errors per</span>
+<span class="sd">target, for their distributions.</span>
+
+<span class="sd">Matching a target to an observation</span>
+<span class="sd">-----------------------------------</span>
+<span class="sd">:func:`match_observations_to_truth` pairs each known target with the</span>
+<span class="sd">observation that measured it, so range and velocity error can be read off and</span>
+<span class="sd">misses counted. Each target is scored on its own: it takes the nearest</span>
+<span class="sd">observation inside its gate, whatever any other target took. That makes a</span>
+<span class="sd">target's result a property of the target and the observation set alone, so no</span>
+<span class="sd">ordering of ``ground_truth`` can change what is reported.</span>
+
+<span class="sd">The cost is that two targets the detector did not resolve -- one observation</span>
+<span class="sd">covering both -- are scored as two detections rather than one detection and one</span>
+<span class="sd">miss, so the detection rate here does not measure resolution. Nothing evaluates</span>
+<span class="sd">close-target resolution yet. A study that wants to will need the one-to-one</span>
+<span class="sd">form, which is a different question rather than a stricter version of this one.</span>
+
+<span class="sd">The truth of a measured link</span>
+<span class="sd">----------------------------</span>
+<span class="sd">A capture names its UEs by IMSI and records no geometry; a network file places</span>
+<span class="sd">the radios and a world file moves the targets. :func:`link_truths` joins the</span>
+<span class="sd">three for each UE named on the command line (``--ue-node IMSI=NODE``), or,</span>
+<span class="sd">when none is, for each node of the network that names its IMSI</span>
+<span class="sd">(:func:`network_ue_nodes`), and :func:`truth_returns` turns a link's targets</span>
+<span class="sd">into the returns its map should show at a time, on the observations' own</span>
+<span class="sd">path-length scale.</span>
+<span class="sd">:mod:`aerial_isac.pipeline.plot_channel` draws it and</span>
+<span class="sd">:mod:`aerial_isac.pipeline.score_observations` scores against it.</span>
+
+<span class="sd">None of it knows where the data comes from. The maps, the detection and the</span>
+<span class="sd">tracks are the caller's, so the same experiment runs on ray-traced, synthetic</span>
+<span class="sd">or measured data; like :mod:`aerial_isac.pipeline.detection`, this module does not</span>
+<span class="sd">import Sionna, nor the capture reader or matplotlib, so a scorer needs neither.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">CfarConfig</span><span class="p">,</span> <span class="n">Observation</span><span class="p">,</span> <span class="n">cfar_stage</span><span class="p">,</span> <span class="n">group_detections</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.scenario_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">NetworkConfig</span><span class="p">,</span> <span class="n">TargetConfig</span><span class="p">,</span> <span class="n">WorldConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gospa</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_bistatic_range_rate</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.scenario_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">SplineTrajectory</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"FalseAlarmCounts"</span><span class="p">,</span>
+    <span class="s2">"count_false_alarms"</span><span class="p">,</span>
+    <span class="s2">"DetectionTrials"</span><span class="p">,</span>
+    <span class="s2">"run_detection_trials"</span><span class="p">,</span>
+    <span class="s2">"SnapshotScores"</span><span class="p">,</span>
+    <span class="s2">"score_snapshots"</span><span class="p">,</span>
+    <span class="s2">"wilson_interval"</span><span class="p">,</span>
+    <span class="s2">"MATCH_DISTANCE_M"</span><span class="p">,</span>
+    <span class="s2">"sample_trajectory"</span><span class="p">,</span>
+    <span class="s2">"assign_frames"</span><span class="p">,</span>
+    <span class="s2">"score_tracks"</span><span class="p">,</span>
+    <span class="s2">"target_errors"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Matching observations to the targets that produced them</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="TruthReturn">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.TruthReturn">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TruthReturn</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One known return an observation can be matched to, in the</span>
+<span class="sd">    observations' own coordinates.</span>
+
+<span class="sd">    The fields matching needs, and nothing a particular source of truth adds:</span>
+<span class="sd">    the ray-traced truth extends it with how the return arose</span>
+<span class="sd">    (:class:`aerial_isac.pipeline.rt.run_rt_detection.RayTracedReturn`), and a study with</span>
+<span class="sd">    a closed-form truth can use it as it is.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Unique among the returns of one run; it is what a match reports."""</span>
+    <span class="n">range_m</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Bistatic path length [m], as :attr:`Observation.range_m`."""</span>
+    <span class="n">velocity_mps</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Range rate [m/s], as :attr:`Observation.velocity_mps`."""</span></div>
+
+
+
+<div class="viewcode-block" id="match_observations_to_truth">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.match_observations_to_truth">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">match_observations_to_truth</span><span class="p">(</span>
+    <span class="n">observations</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Observation</span><span class="p">],</span>
+    <span class="n">ground_truth</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TruthReturn</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">range_gate_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">velocity_gate_mps</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Associate each target with its closest in-gate observation.</span>
+
+<span class="sd">    Each target is matched independently, so the result does not depend on the</span>
+<span class="sd">    order of ``ground_truth`` and one observation may be claimed by more than</span>
+<span class="sd">    one target. Two targets inside one resolution cell therefore count as two</span>
+<span class="sd">    detections: this scores whether each target was found, not whether the</span>
+<span class="sd">    detector resolved them from each other. See the module docstring.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    observations : sequence of Observation</span>
+<span class="sd">        The detector's output, in the same axis convention as the truth.</span>
+<span class="sd">    ground_truth : sequence of TruthReturn</span>
+<span class="sd">        The known returns.</span>
+<span class="sd">    range_gate_m, velocity_gate_mps : float</span>
+<span class="sd">        Gate half-width on each axis, applied independently. A study</span>
+<span class="sd">        expressing it in resolution cells -- as the Monte Carlo one does --</span>
+<span class="sd">        multiplies the window-broadened cell by that count itself, which keeps</span>
+<span class="sd">        this function free of any notion of what a cell is.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of dict</span>
+<span class="sd">        One row per target in the order given, carrying ``target``,</span>
+<span class="sd">        ``detected`` and ``unmatched_observations``. A matched row adds</span>
+<span class="sd">        ``observation_index``, the ``est_*`` estimates and the ``*_error_*``</span>
+<span class="sd">        differences; a missed row carries only the ``gt_*`` values.</span>
+<span class="sd">    """</span>
+    <span class="n">range_gate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">range_gate_m</span><span class="p">)</span>
+    <span class="n">velocity_gate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">velocity_gate_mps</span><span class="p">)</span>
+
+    <span class="c1"># Which observations were taken by someone, for the unmatched count. A set</span>
+    <span class="c1"># rather than a counter: an observation two targets both took is one</span>
+    <span class="c1"># observation accounted for, not two.</span>
+    <span class="n">claimed</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">matches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">gt</span> <span class="ow">in</span> <span class="n">ground_truth</span><span class="p">:</span>
+        <span class="n">best</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">observation</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">observations</span><span class="p">):</span>
+            <span class="n">d_range</span> <span class="o">=</span> <span class="n">observation</span><span class="o">.</span><span class="n">range_m</span> <span class="o">-</span> <span class="n">gt</span><span class="o">.</span><span class="n">range_m</span>
+            <span class="n">d_velocity</span> <span class="o">=</span> <span class="n">observation</span><span class="o">.</span><span class="n">velocity_mps</span> <span class="o">-</span> <span class="n">gt</span><span class="o">.</span><span class="n">velocity_mps</span>
+            <span class="k">if</span> <span class="n">range_gate</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d_range</span><span class="p">)</span> <span class="ow">or</span> <span class="n">velocity_gate</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d_velocity</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="c1"># Normalized distance, so neither axis dominates the choice.</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">d_range</span> <span class="o">/</span> <span class="n">range_gate</span><span class="p">,</span> <span class="n">d_velocity</span> <span class="o">/</span> <span class="n">velocity_gate</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">best</span> <span class="o">=</span> <span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"target"</span><span class="p">:</span> <span class="n">gt</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="s2">"detected"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="s2">"observation_index"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"gt_range_m"</span><span class="p">:</span> <span class="n">gt</span><span class="o">.</span><span class="n">range_m</span><span class="p">,</span>
+                    <span class="s2">"gt_velocity_mps"</span><span class="p">:</span> <span class="n">gt</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">_score</span><span class="p">,</span> <span class="n">idx</span> <span class="o">=</span> <span class="n">best</span>
+        <span class="n">claimed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+        <span class="n">observation</span> <span class="o">=</span> <span class="n">observations</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+        <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"target"</span><span class="p">:</span> <span class="n">gt</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="s2">"detected"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"observation_index"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span>
+                <span class="s2">"gt_range_m"</span><span class="p">:</span> <span class="n">gt</span><span class="o">.</span><span class="n">range_m</span><span class="p">,</span>
+                <span class="s2">"gt_velocity_mps"</span><span class="p">:</span> <span class="n">gt</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">,</span>
+                <span class="s2">"est_range_m"</span><span class="p">:</span> <span class="n">observation</span><span class="o">.</span><span class="n">range_m</span><span class="p">,</span>
+                <span class="s2">"est_velocity_mps"</span><span class="p">:</span> <span class="n">observation</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">,</span>
+                <span class="s2">"range_error_m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">observation</span><span class="o">.</span><span class="n">range_m</span> <span class="o">-</span> <span class="n">gt</span><span class="o">.</span><span class="n">range_m</span><span class="p">),</span>
+                <span class="s2">"velocity_error_mps"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">observation</span><span class="o">.</span><span class="n">velocity_mps</span> <span class="o">-</span> <span class="n">gt</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+
+    <span class="n">unmatched</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">observations</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">claimed</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
+        <span class="k">match</span><span class="p">[</span><span class="s2">"unmatched_observations"</span><span class="p">]</span> <span class="o">=</span> <span class="n">unmatched</span>
+    <span class="k">return</span> <span class="n">matches</span></div>
+
+
+
+<div class="viewcode-block" id="FalseAlarmCounts">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.FalseAlarmCounts">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FalseAlarmCounts</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What CA-CFAR flagged on target-free maps, per false-alarm probability."""</span>
+
+    <span class="n">pfa</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""The configured false-alarm probabilities, ``[n_pfa]``."""</span>
+    <span class="n">n_cells</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">"""Cells per map."""</span>
+    <span class="n">flagged</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Flagged cells, ``[n_pfa, n_maps]``."""</span>
+    <span class="n">groups</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Groups the flagged cells are reduced to, ``[n_pfa, n_maps]``: the</span>
+<span class="sd">    observations the detector would report."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_maps</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">flagged</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Measured false-alarm rate per cell, ``[n_pfa]``, to compare with</span>
+<span class="sd">        :attr:`pfa`."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">flagged</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_maps</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_cells</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">group_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Groups per cell, ``[n_pfa]``; below :attr:`rate` by however many</span>
+<span class="sd">        cells one noise peak spans."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_maps</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_cells</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="count_false_alarms">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.count_false_alarms">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">count_false_alarms</span><span class="p">(</span>
+    <span class="n">power_maps</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">,</span>
+    <span class="n">cfar</span><span class="p">:</span> <span class="n">CfarConfig</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pfa_grid</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">axis_oversampling</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">axis_bin_spacing</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">n_integrated</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FalseAlarmCounts</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run the CFAR stage on target-free maps and count what it flags.</span>
+
+<span class="sd">    Every flagged cell is a false alarm, so the measured rate is the flagged</span>
+<span class="sd">    count over the cells examined. It is measured at each ``pfa`` in</span>
+<span class="sd">    ``pfa_grid``, with ``cfar``'s other settings, on the same maps.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    power_maps : iterable of array_like</span>
+<span class="sd">        Antenna-combined power maps of one shape, with no target in them;</span>
+<span class="sd">        a generator keeps only one in memory at a time.</span>
+<span class="sd">    cfar : CfarConfig</span>
+<span class="sd">        Window widths, wrap and grouping; its own ``pfa`` is replaced by each</span>
+<span class="sd">        of ``pfa_grid`` in turn.</span>
+<span class="sd">    pfa_grid : sequence of float</span>
+<span class="sd">        The false-alarm probabilities to measure at.</span>
+<span class="sd">    axis_oversampling : sequence of float</span>
+<span class="sd">        Bins per Nyquist cell per axis; see :func:`~aerial_isac.pipeline.detection.cfar_stage`.</span>
+<span class="sd">    axis_bin_spacing : sequence of float</span>
+<span class="sd">        Bin spacing per axis in its units; see</span>
+<span class="sd">        :func:`~aerial_isac.pipeline.detection.cfar_stage`.</span>
+<span class="sd">    n_integrated : int, default 1</span>
+<span class="sd">        Independent power samples summed into each cell.</span>
+<span class="sd">    progress : bool, default False</span>
+<span class="sd">        Print a line per map, with the elapsed time.</span>
+<span class="sd">    """</span>
+    <span class="n">pfas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pfa_grid</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">configs</span> <span class="o">=</span> <span class="p">[</span><span class="n">replace</span><span class="p">(</span><span class="n">cfar</span><span class="p">,</span> <span class="n">pfa</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">pfa</span><span class="p">))</span> <span class="k">for</span> <span class="n">pfa</span> <span class="ow">in</span> <span class="n">pfas</span><span class="p">]</span>
+    <span class="n">flagged</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">map_shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">power_map</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">power_maps</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">map_shape</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">map_shape</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">power_map</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">power_map</span><span class="p">)</span> <span class="o">!=</span> <span class="n">map_shape</span><span class="p">:</span>
+            <span class="c1"># The rate divides by one cell count, and the CFAR geometry is that of one shape.</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"power map </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2"> has shape </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">power_map</span><span class="p">)</span><span class="si">}</span><span class="s2">, the first </span><span class="si">{</span><span class="n">map_shape</span><span class="si">}</span><span class="s2">; "</span>
+                <span class="s2">"the maps must be of one shape"</span>
+            <span class="p">)</span>
+        <span class="n">stages</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">cfar_stage</span><span class="p">(</span>
+                <span class="n">power_map</span><span class="p">,</span>
+                <span class="n">cfg</span><span class="p">,</span>
+                <span class="n">axis_oversampling</span><span class="o">=</span><span class="n">axis_oversampling</span><span class="p">,</span>
+                <span class="n">axis_bin_spacing</span><span class="o">=</span><span class="n">axis_bin_spacing</span><span class="p">,</span>
+                <span class="n">n_integrated</span><span class="o">=</span><span class="n">n_integrated</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">cfg</span> <span class="ow">in</span> <span class="n">configs</span>
+        <span class="p">]</span>
+        <span class="n">flagged</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">stage</span><span class="o">.</span><span class="n">detections</span><span class="p">))</span> <span class="k">for</span> <span class="n">stage</span> <span class="ow">in</span> <span class="n">stages</span><span class="p">])</span>
+        <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">group_detections</span><span class="p">(</span>
+                    <span class="n">power_map</span><span class="p">,</span> <span class="n">stage</span><span class="o">.</span><span class="n">detections</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">axis_bin_spacing</span><span class="o">=</span><span class="n">axis_bin_spacing</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">n_groups</span>
+                <span class="k">for</span> <span class="n">stage</span><span class="p">,</span> <span class="n">cfg</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stages</span><span class="p">,</span> <span class="n">configs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">progress</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"false-alarm map </span><span class="si">{</span><span class="n">index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">flagged</span> <span class="ow">or</span> <span class="n">map_shape</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"power_maps is empty"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">FalseAlarmCounts</span><span class="p">(</span>
+        <span class="n">pfa</span><span class="o">=</span><span class="n">pfas</span><span class="p">,</span>
+        <span class="n">n_cells</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">map_shape</span><span class="p">)),</span>
+        <span class="n">flagged</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">flagged</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+        <span class="n">groups</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="DetectionTrials">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.DetectionTrials">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DetectionTrials</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Every trial of a detection experiment, scored against the truth.</span>
+
+<span class="sd">    Indexed ``[point, trial, return]``: the operating point (an SNR, say), the</span>
+<span class="sd">    noise realisation, and the scored return. A return that was missed has</span>
+<span class="sd">    ``detected`` false and NaN in every estimate.</span>
+<span class="sd">    """</span>
+
+    <span class="n">points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""The operating points, ``[n_points]``."""</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TruthReturn</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""The scored returns, as passed in."""</span>
+    <span class="n">detected</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""``[n_points, n_trials, n_returns]`` bool."""</span>
+    <span class="n">estimate</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Matched observation's ``(range_m, velocity_mps)``,</span>
+<span class="sd">    ``[n_points, n_trials, n_returns, 2]``."""</span>
+    <span class="n">reported_std</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Its reported ``(range_std_m, velocity_std_mps)``, same shape."""</span>
+    <span class="n">snr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Its linear SNR, ``[n_points, n_trials, n_returns]``."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_trials</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">detected</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">detection_probability</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fraction of trials each return was found in, ``[n_points, n_returns]``."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">detected</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DetectionTrials.error">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.DetectionTrials.error">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">error</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Estimate minus truth, ``[n_points, n_trials, n_returns, 2]``."""</span>
+        <span class="n">truth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">row</span><span class="o">.</span><span class="n">range_m</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">estimate</span> <span class="o">-</span> <span class="n">truth</span></div>
+
+
+<div class="viewcode-block" id="DetectionTrials.spread">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.DetectionTrials.spread">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">spread</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">min_detections</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Standard deviation of the estimates over the trials,</span>
+<span class="sd">        ``[n_points, n_returns, 2]``.</span>
+
+<span class="sd">        The precision of the estimator, free of any bias in it or in the truth;</span>
+<span class="sd">        what the reported standard deviation should match. NaN where a return</span>
+<span class="sd">        was found in fewer than ``min_detections`` trials.</span>
+<span class="sd">        """</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detected</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+            <span class="c1"># A return found in fewer than two trials has no spread; it is</span>
+            <span class="c1"># set to NaN below rather than warned about.</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
+            <span class="n">spread</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanstd</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">estimate</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">spread</span><span class="p">[</span><span class="n">counts</span> <span class="o">&lt;</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">min_detections</span><span class="p">),</span> <span class="mi">2</span><span class="p">)]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">return</span> <span class="n">spread</span></div>
+
+
+<div class="viewcode-block" id="DetectionTrials.median_snr">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.DetectionTrials.median_snr">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">median_snr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Median linear SNR over the trials that found the return,</span>
+<span class="sd">        ``[n_points, n_returns]``; NaN where none did."""</span>
+        <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+            <span class="c1"># All-NaN where a return was never found: NaN is the answer there.</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmedian</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">snr</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DetectionTrials.median_reported_std">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.DetectionTrials.median_reported_std">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">median_reported_std</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Median reported standard deviation over the trials that found the</span>
+<span class="sd">        return, ``[n_points, n_returns, 2]``; NaN where none did."""</span>
+        <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+            <span class="c1"># All-NaN where a return was never found: NaN is the answer there.</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmedian</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reported_std</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="run_detection_trials">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.run_detection_trials">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_detection_trials</span><span class="p">(</span>
+    <span class="n">detect</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Observation</span><span class="p">]],</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TruthReturn</span><span class="p">],</span>
+    <span class="n">points</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">n_trials</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">range_gate_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">velocity_gate_mps</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DetectionTrials</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run ``detect`` at every operating point and trial, and score it.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    detect : callable</span>
+<span class="sd">        ``detect(point, trial)`` returns the observations of one realisation,</span>
+<span class="sd">        e.g. an :class:`~aerial_isac.pipeline.detection.ObservationSet`'s</span>
+<span class="sd">        ``observations``. It owns the randomness: the same ``(point, trial)``</span>
+<span class="sd">        should draw the same noise, for the experiment to be repeatable.</span>
+<span class="sd">    truth : sequence of TruthReturn</span>
+<span class="sd">        The returns to score.</span>
+<span class="sd">    points : sequence of float</span>
+<span class="sd">        The operating points, e.g. Eb/N0 in dB.</span>
+<span class="sd">    n_trials : int</span>
+<span class="sd">        Realisations per point.</span>
+<span class="sd">    range_gate_m, velocity_gate_mps : float</span>
+<span class="sd">        Match gate half-widths; see</span>
+<span class="sd">        :func:`match_observations_to_truth`.</span>
+<span class="sd">    progress : bool, default False</span>
+<span class="sd">        Print a line per point, with the elapsed time.</span>
+<span class="sd">    """</span>
+    <span class="n">point_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">point_values</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_trials</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">truth</span><span class="p">))</span>
+    <span class="n">detected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">estimate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">shape</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span><span class="p">,),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">reported_std</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">shape</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span><span class="p">,),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">snr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">point</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">point_values</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_trials</span><span class="p">)):</span>
+            <span class="n">observations</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">detect</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">point</span><span class="p">),</span> <span class="n">trial</span><span class="p">))</span>
+            <span class="n">matches</span> <span class="o">=</span> <span class="n">match_observations_to_truth</span><span class="p">(</span>
+                <span class="n">observations</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">range_gate_m</span><span class="o">=</span><span class="n">range_gate_m</span><span class="p">,</span> <span class="n">velocity_gate_mps</span><span class="o">=</span><span class="n">velocity_gate_mps</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">match</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">matches</span><span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">[</span><span class="s2">"detected"</span><span class="p">]:</span>
+                    <span class="k">continue</span>
+                <span class="n">observation</span> <span class="o">=</span> <span class="n">observations</span><span class="p">[</span><span class="n">match</span><span class="p">[</span><span class="s2">"observation_index"</span><span class="p">]]</span>
+                <span class="n">detected</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="n">trial</span><span class="p">,</span> <span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">estimate</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="n">trial</span><span class="p">,</span> <span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">observation</span><span class="o">.</span><span class="n">range_m</span><span class="p">,</span> <span class="n">observation</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">)</span>
+                <span class="n">reported_std</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="n">trial</span><span class="p">,</span> <span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">observation</span><span class="o">.</span><span class="n">range_std_m</span><span class="p">,</span> <span class="n">observation</span><span class="o">.</span><span class="n">velocity_std_mps</span><span class="p">)</span>
+                <span class="n">snr</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="n">trial</span><span class="p">,</span> <span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">observation</span><span class="o">.</span><span class="n">snr</span>
+        <span class="k">if</span> <span class="n">progress</span><span class="p">:</span>
+            <span class="n">elapsed</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"point </span><span class="si">{</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">point_values</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">point</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DetectionTrials</span><span class="p">(</span>
+        <span class="n">points</span><span class="o">=</span><span class="n">point_values</span><span class="p">,</span>
+        <span class="n">truth</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">truth</span><span class="p">),</span>
+        <span class="n">detected</span><span class="o">=</span><span class="n">detected</span><span class="p">,</span>
+        <span class="n">estimate</span><span class="o">=</span><span class="n">estimate</span><span class="p">,</span>
+        <span class="n">reported_std</span><span class="o">=</span><span class="n">reported_std</span><span class="p">,</span>
+        <span class="n">snr</span><span class="o">=</span><span class="n">snr</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="wilson_interval">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.wilson_interval">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">wilson_interval</span><span class="p">(</span><span class="n">successes</span><span class="p">,</span> <span class="n">trials</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Wilson score interval of a binomial proportion.</span>
+
+<span class="sd">    Unlike the normal approximation it stays inside ``[0, 1]`` and does not</span>
+<span class="sd">    collapse to zero width at 0 or ``trials`` successes, which is where a</span>
+<span class="sd">    detection probability measured on a few trials usually sits.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    successes, trials : array_like</span>
+<span class="sd">        Counts, broadcast against each other.</span>
+<span class="sd">    z : float, default 1.0</span>
+<span class="sd">        Width in standard deviations; 1 is a one-sigma interval, 1.96 a 95 %</span>
+<span class="sd">        one.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    (low, high) : tuple of np.ndarray</span>
+<span class="sd">    """</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">successes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">trials</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">k</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">denominator</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">z</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">centre</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">z</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">))</span> <span class="o">/</span> <span class="n">denominator</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="n">z</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="o">+</span> <span class="n">z</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="n">denominator</span>
+    <span class="k">return</span> <span class="n">centre</span> <span class="o">-</span> <span class="n">half</span><span class="p">,</span> <span class="n">centre</span> <span class="o">+</span> <span class="n">half</span></div>
+
+
+
+<div class="viewcode-block" id="SnapshotScores">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.SnapshotScores">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SnapshotScores</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Detections of a series of snapshots, scored against the truth at each.</span>
+
+<span class="sd">    Per truth return, flattened over the snapshots, and per snapshot. A return</span>
+<span class="sd">    that was missed has ``detected`` false and NaN in its estimate.</span>
+<span class="sd">    """</span>
+
+    <span class="n">snapshot</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Which snapshot each scored return belongs to, ``[n_returns]`` int."""</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TruthReturn</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""The scored returns, ``[n_returns]``."""</span>
+    <span class="n">detected</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""``[n_returns]`` bool."""</span>
+    <span class="n">estimate</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Matched observation's ``(range_m, velocity_mps)``, ``[n_returns, 2]``."""</span>
+    <span class="n">snr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Its linear SNR, ``[n_returns]``."""</span>
+    <span class="n">n_observations</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Observations per snapshot, ``[n_snapshots]``."""</span>
+    <span class="n">false_alarms</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Observations per snapshot that no truth return claimed,</span>
+<span class="sd">    ``[n_snapshots]``. On a measurement these include returns of a target the</span>
+<span class="sd">    truth does not model -- its multipath, its limbs -- as well as noise and</span>
+<span class="sd">    clutter residue; a figure is the place to tell them apart."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_snapshots</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_observations</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">detection_probability</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fraction of the scored returns found; NaN when there are none."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">detected</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">detected</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">false_alarms_per_snapshot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">false_alarms</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">false_alarms</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SnapshotScores.error">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.SnapshotScores.error">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">error</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Estimate minus truth, ``[n_returns, 2]``; NaN where missed."""</span>
+        <span class="n">truth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">row</span><span class="o">.</span><span class="n">range_m</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">estimate</span> <span class="o">-</span> <span class="n">truth</span></div>
+
+
+<div class="viewcode-block" id="SnapshotScores.subset">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.SnapshotScores.subset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">subset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">keep</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SnapshotScores</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The scores of the returns ``keep`` selects, ``[n_returns]`` bool.</span>
+
+<span class="sd">        The per-snapshot counts are kept whole: they belong to the snapshots,</span>
+<span class="sd">        not to the returns. A breakdown by a property of the truth -- its range</span>
+<span class="sd">        rate, say -- selects with this.</span>
+<span class="sd">        """</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">keep</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">replace</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">snapshot</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">snapshot</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span>
+            <span class="n">truth</span><span class="o">=</span><span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">truth</span><span class="p">,</span> <span class="n">keep</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span><span class="p">],</span>
+            <span class="n">detected</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">detected</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span>
+            <span class="n">estimate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">estimate</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span>
+            <span class="n">snr</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">snr</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="score_snapshots">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.score_snapshots">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">score_snapshots</span><span class="p">(</span>
+    <span class="n">snapshots</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Observation</span><span class="p">],</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TruthReturn</span><span class="p">]]],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">range_gate_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">velocity_gate_mps</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SnapshotScores</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Score each snapshot's observations against the truth at that snapshot.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    snapshots : iterable of (observations, truth)</span>
+<span class="sd">        Per snapshot, what the detector reported and the returns it should</span>
+<span class="sd">        have found, in the same coordinates. A snapshot without truth -- an</span>
+<span class="sd">        empty scene, or a target outside its known trajectory -- contributes</span>
+<span class="sd">        only false alarms.</span>
+<span class="sd">    range_gate_m, velocity_gate_mps : float</span>
+<span class="sd">        Gate half-widths, as</span>
+<span class="sd">        :func:`match_observations_to_truth`</span>
+<span class="sd">        takes them.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    SnapshotScores</span>
+<span class="sd">    """</span>
+    <span class="n">index</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">detected</span><span class="p">,</span> <span class="n">estimate</span><span class="p">,</span> <span class="n">snr</span><span class="p">,</span> <span class="n">n_obs</span><span class="p">,</span> <span class="n">false_alarms</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">observations</span><span class="p">,</span> <span class="n">returns</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">snapshots</span><span class="p">):</span>
+        <span class="n">observations</span><span class="p">,</span> <span class="n">returns</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">observations</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+        <span class="n">n_obs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">observations</span><span class="p">))</span>
+        <span class="n">claimed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">returns</span><span class="p">:</span>
+            <span class="n">matches</span> <span class="o">=</span> <span class="n">match_observations_to_truth</span><span class="p">(</span>
+                <span class="n">observations</span><span class="p">,</span>
+                <span class="n">returns</span><span class="p">,</span>
+                <span class="n">range_gate_m</span><span class="o">=</span><span class="n">range_gate_m</span><span class="p">,</span>
+                <span class="n">velocity_gate_mps</span><span class="o">=</span><span class="n">velocity_gate_mps</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">match</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">returns</span><span class="p">,</span> <span class="n">matches</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="n">index</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+                <span class="n">truth</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+                <span class="n">detected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">match</span><span class="p">[</span><span class="s2">"detected"</span><span class="p">]))</span>
+                <span class="k">if</span> <span class="n">match</span><span class="p">[</span><span class="s2">"detected"</span><span class="p">]:</span>
+                    <span class="n">found</span> <span class="o">=</span> <span class="n">observations</span><span class="p">[</span><span class="n">match</span><span class="p">[</span><span class="s2">"observation_index"</span><span class="p">]]</span>
+                    <span class="n">claimed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">match</span><span class="p">[</span><span class="s2">"observation_index"</span><span class="p">])</span>
+                    <span class="n">estimate</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">found</span><span class="o">.</span><span class="n">range_m</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">))</span>
+                    <span class="n">snr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">snr</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">estimate</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span>
+                    <span class="n">snr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="n">false_alarms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">observations</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">claimed</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">SnapshotScores</span><span class="p">(</span>
+        <span class="n">snapshot</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">truth</span><span class="o">=</span><span class="n">truth</span><span class="p">,</span>
+        <span class="n">detected</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">detected</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
+        <span class="n">estimate</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">estimate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="n">snr</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">snr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">n_observations</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n_obs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">false_alarms</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">false_alarms</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Tracks</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+
+<span class="n">MATCH_DISTANCE_M</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span class="sd">"""Default for :func:`score_tracks`: the furthest a reported estimate may be</span>
+<span class="sd">from a target and still be its track, the GOSPA cutoff.</span>
+
+<span class="sd">3 m, the distance the Scene B results are scored at: a track there</span>
+<span class="sd">follows a person to a metre or two, and a car is several metres long."""</span>
+
+
+<div class="viewcode-block" id="sample_trajectory">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.sample_trajectory">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_trajectory</span><span class="p">(</span><span class="n">trajectory</span><span class="p">:</span> <span class="n">SplineTrajectory</span><span class="p">,</span> <span class="n">times</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Positions ``(n, 3)`` of ``trajectory`` at each of ``times``."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">trajectory</span><span class="o">.</span><span class="n">pos_at</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="assign_frames">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.assign_frames">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">assign_frames</span><span class="p">(</span>
+    <span class="n">frame_times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">estimates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">truths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">SplineTrajectory</span><span class="p">],</span>
+    <span class="n">match_distance_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">MATCH_DISTANCE_M</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The GOSPA assignment of the estimates to the targets, frame by frame.</span>
+
+<span class="sd">    At every frame where at least one target is inside its trajectory's time</span>
+<span class="sd">    span, the frame's estimates are assigned to the targets present by</span>
+<span class="sd">    horizontal distance (:func:`aerial_isac.sensing.evaluation.gospa`, ``p = 2``, cutoff</span>
+<span class="sd">    ``match_distance_m``). Frames where no target is present are skipped:</span>
+<span class="sd">    with no truth there, an estimate cannot be called right or false.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    frame_times : sequence of float</span>
+<span class="sd">        Every frame's time, frames that report nothing included, so that</span>
+<span class="sd">        their targets count as missed.</span>
+<span class="sd">    estimates : sequence of ndarray</span>
+<span class="sd">        Per frame, the positions ``(n, 3)`` reported then.</span>
+<span class="sd">    truths : sequence of SplineTrajectory</span>
+<span class="sd">        The targets' trajectories.</span>
+
+<span class="sd">    Yields</span>
+<span class="sd">    ------</span>
+<span class="sd">    targets : list of int</span>
+<span class="sd">        Indices into ``truths`` of the targets present.</span>
+<span class="sd">    truth : ndarray, shape (m, 3)</span>
+<span class="sd">        Their positions.</span>
+<span class="sd">    est : ndarray, shape (n, 3)</span>
+<span class="sd">        The frame's estimates.</span>
+<span class="sd">    result : aerial_isac.sensing.evaluation.Gospa</span>
+<span class="sd">        The assignment, with ``pairs`` indexing ``truth`` and ``est``.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">est</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">frame_times</span><span class="p">,</span> <span class="n">estimates</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">truths</span><span class="p">)</span> <span class="k">if</span> <span class="n">g</span><span class="o">.</span><span class="n">present_at</span><span class="p">(</span><span class="n">t</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">targets</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">truth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">truths</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">pos_at</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">])</span>
+        <span class="n">est</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">est</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">targets</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">est</span><span class="p">,</span> <span class="n">gospa</span><span class="p">(</span><span class="n">truth</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">est</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">match_distance_m</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="score_tracks">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.score_tracks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">score_tracks</span><span class="p">(</span>
+    <span class="n">frame_times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">estimates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">truths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">SplineTrajectory</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">match_distance_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">MATCH_DISTANCE_M</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reliability and accuracy of a tracker's reported estimates.</span>
+
+<span class="sd">    The estimates are assigned to the targets frame by frame</span>
+<span class="sd">    (:func:`assign_frames`). A target left unassigned is missed; an estimate</span>
+<span class="sd">    left unassigned is a false track -- a ghost, or a second track on a</span>
+<span class="sd">    target.</span>
+
+<span class="sd">    - ``target_tracked``: share of target-frames with an assigned estimate.</span>
+<span class="sd">    - ``false_track_share``: share of reported estimates that are false, the</span>
+<span class="sd">      chance that a reported track is not on a target.</span>
+<span class="sd">    - ``false_per_frame``, ``frames_with_false_track``: how many false tracks</span>
+<span class="sd">      a frame holds on average, and how often it holds any.</span>
+<span class="sd">    - ``horizontal_*``, ``vertical_rmse_m``: errors of the assigned estimates</span>
+<span class="sd">      only, so at most ``match_distance_m`` horizontally; a larger error</span>
+<span class="sd">      counts as a miss and a false track instead.</span>
+<span class="sd">    - ``gospa_m``: the GOSPA distance per frame (``p = 2``,</span>
+<span class="sd">      ``c = match_distance_m``, ``alpha = 2``), averaged over frames:</span>
+<span class="sd">      localisation error, misses and false tracks in one number.</span>
+<span class="sd">    - ``baseline_horizontal_rmse_m``: a constant guess at each target's mean</span>
+<span class="sd">      position, for scale.</span>
+<span class="sd">    """</span>
+    <span class="n">n_targets</span> <span class="o">=</span> <span class="n">n_matched</span> <span class="o">=</span> <span class="n">n_reported</span> <span class="o">=</span> <span class="n">n_false</span> <span class="o">=</span> <span class="n">n_false_frames</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">n_frames</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">horizontal</span><span class="p">,</span> <span class="n">vertical</span><span class="p">,</span> <span class="n">distances</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">targets</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">est</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">assign_frames</span><span class="p">(</span><span class="n">frame_times</span><span class="p">,</span> <span class="n">estimates</span><span class="p">,</span> <span class="n">truths</span><span class="p">,</span> <span class="n">match_distance_m</span><span class="p">):</span>
+        <span class="n">n_frames</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">n_targets</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span>
+        <span class="n">n_matched</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">distances</span><span class="p">)</span>
+        <span class="n">n_reported</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">est</span><span class="p">)</span>
+        <span class="n">n_false</span> <span class="o">+=</span> <span class="n">result</span><span class="o">.</span><span class="n">false</span>
+        <span class="n">n_false_frames</span> <span class="o">+=</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">result</span><span class="o">.</span><span class="n">false</span>
+        <span class="n">horizontal</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">distances</span><span class="p">)</span>
+        <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">pairs</span>
+        <span class="n">vertical</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">est</span><span class="p">[</span><span class="n">cols</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">truth</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+        <span class="n">distances</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span>
+    <span class="n">horizontal</span><span class="p">,</span> <span class="n">vertical</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">horizontal</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">vertical</span><span class="p">)</span>
+    <span class="n">baseline</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">truths</span><span class="p">:</span>
+        <span class="c1"># A single sample stands still: its one position is its whole path.</span>
+        <span class="n">times</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">time_s</span> <span class="k">if</span> <span class="n">g</span><span class="o">.</span><span class="n">time_s</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">time_s</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">g</span><span class="o">.</span><span class="n">time_s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mf">0.05</span><span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">sample_trajectory</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">times</span><span class="p">)</span>
+        <span class="n">baseline</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">path</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">path</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">baseline</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">baseline</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"frames"</span><span class="p">:</span> <span class="n">n_frames</span><span class="p">,</span>
+        <span class="s2">"reported_per_frame"</span><span class="p">:</span> <span class="n">n_reported</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_frames</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"target_tracked"</span><span class="p">:</span> <span class="n">n_matched</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_targets</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"false_track_share"</span><span class="p">:</span> <span class="n">n_false</span> <span class="o">/</span> <span class="n">n_reported</span> <span class="k">if</span> <span class="n">n_reported</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"false_per_frame"</span><span class="p">:</span> <span class="n">n_false</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_frames</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"frames_with_false_track"</span><span class="p">:</span> <span class="n">n_false_frames</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_frames</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"horizontal_rmse_m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">horizontal</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span> <span class="k">if</span> <span class="n">horizontal</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"horizontal_median_m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">horizontal</span><span class="p">))</span> <span class="k">if</span> <span class="n">horizontal</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"within_1m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">horizontal</span> <span class="o">&lt;</span> <span class="mf">1.0</span><span class="p">))</span> <span class="k">if</span> <span class="n">horizontal</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"vertical_rmse_m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">vertical</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span> <span class="k">if</span> <span class="n">vertical</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"gospa_m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">distances</span><span class="p">))</span> <span class="k">if</span> <span class="n">distances</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"baseline_horizontal_rmse_m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">baseline</span><span class="o">**</span><span class="mi">2</span><span class="p">))),</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="target_errors">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.target_errors">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">target_errors</span><span class="p">(</span>
+    <span class="n">frame_times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">estimates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">truths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">SplineTrajectory</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">match_distance_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">MATCH_DISTANCE_M</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Per target, the errors of the estimates assigned to it.</span>
+
+<span class="sd">    The assignment is :func:`assign_frames`'s; ``match_distance_m=inf``</span>
+<span class="sd">    assigns a lone target its closest estimate however far. Returns</span>
+<span class="sd">    ``[(errors, n_frames), ...]`` in the order of ``truths``: ``errors`` is</span>
+<span class="sd">    ``(n, 3)``, the assigned position minus the truth at each of the ``n``</span>
+<span class="sd">    frames the target has an estimate, and ``n_frames`` counts every frame</span>
+<span class="sd">    the target is present, assigned or not.</span>
+<span class="sd">    """</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">truths</span><span class="p">]</span>
+    <span class="n">n_frames</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">truths</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">targets</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">est</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">assign_frames</span><span class="p">(</span><span class="n">frame_times</span><span class="p">,</span> <span class="n">estimates</span><span class="p">,</span> <span class="n">truths</span><span class="p">,</span> <span class="n">match_distance_m</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+            <span class="n">n_frames</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">result</span><span class="o">.</span><span class="n">pairs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">errors</span><span class="p">[</span><span class="n">targets</span><span class="p">[</span><span class="n">r</span><span class="p">]]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">est</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">-</span> <span class="n">truth</span><span class="p">[</span><span class="n">r</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="n">n_frames</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># The ground truth of a measured link</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="LinkTruth">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.LinkTruth">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LinkTruth</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What a UE's link is measured against: where its radios are, and the</span>
+<span class="sd">    targets the world file moves through it."""</span>
+
+    <span class="n">tx_position</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">rx_position</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">targets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TargetConfig</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="link_truths">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.link_truths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">link_truths</span><span class="p">(</span><span class="n">world_path</span><span class="p">,</span> <span class="n">network_path</span><span class="p">,</span> <span class="n">ue_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">LinkTruth</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Each named UE's :class:`LinkTruth`, from a world and a network file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    world_path, network_path : str</span>
+<span class="sd">        :class:`~aerial_isac.pipeline.scenario_config.WorldConfig` and</span>
+<span class="sd">        :class:`~aerial_isac.pipeline.scenario_config.NetworkConfig` JSON files: the</span>
+<span class="sd">        targets with their trajectories, and the radios with their links.</span>
+<span class="sd">    ue_nodes : dict of str to str</span>
+<span class="sd">        IMSI or RNTI to network node name.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict of str to LinkTruth</span>
+<span class="sd">        Keyed as ``ue_nodes``. The receiver is the one the node's link in the</span>
+<span class="sd">        network file sounds.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    SystemExit</span>
+<span class="sd">        When a node is not in the network file, or has no single link of its</span>
+<span class="sd">        own.</span>
+<span class="sd">    """</span>
+    <span class="n">world</span> <span class="o">=</span> <span class="n">WorldConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">world_path</span><span class="p">)</span>
+    <span class="n">network</span> <span class="o">=</span> <span class="n">NetworkConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">network_path</span><span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="p">{</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">node</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">nodes</span><span class="p">}</span>
+    <span class="n">truths</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">identity</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ue_nodes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--ue-node </span><span class="si">{</span><span class="n">identity</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">network_path</span><span class="si">}</span><span class="s2"> has no node </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">links</span> <span class="o">=</span> <span class="p">[</span><span class="n">link</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">links</span> <span class="k">if</span> <span class="n">link</span><span class="o">.</span><span class="n">tx</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">links</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"--ue-node </span><span class="si">{</span><span class="n">identity</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">network_path</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">links</span><span class="p">)</span><span class="si">}</span><span class="s2"> links from "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">, and a UE's truth needs exactly one receiver"</span>
+            <span class="p">)</span>
+        <span class="n">truths</span><span class="p">[</span><span class="n">identity</span><span class="p">]</span> <span class="o">=</span> <span class="n">LinkTruth</span><span class="p">(</span>
+            <span class="n">tx_position</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+            <span class="n">rx_position</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">links</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">rx</span><span class="p">]</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+            <span class="n">targets</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">targets</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">truths</span></div>
+
+
+
+<div class="viewcode-block" id="ue_truth">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.ue_truth">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ue_truth</span><span class="p">(</span><span class="n">truths</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">LinkTruth</span><span class="p">],</span> <span class="n">imsi</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rnti</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinkTruth</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The truth ``--ue-node`` gave a UE, which may name it by its IMSI or by</span>
+<span class="sd">    its RNTI: under the IMSI if there is one there, else under the RNTI;</span>
+<span class="sd">    ``None`` when neither was given."""</span>
+    <span class="k">if</span> <span class="n">imsi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">imsi</span> <span class="ow">in</span> <span class="n">truths</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">truths</span><span class="p">[</span><span class="n">imsi</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">truths</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">rnti</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="parse_ue_nodes">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.parse_ue_nodes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_ue_nodes</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``IMSI=NODE`` strings to a dict, refusing anything else."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="ow">or</span> <span class="p">():</span>
+        <span class="n">identity</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span> <span class="n">node</span> <span class="o">=</span> <span class="n">pair</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">sep</span> <span class="ow">and</span> <span class="n">identity</span> <span class="ow">and</span> <span class="n">node</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--ue-node takes IMSI=NODE, got </span><span class="si">{</span><span class="n">pair</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">identity</span><span class="p">]</span> <span class="o">=</span> <span class="n">node</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="network_ue_nodes">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.network_ue_nodes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">network_ue_nodes</span><span class="p">(</span><span class="n">network_path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""IMSI to node name, for each node of a network file that names its IMSI</span>
+<span class="sd">    and transmits a link: the ``--ue-node`` pairs the network implies when</span>
+<span class="sd">    none are given. A node without a link is not in the run, so not paired.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    SystemExit</span>
+<span class="sd">        When two such nodes name the same IMSI.</span>
+<span class="sd">    """</span>
+    <span class="n">network</span> <span class="o">=</span> <span class="n">NetworkConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">network_path</span><span class="p">)</span>
+    <span class="n">transmitters</span> <span class="o">=</span> <span class="p">{</span><span class="n">link</span><span class="o">.</span><span class="n">tx</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">links</span><span class="p">}</span>
+    <span class="n">ue_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">imsi</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">transmitters</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">imsi</span> <span class="ow">in</span> <span class="n">ue_nodes</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">network_path</span><span class="si">}</span><span class="s2">: nodes </span><span class="si">{</span><span class="n">ue_nodes</span><span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">imsi</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> and </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"both name IMSI </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">imsi</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">ue_nodes</span><span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">imsi</span><span class="p">]</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span>
+    <span class="k">return</span> <span class="n">ue_nodes</span></div>
+
+
+
+<div class="viewcode-block" id="excess_path_and_rate">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.excess_path_and_rate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">excess_path_and_rate</span><span class="p">(</span><span class="n">truth</span><span class="p">:</span> <span class="n">LinkTruth</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">TargetConfig</span><span class="p">,</span> <span class="n">time_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A target's excess path [m] and range rate [m/s] at ``time_s``, or</span>
+<span class="sd">    ``None`` outside its trajectory's time span."""</span>
+    <span class="n">trajectory</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">trajectory</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">present_at</span><span class="p">(</span><span class="n">time_s</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">position</span><span class="p">,</span> <span class="n">velocity</span> <span class="o">=</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">pos_at</span><span class="p">(</span><span class="n">time_s</span><span class="p">),</span> <span class="n">trajectory</span><span class="o">.</span><span class="n">vel_at</span><span class="p">(</span><span class="n">time_s</span><span class="p">)</span>
+    <span class="n">baseline</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">truth</span><span class="o">.</span><span class="n">tx_position</span> <span class="o">-</span> <span class="n">truth</span><span class="o">.</span><span class="n">rx_position</span><span class="p">)</span>
+    <span class="n">excess</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">position</span> <span class="o">-</span> <span class="n">truth</span><span class="o">.</span><span class="n">tx_position</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">position</span> <span class="o">-</span> <span class="n">truth</span><span class="o">.</span><span class="n">rx_position</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">baseline</span>
+    <span class="p">)</span>
+    <span class="n">rate</span> <span class="o">=</span> <span class="n">compute_bistatic_range_rate</span><span class="p">(</span><span class="n">truth</span><span class="o">.</span><span class="n">tx_position</span><span class="p">,</span> <span class="n">truth</span><span class="o">.</span><span class="n">rx_position</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">excess</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">rate</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="truth_returns">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.evaluation.html#aerial_isac.pipeline.evaluation.truth_returns">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">truth_returns</span><span class="p">(</span><span class="n">truth</span><span class="p">:</span> <span class="n">LinkTruth</span><span class="p">,</span> <span class="n">time_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">los_range_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TruthReturn</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Each target's return at ``time_s``, its path length measured from where</span>
+<span class="sd">    the direct path sits on the map; targets outside their span are left out."""</span>
+    <span class="n">returns</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">truth</span><span class="o">.</span><span class="n">targets</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">excess_path_and_rate</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">time_s</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">returns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">TruthReturn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">range_m</span><span class="o">=</span><span class="n">los_range_m</span> <span class="o">+</span> <span class="n">found</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">velocity_mps</span><span class="o">=</span><span class="n">found</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">returns</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+<div class="bd-sidebar-secondary"></div>
+
+
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

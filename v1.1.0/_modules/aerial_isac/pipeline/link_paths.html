@@ -1,0 +1,1728 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aerial_isac.pipeline.link_paths &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/aerial_isac/pipeline/link_paths';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.link_paths</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for aerial_isac.pipeline.link_paths</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1"># http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="sd">"""A ray-traced link's channel, kept as its paths and sounded from them.</span>
+
+<span class="sd">The half of :mod:`aerial_isac.pipeline.rt.run_rt_detection` that needs no ray tracer. That</span>
+<span class="sd">application solves a link's paths at each snapshot of a run; what it keeps of</span>
+<span class="sd">them is a :class:`LinkPaths` per snapshot -- each path's complex amplitude per</span>
+<span class="sd">receive antenna, its delay and its Doppler shift, and the rays that involve a</span>
+<span class="sd">target, which the ground truth is clustered from. Those are a few tens of</span>
+<span class="sd">kilobytes, where the channel estimate of one CPI is megabytes, so a run keeps</span>
+<span class="sd">the paths of every snapshot, writes them as a **path archive**</span>
+<span class="sd">(:func:`save_path_archive`), and sounds one CPI at a time from them</span>
+<span class="sd">(:func:`synthesize_comb_csi`). Detection, its figures and the ground truth can</span>
+<span class="sd">then be rebuilt from an archive without Sionna RT.</span>
+
+<span class="sd">Link budget</span>
+<span class="sd">-----------</span>
+<span class="sd">The channel estimate is in units of the receiver noise: its noise has unit</span>
+<span class="sd">variance per comb tone, so ``|H|^2`` of a tone is that tone's SNR. Sionna RT's</span>
+<span class="sd">path amplitudes are the gains for unit transmit power, so a tone's signal is</span>
+<span class="sd">the path amplitudes scaled by the power on one of the reference signal's</span>
+<span class="sd">resource elements -- the TX node's power spread evenly over the comb tones --</span>
+<span class="sd">over the thermal noise in one subcarrier, ``k T F SCS``, with the RX node's</span>
+<span class="sd">noise figure ``F`` (:func:`snr_per_tone`).</span>
+
+<span class="sd">Range walk</span>
+<span class="sd">----------</span>
+<span class="sd">Each snapshot is solved once, at the middle of its CPI. Over the CPI a path's</span>
+<span class="sd">phase turns at its Doppler shift, and its delay drifts at the rate that</span>
+<span class="sd">Doppler implies, ``tau(t) = tau - f_D t / f_c``, so a target that moves by a</span>
+<span class="sd">resolution cell within a CPI smears across range as it would on air. Sionna's</span>
+<span class="sd">own CIR keeps the delays fixed over its time axis, which is what</span>
+<span class="sd">``range_walk=False`` reproduces.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreprocessingConfig</span><span class="p">,</span> <span class="n">RadarCubeAxes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">TruthReturn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.scenario_config</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">LinkConfig</span><span class="p">,</span>
+    <span class="n">NetworkConfig</span><span class="p">,</span>
+    <span class="n">NodeConfig</span><span class="p">,</span>
+    <span class="n">NrConfig</span><span class="p">,</span>
+    <span class="n">SimulationConfig</span><span class="p">,</span>
+    <span class="n">WorldConfig</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.const</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOLTZMANN</span><span class="p">,</span> <span class="n">ROOM_TEMPERATURE_K</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.rangedoppler</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_srs_rd_axes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.srs_pilot</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_srs_sequence</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"LinkPaths"</span><span class="p">,</span>
+    <span class="s2">"PathArchive"</span><span class="p">,</span>
+    <span class="s2">"PlacedTarget"</span><span class="p">,</span>
+    <span class="s2">"RayTracedReturn"</span><span class="p">,</span>
+    <span class="s2">"TargetRays"</span><span class="p">,</span>
+    <span class="s2">"baseband_amplitude"</span><span class="p">,</span>
+    <span class="s2">"cluster_returns"</span><span class="p">,</span>
+    <span class="s2">"comb_tones"</span><span class="p">,</span>
+    <span class="s2">"config_digest"</span><span class="p">,</span>
+    <span class="s2">"cpi_cir"</span><span class="p">,</span>
+    <span class="s2">"cpi_sample_times"</span><span class="p">,</span>
+    <span class="s2">"find_node"</span><span class="p">,</span>
+    <span class="s2">"link_rd_axes"</span><span class="p">,</span>
+    <span class="s2">"link_rd_axes_mapping"</span><span class="p">,</span>
+    <span class="s2">"sound_cpi_direct"</span><span class="p">,</span>
+    <span class="s2">"link_ids"</span><span class="p">,</span>
+    <span class="s2">"load_path_archive"</span><span class="p">,</span>
+    <span class="s2">"save_path_archive"</span><span class="p">,</span>
+    <span class="s2">"snr_per_tone"</span><span class="p">,</span>
+    <span class="s2">"synthesize_comb_csi"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">PATH_ARCHIVE_SCHEMA</span> <span class="o">=</span> <span class="s2">"aerial-isac-path-archive/2"</span>
+<span class="sd">"""Identifies a path archive's layout, so a reader can refuse one it cannot read.</span>
+
+<span class="sd">Version 2 stores :attr:`LinkPaths.amplitude` in baseband; version 1 stored</span>
+<span class="sd">Sionna's passband ``paths.a``, which :func:`load_path_archive` converts."""</span>
+
+<span class="n">_PASSBAND_PATH_ARCHIVE_SCHEMA</span> <span class="o">=</span> <span class="s2">"aerial-isac-path-archive/1"</span>
+<span class="sd">"""The schema of archives whose link amplitudes are passband, as Sionna's</span>
+<span class="sd">``paths.a`` gives them; their target rays are baseband already."""</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># What the paths say about the targets</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="PlacedTarget">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PlacedTarget">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PlacedTarget</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A target as placed in one link's scene, and how its paths name it."""</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""As :attr:`TargetConfig.name`; also the target's name in the scene."""</span>
+    <span class="n">model</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""As :attr:`TargetConfig.model`."""</span>
+    <span class="n">position</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""World-frame position of the target's centre [m]."""</span>
+    <span class="n">orientation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""``[yaw, pitch, roll]`` [rad], as :attr:`Pose.orientation`."""</span>
+    <span class="n">velocity</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""World-frame velocity [m/s]."""</span>
+    <span class="n">radius_scale</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""As :attr:`TargetConfig.radius_scale`."""</span>
+    <span class="n">radius_m</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""The sphere's radius as the scene resolved it; 0 for a point, which is</span>
+<span class="sd">    what makes the closed-form truth exact for it."""</span>
+    <span class="n">rcs_m2</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""As :attr:`TargetConfig.rcs_m2`."""</span>
+    <span class="n">object_id</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">"""Its ``scene.objects[name].object_id``, which ``paths.objects`` records</span>
+<span class="sd">    for a ray bouncing off a sphere."""</span>
+    <span class="n">sensing_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""For a sensing target (any model but the sphere), its index among the</span>
+<span class="sd">    scene's sensing targets, which</span>
+<span class="sd">    ``paths.objects`` records instead of an object id for the scattering</span>
+<span class="sd">    (``InteractionType.SENSING``) interaction; ``None`` for a sphere."""</span></div>
+
+
+
+<div class="viewcode-block" id="RayTracedReturn">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.RayTracedReturn">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RayTracedReturn</span><span class="p">(</span><span class="n">TruthReturn</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One return in the ray-traced channel that involves a target."""</span>
+
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"direct"</span>
+<span class="w">    </span><span class="sd">"""``"direct"`` when its strongest ray scattered off one target and</span>
+<span class="sd">    nothing else, ``"multipath"`` otherwise."""</span>
+    <span class="n">power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="w">    </span><span class="sd">"""Power of the coherent sum of its rays, in the units of</span>
+<span class="sd">    ``|paths.a|^2``; comparable between returns, not with a map's units."""</span>
+    <span class="n">n_rays</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="w">    </span><span class="sd">"""Rays grouped into the return."""</span>
+    <span class="n">range_spread_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="w">    </span><span class="sd">"""How far apart in path length its rays are, which bounds how exactly any</span>
+<span class="sd">    detector could match it."""</span></div>
+
+
+
+<div class="viewcode-block" id="TargetRays">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.TargetRays">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TargetRays</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The rays of a link's ray-traced channel that involve a target, as plain</span>
+<span class="sd">    arrays: what :func:`cluster_returns` makes ground truth of at whichever</span>
+<span class="sd">    resolution the detection has, once the ray tracer's own objects are gone."""</span>
+
+    <span class="n">range_m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Each ray's path length [m], ``(n,)``."""</span>
+    <span class="n">velocity_mps</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Its range rate [m/s], ``-f_D * lambda``, ``(n,)``."""</span>
+    <span class="n">amplitude</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Its complex baseband amplitude per antenna pair</span>
+<span class="sd">    (:func:`baseband_amplitude`), ``(n_pairs, n)``."""</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""What it bounced off: the targets by name, and how many reflections."""</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""``"direct"`` when it bounced off one target and nothing else,</span>
+<span class="sd">    ``"multipath"`` otherwise."""</span></div>
+
+
+
+<div class="viewcode-block" id="baseband_amplitude">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.baseband_amplitude">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">baseband_amplitude</span><span class="p">(</span><span class="n">passband</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">delay_s</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">carrier_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sionna RT's passband path coefficients ``paths.a`` in baseband, as</span>
+<span class="sd">    ``paths.cir`` forms them: each path times ``exp(-2j pi f_c tau)``.</span>
+
+<span class="sd">    ``passband`` is ``(..., n)`` over the ``n`` paths of ``delay_s``. The</span>
+<span class="sd">    phase is formed in double precision: ``f_c tau`` runs to thousands of</span>
+<span class="sd">    cycles, which single precision resolves to a few milliradians only.</span>
+<span class="sd">    Invalid paths have zero amplitude, so their delay does not matter.</span>
+<span class="sd">    """</span>
+    <span class="n">delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">delay_s</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">passband</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">carrier_hz</span><span class="p">)</span> <span class="o">*</span> <span class="n">delay</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cluster_returns">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.cluster_returns">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cluster_returns</span><span class="p">(</span>
+    <span class="n">rays</span><span class="p">:</span> <span class="n">TargetRays</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">range_resolution_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">velocity_resolution_mps</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">RayTracedReturn</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The returns ``rays`` form within the resolution cell given, as</span>
+<span class="sd">    :func:`aerial_isac.pipeline.rt.run_rt_detection.ray_traced_ground_truth` describes;</span>
+<span class="sd">    direct returns first, then by path length."""</span>
+    <span class="n">ranges</span><span class="p">,</span> <span class="n">velocities</span><span class="p">,</span> <span class="n">amplitude</span> <span class="o">=</span> <span class="n">rays</span><span class="o">.</span><span class="n">range_m</span><span class="p">,</span> <span class="n">rays</span><span class="o">.</span><span class="n">velocity_mps</span><span class="p">,</span> <span class="n">rays</span><span class="o">.</span><span class="n">amplitude</span>
+    <span class="n">power</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">amplitude</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ranges</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+
+    <span class="c1"># Strongest-first agglomeration: each remaining peak claims every ray</span>
+    <span class="c1"># inside one resolution cell of it. Seeding from the strongest ray is what</span>
+    <span class="c1"># makes the cluster centre the return the detector would actually find,</span>
+    <span class="c1"># rather than a centroid dragged off by a weak neighbour.</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">unclaimed</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">ranges</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="o">-</span><span class="n">power</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="k">while</span> <span class="n">unclaimed</span><span class="p">:</span>
+        <span class="n">seed</span> <span class="o">=</span> <span class="n">unclaimed</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">members</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">i</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">unclaimed</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ranges</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">ranges</span><span class="p">[</span><span class="n">seed</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">range_resolution_m</span>
+            <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">velocities</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">velocities</span><span class="p">[</span><span class="n">seed</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">velocity_resolution_mps</span>
+        <span class="p">]</span>
+        <span class="n">unclaimed</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">unclaimed</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">members</span><span class="p">)]</span>
+        <span class="n">member_power</span> <span class="o">=</span> <span class="n">power</span><span class="p">[</span><span class="n">members</span><span class="p">]</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="n">member_power</span> <span class="o">/</span> <span class="n">member_power</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="n">rays</span><span class="o">.</span><span class="n">label</span><span class="p">[</span><span class="n">seed</span><span class="p">],</span>
+                <span class="s2">"kind"</span><span class="p">:</span> <span class="n">rays</span><span class="o">.</span><span class="n">kind</span><span class="p">[</span><span class="n">seed</span><span class="p">],</span>
+                <span class="s2">"range_m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="n">ranges</span><span class="p">[</span><span class="n">members</span><span class="p">])),</span>
+                <span class="s2">"velocity_mps"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="n">velocities</span><span class="p">[</span><span class="n">members</span><span class="p">])),</span>
+                <span class="s2">"power"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">member_power</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+                <span class="s2">"members"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">members</span><span class="p">),</span>
+                <span class="s2">"n_rays"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">),</span>
+                <span class="s2">"range_spread_m"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ranges</span><span class="p">[</span><span class="n">members</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">ranges</span><span class="p">[</span><span class="n">members</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Agglomerating around a seed ray compares against that ray, but a cluster</span>
+    <span class="c1"># reports its power-weighted mean, and two means can end up inside one cell</span>
+    <span class="c1"># even though their seeds were not. Left alone that splits one return into</span>
+    <span class="c1"># two rows and scores the weaker as a miss the detector could not avoid, so</span>
+    <span class="c1"># merge on the means until they stop moving.</span>
+    <span class="n">merged</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">merged</span><span class="p">:</span>
+        <span class="n">merged</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="o">-</span><span class="n">row</span><span class="p">[</span><span class="s2">"power"</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">[:</span><span class="n">i</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"range_m"</span><span class="p">]</span> <span class="o">-</span> <span class="n">other</span><span class="p">[</span><span class="s2">"range_m"</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">range_resolution_m</span>
+                    <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"velocity_mps"</span><span class="p">]</span> <span class="o">-</span> <span class="n">other</span><span class="p">[</span><span class="s2">"velocity_mps"</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">velocity_resolution_mps</span>
+                <span class="p">):</span>
+                    <span class="n">total</span> <span class="o">=</span> <span class="n">other</span><span class="p">[</span><span class="s2">"power"</span><span class="p">]</span> <span class="o">+</span> <span class="n">row</span><span class="p">[</span><span class="s2">"power"</span><span class="p">]</span>
+                    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"range_m"</span><span class="p">,</span> <span class="s2">"velocity_mps"</span><span class="p">):</span>
+                        <span class="n">other</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">other</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">*</span> <span class="n">other</span><span class="p">[</span><span class="s2">"power"</span><span class="p">]</span> <span class="o">+</span> <span class="n">row</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">"power"</span><span class="p">])</span> <span class="o">/</span> <span class="n">total</span>
+                    <span class="n">other</span><span class="p">[</span><span class="s2">"power"</span><span class="p">]</span> <span class="o">=</span> <span class="n">total</span>
+                    <span class="n">other</span><span class="p">[</span><span class="s2">"members"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"members"</span><span class="p">]</span>
+                    <span class="n">other</span><span class="p">[</span><span class="s2">"n_rays"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"n_rays"</span><span class="p">]</span>
+                    <span class="c1"># The span of all the members: the larger of the two</span>
+                    <span class="c1"># spreads misses the gap between the clusters.</span>
+                    <span class="n">member_ranges</span> <span class="o">=</span> <span class="n">ranges</span><span class="p">[</span><span class="n">other</span><span class="p">[</span><span class="s2">"members"</span><span class="p">]]</span>
+                    <span class="n">other</span><span class="p">[</span><span class="s2">"range_spread_m"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">member_ranges</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">member_ranges</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+                    <span class="n">rows</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+                    <span class="n">merged</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">break</span>
+            <span class="k">if</span> <span class="n">merged</span><span class="p">:</span>
+                <span class="k">break</span>
+
+    <span class="c1"># Until here ``power`` is the rays' summed power, which is what weights the</span>
+    <span class="c1"># cluster means; from here on it is the power of their coherent sum.</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">row</span><span class="p">[</span><span class="s2">"power"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">amplitude</span><span class="p">[:,</span> <span class="n">row</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"members"</span><span class="p">)]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+    <span class="c1"># Direct returns first, then by path length.</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"direct"</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"range_m"</span><span class="p">]))</span>
+    <span class="c1"># Several clusters can share a mechanism -- two reflections off the same</span>
+    <span class="c1"># wall are one label and two returns -- and the report and the matcher key</span>
+    <span class="c1"># on the name, so make the repeats distinct.</span>
+    <span class="n">seen</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">seen</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">seen</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">numbered</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="k">if</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">seen</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]:</span>
+            <span class="n">numbered</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">numbered</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2"> #</span><span class="si">{</span><span class="n">numbered</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">RayTracedReturn</span><span class="p">(</span><span class="o">**</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># A link's paths at one instant</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="LinkPaths">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.LinkPaths">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LinkPaths</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A link's solved paths at one instant: all a CPI around it is sounded</span>
+<span class="sd">    from, and all its ground truth is clustered from."""</span>
+
+    <span class="n">time_s</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""The instant solved [s], on the trajectories' time scale: the middle of</span>
+<span class="sd">    the snapshot's CPI."""</span>
+    <span class="n">amplitude</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Each path's complex baseband amplitude per receive antenna,</span>
+<span class="sd">    ``(n_rx_ant, n)``, complex64, for unit transmit power: Sionna RT's</span>
+<span class="sd">    passband ``paths.a`` times the carrier phase ``exp(-2j pi f_c tau)``</span>
+<span class="sd">    (:func:`baseband_amplitude`), as ``paths.cir`` gives it at</span>
+<span class="sd">    :attr:`time_s`."""</span>
+    <span class="n">delay_s</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Each path's delay [s], ``(n,)``."""</span>
+    <span class="n">doppler_hz</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="w">    </span><span class="sd">"""Each path's Doppler shift [Hz], ``(n,)``."""</span>
+    <span class="n">rays</span><span class="p">:</span> <span class="n">TargetRays</span>
+<span class="w">    </span><span class="sd">"""The paths that involve a target, for the ground truth."""</span>
+    <span class="n">targets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PlacedTarget</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""The targets as placed at :attr:`time_s`."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_rx_ant</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">amplitude</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Sounding a CPI from the paths</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="snr_per_tone">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.snr_per_tone">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">snr_per_tone</span><span class="p">(</span><span class="n">tx</span><span class="p">:</span> <span class="n">NodeConfig</span><span class="p">,</span> <span class="n">rx</span><span class="p">:</span> <span class="n">NodeConfig</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">subcarrier_spacing_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The SNR of a comb tone through a path of unit power gain, linear.</span>
+
+<span class="sd">    ``tx``'s power spread evenly over the ``n_tones`` resource elements the</span>
+<span class="sd">    reference signal occupies, over the thermal noise of ``rx``'s receiver in</span>
+<span class="sd">    one subcarrier, ``k T F SCS``. The channel estimate a link's path</span>
+<span class="sd">    amplitudes give is the amplitudes times the square root of this, with</span>
+<span class="sd">    noise of unit variance.</span>
+<span class="sd">    """</span>
+    <span class="n">power_per_tone_w</span> <span class="o">=</span> <span class="n">tx</span><span class="o">.</span><span class="n">tx_power_w</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_tones</span><span class="p">)</span>
+    <span class="n">noise_w</span> <span class="o">=</span> <span class="n">BOLTZMANN</span> <span class="o">*</span> <span class="n">ROOM_TEMPERATURE_K</span> <span class="o">*</span> <span class="n">rx</span><span class="o">.</span><span class="n">noise_figure</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">subcarrier_spacing_hz</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">power_per_tone_w</span> <span class="o">/</span> <span class="n">noise_w</span></div>
+
+
+
+<div class="viewcode-block" id="comb_tones">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.comb_tones">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">comb_tones</span><span class="p">(</span><span class="n">link</span><span class="p">:</span> <span class="n">LinkConfig</span><span class="p">,</span> <span class="n">nr</span><span class="p">:</span> <span class="n">NrConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The SRS pilot of ``link`` and the baseband frequency of each tone it occupies.</span>
+
+<span class="sd">    The same pilot :class:`aerial_isac.pipeline.rt.nr_models.SRSModel` injects, from</span>
+<span class="sd">    :func:`aerial_isac.sensing.srs_pilot.build_srs_sequence` on the carrier's grid of</span>
+<span class="sd">    ``12 * n_prb`` subcarriers; a grid index ``i`` sits at</span>
+<span class="sd">    ``(i - n // 2) * SCS``, as in Sionna's resource grid.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pilot : np.ndarray</span>
+<span class="sd">        The pilot symbols, ``(n_tones,)`` complex64.</span>
+<span class="sd">    frequency_hz : np.ndarray</span>
+<span class="sd">        Each tone's offset from the carrier [Hz], ``(n_tones,)``.</span>
+<span class="sd">    """</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="mi">12</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">nr</span><span class="o">.</span><span class="n">n_prb</span><span class="p">)</span>
+    <span class="n">srs</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">srs</span>
+    <span class="n">pilot</span><span class="p">,</span> <span class="n">tones</span> <span class="o">=</span> <span class="n">build_srs_sequence</span><span class="p">(</span>
+        <span class="n">config_idx</span><span class="o">=</span><span class="n">srs</span><span class="o">.</span><span class="n">config_idx</span><span class="p">,</span>
+        <span class="n">sequence_id</span><span class="o">=</span><span class="n">srs</span><span class="o">.</span><span class="n">sequence_id</span><span class="p">,</span>
+        <span class="n">comb_size</span><span class="o">=</span><span class="n">srs</span><span class="o">.</span><span class="n">comb_size</span><span class="p">,</span>
+        <span class="n">comb_offset</span><span class="o">=</span><span class="n">srs</span><span class="o">.</span><span class="n">comb_offset</span><span class="p">,</span>
+        <span class="n">cyclic_shift</span><span class="o">=</span><span class="n">srs</span><span class="o">.</span><span class="n">cyclic_shift</span><span class="p">,</span>
+        <span class="n">band_start_sc</span><span class="o">=</span><span class="n">srs</span><span class="o">.</span><span class="n">band_start_sc</span><span class="p">,</span>
+        <span class="n">grid_sc</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pilot</span><span class="p">,</span> <span class="p">(</span><span class="n">tones</span> <span class="o">-</span> <span class="n">grid</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">nr</span><span class="o">.</span><span class="n">subcarrier_spacing_hz</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cpi_sample_times">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.cpi_sample_times">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cpi_sample_times</span><span class="p">(</span><span class="n">link</span><span class="p">:</span> <span class="n">LinkConfig</span><span class="p">,</span> <span class="n">nr</span><span class="p">:</span> <span class="n">NrConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""When each slot of a CPI samples the channel [s], from the CPI's middle.</span>
+
+<span class="sd">    A slot samples it on the OFDM symbol carrying the SRS, ``srs.sym_idx`` of</span>
+<span class="sd">    ``nr.symbols_per_slot``, so slot ``s`` is at</span>
+<span class="sd">    ``(s + sym_idx / symbols_per_slot) / slot_rate`` from the CPI's start.</span>
+<span class="sd">    """</span>
+    <span class="n">slot_rate_hz</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">nr</span><span class="o">.</span><span class="n">slot_rate_hz</span><span class="p">)</span>
+    <span class="n">slots</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">n_slots</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="p">(</span><span class="n">slots</span> <span class="o">+</span> <span class="n">link</span><span class="o">.</span><span class="n">srs</span><span class="o">.</span><span class="n">sym_idx</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">nr</span><span class="o">.</span><span class="n">symbols_per_slot</span><span class="p">))</span> <span class="o">/</span> <span class="n">slot_rate_hz</span>
+    <span class="k">return</span> <span class="n">start</span> <span class="o">-</span> <span class="n">link</span><span class="o">.</span><span class="n">n_slots</span> <span class="o">/</span> <span class="n">slot_rate_hz</span> <span class="o">/</span> <span class="mf">2.0</span></div>
+
+
+
+<span class="n">MOVING_CHUNK_ELEMENTS</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">25</span>
+<span class="sd">"""Elements of the ``(paths, slots, tones)`` phase tensor</span>
+<span class="sd">:func:`synthesize_comb_csi` forms at once for the moving paths: 256 MB in</span>
+<span class="sd">complex64."""</span>
+
+
+<div class="viewcode-block" id="synthesize_comb_csi">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.synthesize_comb_csi">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">synthesize_comb_csi</span><span class="p">(</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">LinkPaths</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">sample_times_s</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">tone_frequency_hz</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">carrier_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">snr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">noise_seeds</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">device</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="s2">"cpu"</span><span class="p">,</span>
+    <span class="n">range_walk</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One CPI of comb CSI, as an LS estimate of the SRS would give it.</span>
+
+<span class="sd">    ``H[a, s, k] = sqrt(snr) * sum_p A[a, p] exp(2j pi f_D,p t_s)</span>
+<span class="sd">    exp(-2j pi f_k tau_p(t_s)) + n[a, s, k]``, with ``n`` of unit variance:</span>
+<span class="sd">    the channel at each sample time and tone, in units of the noise. A</span>
+<span class="sd">    unit-modulus pilot despread by least squares leaves exactly that.</span>
+
+<span class="sd">    Paths without Doppler -- the static scene, most of them -- are the same at</span>
+<span class="sd">    every sample and are summed once; only the moving ones are summed per</span>
+<span class="sd">    sample, a chunk of paths at a time.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    paths : LinkPaths</span>
+<span class="sd">    sample_times_s : np.ndarray</span>
+<span class="sd">        When each slot samples the channel [s], from :attr:`LinkPaths.time_s`;</span>
+<span class="sd">        :func:`cpi_sample_times`.</span>
+<span class="sd">    tone_frequency_hz : np.ndarray</span>
+<span class="sd">        Each comb tone's offset from the carrier [Hz]; :func:`comb_tones`.</span>
+<span class="sd">    carrier_hz : float</span>
+<span class="sd">        The link's carrier, which the delay drift is referred to.</span>
+<span class="sd">    snr : float</span>
+<span class="sd">        :func:`snr_per_tone`.</span>
+<span class="sd">    noise_seeds : sequence of int, or None</span>
+<span class="sd">        Seed of each slot's noise, one per sample; ``None`` for none, which</span>
+<span class="sd">        is the noiseless channel scaled by ``sqrt(snr)``. Seeded per slot so</span>
+<span class="sd">        that a slot two overlapping CPIs share carries the same noise in</span>
+<span class="sd">        both, as one channel estimate does on air.</span>
+<span class="sd">    device : str or torch.device</span>
+<span class="sd">        Where to form the CSI; the result stays there.</span>
+<span class="sd">    range_walk : bool</span>
+<span class="sd">        Let each path's delay drift with its Doppler over the CPI. ``False``</span>
+<span class="sd">        holds it, as Sionna's CIR does.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    torch.Tensor</span>
+<span class="sd">        ``(n_rx_ant, n_slots, n_tones)``, complex64, on ``device``.</span>
+<span class="sd">    """</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">real</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">float64</span>
+    <span class="n">amplitude</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">amplitude</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">delay_s</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">real</span><span class="p">)</span>
+    <span class="n">doppler</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">doppler_hz</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">real</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_times_s</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">real</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">tone_frequency_hz</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">real</span><span class="p">)</span>
+    <span class="n">n_rx_ant</span><span class="p">,</span> <span class="n">n_slots</span><span class="p">,</span> <span class="n">n_tones</span> <span class="o">=</span> <span class="n">amplitude</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t</span><span class="o">.</span><span class="n">numel</span><span class="p">(),</span> <span class="n">f</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span>
+
+    <span class="c1"># Zero-amplitude entries are padding of the solver's path list.</span>
+    <span class="n">live</span> <span class="o">=</span> <span class="n">amplitude</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="n">moving</span> <span class="o">=</span> <span class="n">live</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">doppler</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">static</span> <span class="o">=</span> <span class="n">live</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">moving</span>
+
+    <span class="n">two_pi_j</span> <span class="o">=</span> <span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+    <span class="c1"># Static: one frequency response, broadcast over slow time.</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">amplitude</span><span class="p">[:,</span> <span class="n">static</span><span class="p">]</span> <span class="o">@</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">two_pi_j</span> <span class="o">*</span> <span class="n">tau</span><span class="p">[</span><span class="n">static</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">f</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="n">csi</span> <span class="o">=</span> <span class="n">response</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">n_rx_ant</span><span class="p">,</span> <span class="n">n_slots</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">)</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+
+    <span class="n">index</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">moving</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+    <span class="n">chunk</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">MOVING_CHUNK_ELEMENTS</span> <span class="o">//</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_slots</span> <span class="o">*</span> <span class="n">n_tones</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">index</span><span class="o">.</span><span class="n">numel</span><span class="p">(),</span> <span class="n">chunk</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">index</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">chunk</span><span class="p">]</span>
+        <span class="n">delay</span> <span class="o">=</span> <span class="n">tau</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">doppler</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">t</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">carrier_hz</span><span class="p">)</span> <span class="k">if</span> <span class="n">range_walk</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="c1"># [p, s, k]: Doppler rotation per sample, delay phase per sample and tone.</span>
+        <span class="n">phase</span> <span class="o">=</span> <span class="n">doppler</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">t</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">delay</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">f</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="n">csi</span> <span class="o">+=</span> <span class="n">torch</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ap,psk-&gt;ask"</span><span class="p">,</span> <span class="n">amplitude</span><span class="p">[:,</span> <span class="n">p</span><span class="p">],</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">two_pi_j</span> <span class="o">*</span> <span class="n">phase</span><span class="p">))</span>
+
+    <span class="n">csi</span> <span class="o">=</span> <span class="p">(</span><span class="n">csi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">snr</span><span class="p">)))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">noise_seeds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">noise_seeds</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n_slots</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">noise_seeds</span><span class="p">)</span><span class="si">}</span><span class="s2"> noise seeds for </span><span class="si">{</span><span class="n">n_slots</span><span class="si">}</span><span class="s2"> slots"</span><span class="p">)</span>
+        <span class="n">noise</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="n">n_rx_ant</span><span class="p">,</span> <span class="n">n_slots</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">generator</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">slot</span><span class="p">,</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">noise_seeds</span><span class="p">):</span>
+            <span class="n">generator</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">))</span>
+            <span class="n">noise</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">slot</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span>
+                <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n_rx_ant</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">),</span> <span class="n">generator</span><span class="o">=</span><span class="n">generator</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span>
+            <span class="p">)</span>
+        <span class="n">csi</span> <span class="o">+=</span> <span class="n">torch</span><span class="o">.</span><span class="n">complex</span><span class="p">(</span><span class="n">noise</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">noise</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">csi</span></div>
+
+
+
+<div class="viewcode-block" id="find_node">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.find_node">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_node</span><span class="p">(</span><span class="n">nodes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">NodeConfig</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NodeConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Look up a node by name, or raise naming the ones that exist."""</span>
+    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">node</span>
+    <span class="n">available</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not a configured node; available: </span><span class="si">{</span><span class="n">available</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="sound_cpi_direct">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.sound_cpi_direct">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sound_cpi_direct</span><span class="p">(</span>
+    <span class="n">network</span><span class="p">:</span> <span class="n">NetworkConfig</span><span class="p">,</span>
+    <span class="n">sim</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">,</span>
+    <span class="n">link</span><span class="p">:</span> <span class="n">LinkConfig</span><span class="p">,</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">LinkPaths</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">realisation</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">noise</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">device</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cpu"</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One CPI of ``link``'s comb CSI around ``paths``, at the link budget, by</span>
+<span class="sd">    :func:`synthesize_comb_csi`; what</span>
+<span class="sd">    :func:`aerial_isac.pipeline.rt.run_rt_detection.sound_cpi` forms for</span>
+<span class="sd">    ``channel="direct"``, and :mod:`aerial_isac.pipeline.plot_channel` again from a path</span>
+<span class="sd">    archive.</span>
+
+<span class="sd">    The noise is drawn per slot, each slot from its own seed, derived from</span>
+<span class="sd">    ``sim.seed``, the link, the realisation and the slot's index on the slot</span>
+<span class="sd">    grid from time zero (:meth:`SimulationConfig.stage_seed`): two CPIs that</span>
+<span class="sd">    overlap carry the same noise in the slots they share, as a channel</span>
+<span class="sd">    estimate that falls in two snapshots does on air, and a CPI formed again</span>
+<span class="sd">    is the one detected on. The signal of a shared slot is not quite the same</span>
+<span class="sd">    in both, each CPI's being extrapolated from the paths at its own middle.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray or torch.Tensor</span>
+<span class="sd">        ``[n_rx_ant, n_slots, n_comb_tones]`` complex64: a numpy array for</span>
+<span class="sd">        ``device="cpu"``, a tensor on ``device`` otherwise.</span>
+<span class="sd">    """</span>
+    <span class="n">nr</span> <span class="o">=</span> <span class="n">network</span><span class="o">.</span><span class="n">nr</span>
+    <span class="n">tx_node</span> <span class="o">=</span> <span class="n">find_node</span><span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">tx</span><span class="p">,</span> <span class="s2">"link.tx"</span><span class="p">)</span>
+    <span class="n">rx_node</span> <span class="o">=</span> <span class="n">find_node</span><span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">rx</span><span class="p">,</span> <span class="s2">"link.rx"</span><span class="p">)</span>
+    <span class="n">_pilot</span><span class="p">,</span> <span class="n">tone_hz</span> <span class="o">=</span> <span class="n">comb_tones</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="n">nr</span><span class="p">)</span>
+    <span class="n">snr</span> <span class="o">=</span> <span class="n">snr_per_tone</span><span class="p">(</span><span class="n">tx_node</span><span class="p">,</span> <span class="n">rx_node</span><span class="p">,</span> <span class="n">tone_hz</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">nr</span><span class="o">.</span><span class="n">subcarrier_spacing_hz</span><span class="p">)</span>
+    <span class="n">slot_rate_hz</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">nr</span><span class="o">.</span><span class="n">slot_rate_hz</span><span class="p">)</span>
+    <span class="n">first_slot</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">((</span><span class="n">paths</span><span class="o">.</span><span class="n">time_s</span> <span class="o">-</span> <span class="n">link</span><span class="o">.</span><span class="n">n_slots</span> <span class="o">/</span> <span class="n">slot_rate_hz</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">slot_rate_hz</span><span class="p">))</span>
+    <span class="n">noise_key</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"link"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">tx</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">rx</span><span class="p">,</span> <span class="s2">"noise"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">realisation</span><span class="p">))</span>
+    <span class="c1"># A string, since a slot before time zero has a negative index.</span>
+    <span class="n">noise_seeds</span> <span class="o">=</span> <span class="p">[</span><span class="n">sim</span><span class="o">.</span><span class="n">stage_seed</span><span class="p">(</span><span class="o">*</span><span class="n">noise_key</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"slot </span><span class="si">{</span><span class="n">first_slot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">n_slots</span><span class="p">)]</span>
+    <span class="n">csi</span> <span class="o">=</span> <span class="n">synthesize_comb_csi</span><span class="p">(</span>
+        <span class="n">paths</span><span class="p">,</span>
+        <span class="n">sample_times_s</span><span class="o">=</span><span class="n">cpi_sample_times</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="n">nr</span><span class="p">),</span>
+        <span class="n">tone_frequency_hz</span><span class="o">=</span><span class="n">tone_hz</span><span class="p">,</span>
+        <span class="n">carrier_hz</span><span class="o">=</span><span class="n">link</span><span class="o">.</span><span class="n">carrier_frequency_hz</span><span class="p">,</span>
+        <span class="n">snr</span><span class="o">=</span><span class="n">snr</span><span class="p">,</span>
+        <span class="n">noise_seeds</span><span class="o">=</span><span class="n">noise_seeds</span> <span class="k">if</span> <span class="n">noise</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">csi</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="k">if</span> <span class="n">device</span> <span class="o">==</span> <span class="s2">"cpu"</span> <span class="k">else</span> <span class="n">csi</span></div>
+
+
+
+<div class="viewcode-block" id="link_rd_axes">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.link_rd_axes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">link_rd_axes</span><span class="p">(</span>
+    <span class="n">network</span><span class="p">:</span> <span class="n">NetworkConfig</span><span class="p">,</span> <span class="n">link</span><span class="p">:</span> <span class="n">LinkConfig</span><span class="p">,</span> <span class="n">pre</span><span class="p">:</span> <span class="n">PreprocessingConfig</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RadarCubeAxes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The axes of ``link``'s range-Doppler map as ``pre`` forms it.</span>
+
+<span class="sd">    In this application's conventions: the range axis is the path length the</span>
+<span class="sd">    delay measures, and the velocity axis that length's rate of change, which</span>
+<span class="sd">    is what an :class:`~aerial_isac.pipeline.detection.Observation` reports. ``n_tones``</span>
+<span class="sd">    is the comb CSI's tone count, its last axis.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">RadarCubeAxes</span><span class="o">.</span><span class="n">from_srs_rd_axes</span><span class="p">(</span><span class="n">link_rd_axes_mapping</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">link</span><span class="p">,</span> <span class="n">pre</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="link_rd_axes_mapping">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.link_rd_axes_mapping">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">link_rd_axes_mapping</span><span class="p">(</span>
+    <span class="n">network</span><span class="p">:</span> <span class="n">NetworkConfig</span><span class="p">,</span> <span class="n">link</span><span class="p">:</span> <span class="n">LinkConfig</span><span class="p">,</span> <span class="n">pre</span><span class="p">:</span> <span class="n">PreprocessingConfig</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""":func:`link_rd_axes` as the mapping of</span>
+<span class="sd">    :func:`aerial_isac.sensing.rangedoppler.compute_srs_rd_axes`, which the results</span>
+<span class="sd">    record is still written from."""</span>
+    <span class="n">nr</span> <span class="o">=</span> <span class="n">network</span><span class="o">.</span><span class="n">nr</span>
+    <span class="k">return</span> <span class="n">compute_srs_rd_axes</span><span class="p">(</span>
+        <span class="n">pre</span><span class="o">.</span><span class="n">fft_size_delay</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_tones</span><span class="p">)),</span>
+        <span class="n">pre</span><span class="o">.</span><span class="n">fft_size_doppler</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">n_slots</span><span class="p">),</span>
+        <span class="n">nr</span><span class="o">.</span><span class="n">subcarrier_spacing_hz</span><span class="p">,</span>
+        <span class="n">link</span><span class="o">.</span><span class="n">srs</span><span class="o">.</span><span class="n">comb_size</span><span class="p">,</span>
+        <span class="nb">float</span><span class="p">(</span><span class="n">nr</span><span class="o">.</span><span class="n">slot_rate_hz</span><span class="p">),</span>
+        <span class="n">link</span><span class="o">.</span><span class="n">wavelength_m</span><span class="p">,</span>
+        <span class="n">range_mode</span><span class="o">=</span><span class="s2">"bistatic"</span><span class="p">,</span>
+        <span class="n">num_tones</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">n_tones</span><span class="p">),</span>
+        <span class="n">num_slots</span><span class="o">=</span><span class="n">link</span><span class="o">.</span><span class="n">n_slots</span><span class="p">,</span>
+        <span class="n">range_window</span><span class="o">=</span><span class="n">pre</span><span class="o">.</span><span class="n">range_window</span><span class="p">,</span>
+        <span class="n">slow_time_window</span><span class="o">=</span><span class="n">pre</span><span class="o">.</span><span class="n">slow_time_window</span><span class="p">,</span>
+        <span class="n">velocity_mode</span><span class="o">=</span><span class="s2">"range_rate"</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cpi_cir">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.cpi_cir">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cpi_cir</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="n">LinkPaths</span><span class="p">,</span> <span class="n">sample_times_s</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The paths as the time-varying CIR Sionna's OFDM channel takes, for the</span>
+<span class="sd">    reference PHY chain: ``a[1, n_rx_ant, 1, 1, n, n_times]`` turning at each</span>
+<span class="sd">    path's Doppler over ``sample_times_s``, and ``tau[1, 1, n]``, held, as</span>
+<span class="sd">    Sionna's ``paths.cir`` gives them."""</span>
+    <span class="n">rotation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">paths</span><span class="o">.</span><span class="n">doppler_hz</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_times_s</span><span class="p">)[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">amplitude</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">rotation</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">a</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">paths</span><span class="o">.</span><span class="n">delay_s</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Path archive</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="config_digest">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.config_digest">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">config_digest</span><span class="p">(</span><span class="n">network</span><span class="p">:</span> <span class="n">NetworkConfig</span><span class="p">,</span> <span class="n">world</span><span class="p">:</span> <span class="n">WorldConfig</span><span class="p">,</span> <span class="n">sim</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A digest of the three configs a run's paths depend on, so an archive</span>
+<span class="sd">    names what it was traced from."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+
+    <span class="n">content</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">network</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">world</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">sim</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()],</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_json_default</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">content</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_json_default</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not JSON serializable: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="PathArchive">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.PathArchive">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PathArchive</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Every link's paths at every snapshot of a run, and the configs it was</span>
+<span class="sd">    traced from: what a run can be repeated from without the ray tracer."""</span>
+
+    <span class="n">network</span><span class="p">:</span> <span class="n">NetworkConfig</span>
+    <span class="n">world</span><span class="p">:</span> <span class="n">WorldConfig</span>
+    <span class="n">sim</span><span class="p">:</span> <span class="n">SimulationConfig</span>
+    <span class="n">links</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">LinkPaths</span><span class="p">]]</span>
+<span class="w">    </span><span class="sd">"""Per link, by ``"tx-&gt;rx"``, its paths at each snapshot in time order,</span>
+<span class="sd">    each solved at the middle of its CPI."""</span></div>
+
+
+
+<div class="viewcode-block" id="save_path_archive">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.save_path_archive">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_path_archive</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">archive</span><span class="p">:</span> <span class="n">PathArchive</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write ``archive`` as one ``.npz``: the arrays of each link's snapshots,</span>
+<span class="sd">    and a JSON header with the configs, the snapshot times and the ray labels."""</span>
+    <span class="n">arrays</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">header</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"schema"</span><span class="p">:</span> <span class="n">PATH_ARCHIVE_SCHEMA</span><span class="p">,</span>
+        <span class="s2">"config_digest"</span><span class="p">:</span> <span class="n">config_digest</span><span class="p">(</span><span class="n">archive</span><span class="o">.</span><span class="n">network</span><span class="p">,</span> <span class="n">archive</span><span class="o">.</span><span class="n">world</span><span class="p">,</span> <span class="n">archive</span><span class="o">.</span><span class="n">sim</span><span class="p">),</span>
+        <span class="s2">"network"</span><span class="p">:</span> <span class="n">archive</span><span class="o">.</span><span class="n">network</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+        <span class="s2">"world"</span><span class="p">:</span> <span class="n">archive</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+        <span class="s2">"simulation_config"</span><span class="p">:</span> <span class="n">archive</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+        <span class="s2">"links"</span><span class="p">:</span> <span class="p">{},</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">link_id</span><span class="p">,</span> <span class="n">snapshots</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">archive</span><span class="o">.</span><span class="n">links</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="n">entries</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">snap</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">snapshots</span><span class="p">):</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">arrays</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_amplitude"</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">amplitude</span>
+            <span class="n">arrays</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_delay_s"</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">delay_s</span>
+            <span class="n">arrays</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_doppler_hz"</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">doppler_hz</span>
+            <span class="n">arrays</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_rays_range_m"</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">rays</span><span class="o">.</span><span class="n">range_m</span>
+            <span class="n">arrays</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_rays_velocity_mps"</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">rays</span><span class="o">.</span><span class="n">velocity_mps</span>
+            <span class="n">arrays</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_rays_amplitude"</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">rays</span><span class="o">.</span><span class="n">amplitude</span>
+            <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"key"</span><span class="p">:</span> <span class="n">key</span><span class="p">,</span>
+                    <span class="s2">"time_s"</span><span class="p">:</span> <span class="n">snap</span><span class="o">.</span><span class="n">time_s</span><span class="p">,</span>
+                    <span class="s2">"labels"</span><span class="p">:</span> <span class="n">snap</span><span class="o">.</span><span class="n">rays</span><span class="o">.</span><span class="n">label</span><span class="p">,</span>
+                    <span class="s2">"kinds"</span><span class="p">:</span> <span class="n">snap</span><span class="o">.</span><span class="n">rays</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span>
+                    <span class="s2">"targets"</span><span class="p">:</span> <span class="p">[</span><span class="n">asdict</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">snap</span><span class="o">.</span><span class="n">targets</span><span class="p">],</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+        <span class="n">header</span><span class="p">[</span><span class="s2">"links"</span><span class="p">][</span><span class="n">link_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">entries</span>
+    <span class="n">arrays</span><span class="p">[</span><span class="s2">"header"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">header</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_json_default</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">savez</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">arrays</span><span class="p">)</span>  <span class="c1"># ty: ignore[invalid-argument-type]  # the stubs take a key for allow_pickle</span></div>
+
+
+
+<div class="viewcode-block" id="load_path_archive">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.load_path_archive">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_path_archive</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathArchive</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read what :func:`save_path_archive` wrote, of this schema or the</span>
+<span class="sd">    previous one, whose passband link amplitudes it converts to baseband."""</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">data</span><span class="p">:</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"header"</span><span class="p">])</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"schema"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">schema</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PATH_ARCHIVE_SCHEMA</span><span class="p">,</span> <span class="n">_PASSBAND_PATH_ARCHIVE_SCHEMA</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: not a path archive this version reads "</span>
+                <span class="sa">f</span><span class="s2">"(schema </span><span class="si">{</span><span class="n">schema</span><span class="si">!r}</span><span class="s2">, expected </span><span class="si">{</span><span class="n">PATH_ARCHIVE_SCHEMA</span><span class="si">!r}</span><span class="s2">)"</span>
+            <span class="p">)</span>
+        <span class="n">network</span> <span class="o">=</span> <span class="n">NetworkConfig</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="s2">"network"</span><span class="p">])</span>
+        <span class="n">carriers_hz</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">tx</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">rx</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">carrier_frequency_hz</span><span class="p">)</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">links</span>
+        <span class="p">}</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">amplitude</span><span class="p">(</span><span class="n">link_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+            <span class="n">stored</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_amplitude"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">schema</span> <span class="o">==</span> <span class="n">PATH_ARCHIVE_SCHEMA</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">stored</span>
+            <span class="n">delay_s</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_delay_s"</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">baseband_amplitude</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">delay_s</span><span class="p">,</span> <span class="n">carriers_hz</span><span class="p">[</span><span class="n">link_id</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+
+        <span class="n">links</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">LinkPaths</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">entries</span> <span class="ow">in</span> <span class="n">header</span><span class="p">[</span><span class="s2">"links"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">links</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">LinkPaths</span><span class="p">(</span>
+                    <span class="n">time_s</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"time_s"</span><span class="p">]),</span>
+                    <span class="n">amplitude</span><span class="o">=</span><span class="n">amplitude</span><span class="p">(</span><span class="n">link_id</span><span class="p">,</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]),</span>
+                    <span class="n">delay_s</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span><span class="si">}</span><span class="s2">_delay_s"</span><span class="p">],</span>
+                    <span class="n">doppler_hz</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span><span class="si">}</span><span class="s2">_doppler_hz"</span><span class="p">],</span>
+                    <span class="n">rays</span><span class="o">=</span><span class="n">TargetRays</span><span class="p">(</span>
+                        <span class="n">range_m</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span><span class="si">}</span><span class="s2">_rays_range_m"</span><span class="p">],</span>
+                        <span class="n">velocity_mps</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span><span class="si">}</span><span class="s2">_rays_velocity_mps"</span><span class="p">],</span>
+                        <span class="n">amplitude</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span><span class="si">}</span><span class="s2">_rays_amplitude"</span><span class="p">],</span>
+                        <span class="n">label</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"labels"</span><span class="p">]),</span>
+                        <span class="n">kind</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"kinds"</span><span class="p">]),</span>
+                    <span class="p">),</span>
+                    <span class="n">targets</span><span class="o">=</span><span class="p">[</span><span class="n">_placed_target</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"targets"</span><span class="p">]],</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span>
+            <span class="p">]</span>
+    <span class="k">return</span> <span class="n">PathArchive</span><span class="p">(</span>
+        <span class="n">network</span><span class="o">=</span><span class="n">network</span><span class="p">,</span>
+        <span class="n">world</span><span class="o">=</span><span class="n">WorldConfig</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="s2">"world"</span><span class="p">]),</span>
+        <span class="n">sim</span><span class="o">=</span><span class="n">SimulationConfig</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="s2">"simulation_config"</span><span class="p">]),</span>
+        <span class="n">links</span><span class="o">=</span><span class="n">links</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_placed_target</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">PlacedTarget</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A :class:`PlacedTarget` from the archive header's record of it."""</span>
+    <span class="n">sensing_index</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="s2">"sensing_index"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">PlacedTarget</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]),</span>
+        <span class="n">model</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]),</span>
+        <span class="n">position</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"position"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">orientation</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"orientation"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">velocity</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"velocity"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">radius_scale</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"radius_scale"</span><span class="p">]),</span>
+        <span class="n">radius_m</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"radius_m"</span><span class="p">]),</span>
+        <span class="n">rcs_m2</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"rcs_m2"</span><span class="p">]),</span>
+        <span class="n">object_id</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"object_id"</span><span class="p">]),</span>
+        <span class="n">sensing_index</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">sensing_index</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">sensing_index</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="link_ids">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.pipeline.link_paths.html#aerial_isac.pipeline.link_paths.link_ids">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">link_ids</span><span class="p">(</span><span class="n">network</span><span class="p">:</span> <span class="n">NetworkConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``"tx-&gt;rx"`` of each of the network's links, in its order."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">tx</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">rx</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">links</span><span class="p">]</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+<div class="bd-sidebar-secondary"></div>
+
+
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

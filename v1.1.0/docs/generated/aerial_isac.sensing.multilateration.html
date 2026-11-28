@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.sensing.multilateration &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.sensing.multilateration';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.sensing.peak" href="aerial_isac.sensing.peak.html" />
+    <link rel="prev" title="aerial_isac.sensing.localization" href="aerial_isac.sensing.localization.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.sensing.html" class="nav-link">aerial_isac.sensing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.sensing.multilateration</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.sensing.multilateration">
+<span id="aerial-isac-sensing-multilateration"></span><h1>aerial_isac.sensing.multilateration<a class="headerlink" href="#module-aerial_isac.sensing.multilateration" title="Link to this heading">#</a></h1>
+<p>Target position from bistatic range measurements over several links.</p>
+<p>Each measurement constrains the target to an ellipsoid with that link’s
+transmitter and receiver at the foci; three or more ellipsoids intersect at
+the position. Two estimators recover it:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.least_squares_position" title="aerial_isac.sensing.multilateration.least_squares_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">least_squares_position()</span></code></a>, a batched Levenberg-Marquardt fit that
+iterates on the range residuals from a caller-supplied initial guess –
+no voxel grid and no coarse/fine search;</p></li>
+<li><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.range_intersection_candidates" title="aerial_isac.sensing.multilateration.range_intersection_candidates"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_intersection_candidates()</span></code></a>, a closed form that returns both
+positions consistent with three links, needing no guess at all.</p></li>
+</ul>
+<p>The ellipsoids generally intersect at two points, mirrored about the plane
+of the sensing nodes, and both fit the measurements. Choosing between them
+is the caller’s job, which is why the iterative fit takes its seed as a
+required argument; see its Notes.</p>
+<p>The residual is the forward model of <a class="reference internal" href="aerial_isac.sensing.geometry.html#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.geometry.compute_bistatic_range()</span></code></a>,
+whose broadcasting covers every link layout of interest: several
+transmitters sharing one receiver, transmitter/receiver pairs placed
+independently, and monostatic links where the two coincide. For a target
+of known physical size it is that of
+<a class="reference internal" href="aerial_isac.sensing.geometry.html#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_and_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.geometry.compute_bistatic_range_and_rate()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">target_shape</span></code>, the path to the specular point of a sphere.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.consensus_scores" title="aerial_isac.sensing.multilateration.consensus_scores"><code class="xref py py-obj docutils literal notranslate"><span class="pre">consensus_scores</span></code></a>(residuals, *, gate, min_links)</p></td>
+<td><p>The scores of <a class="reference internal" href="#aerial_isac.sensing.multilateration.range_consensus_scores" title="aerial_isac.sensing.multilateration.range_consensus_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_consensus_scores()</span></code></a> from the <a class="reference internal" href="#aerial_isac.sensing.multilateration.nearest_range_residuals" title="aerial_isac.sensing.multilateration.nearest_range_residuals"><code class="xref py py-func docutils literal notranslate"><span class="pre">nearest_range_residuals()</span></code></a> rows of the links that measured anything.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.least_squares_position" title="aerial_isac.sensing.multilateration.least_squares_position"><code class="xref py py-obj docutils literal notranslate"><span class="pre">least_squares_position</span></code></a>(tx_positions, ...[, ...])</p></td>
+<td><p>Maximum-likelihood target position from several bistatic ranges.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.nearest_range_residuals" title="aerial_isac.sensing.multilateration.nearest_range_residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nearest_range_residuals</span></code></a>(predicted_ranges, ...)</p></td>
+<td><p>Each candidate's normalised residual to the nearest of one link's measured ranges, <code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">|measured</span> <span class="pre">-</span> <span class="pre">predicted|</span> <span class="pre">/</span> <span class="pre">std</span></code>: one link's row of <a class="reference internal" href="#aerial_isac.sensing.multilateration.range_consensus_scores" title="aerial_isac.sensing.multilateration.range_consensus_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_consensus_scores()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.range_consensus_scores" title="aerial_isac.sensing.multilateration.range_consensus_scores"><code class="xref py py-obj docutils literal notranslate"><span class="pre">range_consensus_scores</span></code></a>(predicted_ranges, ...)</p></td>
+<td><p>How well each candidate position explains the links' ranges, when which range is the target's is not known.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.range_intersection_candidates" title="aerial_isac.sensing.multilateration.range_intersection_candidates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">range_intersection_candidates</span></code></a>(tx_positions, ...)</p></td>
+<td><p>The two positions consistent with three bistatic ranges, in closed form.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.PositionFit" title="aerial_isac.sensing.multilateration.PositionFit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PositionFit</span></code></a>(position, residuals, cost, ...)</p></td>
+<td><p>Result of <a class="reference internal" href="#aerial_isac.sensing.multilateration.least_squares_position" title="aerial_isac.sensing.multilateration.least_squares_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">least_squares_position()</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.PositionFit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.multilateration.</span></span><span class="sig-name descname"><span class="pre">PositionFit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">converged</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/multilateration.html#PositionFit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.multilateration.PositionFit" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></p>
+<p>Result of <a class="reference internal" href="#aerial_isac.sensing.multilateration.least_squares_position" title="aerial_isac.sensing.multilateration.least_squares_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">least_squares_position()</span></code></a>.</p>
+<p>Every field is batched over the leading dimensions of the inputs, so a
+call that fits <code class="docutils literal notranslate"><span class="pre">B</span></code> frames at once returns <code class="docutils literal notranslate"><span class="pre">B</span></code> of each.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>residuals</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cost</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>n_iter</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>converged</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.PositionFit.converged">
+<span class="sig-name descname"><span class="pre">converged</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.sensing.multilateration.PositionFit.converged" title="Link to this definition">#</a></dt>
+<dd><p>Whether a proposed position update, or the cost reduction predicted
+for it, fell below the relative <code class="docutils literal notranslate"><span class="pre">tol</span></code> before <code class="docutils literal notranslate"><span class="pre">max_iter</span></code>, shape
+<code class="docutils literal notranslate"><span class="pre">(...)</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.PositionFit.cost">
+<span class="sig-name descname"><span class="pre">cost</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.sensing.multilateration.PositionFit.cost" title="Link to this definition">#</a></dt>
+<dd><p>dimensionless when
+<code class="docutils literal notranslate"><span class="pre">standard_deviations</span></code> is given, squared range unit otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Final weighted sum of squares, shape <code class="docutils literal notranslate"><span class="pre">(...)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.PositionFit.n_iter">
+<span class="sig-name descname"><span class="pre">n_iter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.sensing.multilateration.PositionFit.n_iter" title="Link to this definition">#</a></dt>
+<dd><p>Iterations taken, shape <code class="docutils literal notranslate"><span class="pre">(...)</span></code>. Elements of a batch converge
+independently, so this varies across the batch.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.PositionFit.position">
+<span class="sig-name descname"><span class="pre">position</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.sensing.multilateration.PositionFit.position" title="Link to this definition">#</a></dt>
+<dd><p>the sphere’s centre
+when fitted with <code class="docutils literal notranslate"><span class="pre">target_radius</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Estimated target position, shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.PositionFit.residuals">
+<span class="sig-name descname"><span class="pre">residuals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.sensing.multilateration.PositionFit.residuals" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">predicted</span> <span class="pre">-</span> <span class="pre">measured</span></code> range at <code class="docutils literal notranslate"><span class="pre">position</span></code>, shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">N)</span></code>,
+unweighted, so they keep the unit of <code class="docutils literal notranslate"><span class="pre">ranges</span></code> regardless of
+<code class="docutils literal notranslate"><span class="pre">standard_deviations</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.consensus_scores">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.multilateration.</span></span><span class="sig-name descname"><span class="pre">consensus_scores</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">gate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_links</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/multilateration.html#consensus_scores"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.multilateration.consensus_scores" title="Link to this definition">#</a></dt>
+<dd><p>The scores of <a class="reference internal" href="#aerial_isac.sensing.multilateration.range_consensus_scores" title="aerial_isac.sensing.multilateration.range_consensus_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_consensus_scores()</span></code></a> from the
+<a class="reference internal" href="#aerial_isac.sensing.multilateration.nearest_range_residuals" title="aerial_isac.sensing.multilateration.nearest_range_residuals"><code class="xref py py-func docutils literal notranslate"><span class="pre">nearest_range_residuals()</span></code></a> rows of the links that measured anything.</p>
+<p>Every residual above <code class="docutils literal notranslate"><span class="pre">gate</span></code> scores the same: it adds <code class="docutils literal notranslate"><span class="pre">gate</span></code> squared and
+does not support the position. So <code class="docutils literal notranslate"><span class="pre">inf</span></code> is a valid residual, and a row
+need only be exact up to <code class="docutils literal notranslate"><span class="pre">gate</span></code>: a caller can compare
+each measured range with just the candidates within <code class="docutils literal notranslate"><span class="pre">gate</span></code> standard
+deviations of it, e.g. by bisection over the sorted predicted ranges, and
+leave the rest at <code class="docutils literal notranslate"><span class="pre">inf</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>residuals</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(L</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">G)</span></code>) – One row per link that measured anything; <code class="docutils literal notranslate"><span class="pre">L</span></code> may be 0.</p></li>
+<li><p><strong>gate</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – The largest normalised residual that supports a position.</p></li>
+<li><p><strong>min_links</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – The fewest supporting links a position needs.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>As <a class="reference internal" href="#aerial_isac.sensing.multilateration.range_consensus_scores" title="aerial_isac.sensing.multilateration.range_consensus_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_consensus_scores()</span></code></a> returns it.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(G,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.least_squares_position">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.multilateration.</span></span><span class="sig-name descname"><span class="pre">least_squares_position</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">standard_deviations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-09</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">damping_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/multilateration.html#least_squares_position"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.multilateration.least_squares_position" title="Link to this definition">#</a></dt>
+<dd><p>Maximum-likelihood target position from several bistatic ranges.</p>
+<p>Minimizes the weighted sum of squared range residuals</p>
+<p><code class="docutils literal notranslate"><span class="pre">sum_i</span> <span class="pre">((|p</span> <span class="pre">-</span> <span class="pre">T_i|</span> <span class="pre">+</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">R_i|</span> <span class="pre">-</span> <span class="pre">r_i)</span> <span class="pre">/</span> <span class="pre">sigma_i)^2</span></code></p>
+<p>over the position <code class="docutils literal notranslate"><span class="pre">p</span></code> – optionally within a box, and optionally for a
+spherical target, whose ranges are to its specular point rather than its
+centre – by Levenberg-Marquardt, which interpolates
+between Gauss-Newton (fast near the solution) and gradient descent (safe
+when the initial guess is poor). Under independent Gaussian range errors
+of standard deviation <code class="docutils literal notranslate"><span class="pre">sigma_i</span></code> this sum is the negative log-likelihood
+up to a constant, so its minimizer is the maximum-likelihood estimate.</p>
+<p>The fit is batched: leading dimensions of the inputs are fitted
+independently and simultaneously, with no Python-level loop over them.
+Each batch element carries its own damping and stops on its own
+convergence, so an easy geometry is not held back by a hard one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">N</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter position per link.</p></li>
+<li><p><strong>rx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">N</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">(3,)</span></code>) – Receiver position per link, broadcast against <code class="docutils literal notranslate"><span class="pre">tx_positions</span></code>.
+A single <code class="docutils literal notranslate"><span class="pre">(3,)</span></code> receiver is the shared-receiver multi-UE case;
+passing <code class="docutils literal notranslate"><span class="pre">tx_positions</span></code> itself makes every link monostatic.</p></li>
+<li><p><strong>ranges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">N)</span></code>) – Measured bistatic ranges <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>. A caller holding
+monostatic-equivalent ranges <code class="docutils literal notranslate"><span class="pre">(R_TX</span> <span class="pre">+</span> <span class="pre">R_RX)</span> <span class="pre">/</span> <span class="pre">2</span></code> must scale them up
+first (see <a class="reference internal" href="aerial_isac.sensing.geometry.html#aerial_isac.sensing.geometry.range_mode_scale" title="aerial_isac.sensing.geometry.range_mode_scale"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.geometry.range_mode_scale()</span></code></a>).</p></li>
+<li><p><strong>x0</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Initial position guess. Required, because no default is right for
+every geometry and a wrong one fails quietly – the fit converges to
+a mirror solution that is consistent with the measurements (see
+Notes). Reasonable sources are a previous estimate when tracking a
+target across frames, a point placed on the correct side of the nodes
+from knowledge of where the target can physically be, or the
+appropriate root of <a class="reference internal" href="#aerial_isac.sensing.multilateration.range_intersection_candidates" title="aerial_isac.sensing.multilateration.range_intersection_candidates"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_intersection_candidates()</span></code></a>.</p></li>
+<li><p><strong>standard_deviations</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">N)</span></code>, <em>optional</em>) – Range measurement uncertainty <code class="docutils literal notranslate"><span class="pre">sigma_i</span></code>, in the unit of <code class="docutils literal notranslate"><span class="pre">ranges</span></code>.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> is uniform, which reduces the fit to ordinary least squares.
+Relative magnitude is what matters for the estimate; the absolute
+scale only sets the scale of <code class="docutils literal notranslate"><span class="pre">cost</span></code>. In weight terms the fit uses
+<code class="docutils literal notranslate"><span class="pre">w_i</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">/</span> <span class="pre">sigma_i^2</span></code>, so <code class="docutils literal notranslate"><span class="pre">sigma_i</span> <span class="pre">=</span> <span class="pre">inf</span></code> drops a measurement
+entirely and a halved sigma quadruples a measurement’s influence.
+At least three measurements must be left undropped.</p></li>
+<li><p><strong>target_radius</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">N)</span></code>, <em>optional</em>) – Radius of a spherical target, in the unit of <code class="docutils literal notranslate"><span class="pre">ranges</span></code>, broadcast
+against the links. The ranges are then modelled to the sphere’s
+specular point, which depends on the position being fitted – so the
+correction cannot be applied to the measurements beforehand – and
+<code class="docutils literal notranslate"><span class="pre">position</span></code> is the sphere’s centre. The forward model and its exact
+Jacobian are those of <a class="reference internal" href="aerial_isac.sensing.geometry.html#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_and_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.geometry.compute_bistatic_range_and_rate()</span></code></a>.
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, or all zeros, is a point target and costs nothing extra.</p></li>
+<li><p><strong>bounds</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">(array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like)</span></code>, <em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> limits on the position, each of shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code>
+and broadcast against the batch; <code class="docutils literal notranslate"><span class="pre">-inf</span></code> / <code class="docutils literal notranslate"><span class="pre">inf</span></code> leave a
+coordinate unbounded, so <code class="docutils literal notranslate"><span class="pre">([-inf,</span> <span class="pre">-inf,</span> <span class="pre">0],</span> <span class="pre">[inf,</span> <span class="pre">inf,</span> <span class="pre">40])</span></code> bounds
+only the height. <code class="docutils literal notranslate"><span class="pre">x0</span></code> outside the box is moved onto it. Each step
+holds a coordinate that sits on a bound with the descent direction
+pointing out of the box, and solves for the others (see Notes).
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, or all-infinite limits, is unbounded and costs nothing
+extra.</p></li>
+<li><p><strong>max_iter</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">100</span></code>) – Maximum LM iterations per batch element.</p></li>
+<li><p><strong>tol</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">1e-9</span></code>) – Relative convergence threshold. The fit ends when a proposed position
+update is below <code class="docutils literal notranslate"><span class="pre">tol</span></code> times the size of the problem (half the mean
+of <code class="docutils literal notranslate"><span class="pre">ranges</span></code>, roughly the distance from the nodes to the target), or
+when the cost reduction the linearized model predicts for it is below
+<code class="docutils literal notranslate"><span class="pre">tol</span></code> times the cost – whether or not the update is accepted, since
+the cost can then no longer resolve it. The first ends a fit whose
+residuals vanish; the second one whose residuals do not, and it stops
+each coordinate in proportion to how well it is determined.</p></li>
+<li><p><strong>damping_init</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">1e-3</span></code>) – Initial LM damping, relative to the mean diagonal of <code class="docutils literal notranslate"><span class="pre">J^T</span> <span class="pre">S^-1</span> <span class="pre">J</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Position, residuals, cost, iteration count and convergence flag; see
+<a class="reference internal" href="#aerial_isac.sensing.multilateration.PositionFit" title="aerial_isac.sensing.multilateration.PositionFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">PositionFit</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.multilateration.PositionFit" title="aerial_isac.sensing.multilateration.PositionFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">PositionFit</span></code></a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If fewer than three measurements are given, or fewer than three are
+    left once <code class="docutils literal notranslate"><span class="pre">standard_deviations</span></code> of <code class="docutils literal notranslate"><span class="pre">inf</span></code> have dropped theirs (a
+    3-D position has three degrees of freedom); if <code class="docutils literal notranslate"><span class="pre">ranges</span></code>,
+    <code class="docutils literal notranslate"><span class="pre">standard_deviations</span></code>, <code class="docutils literal notranslate"><span class="pre">target_radius</span></code>, <code class="docutils literal notranslate"><span class="pre">bounds</span></code> or <code class="docutils literal notranslate"><span class="pre">x0</span></code> do
+    not match the link geometry; if <code class="docutils literal notranslate"><span class="pre">target_radius</span></code> is negative, or a
+    lower bound exceeds its upper bound; or if any input is non-finite
+    (infinite bounds excepted).</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><strong>Outliers.</strong> The quadratic cost gives every residual unbounded
+leverage, so a single multipath-dominated measurement – which typically
+sits many resolution cells off while the rest agree to within one
+– drags the fit. Replacing the quadratic with a robust norm (Huber,
+Cauchy) applied by iteratively reweighted least squares would make the
+solver tolerate such measurements directly; this is <strong>not implemented</strong>.
+Until it is, rejection is the caller’s responsibility, and <code class="docutils literal notranslate"><span class="pre">residuals</span></code>
+is what it inspects.</p>
+<p><strong>Mirror solutions.</strong> When every node is coplanar the problem is exactly
+symmetric about that plane: a target and its reflection produce identical
+ranges. Both are true minima, so <code class="docutils literal notranslate"><span class="pre">converged</span></code> and a zero residual say
+nothing about which was found – only the seed does, and which side the
+target is on is deployment knowledge rather than something the
+measurements contain. This is the main reason <code class="docutils literal notranslate"><span class="pre">x0</span></code> is required.</p>
+<p>Nodes that are merely <em>near</em>-coplanar – transmitters at similar heights,
+the usual deployment – keep spurious minima near the reflection that
+still trap the iteration. A seed lying in the plane of the nodes, such as
+their centroid, is the worst case, and adding links does not rescue it.</p>
+<p>What governs this is the nodes’ extent <em>out</em> of their common plane, not
+how regular their layout is within it: making the transmitters irregular
+in azimuth, in radius, or in both leaves the wrong basin just as
+attractive, while spreading them in height removes it once that spread
+becomes comparable to the target’s distance from the plane. Geometries
+whose nodes span all three dimensions are correspondingly forgiving.</p>
+<p>The residuals are a weak guard against any of this. Given
+<code class="docutils literal notranslate"><span class="pre">standard_deviations</span></code>, <code class="docutils literal notranslate"><span class="pre">cost</span></code> at the true solution is a chi-square
+statistic with <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">-</span> <span class="pre">3</span></code> degrees of freedom, and a wrong basin is only
+distinguishable while the geometry it has to bend costs more than the
+noise already explains. For a near-coplanar layout that mismatch is
+small, so beyond very low range noise the two fit equally well and the
+cost stops discriminating – even though the positions remain metres
+apart. Only the seed decides, which is why
+<a class="reference internal" href="#aerial_isac.sensing.multilateration.range_intersection_candidates" title="aerial_isac.sensing.multilateration.range_intersection_candidates"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_intersection_candidates()</span></code></a> is the more dependable route: it
+returns both solutions explicitly, leaving the caller to keep the one on
+the physically possible side.</p>
+<p><strong>Bounds.</strong> A box keeps the estimate physically possible – a ground
+target is not underground – but does not pick the basin; that is still
+the seed’s job. Clipping each step to the box is not enough when the
+minimum lies on a bound: the step’s other coordinates are computed as if
+the clipped one could still move, so the iteration circles the optimum
+without settling. Holding such a coordinate fixed and solving for the
+rest (an active set) converges there in a few iterations instead.</p>
+<p class="rubric">Examples</p>
+<p>Four ground-level transmitters around a co-located receiver, with the
+target overhead – every node coplanar, the worst case for the seed:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_bistatic_range</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ranges</span> <span class="o">=</span> <span class="n">compute_bistatic_range</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Solve three of the links in closed form for the pair of positions
+consistent with them, and keep the one on the side the target can
+physically be on:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">both</span> <span class="o">=</span> <span class="n">range_intersection_candidates</span><span class="p">(</span><span class="n">tx</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="n">rx</span><span class="p">,</span> <span class="n">ranges</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">both</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="go">array([[ 2.,  1.,  5.],</span>
+<span class="go">       [ 2.,  1., -5.]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x0</span> <span class="o">=</span> <span class="n">both</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">])]</span>
+</pre></div>
+</div>
+<p>Refining that seed against every link recovers the target:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fit</span> <span class="o">=</span> <span class="n">least_squares_position</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">ranges</span><span class="p">,</span> <span class="n">x0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">converged</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+<span class="go">(True, True)</span>
+</pre></div>
+</div>
+<p>Seeding from the other candidate converges to the mirror image instead,
+which matches the measurements exactly as well – the residuals cannot
+tell the two apart, so only the choice of side decides:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lower</span> <span class="o">=</span> <span class="n">both</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mirrored</span> <span class="o">=</span> <span class="n">least_squares_position</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">ranges</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">mirrored</span><span class="o">.</span><span class="n">residuals</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">mirrored</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="go">array([ 2.,  1., -5.])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.nearest_range_residuals">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.multilateration.</span></span><span class="sig-name descname"><span class="pre">nearest_range_residuals</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">predicted_ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">measured_ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">measured_stds</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/multilateration.html#nearest_range_residuals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.multilateration.nearest_range_residuals" title="Link to this definition">#</a></dt>
+<dd><p>Each candidate’s normalised residual to the nearest of one link’s
+measured ranges, <code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">|measured</span> <span class="pre">-</span> <span class="pre">predicted|</span> <span class="pre">/</span> <span class="pre">std</span></code>: one link’s row of
+<a class="reference internal" href="#aerial_isac.sensing.multilateration.range_consensus_scores" title="aerial_isac.sensing.multilateration.range_consensus_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_consensus_scores()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>predicted_ranges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">G)</span></code>) – The link’s bistatic range at each candidate position.</p></li>
+<li><p><strong>measured_ranges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(n,)</span></code>) – The ranges the link measured, at least one.</p></li>
+<li><p><strong>measured_stds</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(n,)</span></code>) – Their standard deviations.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">G)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.range_consensus_scores">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.multilateration.</span></span><span class="sig-name descname"><span class="pre">range_consensus_scores</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">predicted_ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">measured_ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">measured_stds</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gate</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">min_links</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/multilateration.html#range_consensus_scores"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.multilateration.range_consensus_scores" title="Link to this definition">#</a></dt>
+<dd><p>How well each candidate position explains the links’ ranges, when
+which range is the target’s is not known.</p>
+<p>Each link may have measured several ranges, of the target and of clutter,
+without saying which is which. A candidate position is supported by a link
+when one of the link’s ranges lies within <code class="docutils literal notranslate"><span class="pre">gate</span></code> standard deviations of
+the range the position predicts for it. The score counts the supporting
+links first and the residuals second: minus a weight per supporting link
+that exceeds what all the residuals can add up to, plus each link’s
+smallest normalised residual squared, capped at <code class="docutils literal notranslate"><span class="pre">gate</span></code> squared. Only
+links that measured anything enter. A position supported by fewer than
+<code class="docutils literal notranslate"><span class="pre">min_links</span></code> links scores <code class="docutils literal notranslate"><span class="pre">inf</span></code>, so the lowest score is the position
+the most links agree on, and the most closely.</p>
+<p>This is multilateration before association: where
+<a class="reference internal" href="#aerial_isac.sensing.multilateration.least_squares_position" title="aerial_isac.sensing.multilateration.least_squares_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">least_squares_position()</span></code></a> and <a class="reference internal" href="#aerial_isac.sensing.multilateration.range_intersection_candidates" title="aerial_isac.sensing.multilateration.range_intersection_candidates"><code class="xref py py-func docutils literal notranslate"><span class="pre">range_intersection_candidates()</span></code></a>
+take one range per link, known to be the target’s, this searches the
+candidates for where the ranges of several links agree. A tracker uses it
+to start a track from measurements no track explains.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>predicted_ranges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(L</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">G)</span></code>) – Each link’s bistatic range at each of <code class="docutils literal notranslate"><span class="pre">G</span></code> candidate positions.</p></li>
+<li><p><strong>measured_ranges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – Per link, the ranges it measured, <code class="docutils literal notranslate"><span class="pre">(n_l,)</span></code>; empty for none.</p></li>
+<li><p><strong>measured_stds</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – Their standard deviations, as <code class="docutils literal notranslate"><span class="pre">measured_ranges</span></code>.</p></li>
+<li><p><strong>gate</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – The largest normalised residual that supports a position.</p></li>
+<li><p><strong>min_links</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – The fewest supporting links a position needs.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The score of each candidate position; <code class="docutils literal notranslate"><span class="pre">inf</span></code> everywhere when fewer
+than <code class="docutils literal notranslate"><span class="pre">min_links</span></code> links measured anything.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(G,)</span></code></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>It is <a class="reference internal" href="#aerial_isac.sensing.multilateration.nearest_range_residuals" title="aerial_isac.sensing.multilateration.nearest_range_residuals"><code class="xref py py-func docutils literal notranslate"><span class="pre">nearest_range_residuals()</span></code></a> per link and <a class="reference internal" href="#aerial_isac.sensing.multilateration.consensus_scores" title="aerial_isac.sensing.multilateration.consensus_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">consensus_scores()</span></code></a>
+over them. A caller that scores the same candidates again with only some
+links’ ranges changed can keep the other links’ rows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span><span class="p">[</span><span class="n">link</span><span class="p">]</span> <span class="o">=</span> <span class="n">nearest_range_residuals</span><span class="p">(</span><span class="n">predicted</span><span class="p">[</span><span class="n">link</span><span class="p">],</span> <span class="n">ranges</span><span class="p">,</span> <span class="n">stds</span><span class="p">)</span>  <span class="c1"># changed links only</span>
+<span class="n">score</span> <span class="o">=</span> <span class="n">consensus_scores</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="n">gate</span><span class="o">=</span><span class="n">gate</span><span class="p">,</span> <span class="n">min_links</span><span class="o">=</span><span class="n">min_links</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A row need only be exact up to <code class="docutils literal notranslate"><span class="pre">gate</span></code>; see <a class="reference internal" href="#aerial_isac.sensing.multilateration.consensus_scores" title="aerial_isac.sensing.multilateration.consensus_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">consensus_scores()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.multilateration.range_intersection_candidates">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.multilateration.</span></span><span class="sig-name descname"><span class="pre">range_intersection_candidates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/multilateration.html#range_intersection_candidates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.multilateration.range_intersection_candidates" title="Link to this definition">#</a></dt>
+<dd><p>The two positions consistent with three bistatic ranges, in closed form.</p>
+<p>Three ellipsoids generally intersect at two points, and this returns both.
+Put the shared receiver at the origin (<code class="docutils literal notranslate"><span class="pre">p'</span> <span class="pre">=</span> <span class="pre">p</span> <span class="pre">-</span> <span class="pre">R</span></code>) and let <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">|p'|</span></code>
+be a fourth unknown; squaring each range equation linearizes it,</p>
+<p><code class="docutils literal notranslate"><span class="pre">|p'</span> <span class="pre">-</span> <span class="pre">T'_i|</span> <span class="pre">=</span> <span class="pre">r_i</span> <span class="pre">-</span> <span class="pre">b</span></code>  =&gt;  <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">p'</span> <span class="pre">.</span> <span class="pre">T'_i</span> <span class="pre">-</span> <span class="pre">2</span> <span class="pre">r_i</span> <span class="pre">b</span> <span class="pre">=</span> <span class="pre">|T'_i|^2</span> <span class="pre">-</span> <span class="pre">r_i^2</span></code></p>
+<p>Three links pin <code class="docutils literal notranslate"><span class="pre">(p',</span> <span class="pre">b)</span></code> to a line in that four-dimensional space, and
+imposing the definition <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">|p'|</span></code> along it gives a quadratic whose (up
+to two) roots with non-negative <code class="docutils literal notranslate"><span class="pre">b</span></code> are the solutions. No iteration and
+no initial guess is involved. Coplanar nodes are fine: the leading 3x3
+block is singular there, but the four-column system is not, and the two
+solutions come out as exact reflections in the plane.</p>
+<p><strong>Choosing between them is the caller’s job</strong>, and the reliable rule is
+the one the deployment already knows – which side of the sensing nodes
+the target can physically be on. Picking instead by which candidate best
+predicts a fourth link’s range is tempting but weak whenever that link
+lies near the plane of the other three: it is then nearly equidistant
+from the two candidates, so the range difference that is supposed to
+separate them can fall well below the measurement noise. Lifting that
+node out of the plane restores the margin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Exactly three transmitter positions.</p></li>
+<li><p><strong>rx_position</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – The receiver shared by the three links.</p></li>
+<li><p><strong>ranges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Measured bistatic ranges <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The two candidate positions, ordered by the root of the quadratic.
+Entries are <code class="docutils literal notranslate"><span class="pre">nan</span></code> where a root does not exist: a negative
+discriminant (which noise can produce), or a root implying a
+negative distance to the receiver. Both are <code class="docutils literal notranslate"><span class="pre">nan</span></code> where the three
+links do not determine a solution pair at all – nodes on one line,
+where the solution set is a circle, or two transmitters at the same
+point.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If exactly three links are not supplied, or the shapes do not
+    broadcast.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#aerial_isac.sensing.multilateration.least_squares_position" title="aerial_isac.sensing.multilateration.least_squares_position"><code class="xref py py-obj docutils literal notranslate"><span class="pre">least_squares_position</span></code></a></dt><dd><p>refines a candidate against all the links.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_bistatic_range</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">3.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ranges</span> <span class="o">=</span> <span class="n">compute_bistatic_range</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">both</span> <span class="o">=</span> <span class="n">range_intersection_candidates</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">ranges</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">both</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">array([[ 2.6246, -1.7325,  1.0563],</span>
+<span class="go">       [ 3.    , -2.    ,  8.    ]])</span>
+</pre></div>
+</div>
+<p>The target is known to be above the transmitters, which selects it:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">both</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">])]</span>
+<span class="go">array([ 3., -2.,  8.])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.sensing.localization.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.sensing.localization</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.sensing.peak.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.sensing.peak</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.PositionFit"><code class="docutils literal notranslate"><span class="pre">PositionFit</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.PositionFit.converged"><code class="docutils literal notranslate"><span class="pre">converged</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.PositionFit.cost"><code class="docutils literal notranslate"><span class="pre">cost</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.PositionFit.n_iter"><code class="docutils literal notranslate"><span class="pre">n_iter</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.PositionFit.position"><code class="docutils literal notranslate"><span class="pre">position</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.PositionFit.residuals"><code class="docutils literal notranslate"><span class="pre">residuals</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.consensus_scores"><code class="docutils literal notranslate"><span class="pre">consensus_scores()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.least_squares_position"><code class="docutils literal notranslate"><span class="pre">least_squares_position()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.nearest_range_residuals"><code class="docutils literal notranslate"><span class="pre">nearest_range_residuals()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.range_consensus_scores"><code class="docutils literal notranslate"><span class="pre">range_consensus_scores()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.multilateration.range_intersection_candidates"><code class="docutils literal notranslate"><span class="pre">range_intersection_candidates()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

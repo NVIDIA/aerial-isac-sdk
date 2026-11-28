@@ -1,0 +1,1460 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.neural_mti.metrics &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.neural_mti.metrics';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.neural_mti.model" href="aerial_isac.pipeline.neural_mti.model.html" />
+    <link rel="prev" title="aerial_isac.pipeline.neural_mti.inference" href="aerial_isac.pipeline.neural_mti.inference.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.neural_mti.html" class="nav-link">aerial_isac.pipeline.neural_mti</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.neural_mti.metrics</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.neural_mti.metrics">
+<span id="aerial-isac-pipeline-neural-mti-metrics"></span><h1>aerial_isac.pipeline.neural_mti.metrics<a class="headerlink" href="#module-aerial_isac.pipeline.neural_mti.metrics" title="Link to this heading">#</a></h1>
+<p>Scoring: is the clutter gone, and did the targets survive?</p>
+<p>The headline metrics measure clutter removal, because that is the job. Peak
+accuracy is demoted to a <em>constraint</em>: a denoiser that empties the map scores
+perfectly on clutter and is worthless, so peak preservation is what stops the
+clutter numbers from being gamed, not the goal in its own right.</p>
+<dl>
+<dt>headline</dt><dd><p><code class="docutils literal notranslate"><span class="pre">clutter_residue</span></code> – energy remaining in the cells the clutter stream
+occupies, in dB. Directly the quantity being optimized, and available only
+because the simulation renders the clutter separately.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tcr</span></code> – target-to-clutter ratio, the margin a detector actually works
+with. Both halves can improve at once and only their ratio says whether the
+map got more useful.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cfar</span></code> – detections associated to a mover, against detections that are
+not. The unassociated rate is the number that decides deployability, and it
+is read on empty windows specifically as well as on average, because a
+denoiser that hallucinates does it where there is nothing to anchor it.</p>
+</dd>
+<dt>constraint</dt><dd><p><code class="docutils literal notranslate"><span class="pre">peak_preservation</span></code> – per-mover amplitude change, in dB, from input to
+output. Any clutter improvement bought by attenuating movers shows up here
+as a negative number, and a headline gain with a large negative here is a
+failure however good the headline looks.</p>
+<p><code class="docutils literal notranslate"><span class="pre">bed</span></code> – the noise bed’s level and spread on clutter-free cells.</p>
+</dd>
+</dl>
+<section id="everything-is-per-mover-and-count-agnostic">
+<h2>Everything is per-mover and count-agnostic<a class="headerlink" href="#everything-is-per-mover-and-count-agnostic" title="Link to this heading">#</a></h2>
+<p>Truth is a <em>list</em> of movers per window, possibly empty, and every score either
+iterates over that list or ignores it. Detection is per mover, so a window with
+three movers contributes three trials and a window with none contributes zero
+trials and a full set of false-alarm cells. That last case is the most
+informative one in the dataset and the previous single-target scoring could not
+represent it at all: with one assumed target, a window with no target had no
+denominator.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.align_truth" title="aerial_isac.pipeline.neural_mti.metrics.align_truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">align_truth</span></code></a>(truth, window_time_s, *[, max_gap_s])</p></td>
+<td><p>Nearest-in-time mover list for each window, empty where none is close.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.association_mask" title="aerial_isac.pipeline.neural_mti.metrics.association_mask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">association_mask</span></code></a>(objs, cfg[, hit_cells])</p></td>
+<td><p>Boolean map of cells close enough to <em>any</em> mover to count as its hit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.bed_mask" title="aerial_isac.pipeline.neural_mti.metrics.bed_mask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bed_mask</span></code></a>(bright, notch[, quantile])</p></td>
+<td><p>Cells holding noise and nothing else, for measuring a bed level.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.bed_sd" title="aerial_isac.pipeline.neural_mti.metrics.bed_sd"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bed_sd</span></code></a>(power, mask)</p></td>
+<td><p>Scale of the noise bed over <code class="docutils literal notranslate"><span class="pre">mask</span></code>, as a standard deviation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.bed_stats" title="aerial_isac.pipeline.neural_mti.metrics.bed_stats"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bed_stats</span></code></a>(maps, cfg, *[, reference])</p></td>
+<td><p>Bed level and spread of a stack of magnitude maps, in dB above noise.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.ca_cfar" title="aerial_isac.pipeline.neural_mti.metrics.ca_cfar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ca_cfar</span></code></a>(rd, cfg, *[, pfa, guard_cells, ...])</p></td>
+<td><p>Vectorized 2D cell-averaging CFAR on a magnitude map.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.cell_of" title="aerial_isac.pipeline.neural_mti.metrics.cell_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cell_of</span></code></a>(cfg, r_m, v_mps)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(doppler_bin,</span> <span class="pre">range_bin)</span></code> nearest a physical range and velocity.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_alpha" title="aerial_isac.pipeline.neural_mti.metrics.cfar_alpha"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfar_alpha</span></code></a>(pfa, n)</p></td>
+<td><p>CA-CFAR threshold scale for <code class="docutils literal notranslate"><span class="pre">n</span></code> training cells (power statistic).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_metrics" title="aerial_isac.pipeline.neural_mti.metrics.cfar_metrics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfar_metrics</span></code></a>(maps, cfg, truth, *[, pfas, ...])</p></td>
+<td><p>Per-mover detection rate and unassociated detection rate, per Pfa.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_noise" title="aerial_isac.pipeline.neural_mti.metrics.cfar_noise"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfar_noise</span></code></a>(rd, cfg, *[, guard_cells, ...])</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(power,</span> <span class="pre">training-cell</span> <span class="pre">noise</span> <span class="pre">estimate,</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">training</span> <span class="pre">cells)</span></code> of <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.ca_cfar" title="aerial_isac.pipeline.neural_mti.metrics.ca_cfar"><code class="xref py py-func docutils literal notranslate"><span class="pre">ca_cfar()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.clutter_cells" title="aerial_isac.pipeline.neural_mti.metrics.clutter_cells"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clutter_cells</span></code></a>(clutter_maps, floors, *[, ...])</p></td>
+<td><p>Per-window boolean of the cells where clutter rises above the noise.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.clutter_residue" title="aerial_isac.pipeline.neural_mti.metrics.clutter_residue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clutter_residue</span></code></a>(maps, clutter_maps, cfg, *)</p></td>
+<td><p>Energy left in the clutter's own cells, in dB above the noise floor.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.detectable" title="aerial_isac.pipeline.neural_mti.metrics.detectable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">detectable</span></code></a>(objs[, threshold_db])</p></td>
+<td><p>The movers of <code class="docutils literal notranslate"><span class="pre">objs</span></code> that clear <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.is_detectable" title="aerial_isac.pipeline.neural_mti.metrics.is_detectable"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_detectable()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.floors_of" title="aerial_isac.pipeline.neural_mti.metrics.floors_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">floors_of</span></code></a>(maps, cfg)</p></td>
+<td><p>Per-window noise floor, in magnitude, of a stack of maps.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.format_report" title="aerial_isac.pipeline.neural_mti.metrics.format_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">format_report</span></code></a>(name, d)</p></td>
+<td><p>One-line-per-metric rendering, for logs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.hallucination_suite" title="aerial_isac.pipeline.neural_mti.metrics.hallucination_suite"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hallucination_suite</span></code></a>(denoise_fn, run, cfg, *)</p></td>
+<td><p>Does the model invent a target where there is provably none?</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.is_detectable" title="aerial_isac.pipeline.neural_mti.metrics.is_detectable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_detectable</span></code></a>(obj[, threshold_db])</p></td>
+<td><p>Is this mover's clean-stream level above <code class="docutils literal notranslate"><span class="pre">threshold_db</span></code>?</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.load_truth_windows" title="aerial_isac.pipeline.neural_mti.metrics.load_truth_windows"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_truth_windows</span></code></a>(path, cfg, *[, ...])</p></td>
+<td><p>Per-window mover lists from <code class="docutils literal notranslate"><span class="pre">sim_truth.json</span></code> or a label file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.member_corr" title="aerial_isac.pipeline.neural_mti.metrics.member_corr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">member_corr</span></code></a>(power, mask)</p></td>
+<td><p>Mean pairwise correlation between members' beds over <code class="docutils literal notranslate"><span class="pre">mask</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.noise_floor" title="aerial_isac.pipeline.neural_mti.metrics.noise_floor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">noise_floor</span></code></a>(rd, cfg[, guard_mps])</p></td>
+<td><p>Median magnitude outside the clutter notch: the map's reference level.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.peak_in_cell" title="aerial_isac.pipeline.neural_mti.metrics.peak_in_cell"><code class="xref py py-obj docutils literal notranslate"><span class="pre">peak_in_cell</span></code></a>(m, cfg, r_m, v_mps, *[, cells])</p></td>
+<td><p>Largest magnitude within <code class="docutils literal notranslate"><span class="pre">cells</span></code> resolution cells of a mover.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.peak_preservation" title="aerial_isac.pipeline.neural_mti.metrics.peak_preservation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">peak_preservation</span></code></a>(before, after, truth, cfg, *)</p></td>
+<td><p>Per-mover amplitude change from input to output, in dB.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.peak_series" title="aerial_isac.pipeline.neural_mti.metrics.peak_series"><code class="xref py py-obj docutils literal notranslate"><span class="pre">peak_series</span></code></a>(maps, cfg, time_s, *[, ...])</p></td>
+<td><p>Argmax range/velocity per window, excluding the clutter notch.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.tcr" title="aerial_isac.pipeline.neural_mti.metrics.tcr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tcr</span></code></a>(maps, clutter_maps, truth, cfg, *[, ...])</p></td>
+<td><p>Target-to-clutter ratio, one reading per mover per window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.track_continuity" title="aerial_isac.pipeline.neural_mti.metrics.track_continuity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">track_continuity</span></code></a>(pk, cfg, *[, ...])</p></td>
+<td><p>Residual of the peak series about a near-constant-velocity filter.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.PeakSeries" title="aerial_isac.pipeline.neural_mti.metrics.PeakSeries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PeakSeries</span></code></a>(time_s, range_m, velocity_mps, snr_db)</p></td>
+<td><p>Per-window argmax of a stack of RD maps.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.PeakSeries">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">PeakSeries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_mps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snr_db</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#PeakSeries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.PeakSeries" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Per-window argmax of a stack of RD maps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time_s</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>range_m</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>velocity_mps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>snr_db</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.align_truth">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">align_truth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_time_s</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_gap_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#align_truth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.align_truth" title="Link to this definition">#</a></dt>
+<dd><p>Nearest-in-time mover list for each window, empty where none is close.</p>
+<p>Nearest neighbour, not interpolation. A mover list is not a number: when the
+count changes between two truth records there is nothing to interpolate to,
+and interpolating the coordinates of an object that is present in one record
+and absent in the other invents a target. The previous single-target scoring
+interpolated range and velocity directly, which quietly did exactly that.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>truth</strong> (<em>list</em><em>[</em><em>dict</em><em>]</em>)</p></li>
+<li><p><strong>window_time_s</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>max_gap_s</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[list[dict]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.association_mask">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">association_mask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hit_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#association_mask"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.association_mask" title="Link to this definition">#</a></dt>
+<dd><p>Boolean map of cells close enough to <em>any</em> mover to count as its hit.</p>
+<p>The union over movers, which is what makes the detection metrics indifferent
+to how many there are: no movers gives an all-false mask and the whole map
+becomes false-alarm territory, one mover gives one neighbourhood, and
+overlapping neighbourhoods simply merge.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>objs</strong> (<em>list</em><em>[</em><em>dict</em><em>]</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>hit_cells</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.bed_mask">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">bed_mask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bright</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#bed_mask"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.bed_mask" title="Link to this definition">#</a></dt>
+<dd><p>Cells holding noise and nothing else, for measuring a bed level.</p>
+<p>Excluding the zero-Doppler notch is not enough. A static scatterer’s Doppler
+sidelobes, shaped by the slow-time taper, reach many cells either side of DC,
+and being static they are near-identical from one window to the next: they do
+not average down, and they are strong enough to swamp any measurement of the
+part that does.</p>
+<p><code class="docutils literal notranslate"><span class="pre">bright</span></code> must be the elementwise maximum over everything being compared,
+over the anchor <em>and</em> every member. Masking on the anchor alone leaks badly:
+the range shear does not move content in velocity, so an accelerating target
+sits in a different Doppler row in each member, and a single member’s peak
+landing in a cell the anchor thinks is quiet inflates that member’s standard
+deviation by a factor of fifty. Taking the maximum drops any cell bright in
+any frame, and drops the same cells on both sides of the ratio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bright</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>notch</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>quantile</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.bed_sd">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">bed_sd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">power</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#bed_sd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.bed_sd" title="Link to this definition">#</a></dt>
+<dd><p>Scale of the noise bed over <code class="docutils literal notranslate"><span class="pre">mask</span></code>, as a standard deviation.</p>
+<p>The standard deviation is the quantity with a <code class="docutils literal notranslate"><span class="pre">sqrt(N)</span></code> prediction, and it
+is what has to be measured rather than a coefficient of variation: floor
+subtraction puts the bed’s mean at zero by construction, so a ratio to the
+mean says nothing about how much the noise moved.</p>
+<p>It also has to be the standard deviation rather than a median-absolute
+deviation, tempting as the latter is for robustness. Averaging <code class="docutils literal notranslate"><span class="pre">K</span></code>
+exponential beds gives a gamma bed, which is much closer to Gaussian, and
+<code class="docutils literal notranslate"><span class="pre">1.4826</span> <span class="pre">*</span> <span class="pre">MAD</span></code> equals sigma only in the Gaussian limit. So MAD under-reads
+the single exponential member far more than it under-reads the stack, and
+the ratio comes out biased low – 1.18 where the truth is 1.41 at <code class="docutils literal notranslate"><span class="pre">K=2</span></code>,
+2.09 where it is 2.83 at <code class="docutils literal notranslate"><span class="pre">K=8</span></code>. Robustness instead comes from <code class="docutils literal notranslate"><span class="pre">mask</span></code>,
+which has already excluded the bright cells.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>power</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>mask</strong> (<em>Tensor</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tensor</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.bed_stats">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">bed_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#bed_stats"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.bed_stats" title="Link to this definition">#</a></dt>
+<dd><p>Bed level and spread of a stack of magnitude maps, in dB above noise.</p>
+<p><code class="docutils literal notranslate"><span class="pre">reference</span></code> is another stack the mask should be shared with, so that
+“before” and “after” are read on identical cells. Without it the mask comes
+from <code class="docutils literal notranslate"><span class="pre">maps</span></code> alone, which is fine for a single stack and wrong for a
+comparison.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>maps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>reference</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.ca_cfar">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">ca_cfar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">pfa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guard_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#ca_cfar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.ca_cfar" title="Link to this definition">#</a></dt>
+<dd><p>Vectorized 2D cell-averaging CFAR on a magnitude map.</p>
+<p><code class="docutils literal notranslate"><span class="pre">guard_cells</span></code> and <code class="docutils literal notranslate"><span class="pre">train_cells</span></code> are in <em>resolution cells</em>, not bins, and
+are converted using the map’s oversampling. This is the difference between a
+working detector and one that never fires: at 8x range and 6x velocity
+oversampling a 2-bin guard lies inside the target’s own mainlobe, so the
+target raises its own threshold and censors itself.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">(detections,</span> <span class="pre">threshold_map)</span></code>; the statistic is power.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>pfa</strong> (<em>float</em>)</p></li>
+<li><p><strong>guard_cells</strong> (<em>float</em>)</p></li>
+<li><p><strong>train_cells</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<em>ndarray</em>, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.cell_of">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">cell_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_mps</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#cell_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.cell_of" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(doppler_bin,</span> <span class="pre">range_bin)</span></code> nearest a physical range and velocity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>r_m</strong> (<em>float</em>)</p></li>
+<li><p><strong>v_mps</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[int, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.cfar_alpha">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">cfar_alpha</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pfa</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#cfar_alpha"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_alpha" title="Link to this definition">#</a></dt>
+<dd><p>CA-CFAR threshold scale for <code class="docutils literal notranslate"><span class="pre">n</span></code> training cells (power statistic).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pfa</strong> (<em>float</em>)</p></li>
+<li><p><strong>n</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.cfar_metrics">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">cfar_metrics</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">pfas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1e-06,</span> <span class="pre">1e-05,</span> <span class="pre">0.0001,</span> <span class="pre">0.001)</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">hit_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gate_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">count_notch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#cfar_metrics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_metrics" title="Link to this definition">#</a></dt>
+<dd><p>Per-mover detection rate and unassociated detection rate, per Pfa.</p>
+<p>Three numbers per operating point:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">pd</span></code></dt><dd><p>Fraction of <em>movers</em> detected, pooled over every window. A window with
+three movers contributes three trials; a window with none contributes
+none. Pooling over movers rather than windows is what keeps a crowded
+window from being scored as a single easy trial.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unassoc_rate</span></code></dt><dd><p>Unassociated detections per free cell. This is the false-alarm rate as a
+detector would experience it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">empty_unassoc_rate</span></code></dt><dd><p>The same, restricted to windows holding no mover at all. Those windows
+have no target to explain any detection, so this is the cleanest
+available reading of hallucination, and it is why the generator is asked
+for empty scenes on purpose.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">count_notch=False</span></code> excludes the clutter notch from the free area, since a
+detection on residual clutter is a different failure from one on noise and
+pooling them makes every curve look uniformly bad.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>truth</strong> (<em>list</em><em>[</em><em>list</em><em>[</em><em>dict</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>hit_cells</strong> (<em>float</em>)</p></li>
+<li><p><strong>gate_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>count_notch</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.cfar_noise">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">cfar_noise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">guard_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#cfar_noise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_noise" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(power,</span> <span class="pre">training-cell</span> <span class="pre">noise</span> <span class="pre">estimate,</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">training</span> <span class="pre">cells)</span></code> of <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.ca_cfar" title="aerial_isac.pipeline.neural_mti.metrics.ca_cfar"><code class="xref py py-func docutils literal notranslate"><span class="pre">ca_cfar()</span></code></a>.</p>
+<p>A cell is detected at <code class="docutils literal notranslate"><span class="pre">pfa</span></code> when <code class="docutils literal notranslate"><span class="pre">power</span> <span class="pre">&gt;</span> <span class="pre">cfar_alpha(pfa,</span> <span class="pre">n)</span> <span class="pre">*</span> <span class="pre">noise</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>guard_cells</strong> (<em>float</em>)</p></li>
+<li><p><strong>train_cells</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<em>ndarray</em>, <em>ndarray</em>, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.clutter_cells">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">clutter_cells</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clutter_maps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floors</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#clutter_cells"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.clutter_cells" title="Link to this definition">#</a></dt>
+<dd><p>Per-window boolean of the cells where clutter rises above the noise.</p>
+<p>From the clutter stream’s own level measured against <code class="docutils literal notranslate"><span class="pre">floors</span></code>, the noise
+floor of the <em>input</em> maps, not from a velocity gate and not from a quantile
+of the clutter map. Each of those alternatives is wrong in its own way.</p>
+<p>A velocity gate would score the wrong cells: the SVD’s residue is not
+confined to the notch, which is exactly why it is a problem, and gating on
+velocity would call the job done as soon as the notch was empty.</p>
+<p>A quantile is worse, because it silently assumes clutter occupies a fixed
+share of the map. On a finely oversampled map it does not: at 512 Doppler
+bins by 492 range bins a ray-traced static scene lights up around 2% of the
+cells, so a 0.9 quantile mask reaches eight decibels <em>below</em> the noise floor
+and the metric ends up averaging noise. It reports a confident number that
+has nothing to do with clutter, which is the failure that is hardest to
+notice.</p>
+<p>A level relative to the noise floor has neither problem and means something
+physical: these are the cells where clutter, not thermal noise, is what
+limits detection. <code class="docutils literal notranslate"><span class="pre">floors</span></code> is passed in rather than measured from the
+clutter stream because a simulated clutter stream is noiseless – its own
+floor is set by numerical leakage and is meaningless.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>clutter_maps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>floors</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>margin_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.clutter_residue">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">clutter_residue</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter_maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">floors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">margin_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#clutter_residue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.clutter_residue" title="Link to this definition">#</a></dt>
+<dd><p>Energy left in the clutter’s own cells, in dB above the noise floor.</p>
+<p>The headline number. Lower is better, and the floor it is measured against
+is each map’s own, so a model cannot win by scaling everything down.</p>
+<p><code class="docutils literal notranslate"><span class="pre">floors</span></code> fixes which cells are scored, and should come from the <em>input</em>
+maps so that every method is read on the same cells. Falling back to each
+method’s own floor would let a method redefine the question it is answering.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>maps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>clutter_maps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>floors</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>margin_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.detectable">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">detectable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#detectable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.detectable" title="Link to this definition">#</a></dt>
+<dd><p>The movers of <code class="docutils literal notranslate"><span class="pre">objs</span></code> that clear <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.is_detectable" title="aerial_isac.pipeline.neural_mti.metrics.is_detectable"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_detectable()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>objs</strong> (<em>list</em><em>[</em><em>dict</em><em>]</em>)</p></li>
+<li><p><strong>threshold_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[dict]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.floors_of">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">floors_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#floors_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.floors_of" title="Link to this definition">#</a></dt>
+<dd><p>Per-window noise floor, in magnitude, of a stack of maps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>maps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.format_report">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">format_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#format_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.format_report" title="Link to this definition">#</a></dt>
+<dd><p>One-line-per-metric rendering, for logs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>d</strong> (<em>dict</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.hallucination_suite">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">hallucination_suite</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">denoise_fn</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">run</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">truth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_cases</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#hallucination_suite"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.hallucination_suite" title="Link to this definition">#</a></dt>
+<dd><p>Does the model invent a target where there is provably none?</p>
+<p><code class="docutils literal notranslate"><span class="pre">denoise_fn(maps)</span> <span class="pre">-&gt;</span> <span class="pre">maps</span></code> takes and returns a magnitude stack. Three
+probes, each with a known answer of “nothing”:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">noise_only</span></code></dt><dd><p>The input replaced by circular Gaussian noise at the run’s own floor.
+Any peak is invented.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">empty_windows</span></code></dt><dd><p>Real windows whose truth holds no mover at all. Unlike the noise probe
+these carry real clutter, so they test the failure that actually
+happens: a clutter ridge sharpened into something that looks like a
+target. Available directly because the generator produces empty scenes
+on purpose.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">out_of_range</span></code></dt><dd><p>Real windows, scored only beyond the ranges any mover ever visited.
+Catches a model that has memorised where targets live.</p>
+</dd>
+</dl>
+<p>Each is scored by peak-to-floor contrast after denoising versus before. Above
+one means the model sharpened something that was not there.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>truth</strong> (<em>list</em><em>[</em><em>list</em><em>[</em><em>dict</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>n_cases</strong> (<em>int</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.is_detectable">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">is_detectable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#is_detectable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.is_detectable" title="Link to this definition">#</a></dt>
+<dd><p>Is this mover’s clean-stream level above <code class="docutils literal notranslate"><span class="pre">threshold_db</span></code>?</p>
+<p>Movers below it are in the truth but not in the data – too far, too small,
+or crossing at zero Doppler – and scoring against them measures the link
+budget rather than the model. A mover with no recorded <code class="docutils literal notranslate"><span class="pre">amp_db</span></code> (a
+camera label, say) counts as detectable, since there is no evidence it was
+not. Always reported alongside the ungated number, never instead of it, so
+the gate cannot be used to hide misses.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>obj</strong> (<em>dict</em>)</p></li>
+<li><p><strong>threshold_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.load_truth_windows">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">load_truth_windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bistatic_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#load_truth_windows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.load_truth_windows" title="Link to this definition">#</a></dt>
+<dd><p>Per-window mover lists from <code class="docutils literal notranslate"><span class="pre">sim_truth.json</span></code> or a label file.</p>
+<p>Both formats are already a list of windows each holding an <code class="docutils literal notranslate"><span class="pre">objects</span></code> list,
+so one reader covers a simulated run and a recorded one and every score
+downstream is blind to which it got. <code class="docutils literal notranslate"><span class="pre">bistatic_labels=True</span></code> rescales from
+the published bistatic path length that camera labels use into the config’s
+range convention; <code class="docutils literal notranslate"><span class="pre">sim_truth.json</span></code> is written in that convention already.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em><em> | </em><em>Path</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>bistatic_labels</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[dict]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.member_corr">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">member_corr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">power</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#member_corr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.member_corr" title="Link to this definition">#</a></dt>
+<dd><p>Mean pairwise correlation between members’ beds over <code class="docutils literal notranslate"><span class="pre">mask</span></code>.</p>
+<p>This is what caps any averaging gain, and it separates a broken stack from
+an honest one working on a hard scene: independent members correlate at zero
+and must give <code class="docutils literal notranslate"><span class="pre">sqrt(N)</span></code>, while a bed of static-clutter residue correlates
+near one and will not average down however many frames are thrown at it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>power</strong> (<em>Tensor</em>)</p></li>
+<li><p><strong>mask</strong> (<em>Tensor</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.noise_floor">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">noise_floor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guard_mps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#noise_floor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.noise_floor" title="Link to this definition">#</a></dt>
+<dd><p>Median magnitude outside the clutter notch: the map’s reference level.</p>
+<p>Taken outside the notch because inside it the level is set by clutter
+residue, which is neither noise nor signal and swamps the median.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>guard_mps</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.peak_in_cell">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">peak_in_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_mps</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#peak_in_cell"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.peak_in_cell" title="Link to this definition">#</a></dt>
+<dd><p>Largest magnitude within <code class="docutils literal notranslate"><span class="pre">cells</span></code> resolution cells of a mover.</p>
+<p>A box rather than the exact bin. The bin is uncertain by a fraction of a
+cell and the response is several bins wide, so the exact bin under-reads a
+mover whose peak sits half a cell away for reasons that have nothing to do
+with the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>m</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>r_m</strong> (<em>float</em>)</p></li>
+<li><p><strong>v_mps</strong> (<em>float</em>)</p></li>
+<li><p><strong>cells</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.peak_preservation">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">peak_preservation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">before</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">after</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">gate_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#peak_preservation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.peak_preservation" title="Link to this definition">#</a></dt>
+<dd><p>Per-mover amplitude change from input to output, in dB.</p>
+<p>The constraint on every headline number above. Reported as a mean and a 10th
+percentile because the mean hides the case that matters: a model can leave
+most movers alone and delete the weak ones, which is precisely the trade the
+clutter metrics reward.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>before</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>after</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>truth</strong> (<em>list</em><em>[</em><em>list</em><em>[</em><em>dict</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>gate_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.peak_series">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">peak_series</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">time_s</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">guard_mps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_range_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">refine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#peak_series"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.peak_series" title="Link to this definition">#</a></dt>
+<dd><p>Argmax range/velocity per window, excluding the clutter notch.</p>
+<p>One peak per window, so this is only meaningful where the truth holds at
+most one mover – it is kept for <a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.track_continuity" title="aerial_isac.pipeline.neural_mti.metrics.track_continuity"><code class="xref py py-func docutils literal notranslate"><span class="pre">track_continuity()</span></code></a>, which asks whether
+a <em>series</em> of peaks is physically plausible and needs a single series to ask
+it of. The detection metrics above do not use it and are not limited that
+way.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>maps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>time_s</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>guard_mps</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>max_range_m</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>refine</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.PeakSeries" title="aerial_isac.pipeline.neural_mti.metrics.PeakSeries"><em>PeakSeries</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.tcr">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">tcr</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter_maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">floors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">margin_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gate_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#tcr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.tcr" title="Link to this definition">#</a></dt>
+<dd><p>Target-to-clutter ratio, one reading per mover per window.</p>
+<p>Per mover, not per window: with several movers a per-window figure has to
+pick one, and picking the brightest reports the easy case. Windows with no
+movers contribute no reading here by construction – their story is told by
+the false-alarm rate instead, which is the right place for it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>maps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>clutter_maps</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>truth</strong> (<em>list</em><em>[</em><em>list</em><em>[</em><em>dict</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>floors</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>margin_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>gate_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.metrics.track_continuity">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.metrics.</span></span><span class="sig-name descname"><span class="pre">track_continuity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">process_noise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/metrics.html#track_continuity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.metrics.track_continuity" title="Link to this definition">#</a></dt>
+<dd><p>Residual of the peak series about a near-constant-velocity filter.</p>
+<p>Needs no ground truth: it measures how much of the peak’s motion is
+inconsistent with anything a target could do, which is what a downstream
+tracker has to absorb. Reported in resolution cells so range and velocity
+are on the same footing.</p>
+<p>Only run this where at most one mover is present. With several, the argmax
+legitimately jumps between them and the “jitter” is measuring the scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pk</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.metrics.PeakSeries" title="aerial_isac.pipeline.neural_mti.metrics.PeakSeries"><em>PeakSeries</em></a>)</p></li>
+<li><p><strong>cfg</strong> (<a class="reference internal" href="aerial_isac.pipeline.neural_mti.config.html#aerial_isac.pipeline.neural_mti.config.DSPConfig" title="aerial_isac.pipeline.neural_mti.config.DSPConfig"><em>DSPConfig</em></a>)</p></li>
+<li><p><strong>process_noise</strong> (<em>float</em>)</p></li>
+<li><p><strong>mask</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.neural_mti.inference.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.inference</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.neural_mti.model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#everything-is-per-mover-and-count-agnostic">Everything is per-mover and count-agnostic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.PeakSeries"><code class="docutils literal notranslate"><span class="pre">PeakSeries</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.align_truth"><code class="docutils literal notranslate"><span class="pre">align_truth()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.association_mask"><code class="docutils literal notranslate"><span class="pre">association_mask()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.bed_mask"><code class="docutils literal notranslate"><span class="pre">bed_mask()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.bed_sd"><code class="docutils literal notranslate"><span class="pre">bed_sd()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.bed_stats"><code class="docutils literal notranslate"><span class="pre">bed_stats()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.ca_cfar"><code class="docutils literal notranslate"><span class="pre">ca_cfar()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.cell_of"><code class="docutils literal notranslate"><span class="pre">cell_of()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_alpha"><code class="docutils literal notranslate"><span class="pre">cfar_alpha()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_metrics"><code class="docutils literal notranslate"><span class="pre">cfar_metrics()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.cfar_noise"><code class="docutils literal notranslate"><span class="pre">cfar_noise()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.clutter_cells"><code class="docutils literal notranslate"><span class="pre">clutter_cells()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.clutter_residue"><code class="docutils literal notranslate"><span class="pre">clutter_residue()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.detectable"><code class="docutils literal notranslate"><span class="pre">detectable()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.floors_of"><code class="docutils literal notranslate"><span class="pre">floors_of()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.format_report"><code class="docutils literal notranslate"><span class="pre">format_report()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.hallucination_suite"><code class="docutils literal notranslate"><span class="pre">hallucination_suite()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.is_detectable"><code class="docutils literal notranslate"><span class="pre">is_detectable()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.load_truth_windows"><code class="docutils literal notranslate"><span class="pre">load_truth_windows()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.member_corr"><code class="docutils literal notranslate"><span class="pre">member_corr()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.noise_floor"><code class="docutils literal notranslate"><span class="pre">noise_floor()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.peak_in_cell"><code class="docutils literal notranslate"><span class="pre">peak_in_cell()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.peak_preservation"><code class="docutils literal notranslate"><span class="pre">peak_preservation()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.peak_series"><code class="docutils literal notranslate"><span class="pre">peak_series()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.tcr"><code class="docutils literal notranslate"><span class="pre">tcr()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.metrics.track_continuity"><code class="docutils literal notranslate"><span class="pre">track_continuity()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

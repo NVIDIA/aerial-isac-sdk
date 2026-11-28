@@ -1,0 +1,1811 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aerial_isac.sensing.torch_ops &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/aerial_isac/sensing/torch_ops';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.sensing.torch_ops</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for aerial_isac.sensing.torch_ops</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1"># http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="sd">"""PyTorch batched range-Doppler ops.</span>
+
+<span class="sd">Torch equivalents of the numpy primitives in :mod:`aerial_isac.sensing.rangedoppler`</span>
+<span class="sd">(clutter suppression, the Doppler band-stop, and the RD pipeline) and of the</span>
+<span class="sd">SRS despreading in :mod:`aerial_isac.sensing.srs_pilot`, batched for GPU execution. All</span>
+<span class="sd">functions accept ``torch.complex64`` tensors on the user-supplied device and</span>
+<span class="sd">never round-trip through NumPy mid-pipeline, so they batch efficiently over</span>
+<span class="sd">(windows x O-RUs x antennas).</span>
+
+<span class="sd">The per-slot corrections are not here: those in :mod:`aerial_isac.sensing.corrections`</span>
+<span class="sd">take numpy arrays and torch tensors alike, the convention these ops are to</span>
+<span class="sd">move to too.</span>
+
+<span class="sd">The numpy modules remain the reference semantics.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.rangedoppler</span><span class="w"> </span><span class="kn">import</span> <span class="n">DOPPLER_BAND_TOLERANCE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.srs_pilot</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRID_SC</span>
+
+
+<div class="viewcode-block" id="clutter_subspace_projection_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.clutter_subspace_projection_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">clutter_subspace_projection_torch</span><span class="p">(</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Project out the time-mean (zero-Doppler) subspace.</span>
+
+<span class="sd">    Torch equivalent of the NumPy ``clutter_subspace_projection`` in</span>
+<span class="sd">    :mod:`aerial_isac.sensing.rangedoppler`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h : torch.Tensor, complex</span>
+<span class="sd">        Channel frequency response, shape ``(B, T, F)`` or ``(T, F)``.</span>
+<span class="sd">    eps : float</span>
+<span class="sd">        Numerical floor inside the sqrt of the squared time-mean norm,</span>
+<span class="sd">        matching the NumPy version.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    h_clean : torch.Tensor, complex</span>
+<span class="sd">        Filtered channel, same shape as ``h``.</span>
+<span class="sd">    clutter_power : torch.Tensor</span>
+<span class="sd">        Squared norm of the time-mean vector. ``(B,)`` for 3-D input,</span>
+<span class="sd">        scalar for 2-D input.</span>
+<span class="sd">    """</span>
+    <span class="n">squeeze</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">squeeze</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected (B, T, F) or (T, F), got </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                          <span class="c1"># (B, 1, F)</span>
+    <span class="n">c_pow_per_batch</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">real</span> <span class="o">*</span> <span class="n">c</span><span class="o">.</span><span class="n">real</span> <span class="o">+</span> <span class="n">c</span><span class="o">.</span><span class="n">imag</span> <span class="o">*</span> <span class="n">c</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">c_norm</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c_pow_per_batch</span> <span class="o">+</span> <span class="n">eps</span><span class="p">)</span>                      <span class="c1"># (B, 1, 1)</span>
+    <span class="n">c_hat</span> <span class="o">=</span> <span class="n">c</span> <span class="o">/</span> <span class="n">c_norm</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">h</span> <span class="o">*</span> <span class="n">c_hat</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>        <span class="c1"># (B, T, 1)</span>
+    <span class="n">h_clean</span> <span class="o">=</span> <span class="n">h</span> <span class="o">-</span> <span class="n">proj</span> <span class="o">*</span> <span class="n">c_hat</span>
+    <span class="n">clutter_power</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">real</span> <span class="o">*</span> <span class="n">c</span><span class="o">.</span><span class="n">real</span> <span class="o">+</span> <span class="n">c</span><span class="o">.</span><span class="n">imag</span> <span class="o">*</span> <span class="n">c</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># (B,)</span>
+    <span class="k">if</span> <span class="n">squeeze</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">h_clean</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">clutter_power</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h_clean</span><span class="p">,</span> <span class="n">clutter_power</span></div>
+
+
+
+<div class="viewcode-block" id="svd_clutter_suppression_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.svd_clutter_suppression_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">svd_clutter_suppression_torch</span><span class="p">(</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">num_clutter_components</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Batched SVD-based clutter suppression.</span>
+
+<span class="sd">    Torch equivalent of the NumPy ``svd_clutter_suppression`` in</span>
+<span class="sd">    :mod:`aerial_isac.sensing.rangedoppler`: zero the first ``num_clutter_components``</span>
+<span class="sd">    singular values (descending order) and reconstruct.</span>
+
+<span class="sd">    :func:`gram_clutter_suppression_torch` returns the same filtered tile about</span>
+<span class="sd">    an order of magnitude faster by going through the ``(T, T)`` Gram matrix,</span>
+<span class="sd">    and is the better choice when only the filtered tile is needed. The SVD is</span>
+<span class="sd">    still the one to use when the singular values must be accurate all the way</span>
+<span class="sd">    down the tail.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h : torch.Tensor, complex</span>
+<span class="sd">        ``(B, T, F)`` or ``(T, F)``.</span>
+<span class="sd">    num_clutter_components : int</span>
+<span class="sd">        Number of dominant singular values to zero. Clamped to</span>
+<span class="sd">        ``min(T, F)``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    h_filtered : torch.Tensor, complex</span>
+<span class="sd">        Same shape as ``h``.</span>
+<span class="sd">    singular_values : torch.Tensor, real</span>
+<span class="sd">        Original singular values returned by the SVD; ``(B, min(T, F))``</span>
+<span class="sd">        for 3-D input, ``(min(T, F),)`` for 2-D input.</span>
+<span class="sd">    """</span>
+    <span class="n">squeeze</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">squeeze</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected (B, T, F) or (T, F), got </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vh</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">S_filtered</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">num_clutter_components</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">num_clutter_components</span><span class="p">),</span> <span class="n">S_filtered</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">S_filtered</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="c1"># Reconstruct U @ diag(S_filtered) @ Vh by scaling columns of U.</span>
+    <span class="n">S_complex</span> <span class="o">=</span> <span class="n">S_filtered</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">U</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">h_filtered</span> <span class="o">=</span> <span class="p">(</span><span class="n">U</span> <span class="o">*</span> <span class="n">S_complex</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">))</span> <span class="o">@</span> <span class="n">Vh</span>
+    <span class="k">if</span> <span class="n">squeeze</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">h_filtered</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">S</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h_filtered</span><span class="p">,</span> <span class="n">S</span></div>
+
+
+
+<span class="c1"># Shortest partial contraction worth handing to its own GEMM. Below this the</span>
+<span class="c1"># per-chunk launch costs more than the added parallelism returns.</span>
+<span class="n">_GRAM_MIN_SPLIT_DEPTH</span> <span class="o">=</span> <span class="mi">32</span>
+
+<span class="c1"># cuBLAS tiles the Gram output in 64 x 64 blocks.</span>
+<span class="n">_GRAM_TILE</span> <span class="o">=</span> <span class="mi">64</span>
+
+
+<span class="nd">@cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_sm_count</span><span class="p">(</span><span class="n">device_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">get_device_properties</span><span class="p">(</span><span class="n">device_index</span><span class="p">)</span><span class="o">.</span><span class="n">multi_processor_count</span>
+
+
+<span class="nd">@cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_gram_split_count</span><span class="p">(</span><span class="n">batch</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">num_sms</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How many parallel chunks to contract ``(batch, rows, depth)`` in.</span>
+
+<span class="sd">    Sized to fill the machine: the Gram output is tiled in ``_GRAM_TILE``</span>
+<span class="sd">    blocks, so a small ``rows`` yields one tile per batch element and leaves</span>
+<span class="sd">    almost every SM idle. Splitting the reduction into ``s`` partial Grams</span>
+<span class="sd">    multiplies the schedulable work by ``s``.</span>
+
+<span class="sd">    A split that does not divide ``depth`` needs a second GEMM for the</span>
+<span class="sd">    remainder, which on the shipped tile costs more than the extra chunk</span>
+<span class="sd">    returns (0.14 ms against 0.08 ms), so a divisor near the occupancy target</span>
+<span class="sd">    is preferred over the target itself. Any divisor in the plateau performs</span>
+<span class="sd">    identically; the ragged fallback is only for depths with no divisor at</span>
+<span class="sd">    all, where it is still about 2.8x better than not splitting.</span>
+
+<span class="sd">    Returns ``1`` when the tile is already wide enough or too shallow to split.</span>
+
+<span class="sd">    Cached because the search is pure integer work on a handful of distinct</span>
+<span class="sd">    geometries, and at 0.08 ms per Gram it would otherwise be visible.</span>
+<span class="sd">    """</span>
+    <span class="n">tiles</span> <span class="o">=</span> <span class="n">batch</span> <span class="o">*</span> <span class="p">((</span><span class="n">rows</span> <span class="o">+</span> <span class="n">_GRAM_TILE</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="n">_GRAM_TILE</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">num_sms</span> <span class="o">//</span> <span class="nb">max</span><span class="p">(</span><span class="n">tiles</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">depth</span> <span class="o">//</span> <span class="n">_GRAM_MIN_SPLIT_DEPTH</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">target</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="n">lo</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">target</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">hi</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">target</span><span class="p">,</span> <span class="n">depth</span> <span class="o">//</span> <span class="n">_GRAM_MIN_SPLIT_DEPTH</span><span class="p">)</span>
+    <span class="n">divisors</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">depth</span> <span class="o">%</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">divisors</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">target</span><span class="p">))</span> <span class="k">if</span> <span class="n">divisors</span> <span class="k">else</span> <span class="n">target</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_hermitian_gram</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">splits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``x @ x.mH`` for ``(B, T, F)``, contracting ``F`` in parallel chunks.</span>
+
+<span class="sd">    The shipped geometry contracts ``(4, 40, 1632)`` down to ``(4, 40, 40)``,</span>
+<span class="sd">    which is one 64 x 64 output tile per batch element: four CTAs to cover the</span>
+<span class="sd">    SMs, so cuBLAS runs the GEMM at about 1% of FP32 peak and the cost is</span>
+<span class="sd">    occupancy rather than arithmetic, which is why chunking the reduction pays</span>
+<span class="sd">    off. It is also why the same GEMM gains</span>
+<span class="sd">    nothing from fp16 on the tensor cores: arithmetic was never the limit.</span>
+
+<span class="sd">    Summing the partial Grams is a partial pairwise reduction, so the result is</span>
+<span class="sd">    if anything slightly more accurate than one long accumulation, not less.</span>
+
+<span class="sd">    Only worth doing on CUDA; on CPU every split count is at best a wash, so</span>
+<span class="sd">    that path is left alone. ``splits`` overrides the heuristic so the chunked</span>
+<span class="sd">    path is reachable in tests without a GPU.</span>
+<span class="sd">    """</span>
+    <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">F</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">if</span> <span class="n">splits</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">x</span><span class="o">.</span><span class="n">is_cuda</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">x</span> <span class="o">@</span> <span class="n">x</span><span class="o">.</span><span class="n">mH</span>
+        <span class="n">splits</span> <span class="o">=</span> <span class="n">_gram_split_count</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">_sm_count</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">splits</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">@</span> <span class="n">x</span><span class="o">.</span><span class="n">mH</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="n">F</span> <span class="o">//</span> <span class="n">splits</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">depth</span> <span class="o">*</span> <span class="n">splits</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span>
+    <span class="n">gram</span> <span class="o">=</span> <span class="p">(</span><span class="n">chunks</span> <span class="o">@</span> <span class="n">chunks</span><span class="o">.</span><span class="n">mH</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">&lt;</span> <span class="n">F</span><span class="p">:</span>
+        <span class="n">tail</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">m</span><span class="p">:]</span>
+        <span class="n">gram</span> <span class="o">=</span> <span class="n">gram</span> <span class="o">+</span> <span class="n">tail</span> <span class="o">@</span> <span class="n">tail</span><span class="o">.</span><span class="n">mH</span>
+    <span class="k">return</span> <span class="n">gram</span>
+
+
+<div class="viewcode-block" id="gram_clutter_suppression_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.gram_clutter_suppression_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gram_clutter_suppression_torch</span><span class="p">(</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">num_clutter_components</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">fp64</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Exact equivalent of :func:`svd_clutter_suppression_torch`, without the SVD.</span>
+
+<span class="sd">    Zeroing the top ``k`` singular values and rebuilding is the same operation</span>
+<span class="sd">    as projecting the slow-time axis off the top-``k`` left singular subspace::</span>
+
+<span class="sd">        h - h_filtered = sum_{i&lt;k} s_i u_i v_i^H = U_k (U_k^H h)</span>
+
+<span class="sd">    and those left singular vectors are the eigenvectors of the Gram matrix</span>
+<span class="sd">    ``h h^H``. So the ``(T, F)`` decomposition becomes one GEMM and a ``(T, T)``</span>
+<span class="sd">    Hermitian eigendecomposition, 40 x 40 instead of 40 x 1632 on the shipped</span>
+<span class="sd">    geometry. This is not an approximation: the subspace, and therefore the</span>
+<span class="sd">    filtered tile, is the same to numerical precision.</span>
+
+<span class="sd">    The GEMM goes through :func:`_hermitian_gram`, which contracts ``F`` in</span>
+<span class="sd">    parallel chunks because the 40 x 40 output is otherwise far too small to</span>
+<span class="sd">    fill the GPU.</span>
+
+<span class="sd">    Forming the Gram squares the condition number, which costs precision in the</span>
+<span class="sd">    smallest singular values. The clutter subspace is at the opposite end of</span>
+<span class="sd">    the spectrum, so the directions removed here are not the ones that suffer;</span>
+<span class="sd">    what degrades is the accuracy of the returned singular values far down the</span>
+<span class="sd">    tail, which is why they are documented as approximate below. In complex64</span>
+<span class="sd">    the filtered tile is still a few times less accurate than the complex64</span>
+<span class="sd">    SVD's; ``fp64`` closes that gap.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h : torch.Tensor, complex</span>
+<span class="sd">        ``(B, T, F)`` or ``(T, F)``.</span>
+<span class="sd">    num_clutter_components : int</span>
+<span class="sd">        Number of dominant components to remove. Clamped to ``min(T, F)``.</span>
+<span class="sd">    fp64 : bool</span>
+<span class="sd">        Form the Gram and run the eigendecomposition in complex128; the</span>
+<span class="sd">        projection stays in the dtype of ``h``. At least as accurate as the</span>
+<span class="sd">        complex64 SVD, at the cost of FP64 throughput, which is low on</span>
+<span class="sd">        consumer-class GPUs.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    h_filtered : torch.Tensor, complex</span>
+<span class="sd">        Same shape as ``h``.</span>
+<span class="sd">    singular_values : torch.Tensor, real</span>
+<span class="sd">        Square roots of the Gram eigenvalues, descending. Accurate for the</span>
+<span class="sd">        leading values; the tail carries the squared conditioning and should</span>
+<span class="sd">        not be read as finely as the ones</span>
+<span class="sd">        :func:`svd_clutter_suppression_torch` returns.</span>
+<span class="sd">    """</span>
+    <span class="n">squeeze</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">squeeze</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected (B, T, F) or (T, F), got </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">F</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">num_clutter_components</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">F</span><span class="p">)))</span>
+
+    <span class="n">evals</span><span class="p">,</span> <span class="n">evecs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">clutter_gram_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">fp64</span><span class="o">=</span><span class="n">fp64</span><span class="p">))</span>
+
+    <span class="c1"># eigh is ascending; the clutter is at the top.</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">evals</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">singular_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">evals</span><span class="o">.</span><span class="n">index_select</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="p">)</span><span class="o">.</span><span class="n">clamp_min</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="n">h_filtered</span> <span class="o">=</span> <span class="n">project_out_clutter_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">evecs</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">h</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">squeeze</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">h_filtered</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">singular_values</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h_filtered</span><span class="p">,</span> <span class="n">singular_values</span></div>
+
+
+
+<div class="viewcode-block" id="clutter_gram_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.clutter_gram_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">clutter_gram_torch</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fp64</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Gram matrix whose eigenvectors :func:`gram_clutter_suppression_torch` projects off.</span>
+
+<span class="sd">    Decomposes the smaller side of the ``(B, T, F)`` tile: ``h h^H``, ``(B, T, T)``, for a</span>
+<span class="sd">    wideband window (the shipped case), ``h^H h``, ``(B, F, F)``, for a long dwell on a narrow</span>
+<span class="sd">    band. Both give the same projection. ``fp64`` forms it in complex128.</span>
+
+<span class="sd">    Its eigenvectors are for :func:`project_out_clutter_torch` on the same tile, which projects</span>
+<span class="sd">    off the same side.</span>
+<span class="sd">    """</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span> <span class="k">if</span> <span class="n">fp64</span> <span class="k">else</span> <span class="n">h</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">F</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
+    <span class="k">return</span> <span class="n">_hermitian_gram</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="n">T</span> <span class="o">&lt;=</span> <span class="n">F</span> <span class="k">else</span> <span class="n">_hermitian_gram</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">mH</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="project_out_clutter_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.project_out_clutter_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">project_out_clutter_torch</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">evecs</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Remove the ``k`` dominant eigenvectors of :func:`clutter_gram_torch` from ``h``.</span>
+
+<span class="sd">    ``evecs`` are as :func:`torch.linalg.eigh` returns them, ascending, so the dominant ones</span>
+<span class="sd">    are the last columns, of the Gram of this tile: ``(B, T, T)`` when ``T &lt;= F``, else</span>
+<span class="sd">    ``(B, F, F)``. ``k`` is between 1 and the Gram size. The projection runs in the dtype of</span>
+<span class="sd">    ``h``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``evecs`` is not the size of this tile's Gram.</span>
+<span class="sd">    """</span>
+    <span class="n">side</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:])</span>
+    <span class="k">if</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">evecs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:])</span> <span class="o">!=</span> <span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">side</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"evecs </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">evecs</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2"> do not match the </span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2"> Gram of an h of shape "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">; take them from clutter_gram_torch on the same h"</span>
+        <span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">evecs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">top</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">basis</span> <span class="o">=</span> <span class="n">evecs</span><span class="o">.</span><span class="n">index_select</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">top</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>          <span class="c1"># (B, T, k) or (B, F, k)</span>
+    <span class="k">if</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">h</span> <span class="o">-</span> <span class="n">basis</span> <span class="o">@</span> <span class="p">(</span><span class="n">basis</span><span class="o">.</span><span class="n">mH</span> <span class="o">@</span> <span class="n">h</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">-</span> <span class="p">(</span><span class="n">h</span> <span class="o">@</span> <span class="n">basis</span><span class="p">)</span> <span class="o">@</span> <span class="n">basis</span><span class="o">.</span><span class="n">mH</span></div>
+
+
+
+<div class="viewcode-block" id="doppler_band_basis_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.doppler_band_basis_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">doppler_band_basis_torch</span><span class="p">(</span>
+    <span class="n">num_slots</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">half_width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">dtype</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">dtype</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Torch twin of :func:`aerial_isac.sensing.rangedoppler.doppler_band_basis`.</span>
+
+<span class="sd">    The dictionary's SVD runs in double precision, as the numpy side's does,</span>
+<span class="sd">    and the basis is cast to ``dtype`` at the end.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    torch.Tensor</span>
+<span class="sd">        ``(num_slots, rank)``, orthonormal columns.</span>
+<span class="sd">    """</span>
+    <span class="n">num_slots</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_slots</span><span class="p">)</span>
+    <span class="n">half_width</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">half_width</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">half_width</span> <span class="o">&lt;=</span> <span class="mf">0.5</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"half_width must lie in [0, 0.5] cycles per slot, got </span><span class="si">{</span><span class="n">half_width</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">constant</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">full</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">num_slots</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">num_slots</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">complex128</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">half_width</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">constant</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">shannon</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">half_width</span> <span class="o">*</span> <span class="n">num_slots</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">half_width</span><span class="p">,</span> <span class="n">half_width</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">shannon</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">slots</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num_slots</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">phase</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">slots</span><span class="p">,</span> <span class="n">grid</span><span class="p">)</span>
+    <span class="n">dictionary</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">polar</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">phase</span><span class="p">),</span> <span class="n">phase</span><span class="p">)</span>
+    <span class="n">largest</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_norm</span><span class="p">(</span><span class="n">dictionary</span><span class="p">,</span> <span class="nb">ord</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">rest</span> <span class="o">=</span> <span class="n">dictionary</span> <span class="o">-</span> <span class="n">constant</span> <span class="o">@</span> <span class="p">(</span><span class="n">constant</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">dictionary</span><span class="p">)</span>
+    <span class="n">basis</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">spectrum</span> <span class="o">&gt;</span> <span class="n">DOPPLER_BAND_TOLERANCE</span> <span class="o">*</span> <span class="n">largest</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">constant</span><span class="p">,</span> <span class="n">basis</span><span class="p">[:,</span> <span class="p">:</span><span class="n">rank</span><span class="p">]],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="doppler_band_stop_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.doppler_band_stop_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">doppler_band_stop_torch</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">half_width</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Torch twin of :func:`aerial_isac.sensing.rangedoppler.doppler_band_stop`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h : torch.Tensor</span>
+<span class="sd">        ``(..., T, F)``.</span>
+<span class="sd">    half_width : float</span>
+<span class="sd">        Half-width of the band in cycles per slot.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    torch.Tensor</span>
+<span class="sd">        ``h``'s shape, complex of its precision: a real input is promoted.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">h</span><span class="o">.</span><span class="n">is_complex</span><span class="p">():</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">complex128</span> <span class="k">if</span> <span class="n">h</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">torch</span><span class="o">.</span><span class="n">float64</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">_doppler_band_basis_once</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">half_width</span><span class="p">),</span> <span class="n">h</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">h</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">-</span> <span class="n">q</span> <span class="o">@</span> <span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">h</span><span class="p">)</span></div>
+
+
+
+<span class="nd">@functools</span><span class="o">.</span><span class="n">lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_doppler_band_basis_once</span><span class="p">(</span>
+    <span class="n">num_slots</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">half_width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">dtype</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">""":func:`doppler_band_basis_torch`, built once per CPI length, band,</span>
+<span class="sd">    device and dtype: every CPI of a run shares it, and building it is an SVD</span>
+<span class="sd">    and a wait on the device, a millisecond on a GPU, which a stream of CPIs</span>
+<span class="sd">    would otherwise pay each time. Read only, since every caller shares it."""</span>
+    <span class="k">return</span> <span class="n">doppler_band_basis_torch</span><span class="p">(</span><span class="n">num_slots</span><span class="p">,</span> <span class="n">half_width</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="mti_filter_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.mti_filter_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mti_filter_torch</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Batched binomial slow-time MTI canceler.</span>
+
+<span class="sd">    High-pass filter along the slow-time axis. Torch equivalent of the</span>
+<span class="sd">    NumPy ``mti_filter`` in :mod:`aerial_isac.sensing.rangedoppler` (orders 1/2/3) but</span>
+<span class="sd">    operates on a leading batch dimension and stays on the input</span>
+<span class="sd">    device.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h : torch.Tensor, complex</span>
+<span class="sd">        ``(B, T, F)`` or ``(T, F)``.</span>
+<span class="sd">    order : int</span>
+<span class="sd">        Filter order; 1 = single-delay [-1, +1], 2 = double-delay</span>
+<span class="sd">        [+1, -2, +1], 3 = triple-delay [+1, -3, +3, -1]. Higher order</span>
+<span class="sd">        widens the DC null at the cost of one more slow-time sample.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    torch.Tensor, complex</span>
+<span class="sd">        Filtered slow-time block, length ``T - order`` along the time</span>
+<span class="sd">        axis. Same leading batch shape as ``h``.</span>
+<span class="sd">    """</span>
+    <span class="n">squeeze</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">squeeze</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected (B, T, F) or (T, F), got </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">T</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"mti order </span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2"> requires T &gt; order, got T=</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">order</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">h</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">h</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="k">elif</span> <span class="n">order</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">h</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+</span> <span class="n">h</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="k">elif</span> <span class="n">order</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">h</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="o">+</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">h</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mti order </span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2"> not supported (use 1, 2, or 3)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">squeeze</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="unpack_srs_iq_fp16_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.unpack_srs_iq_fp16_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">unpack_srs_iq_fp16_torch</span><span class="p">(</span>
+    <span class="n">raw</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">n_rx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">n_sym</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">grid_sc</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">GRID_SC</span><span class="p">,</span>
+    <span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Torch mirror of :func:`aerial_isac.sensing.srs_pilot.unpack_srs_iq_fp16`.</span>
+
+<span class="sd">    ``raw`` holds interleaved fp16 I/Q in any 16-bit dtype (Triton delivers the</span>
+<span class="sd">    srs_iq row as int16); its bytes are reinterpreted, not converted. Returns</span>
+<span class="sd">    complex64 ``[n_rx, n_sym, grid_sc]`` on ``device`` (``raw``'s by default).</span>
+<span class="sd">    """</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_rx</span><span class="p">)</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_sym</span><span class="p">)</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">grid_sc</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="k">if</span> <span class="n">raw</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">!=</span> <span class="n">expected</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"srs_iq row of </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="si">}</span><span class="s2"> samples, expected n_rx*n_sym*grid_sc*2 = </span><span class="si">{</span><span class="n">expected</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"(n_rx=</span><span class="si">{</span><span class="n">n_rx</span><span class="si">}</span><span class="s2">, n_sym=</span><span class="si">{</span><span class="n">n_sym</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">non_blocking</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float16</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">view_as_complex</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_rx</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_sym</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">grid_sc</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="despread_srs_grid_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.despread_srs_grid_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">despread_srs_grid_torch</span><span class="p">(</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">x_conj</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">sc_on</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">sym</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Torch mirror of :func:`aerial_isac.sensing.srs_pilot.despread_srs_grid`:</span>
+<span class="sd">    ``H = Y[sym, sc_on] * conj(X)`` on a grid ``[A, n_sym, SC]``.</span>
+
+<span class="sd">    One UE: ``sym`` an int, ``sc_on`` and ``x_conj`` ``[M]``, returns ``[A, M]``.</span>
+<span class="sd">    Several UEs in one gather: ``sym`` a long tensor ``[U, 1]``, ``sc_on`` and</span>
+<span class="sd">    ``x_conj`` ``[U, M]``, returns ``[A, U, M]``.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">grid</span><span class="p">[:,</span> <span class="n">sym</span><span class="p">,</span> <span class="n">sc_on</span><span class="p">]</span> <span class="o">*</span> <span class="n">x_conj</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_norm_slot_dim</span><span class="p">(</span><span class="n">ndim</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">slot_dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">slot_dim</span><span class="p">)</span> <span class="o">%</span> <span class="nb">int</span><span class="p">(</span><span class="n">ndim</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="n">ndim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"slot_dim </span><span class="si">{</span><span class="n">slot_dim</span><span class="si">}</span><span class="s2"> is the subcarrier axis of a </span><span class="si">{</span><span class="n">ndim</span><span class="si">}</span><span class="s2">-D tensor; "</span>
+            <span class="s2">"subcarriers must stay last"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">d</span>
+
+
+<div class="viewcode-block" id="pdp_incoherent_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.pdp_incoherent_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pdp_incoherent_torch</span><span class="p">(</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">fft_size_delay</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">slot_dim</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">freq_centered</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">range_bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Incoherent PDP: per-slot IFFT -&gt; ``|.|^2`` -&gt; mean over slow-time.</span>
+
+<span class="sd">    Torch mirror of the incoherent half of</span>
+<span class="sd">    :func:`aerial_isac.sensing.rangedoppler.compute_pdp`. Default ``freq_centered=False``</span>
+<span class="sd">    matches the live SRS path (comb starts at DC).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h : complex tensor with subcarriers last and slow-time at ``slot_dim``</span>
+<span class="sd">        (the dApp ring layout is ``[A, W, K]`` so ``slot_dim=1``).</span>
+<span class="sd">    fft_size_delay : IFFT length.</span>
+<span class="sd">    slot_dim : position of the slow-time axis.</span>
+<span class="sd">    freq_centered : if True, ``fftshift`` subcarriers before the delay IFFT.</span>
+<span class="sd">    range_bins : keep only the first ``range_bins`` delay bins before the</span>
+<span class="sd">        power and the mean; equal to cropping the output. ``None`` keeps all.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pdp : float32 ``[..., range_bins or fft_size_delay]`` with the slow-time</span>
+<span class="sd">        axis removed.</span>
+<span class="sd">    """</span>
+    <span class="n">slot_dim</span> <span class="o">=</span> <span class="n">_norm_slot_dim</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">ndim</span><span class="p">,</span> <span class="n">slot_dim</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">freq_centered</span> <span class="k">else</span> <span class="n">h</span>
+    <span class="n">h_delay</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">fft_size_delay</span><span class="p">),</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">range_bins</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">h_delay</span> <span class="o">=</span> <span class="n">h_delay</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="nb">int</span><span class="p">(</span><span class="n">range_bins</span><span class="p">)]</span>
+    <span class="n">pdp</span> <span class="o">=</span> <span class="p">(</span><span class="n">h_delay</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">square</span><span class="p">()</span> <span class="o">+</span> <span class="n">h_delay</span><span class="o">.</span><span class="n">imag</span><span class="o">.</span><span class="n">square</span><span class="p">())</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="n">slot_dim</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pdp</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># Kaiser beta values for the named tapers below. Higher beta trades a wider</span>
+<span class="c1"># main lobe for lower sidelobes (beta=6 ~ -60 dB, beta=12 ~ -100 dB).</span>
+<span class="n">_KAISER_BETA</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"kaiser6"</span><span class="p">:</span> <span class="mf">6.0</span><span class="p">,</span> <span class="s2">"kaiser12"</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">}</span>
+
+<span class="n">WINDOW_NAMES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"hann"</span><span class="p">,</span> <span class="s2">"hamming"</span><span class="p">,</span> <span class="s2">"blackman"</span><span class="p">,</span> <span class="s2">"kaiser6"</span><span class="p">,</span> <span class="s2">"kaiser12"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="symmetric_window">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.symmetric_window">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">symmetric_window</span><span class="p">(</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">dtype</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return a symmetric taper of ``length`` samples (endpoints included).</span>
+
+<span class="sd">    All windows use ``periodic=False`` so they match the NumPy symmetric</span>
+<span class="sd">    convention (endpoints at/near zero). ``name='none'`` returns an all-ones</span>
+<span class="sd">    window. Supported names are listed in :data:`WINDOW_NAMES`.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">length</span><span class="p">),</span> <span class="mi">0</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"none"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">length</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"hann"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">hann_window</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"hamming"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">hamming_window</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"blackman"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">blackman_window</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_KAISER_BETA</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kaiser_window</span><span class="p">(</span>
+            <span class="n">length</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">_KAISER_BETA</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
+        <span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown window: </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> (expected one of </span><span class="si">{</span><span class="n">WINDOW_NAMES</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span></div>
+
+
+
+<span class="n">CLUTTER_MODES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"subspace_projection"</span><span class="p">,</span> <span class="s2">"svd"</span><span class="p">,</span> <span class="s2">"gram"</span><span class="p">,</span> <span class="s2">"mti"</span><span class="p">,</span> <span class="s2">"mti_svd"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="suppress_clutter_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.suppress_clutter_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">suppress_clutter_torch</span><span class="p">(</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">clutter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">svd_num_clutter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">svd_fallback</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">gram_fp64</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">mti_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">band</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Static rejection on a slow-time CSI tile ``(B, T, F)``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    clutter : {"none", "subspace_projection", "svd", "gram", "mti", "mti_svd"}</span>
+<span class="sd">        ``"subspace_projection"`` removes the time mean</span>
+<span class="sd">        (:func:`clutter_subspace_projection_torch`). ``"svd"`` removes the top</span>
+<span class="sd">        ``svd_num_clutter`` singular components; ``"gram"`` removes the same</span>
+<span class="sd">        subspace through the ``(T, T)`` Gram matrix</span>
+<span class="sd">        (:func:`gram_clutter_suppression_torch`). ``"mti"`` applies a binomial</span>
+<span class="sd">        slow-time canceler of length ``mti_order``, which drops the first</span>
+<span class="sd">        ``mti_order`` slots; ``"mti_svd"`` follows it with ``"svd"``.</span>
+<span class="sd">        ``"none"`` leaves the tile as it is, the reference a method is judged</span>
+<span class="sd">        against.</span>
+<span class="sd">    svd_fallback : bool</span>
+<span class="sd">        With ``"subspace_projection"``, also remove the top singular component</span>
+<span class="sd">        of what the projection leaves.</span>
+<span class="sd">    gram_fp64 : bool</span>
+<span class="sd">        With ``"gram"``, run the Gram and its eigendecomposition in complex128.</span>
+<span class="sd">    band : float, optional</span>
+<span class="sd">        Half-width of a Doppler band around zero removed at every delay after</span>
+<span class="sd">        ``clutter``, in cycles per slot (Hz over the slot rate); see</span>
+<span class="sd">        :func:`doppler_band_stop_torch`. ``0`` removes zero Doppler alone.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``clutter`` is not one of :data:`CLUTTER_MODES`.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"subspace_projection"</span><span class="p">:</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">clutter_subspace_projection_torch</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">svd_fallback</span><span class="p">:</span>
+            <span class="n">h</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">svd_clutter_suppression_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"svd"</span><span class="p">:</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">svd_clutter_suppression_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">svd_num_clutter</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"gram"</span><span class="p">:</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">gram_clutter_suppression_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">svd_num_clutter</span><span class="p">),</span> <span class="n">fp64</span><span class="o">=</span><span class="n">gram_fp64</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"mti"</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">mti_filter_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">mti_order</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"mti_svd"</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">mti_filter_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">mti_order</span><span class="p">))</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">svd_clutter_suppression_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">svd_num_clutter</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="o">!=</span> <span class="s2">"none"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown clutter mode </span><span class="si">{</span><span class="n">clutter</span><span class="si">!r}</span><span class="s2">; expected one of </span><span class="si">{</span><span class="n">CLUTTER_MODES</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">band</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">doppler_band_stop_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">band</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span></div>
+
+
+
+<div class="viewcode-block" id="apply_slow_time_window_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.apply_slow_time_window_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_slow_time_window_torch</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Taper ``h`` ``(..., T, F)`` along slow time ``T`` with the named</span>
+<span class="sd">    symmetric ``window`` (see :data:`WINDOW_NAMES`)."""</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">window</span> <span class="o">==</span> <span class="s2">"none"</span> <span class="ow">or</span> <span class="n">T</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">h</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">symmetric_window</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="n">w</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="apply_range_window_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.apply_range_window_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_range_window_torch</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Taper ``h`` ``(..., T, F)`` across the subcarriers ``F`` with the named</span>
+<span class="sd">    symmetric ``window``, before the delay transform."""</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">window</span> <span class="o">==</span> <span class="s2">"none"</span> <span class="ow">or</span> <span class="n">F</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">h</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">symmetric_window</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="n">w</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="range_doppler_pipeline_torch">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.range_doppler_pipeline_torch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">range_doppler_pipeline_torch</span><span class="p">(</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">fft_size_delay</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">fft_size_doppler</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">clutter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">,</span>
+    <span class="n">svd_num_clutter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">svd_fallback</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">gram_fp64</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">mti_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">clutter_band</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">slow_time_window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">,</span>
+    <span class="n">range_window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">,</span>
+    <span class="n">notch_width_bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">return_complex</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">normalize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">slow_time_idx</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">freq_centered</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">range_bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Batched range-Doppler map of a slow-time CSI tile.</span>
+
+<span class="sd">    Torch equivalent of :func:`aerial_isac.sensing.rangedoppler.compute_rd`::</span>
+
+<span class="sd">        suppress_clutter_torch -&gt; apply_slow_time_window_torch</span>
+<span class="sd">                -&gt; apply_range_window_torch -&gt; [fftshift(F) if freq_centered]</span>
+<span class="sd">                -&gt; ifft(R, dim=-1) -&gt; fft(D, dim=1)</span>
+<span class="sd">                -&gt; fftshift(D) -&gt; [abs] -&gt; [notch] -&gt; [normalize]</span>
+
+<span class="sd">    NumPy's ``np.fft.ifft(x, n=N)`` divides by ``N`` and zero-pads when</span>
+<span class="sd">    ``N`` exceeds the input length. ``torch.fft.ifft(x, n=N)`` uses the</span>
+<span class="sd">    same default normalization (``norm='backward'``) and padding rule, so</span>
+<span class="sd">    the two paths agree numerically up to floating-point noise.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h : torch.Tensor, complex</span>
+<span class="sd">        Slow-time CSI tile, shape ``(B, T, F)``.</span>
+<span class="sd">    fft_size_delay, fft_size_doppler : int</span>
+<span class="sd">        FFT sizes for the range and Doppler axes. Smaller-than-input</span>
+<span class="sd">        truncates; larger zero-pads.</span>
+<span class="sd">    clutter, svd_num_clutter, svd_fallback, gram_fp64, mti_order :</span>
+<span class="sd">        Forwarded to :func:`suppress_clutter_torch`. The MTI modes trim the</span>
+<span class="sd">        slow-time axis from ``T`` to ``T - mti_order``; the Doppler FFT</span>
+<span class="sd">        zero-pads to ``fft_size_doppler`` regardless, so the output shape and</span>
+<span class="sd">        velocity axis are unchanged.</span>
+<span class="sd">    clutter_band : float, optional</span>
+<span class="sd">        The ``band`` of :func:`suppress_clutter_torch`.</span>
+<span class="sd">    slow_time_window, range_window : str</span>
+<span class="sd">        Forwarded to :func:`apply_slow_time_window_torch` and</span>
+<span class="sd">        :func:`apply_range_window_torch`.</span>
+<span class="sd">    notch_width_bins : int, optional</span>
+<span class="sd">        Half-width (each side) of a zero-Doppler notch zeroed after the</span>
+<span class="sd">        Doppler FFT; ``0`` zeroes only the v=0 bin. ``None`` applies none.</span>
+<span class="sd">    return_complex : bool</span>
+<span class="sd">        If True, return complex spectrum; else float32 magnitudes.</span>
+<span class="sd">    normalize : bool</span>
+<span class="sd">        Per-batch normalize-to-max if True.</span>
+<span class="sd">    slow_time_idx : torch.Tensor, optional</span>
+<span class="sd">        Integer slot offsets ``n_k`` (length ``T``) of the slow-time samples</span>
+<span class="sd">        on the uniform grid. When given, the Doppler FFT is replaced by a</span>
+<span class="sd">        non-uniform DFT evaluated at ``n_k`` (already fftshifted), which</span>
+<span class="sd">        reduces exactly to ``fftshift(fft(.,D))`` when ``n_k = 0..T-1`` and</span>
+<span class="sd">        suppresses the leakage of a uniform FFT over UL/DL-gapped samples.</span>
+<span class="sd">    freq_centered : bool</span>
+<span class="sd">        Whether the subcarrier axis is DC-centered and needs an ``fftshift(F)``</span>
+<span class="sd">        before the delay IFFT. True for DC-centered subcarrier layouts; set</span>
+<span class="sd">        False for SRS, whose comb runs naturally from DC.</span>
+<span class="sd">    range_bins : int, optional</span>
+<span class="sd">        Keep only the first ``range_bins`` delay bins, before the Doppler</span>
+<span class="sd">        transform. The Doppler transform acts on each delay bin on its own, so</span>
+<span class="sd">        this equals cropping the output at ``range_bins / fft_size_delay`` of</span>
+<span class="sd">        the Doppler work. With ``normalize`` the peak is taken over the kept</span>
+<span class="sd">        bins only. ``None`` keeps every bin.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    rd : torch.Tensor</span>
+<span class="sd">        ``(B, fft_size_doppler, range_bins or fft_size_delay)``, float32 (or</span>
+<span class="sd">        complex if ``return_complex=True``).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">h</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected (B, T, F), got </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">h</span> <span class="o">=</span> <span class="n">suppress_clutter_torch</span><span class="p">(</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">clutter</span><span class="p">,</span> <span class="n">svd_num_clutter</span><span class="o">=</span><span class="n">svd_num_clutter</span><span class="p">,</span> <span class="n">svd_fallback</span><span class="o">=</span><span class="n">svd_fallback</span><span class="p">,</span>
+        <span class="n">gram_fp64</span><span class="o">=</span><span class="n">gram_fp64</span><span class="p">,</span> <span class="n">mti_order</span><span class="o">=</span><span class="n">mti_order</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">clutter_band</span><span class="p">)</span>
+    <span class="c1"># Mirrors NumPy compute_rd's ``slow_time_idx[order:]``.</span>
+    <span class="k">if</span> <span class="n">slow_time_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">clutter</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"mti"</span><span class="p">,</span> <span class="s2">"mti_svd"</span><span class="p">):</span>
+        <span class="n">slow_time_idx</span> <span class="o">=</span> <span class="n">slow_time_idx</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">mti_order</span><span class="p">):]</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">apply_range_window_torch</span><span class="p">(</span><span class="n">apply_slow_time_window_torch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">slow_time_window</span><span class="p">),</span> <span class="n">range_window</span><span class="p">)</span>
+
+    <span class="c1"># DC-centered subcarrier layouts need fftshift before the delay IFFT;</span>
+    <span class="c1"># SRS comb is natural order from DC, so skip it (freq_centered=False).</span>
+    <span class="k">if</span> <span class="n">freq_centered</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">h_delay</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">fft_size_delay</span><span class="p">),</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>        <span class="c1"># (B, T, R)</span>
+    <span class="k">del</span> <span class="n">h</span>                                                             <span class="c1"># free the F-axis slab</span>
+    <span class="k">if</span> <span class="n">range_bins</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">h_delay</span> <span class="o">=</span> <span class="n">h_delay</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="nb">int</span><span class="p">(</span><span class="n">range_bins</span><span class="p">)]</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">fft_size_doppler</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">slow_time_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">h_dd</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">D</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                     <span class="c1"># (B, D, R)</span>
+        <span class="k">del</span> <span class="n">h_delay</span>
+        <span class="n">shifted</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">slow_time_idx</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">h_delay</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">numel</span><span class="p">())</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">h_delay</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"slow_time_idx len </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">numel</span><span class="p">())</span><span class="si">}</span><span class="s2"> != T </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">h_delay</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">h_delay</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">D</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">E</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">((</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">D</span><span class="p">)</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">h_delay</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">h_dd</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">h_delay</span><span class="p">)</span>                              <span class="c1"># (B, D, R), fftshifted</span>
+        <span class="k">del</span> <span class="n">h_delay</span>
+        <span class="n">shifted</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="c1"># The Doppler-axis fftshift is the OOM hot-spot: it allocates a second</span>
+    <span class="c1"># copy of (B, D, R). For real magnitudes ``|fftshift(x)| ==</span>
+    <span class="c1"># fftshift(|x|)``, so we can absolute-value first and roll the float32</span>
+    <span class="c1"># tensor instead of the complex64 one. That halves the second-copy</span>
+    <span class="c1"># cost and brings peak memory down to roughly one (B, D, R) complex</span>
+    <span class="c1"># plus one (B, D, R) float32, instead of two complex copies. The NUDFT</span>
+    <span class="c1"># path already emits the fftshifted axis, so it skips the roll.</span>
+    <span class="k">if</span> <span class="n">return_complex</span><span class="p">:</span>
+        <span class="n">rd</span> <span class="o">=</span> <span class="n">h_dd</span> <span class="k">if</span> <span class="n">shifted</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_dd</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">del</span> <span class="n">h_dd</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">rd</span> <span class="o">=</span> <span class="n">h_dd</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="k">del</span> <span class="n">h_dd</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">shifted</span><span class="p">:</span>
+            <span class="n">rd</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">rd</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">notch_width_bins</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">d_size</span> <span class="o">=</span> <span class="n">rd</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">d_size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">center</span> <span class="o">=</span> <span class="n">d_size</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="n">lo</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">center</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">notch_width_bins</span><span class="p">))</span>
+            <span class="n">hi</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">d_size</span><span class="p">,</span> <span class="n">center</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">notch_width_bins</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">hi</span> <span class="o">&gt;</span> <span class="n">lo</span><span class="p">:</span>
+                <span class="n">rd</span><span class="p">[:,</span> <span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="n">normalize</span><span class="p">:</span>
+        <span class="n">mx</span> <span class="o">=</span> <span class="n">rd</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">amax</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">clamp_min</span><span class="p">(</span><span class="mf">1e-12</span><span class="p">)</span>
+        <span class="n">rd</span> <span class="o">=</span> <span class="n">rd</span> <span class="o">/</span> <span class="n">mx</span>
+    <span class="k">return</span> <span class="n">rd</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_device">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.torch_ops.html#aerial_isac.sensing.torch_ops.resolve_device">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_device</span><span class="p">(</span><span class="n">preference</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Resolve a command's ``--device`` into a ``torch.device``.</span>
+
+<span class="sd">    The one place a command's device choice is resolved, so ``"auto"`` means</span>
+<span class="sd">    the same in every one: CUDA when torch sees a GPU, the CPU otherwise. Any</span>
+<span class="sd">    other value is a torch device, ``"cpu"``, ``"cuda"`` or ``"cuda:1"``, and a</span>
+<span class="sd">    CUDA one is refused when there is no GPU rather than failing at the first</span>
+<span class="sd">    tensor moved to it.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If torch does not know the device.</span>
+<span class="sd">    RuntimeError</span>
+<span class="sd">        If it is a CUDA device and no GPU is available, or not that many.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">preference</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="n">preference</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown device </span><span class="si">{</span><span class="n">preference</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"cuda"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"device </span><span class="si">{</span><span class="n">preference</span><span class="si">!r}</span><span class="s2"> requested, but no CUDA device is available"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"cuda"</span> <span class="ow">and</span> <span class="n">device</span><span class="o">.</span><span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">device_count</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="n">device</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"device </span><span class="si">{</span><span class="n">preference</span><span class="si">!r}</span><span class="s2"> requested, but there are </span><span class="si">{</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">device_count</span><span class="p">()</span><span class="si">}</span><span class="s2"> CUDA devices"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">device</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+<div class="bd-sidebar-secondary"></div>
+
+
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ISAC dApp 002: Multi-UE Sensing and Tracking &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dapps/isac-dapp-002/README';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Ray-Traced Scenarios" href="../../examples/simulation/README.html" />
+    <link rel="prev" title="ISAC dApp 001: Range-Doppler Sensing" href="../isac-dapp-001/README.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ISAC dApp 002: Multi-UE Sensing and Tracking</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="isac-dapp-002-multi-ue-sensing-and-tracking">
+<h1>ISAC dApp 002: Multi-UE Sensing and Tracking<a class="headerlink" href="#isac-dapp-002-multi-ue-sensing-and-tracking" title="Link to this heading">#</a></h1>
+<p>Bistatic sensing from the <strong>raw SRS I/Q of every UE</strong> in the cell, with live
+multistatic tracking. The dApp subscribes to SRS I/Q telemetry via E3. Each UE
+is LS-despread with its own pilot into its own slot ring. Every
+<code class="docutils literal notranslate"><span class="pre">snapshot_interval_s</span></code>, the last <code class="docutils literal notranslate"><span class="pre">cpi_slots</span></code> slots of each UE form a coherent
+processing interval (CPI), the window of consecutive slots one map is computed
+from. The Triton model turns each CPI into a range-Doppler map and CFAR
+detections, the same processing as the offline measured-data pipeline. With a
+site file, a second thread fuses the detections of every UE link into target
+tracks. Maps and tracks are published over ZMQ, and a web visualizer shows them.</p>
+<div align="center">
+  <img src="visualizer/isac-dapp-002-visualizer.png" alt="ISAC dApp 002 visualizer" width="1000">
+  <p><em>Range-Doppler map of each UE, with the tracks on the site plan</em></p>
+</div>
+<section id="layout">
+<h2>Layout<a class="headerlink" href="#layout" title="Link to this heading">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>.
+├── isac_app.cpp / .h             # E3 indication handler + Triton glue
+├── triton_integration/           # Triton C API engine (in-process)
+├── visualizer/                   # Flask web app: per-UE maps, tracks on the site plan
+├── scripts/                      # Triton model + deploy
+├── tools/                        # Optional RNTI to IMSI resolver
+├── config/                       # e3_config (dApp) + app_config (DSP, tracking) + site
+├── compose.yml / Dockerfile      # Container service + image
+├── start_services.sh             # Container entrypoint: deploy model + dApp + visualizer
+└── restart_script.sh             # Host-side rebuild/restart helper
+</pre></div>
+</div>
+</section>
+<section id="run">
+<h2>Run<a class="headerlink" href="#run" title="Link to this heading">#</a></h2>
+<p>The dApp loads two configs: <code class="docutils literal notranslate"><span class="pre">config/e3_config.json</span></code> (deployment, E3 agents,
+logging) and <code class="docutils literal notranslate"><span class="pre">config/app_config.json</span></code> (DSP, tracking, visualizer), linked by
+<code class="docutils literal notranslate"><span class="pre">app_config_file</span></code>. Adjust them and <code class="docutils literal notranslate"><span class="pre">compose.yml</span></code> for your setup (IPC mode,
+GPU/MIG device, ports, E3 Manager core overrides) before running.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./restart_script.sh<span class="w">                        </span><span class="c1"># start (builds the image on first run)</span>
+./restart_script.sh<span class="w"> </span>-a<span class="w"> </span>my_app_config.json<span class="w">  </span><span class="c1"># another app config under config/</span>
+./restart_script.sh<span class="w"> </span>-b<span class="w">                     </span><span class="c1"># rebuild after source changes</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">config/</span></code> is mounted into the container, so config edits apply on the next start
+without rebuilding. Options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-b,</span> <span class="pre">--build</span></code> rebuild the image; needed after C++/source changes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-c,</span> <span class="pre">--config</span> <span class="pre">PATH</span></code> select the E3 config (a bare name resolves under <code class="docutils literal notranslate"><span class="pre">config/</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-a,</span> <span class="pre">--app-config</span> <span class="pre">PATH</span></code> select the app config (a bare name resolves under
+<code class="docutils literal notranslate"><span class="pre">config/</span></code>, a path elsewhere is staged into it). An app config naming a
+<code class="docutils literal notranslate"><span class="pre">site_file</span></code> or <code class="docutils literal notranslate"><span class="pre">ue_map_file</span></code> must live under <code class="docutils literal notranslate"><span class="pre">config/</span></code> with those files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-r,</span> <span class="pre">--run</span> <span class="pre">DIR</span></code> mount a dataset run’s directory read only, together with <code class="docutils literal notranslate"><span class="pre">-a</span></code> (see
+<a class="reference internal" href="../../docs/replaying-traces-with-e3agent-standalone.html#isac-dapp-002"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">replaying-traces-with-e3agent-standalone.md</span></code></span></a>).</p></li>
+</ul>
+<p>The dApp auto-subscribes to the SRS telemetry on startup
+(<code class="docutils literal notranslate"><span class="pre">e3_manager.e3_agents[].subscription_options</span></code>). Endpoints once up:</p>
+<ul class="simple">
+<li><p>Visualizer: <code class="docutils literal notranslate"><span class="pre">http://&lt;host&gt;:5001/</span></code></p></li>
+<li><p>Maps and tracks ZMQ pub: <code class="docutils literal notranslate"><span class="pre">tcp://&lt;host&gt;:5559</span></code></p></li>
+<li><p>E3 dApp endpoint: <code class="docutils literal notranslate"><span class="pre">tcp://&lt;host&gt;:5558</span></code></p></li>
+</ul>
+<p>The host needs Docker with the <code class="docutils literal notranslate"><span class="pre">nvidia</span></code> runtime and <code class="docutils literal notranslate"><span class="pre">jq</span></code>. If
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">info</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">-i</span> <span class="pre">runtimes</span></code> does not list <code class="docutils literal notranslate"><span class="pre">nvidia</span></code>, register it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nvidia-ctk<span class="w"> </span>runtime<span class="w"> </span>configure<span class="w"> </span>--runtime<span class="o">=</span>docker<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>docker
+</pre></div>
+</div>
+<p>The page loads Plotly from a CDN, so the machine running the browser needs
+internet access, the dApp host does not.</p>
+<section id="live-gnb">
+<h3>Live gNB<a class="headerlink" href="#live-gnb" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./restart_script.sh<span class="w"> </span>-c<span class="w"> </span>e3_config_live.json
+</pre></div>
+</div>
+<p>It runs with the <a class="reference internal" href="#live-rnti-to-imsi-mapping">live UE map</a> and tracking on
+<code class="docutils literal notranslate"><span class="pre">config/site_example.json</span></code>, where you put your UEs’ IMSIs and positions. Keep
+your own settings in copies named <code class="docutils literal notranslate"><span class="pre">config/*_local.json</span></code>.</p>
+</section>
+</section>
+<section id="site-and-ue-map">
+<h2>Site and UE map<a class="headerlink" href="#site-and-ue-map" title="Link to this heading">#</a></h2>
+<p>Tracking needs to know where each UE is. The UE is named by its IMSI, but the
+SRS telemetry names it by its RNTI, so two files are needed, both under
+<code class="docutils literal notranslate"><span class="pre">config/</span></code> or both in the run directory given with <code class="docutils literal notranslate"><span class="pre">-r</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">site_file</span></code>: a JSON with <code class="docutils literal notranslate"><span class="pre">nodes</span></code>, each with a <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">pose.position</span></code>
+<code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">z]</span></code> in metres. The O-RU is named <code class="docutils literal notranslate"><span class="pre">ru</span></code>; every UE carries its <code class="docutils literal notranslate"><span class="pre">imsi</span></code>.
+Each UE becomes a link <code class="docutils literal notranslate"><span class="pre">&lt;IMSI&gt;-&gt;RU</span></code>. <code class="docutils literal notranslate"><span class="pre">config/site_example.json</span></code> is one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ue_map_file</span></code>: a CSV with one row per attach: <code class="docutils literal notranslate"><span class="pre">rnti</span></code> (hex), <code class="docutils literal notranslate"><span class="pre">imsi</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">t_start</span></code> and <code class="docutils literal notranslate"><span class="pre">t_end</span></code>, when the UE held the RNTI, in seconds since 1970 on the
+slots’ TAI clock (<code class="docutils literal notranslate"><span class="pre">t_end</span></code> empty while attached). A row repeating an earlier
+row’s <code class="docutils literal notranslate"><span class="pre">rnti</span></code> and <code class="docutils literal notranslate"><span class="pre">t_start</span></code> is an update of that attach and replaces it. Each
+dataset run ships one as <code class="docutils literal notranslate"><span class="pre">ue_map.csv</span></code>. The dApp re-reads the file whenever it changes.</p></li>
+</ul>
+<p>A UE with no IMSI, or whose IMSI the site does not place, still gets its maps and
+detections, published with link <code class="docutils literal notranslate"><span class="pre">&lt;RNTI&gt;-&gt;RU</span></code>, but it is not tracked. Without a
+site file, tracking is off.</p>
+</section>
+<section id="live-rnti-to-imsi-mapping">
+<h2>Live RNTI to IMSI mapping<a class="headerlink" href="#live-rnti-to-imsi-mapping" title="Link to this heading">#</a></h2>
+<p>A UE gets a new RNTI at every attach, so on a live network <code class="docutils literal notranslate"><span class="pre">ue_map_file</span></code> needs
+a new row each time, with <code class="docutils literal notranslate"><span class="pre">t_start</span></code> on the host’s clock, which on an Aerial
+server runs on TAI like the slots. The optional resolver in <code class="docutils literal notranslate"><span class="pre">tools/</span></code> writes
+these rows as UEs attach, and appends each again with its <code class="docutils literal notranslate"><span class="pre">t_end</span></code> when the UE
+detaches. The dApp only reads the file, so your own tool, or
+rows added by hand after each attach, work as well.</p>
+<p>The resolver runs on the host and is no part of the image. It is tested with the
+OAI gNB and the OAI 5G core, with test SIMs whose SUCI is not concealed, and can
+be adapted to other stacks. It reads
+each RRC context’s RNTI from the gNB’s <code class="docutils literal notranslate"><span class="pre">nrRRC_stats.log</span></code> and captures N2 with
+<code class="docutils literal notranslate"><span class="pre">tshark</span></code> to read the IMSI at registration. Turn it on in the app config:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"ue_map_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ue_map_live.csv"</span><span class="p">,</span>
+<span class="nt">"live_ue_map"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rrc_stats"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/var/log/oai/nrRRC_stats.log"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"n2_iface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"oai-cn5g"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"plmn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00101"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The gNB rewrites <code class="docutils literal notranslate"><span class="pre">nrRRC_stats.log</span></code> every second. The Aerial Testbed gNB composes
+write it to <code class="docutils literal notranslate"><span class="pre">/var/log/oai</span></code> on the host.</p>
+<p><code class="docutils literal notranslate"><span class="pre">restart_script.sh</span></code> then starts the resolver before the container and stops it
+when the dApp exits. Its output goes to <code class="docutils literal notranslate"><span class="pre">logs/watch_live.log</span></code>, and the script
+stops if the resolver fails to start. To run it alone:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python3<span class="w"> </span>tools/watch_live.py<span class="w"> </span>--stats<span class="w"> </span>/var/log/oai/nrRRC_stats.log<span class="w"> </span>--csv<span class="w"> </span>config/ue_map_live.csv
+</pre></div>
+</div>
+<p>Requirements, all on the host (the container needs nothing extra):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sudo</span></code>: capturing N2 needs <code class="docutils literal notranslate"><span class="pre">CAP_NET_RAW</span></code>, and the script asks for the password
+once.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tshark</span></code> (<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">tshark</span></code>) and <code class="docutils literal notranslate"><span class="pre">python3</span></code>; the resolver uses the
+standard library only.</p></li>
+<li><p>The bridge that carries N2 (<code class="docutils literal notranslate"><span class="pre">n2_iface</span></code>).</p></li>
+</ul>
+<p>The IMSI is on N2 only when a UE registers, so start the dApp first, then attach
+the UEs (or toggle airplane mode on UEs already attached).</p>
+<p>A longer-term path needs no gNB file. An L2 E3 Agent would publish each UE’s
+RNTI, CU UE ID and 5G-TMSI as telemetry. Joining them to the IMSI still needs
+information from the core network, or another way to identify the UE.</p>
+<p>Use the resolver only on networks you operate, with the consent of the SIM
+holders. <code class="docutils literal notranslate"><span class="pre">config/ue_map_live.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">logs/watch_live.log</span></code> also hold IMEISVs,
+which identify handsets, so keep them out of anything you share.</p>
+</section>
+<section id="configuration-config-app-config-json-application-isac-srs">
+<span id="configuration-configapp_configjson--applicationisac_srs"></span><h2>Configuration (<code class="docutils literal notranslate"><span class="pre">config/app_config.json</span> <span class="pre">::</span> <span class="pre">application.isac_srs</span></code>)<a class="headerlink" href="#configuration-config-app-config-json-application-isac-srs" title="Link to this heading">#</a></h2>
+<p><strong>Default</strong> is the value used when a key is absent.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_ant</span></code></p></td>
+<td><p>4</p></td>
+<td><p>RX antennas</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">srs_n_sym_buf</span></code></p></td>
+<td><p>6</p></td>
+<td><p>SRS symbols buffered per slot</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cpi_slots</span></code></p></td>
+<td><p>128</p></td>
+<td><p>Slots per CPI</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">snapshot_interval_s</span></code></p></td>
+<td><p>0.32</p></td>
+<td><p>A CPI per UE every this many seconds</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slot_rate_hz</span></code></p></td>
+<td><p>400.0</p></td>
+<td><p>SRS slot rate</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">carrier_hz</span></code> / <code class="docutils literal notranslate"><span class="pre">scs_hz</span></code></p></td>
+<td><p>3.62499e9 / 30000</p></td>
+<td><p>Carrier and subcarrier spacing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrections.timing_advance.mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;per_slot&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;per_slot&quot;</span></code> (each slot’s TA removed) or <code class="docutils literal notranslate"><span class="pre">&quot;window_median&quot;</span></code> (one median TA per CPI)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrections.timing_advance.max_abs_us</span></code></p></td>
+<td><p>10.0</p></td>
+<td><p>A slot whose TA lies outside ±this (µs) is left uncorrected; with <code class="docutils literal notranslate"><span class="pre">&quot;window_median&quot;</span></code>, the whole CPI is left uncorrected when its median TA lies outside</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrections.phase.mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;band_xcorr_common&quot;</span></code></p></td>
+<td><p>Inter-slot phase correction, per SRS port: <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;band_xcorr_common&quot;</span></code> (keeps the inter-antenna phase the angle estimate needs), <code class="docutils literal notranslate"><span class="pre">&quot;band_xcorr&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ref_tap&quot;</span></code> (per antenna)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrections.phase.zero_doppler_anchor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Anchor the correction on the zero-Doppler component</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrections.phase.gamma_gate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Correct a slot boundary only where the two slots are at least <code class="docutils literal notranslate"><span class="pre">coherence_threshold</span></code> coherent</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrections.phase.coherence_threshold</span></code></p></td>
+<td><p>0.8</p></td>
+<td><p>Coherence threshold for the gate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timing_margin_m</span></code></p></td>
+<td><p>100.0</p></td>
+<td><p>How far before zero range a UE’s direct path may arrive, as path length</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">evict_after_s</span></code></p></td>
+<td><p>1.0</p></td>
+<td><p>A UE silent this long is forgotten</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_pending_cpis</span></code></p></td>
+<td><p>16</p></td>
+<td><p>CPIs queued for the worker; more are dropped</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_batch_cpis</span></code></p></td>
+<td><p>1</p></td>
+<td><p>CPIs processed together as one batch (shipped: 16)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_maps_per_response</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Maps returned per Triton response (shipped: 4)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cpi_worker_cpus</span></code> / <code class="docutils literal notranslate"><span class="pre">tracker_cpus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>CPU cores to pin the worker and tracker threads to; empty leaves them unpinned</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">warm_up</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;config_idx&quot;:</span> <span class="pre">61,</span> <span class="pre">&quot;comb_size&quot;:</span> <span class="pre">2}</span></code></p></td>
+<td><p>Pilot the FFTs are planned for at load</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detection</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Preprocessing and CFAR, as the offline pipeline’s <code class="docutils literal notranslate"><span class="pre">DetectionConfig</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">site_file</span></code> / <code class="docutils literal notranslate"><span class="pre">ue_map_file</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p><a class="reference internal" href="#site-and-ue-map">Site and UE map</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">live_ue_map</span></code></p></td>
+<td><p>off</p></td>
+<td><p><a class="reference internal" href="#live-rnti-to-imsi-mapping">Live RNTI to IMSI mapping</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>A dApp status line every 400 slots: UEs, pending and dropped CPIs, inference time</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Load.</strong> One worker processes every UE’s CPIs, batched only for UEs that started in the same slot. If
+<code class="docutils literal notranslate"><span class="pre">verbose</span></code> reports dropped CPIs, lengthen <code class="docutils literal notranslate"><span class="pre">snapshot_interval_s</span></code>, and <code class="docutils literal notranslate"><span class="pre">cpi_slots</span></code> with it.</p>
+<section id="tracking-isac-srs-tracking">
+<span id="tracking-isac_srstracking"></span><h3>Tracking (<code class="docutils literal notranslate"><span class="pre">...isac_srs.tracking</span></code>)<a class="headerlink" href="#tracking-isac-srs-tracking" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Track when a site file is given</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link_stale_s</span></code></p></td>
+<td><p>1.0</p></td>
+<td><p>A link silent this long stops holding the others back</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">report_score</span></code></p></td>
+<td><p>8.0</p></td>
+<td><p>Tracks below this existence score are not published</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">memory_s</span></code></p></td>
+<td><p>unlimited</p></td>
+<td><p>Seconds of each track’s past kept in memory (shipped: 60). Bounds a long run’s memory; at least the stitching span the tracker reads back</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tracker</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TrackingConfig</span></code> overrides. <code class="docutils literal notranslate"><span class="pre">frame_s</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">snapshot_interval_s</span></code>; <code class="docutils literal notranslate"><span class="pre">offset_window</span></code> caps the snapshots each link’s range offset pools (shipped: 1000, 320 s). Set <code class="docutils literal notranslate"><span class="pre">surveillance_region_xy_m</span></code> to the area you track, or tracks start anywhere the links reach</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="visualizer-isac-srs-visualizer">
+<span id="visualizer-isac_srsvisualizer"></span><h3>Visualizer (<code class="docutils literal notranslate"><span class="pre">...isac_srs.visualizer</span></code>)<a class="headerlink" href="#visualizer-isac-srs-visualizer" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Spawned by <code class="docutils literal notranslate"><span class="pre">start_services.sh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">web_port</span></code></p></td>
+<td><p>5001</p></td>
+<td><p>Browser URL <code class="docutils literal notranslate"><span class="pre">http://&lt;host&gt;:5001/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">history_s</span></code></p></td>
+<td><p>10.0</p></td>
+<td><p>Length of each UE’s range-time and velocity-time history</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color_range_db</span></code></p></td>
+<td><p>25.0</p></td>
+<td><p>Initial colour span of the maps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">range_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;monostatic&quot;</span></code></p></td>
+<td><p>Displayed axes: <code class="docutils literal notranslate"><span class="pre">monostatic</span></code> = half the path length <code class="docutils literal notranslate"><span class="pre">(R_TX+R_RX)/2</span></code> and radial velocity <code class="docutils literal notranslate"><span class="pre">-rate/2</span></code>; <code class="docutils literal notranslate"><span class="pre">bistatic</span></code> = the path length and its rate, as detection and tracking use them</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">range_from_m</span></code> / <code class="docutils literal notranslate"><span class="pre">range_to_m</span></code></p></td>
+<td><p>full map</p></td>
+<td><p>Displayed range, in <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> units (shipped: -5 / 60)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_velocity_mps</span></code></p></td>
+<td><p>0.15</p></td>
+<td><p>Histories ignore <code class="docutils literal notranslate"><span class="pre">|v|</span></code> below this (static clutter), in <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> units</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stale_after_s</span></code> / <code class="docutils literal notranslate"><span class="pre">forget_after_s</span></code></p></td>
+<td><p>1.0 / 5.0</p></td>
+<td><p>A silent UE is shown as stale, then dropped</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hide_non_site_ues</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Show only the UEs of <code class="docutils literal notranslate"><span class="pre">site_file</span></code>, hiding other IMSIs and RNTIs not resolved yet. Needs <code class="docutils literal notranslate"><span class="pre">ue_map_file</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trail_s</span></code></p></td>
+<td><p>30.0</p></td>
+<td><p>Length of the track trails on the site plan</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gpu_index</span></code></p></td>
+<td><p>0</p></td>
+<td><p>NVML device for the system panel</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="outputs-zmq-port-results-pub-port">
+<span id="outputs-zmq-port-results_pub_port"></span><h2>Outputs (ZMQ, port <code class="docutils literal notranslate"><span class="pre">results_pub_port</span></code>)<a class="headerlink" href="#outputs-zmq-port-results-pub-port" title="Link to this heading">#</a></h2>
+<p>Each map is a two-part message:</p>
+<ol class="arabic simple">
+<li><p>Meta, JSON: <code class="docutils literal notranslate"><span class="pre">cell_id</span></code>, <code class="docutils literal notranslate"><span class="pre">rnti</span></code>, <code class="docutils literal notranslate"><span class="pre">imsi</span></code>, <code class="docutils literal notranslate"><span class="pre">time_s</span></code>, <code class="docutils literal notranslate"><span class="pre">shape</span></code>
+<code class="docutils literal notranslate"><span class="pre">[n_doppler,</span> <span class="pre">n_range]</span></code>, <code class="docutils literal notranslate"><span class="pre">range_m</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity_mps</span></code> as <code class="docutils literal notranslate"><span class="pre">[first</span> <span class="pre">bin,</span> <span class="pre">bin</span> <span class="pre">width]</span></code>, <code class="docutils literal notranslate"><span class="pre">los_range_m</span></code>, <code class="docutils literal notranslate"><span class="pre">latency_ms</span></code> and the <code class="docutils literal notranslate"><span class="pre">observations</span></code> (detections).</p></li>
+<li><p>The power map, float32 <code class="docutils literal notranslate"><span class="pre">[n_doppler,</span> <span class="pre">n_range]</span></code>.</p></li>
+</ol>
+<p>Tracks are a one-part JSON message, sent as tracking frames close:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"track_frames"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"time_s"</span><span class="p">:</span><span class="w"> </span><span class="mf">1761423117.3</span><span class="p">,</span><span class="w"> </span><span class="nt">"n_live"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tracks"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confirmed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.1</span><span class="p">,</span>
+<span class="w">              </span><span class="nt">"position_m"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">3.2</span><span class="p">,</span><span class="w"> </span><span class="mf">18.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.9</span><span class="p">],</span><span class="w"> </span><span class="nt">"velocity_mps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
+<span class="w">              </span><span class="nt">"position_std_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.6</span><span class="p">}]}]}</span>
+</pre></div>
+</div>
+<p>Positions are in the site file’s frame.</p>
+</section>
+<section id="e3-manager-core">
+<h2>E3 Manager core<a class="headerlink" href="#e3-manager-core" title="Link to this heading">#</a></h2>
+<p>The dApp links the E3 Manager core from the reference NVIDIA dApp implementation
+in <a class="reference external" href="https://github.com/NVIDIA/aerial-sample-apps">aerial-sample-apps</a>, which
+connects to the RAN’s E3 Agent, handles the E3AP protocol and delivers the
+subscribed telemetry. The image build fetches it at the version pinned in
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>, so there is nothing to install separately. To build against a
+fork or another branch, export <code class="docutils literal notranslate"><span class="pre">AERIAL_DAPP_CORE_REPO</span></code>/<code class="docutils literal notranslate"><span class="pre">AERIAL_DAPP_CORE_TAG</span></code>
+before <code class="docutils literal notranslate"><span class="pre">./restart_script.sh</span> <span class="pre">-b</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../isac-dapp-001/README.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">ISAC dApp 001: Range-Doppler Sensing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../examples/simulation/README.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Ray-Traced Scenarios</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layout">Layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run">Run</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#live-gnb">Live gNB</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#site-and-ue-map">Site and UE map</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#live-rnti-to-imsi-mapping">Live RNTI to IMSI mapping</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-config-app-config-json-application-isac-srs">Configuration (<code class="docutils literal notranslate"><span class="pre">config/app_config.json</span> <span class="pre">::</span> <span class="pre">application.isac_srs</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracking-isac-srs-tracking">Tracking (<code class="docutils literal notranslate"><span class="pre">...isac_srs.tracking</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizer-isac-srs-visualizer">Visualizer (<code class="docutils literal notranslate"><span class="pre">...isac_srs.visualizer</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs-zmq-port-results-pub-port">Outputs (ZMQ, port <code class="docutils literal notranslate"><span class="pre">results_pub_port</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#e3-manager-core">E3 Manager core</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1238 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.capture &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.capture';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.channel_synth" href="aerial_isac.pipeline.channel_synth.html" />
+    <link rel="prev" title="aerial_isac.pipeline.association" href="aerial_isac.pipeline.association.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.capture</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.capture">
+<span id="aerial-isac-pipeline-capture"></span><h1>aerial_isac.pipeline.capture<a class="headerlink" href="#module-aerial_isac.pipeline.capture" title="Link to this heading">#</a></h1>
+<p>Format-independent types for a measured SRS capture.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><code class="xref py py-class docutils literal notranslate"><span class="pre">UeStream</span></code></a>: one UE’s pilot configuration and the records it appears in.</p></li>
+<li><p><a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements" title="aerial_isac.pipeline.capture.SrsMeasurements"><code class="xref py py-class docutils literal notranslate"><span class="pre">SrsMeasurements</span></code></a>: the receiver’s per-record measurements on that pilot.</p></li>
+<li><p><a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture" title="aerial_isac.pipeline.capture.SrsCapture"><code class="xref py py-class docutils literal notranslate"><span class="pre">SrsCapture</span></code></a>: the protocol a capture reader implements, for random
+access to a capture by UE.</p></li>
+<li><p><a class="reference internal" href="#aerial_isac.pipeline.capture.open_capture" title="aerial_isac.pipeline.capture.open_capture"><code class="xref py py-func docutils literal notranslate"><span class="pre">open_capture()</span></code></a>: a capture opened with the reader its format needs.</p></li>
+<li><p><a class="reference internal" href="#aerial_isac.pipeline.capture.utc_from_tai" title="aerial_isac.pipeline.capture.utc_from_tai"><code class="xref py py-func docutils literal notranslate"><span class="pre">utc_from_tai()</span></code></a>: a capture timestamp as UTC.</p></li>
+<li><p><a class="reference internal" href="#aerial_isac.pipeline.capture.describe" title="aerial_isac.pipeline.capture.describe"><code class="xref py py-func docutils literal notranslate"><span class="pre">describe()</span></code></a>: what a capture holds, before anything is processed, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">main()</span></code>, the <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">capture-info</span></code> command that prints it.</p></li>
+</ul>
+<p>What a capture holds is read only from what it records about its records, not
+their IQ: when it starts and ends, and per UE the identities
+<a class="reference internal" href="aerial_isac.pipeline.run_measured_detection.html#module-aerial_isac.pipeline.run_measured_detection" title="aerial_isac.pipeline.run_measured_detection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.run_measured_detection</span></code></a> takes as <code class="docutils literal notranslate"><span class="pre">--imsi</span></code>, the span and rate
+of its records, how often they gap, and where its pilot sits. Times are given
+both as UTC and as seconds from the capture’s first record, the scale
+<code class="docutils literal notranslate"><span class="pre">--time-s</span></code>, <code class="docutils literal notranslate"><span class="pre">--start-s</span></code> and <code class="docutils literal notranslate"><span class="pre">--end-s</span></code> use:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">aerial</span><span class="o">-</span><span class="n">isac</span> <span class="n">capture</span><span class="o">-</span><span class="n">info</span> <span class="n">capture1</span><span class="o">.</span><span class="n">trace</span> <span class="n">capture2</span><span class="o">.</span><span class="n">trace</span>
+</pre></div>
+</div>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.capture.TAI_MINUS_UTC_S" title="aerial_isac.pipeline.capture.TAI_MINUS_UTC_S"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TAI_MINUS_UTC_S</span></code></a></p></td>
+<td><p>the leap seconds since 1972, 37 since 2017-01-01 and unchanged as of 2026.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.capture.GAP_FACTOR" title="aerial_isac.pipeline.capture.GAP_FACTOR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GAP_FACTOR</span></code></a></p></td>
+<td><p>A step between a UE's records longer than this many median periods counts as a gap: a scheduling gap or a dropped record, which no CPI may cross.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.capture.describe" title="aerial_isac.pipeline.capture.describe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">describe</span></code></a>(path)</p></td>
+<td><p>Print what the capture at <code class="docutils literal notranslate"><span class="pre">path</span></code> holds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.capture.open_capture" title="aerial_isac.pipeline.capture.open_capture"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open_capture</span></code></a>(path)</p></td>
+<td><p>Open a measured capture with the reader its file format needs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.capture.utc_from_tai" title="aerial_isac.pipeline.capture.utc_from_tai"><code class="xref py py-obj docutils literal notranslate"><span class="pre">utc_from_tai</span></code></a>(timestamp_ns)</p></td>
+<td><p>The UTC time of a TAI timestamp in epoch nanoseconds, such as a record's <a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture.timestamp_ns" title="aerial_isac.pipeline.capture.SrsCapture.timestamp_ns"><code class="xref py py-attr docutils literal notranslate"><span class="pre">SrsCapture.timestamp_ns</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture" title="aerial_isac.pipeline.capture.SrsCapture"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SrsCapture</span></code></a>(*args, **kwargs)</p></td>
+<td><p>A measured capture opened for random access by UE.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements" title="aerial_isac.pipeline.capture.SrsMeasurements"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SrsMeasurements</span></code></a>(toa_us, wideband_snr_db, ...)</p></td>
+<td><p>What the receiver measured on one UE's pilot, per record.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UeStream</span></code></a>(imsi, rnti, record_index, ...[, ...])</p></td>
+<td><p>One UE's pilot configuration and the records it transmitted in.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.GAP_FACTOR">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.capture.</span></span><span class="sig-name descname"><span class="pre">GAP_FACTOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.5</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.GAP_FACTOR" title="Link to this definition">#</a></dt>
+<dd><p>A step between a UE’s records longer than this many median periods counts
+as a gap: a scheduling gap or a dropped record, which no CPI may cross.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsCapture">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.capture.</span></span><span class="sig-name descname"><span class="pre">SrsCapture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#SrsCapture"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsCapture" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
+<p>A measured capture opened for random access by UE.</p>
+<p>The records are the capture’s slots, numbered from 0 in time order; a UE’s
+<a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.record_index" title="aerial_isac.pipeline.capture.UeStream.record_index"><code class="xref py py-attr docutils literal notranslate"><span class="pre">UeStream.record_index</span></code></a> indexes them.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsCapture.path">
+<span class="sig-name descname"><span class="pre">path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsCapture.path" title="Link to this definition">#</a></dt>
+<dd><p>The file the capture was opened from.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsCapture.read_csi">
+<span class="sig-name descname"><span class="pre">read_csi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ue</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#SrsCapture.read_csi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsCapture.read_csi" title="Link to this definition">#</a></dt>
+<dd><p>Despread records <code class="docutils literal notranslate"><span class="pre">start:stop</span></code> of <code class="docutils literal notranslate"><span class="pre">ue</span></code>’s own records.</p>
+<p>Returns the comb CSI <code class="docutils literal notranslate"><span class="pre">[n_rx_ant,</span> <span class="pre">n_slots,</span> <span class="pre">M_sc]</span></code>, complex64, and the
+record each slow-time sample came from, int64 <code class="docutils literal notranslate"><span class="pre">[n_slots]</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ue</strong> (<a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><em>UeStream</em></a>)</p></li>
+<li><p><strong>start</strong> (<em>int</em>)</p></li>
+<li><p><strong>stop</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<em>ndarray</em>, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsCapture.timestamp_ns">
+<span class="sig-name descname"><span class="pre">timestamp_ns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsCapture.timestamp_ns" title="Link to this definition">#</a></dt>
+<dd><p>Capture time per record, TAI epoch nanoseconds, int64 <code class="docutils literal notranslate"><span class="pre">[n_records]</span></code>;
+<a class="reference internal" href="#aerial_isac.pipeline.capture.utc_from_tai" title="aerial_isac.pipeline.capture.utc_from_tai"><code class="xref py py-func docutils literal notranslate"><span class="pre">utc_from_tai()</span></code></a> gives it as UTC.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsCapture.ue">
+<span class="sig-name descname"><span class="pre">ue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identity</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#SrsCapture.ue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsCapture.ue" title="Link to this definition">#</a></dt>
+<dd><p>The one UE whose IMSI or RNTI matches <code class="docutils literal notranslate"><span class="pre">identity</span></code>; <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> if none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>identity</strong> (<em>str</em><em> | </em><em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><em>UeStream</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsCapture.ues">
+<span class="sig-name descname"><span class="pre">ues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">require_constant_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#SrsCapture.ues"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsCapture.ues" title="Link to this definition">#</a></dt>
+<dd><p>Every distinct UE in the capture, identified by IMSI where known.</p>
+<p>Raises if a UE’s pilot placement changes mid-run, unless
+<code class="docutils literal notranslate"><span class="pre">require_constant_config</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>require_constant_config</strong> (<em>bool</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><em>UeStream</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsMeasurements">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.capture.</span></span><span class="sig-name descname"><span class="pre">SrsMeasurements</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">toa_us</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wideband_snr_db</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">signal_energy</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">noise_energy</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cs_corr_ratio_db</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sc_corr</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#SrsMeasurements"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsMeasurements" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>What the receiver measured on one UE’s pilot, per record.</p>
+<p>One value per record of <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.record_index" title="aerial_isac.pipeline.capture.UeStream.record_index"><code class="xref py py-attr docutils literal notranslate"><span class="pre">UeStream.record_index</span></code></a>, in that order, so
+any of these can be indexed with the same slice used to cut a CPI out of
+the slow-time buffer.</p>
+<p>Separate from <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><code class="xref py py-class docutils literal notranslate"><span class="pre">UeStream</span></code></a> because the split is real: a <code class="docutils literal notranslate"><span class="pre">UeStream</span></code>
+field describes where the pilot <em>is</em> and is constant for the run, while
+these change slot to slot and are the receiver’s view of it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>toa_us</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>wideband_snr_db</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>signal_energy</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>noise_energy</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cs_corr_ratio_db</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>sc_corr</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsMeasurements.cs_corr_ratio_db">
+<span class="sig-name descname"><span class="pre">cs_corr_ratio_db</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsMeasurements.cs_corr_ratio_db" title="Link to this definition">#</a></dt>
+<dd><p>how cleanly this UE’s cyclic shift
+separated from the others sharing its sequence. A low value means the
+despread is contaminated by a co-scheduled UE.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Cyclic-shift correlation ratio [dB]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsMeasurements.noise_energy">
+<span class="sig-name descname"><span class="pre">noise_energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsMeasurements.noise_energy" title="Link to this definition">#</a></dt>
+<dd><p>Noise energy in the RU’s own units, measured on the same pilot. See
+<a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements.signal_energy" title="aerial_isac.pipeline.capture.SrsMeasurements.signal_energy"><code class="xref py py-attr docutils literal notranslate"><span class="pre">signal_energy</span></code></a> for how the pair relates to
+<a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements.wideband_snr_db" title="aerial_isac.pipeline.capture.SrsMeasurements.wideband_snr_db"><code class="xref py py-attr docutils literal notranslate"><span class="pre">wideband_snr_db</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsMeasurements.sc_corr">
+<span class="sig-name descname"><span class="pre">sc_corr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsMeasurements.sc_corr" title="Link to this definition">#</a></dt>
+<dd><p>Subcarrier-to-subcarrier correlation, complex, near <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">0j</span></code> for a
+flat channel.</p>
+<p><code class="docutils literal notranslate"><span class="pre">np.angle(sc_corr)</span></code> is a delay estimate and <code class="docutils literal notranslate"><span class="pre">np.abs(sc_corr)</span></code> a
+coherence measure. Formats store it as two floats; a reader joins them,
+because the split is how a file holds it, not what it means.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsMeasurements.signal_energy">
+<span class="sig-name descname"><span class="pre">signal_energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsMeasurements.signal_energy" title="Link to this definition">#</a></dt>
+<dd><p>Pilot energy in the RU’s own units. Its ratio to <a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements.noise_energy" title="aerial_isac.pipeline.capture.SrsMeasurements.noise_energy"><code class="xref py py-attr docutils literal notranslate"><span class="pre">noise_energy</span></code></a> is
+<a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements.wideband_snr_db" title="aerial_isac.pipeline.capture.SrsMeasurements.wideband_snr_db"><code class="xref py py-attr docutils literal notranslate"><span class="pre">wideband_snr_db</span></code></a> up to the RU’s own scaling, so prefer that unless
+the absolute levels matter.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsMeasurements.toa_us">
+<span class="sig-name descname"><span class="pre">toa_us</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsMeasurements.toa_us" title="Link to this definition">#</a></dt>
+<dd><p>Estimated time of arrival [us]. The timing-advance ramp the RU applies
+is visible here, and <a class="reference internal" href="aerial_isac.sensing.corrections.html#aerial_isac.sensing.corrections.apply_ta_correction" title="aerial_isac.sensing.corrections.apply_ta_correction"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.corrections.apply_ta_correction()</span></code></a> takes
+this array to undo it before the delay transform.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.SrsMeasurements.wideband_snr_db">
+<span class="sig-name descname"><span class="pre">wideband_snr_db</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.SrsMeasurements.wideband_snr_db" title="Link to this definition">#</a></dt>
+<dd><p>Per-record wideband SNR of the pilot [dB], as the RU reports it.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.TAI_MINUS_UTC_S">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.capture.</span></span><span class="sig-name descname"><span class="pre">TAI_MINUS_UTC_S</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">37</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.TAI_MINUS_UTC_S" title="Link to this definition">#</a></dt>
+<dd><p>the leap seconds since 1972, 37 since
+2017-01-01 and unchanged as of 2026. A capture’s timestamps are TAI, the slot
+headers’ time, so read as UTC they would be this much late.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How far TAI runs ahead of UTC [s]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.capture.</span></span><span class="sig-name descname"><span class="pre">UeStream</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">imsi</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rnti</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">record_index</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">comb_size</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">comb_offset</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cyclic_shift</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sequence_id</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">config_idx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">symbol_index</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">start_symbol</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">t_srs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">t_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_ant_ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_ant_ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_syms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_repetitions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">resource_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">usage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">frequency_position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">frequency_shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">frequency_hopping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">group_or_sequence_hopping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">bandwidth_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">band_start_sc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">measurements</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#UeStream"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One UE’s pilot configuration and the records it transmitted in.</p>
+<p>A <em>stream</em> rather than a <em>UE</em>: it is the set of slots in a capture that
+carry this identity’s SRS, which is what a slow-time buffer is built from.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>imsi</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>rnti</strong> (<em>int</em>)</p></li>
+<li><p><strong>record_index</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>comb_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>comb_offset</strong> (<em>int</em>)</p></li>
+<li><p><strong>cyclic_shift</strong> (<em>int</em>)</p></li>
+<li><p><strong>sequence_id</strong> (<em>int</em>)</p></li>
+<li><p><strong>config_idx</strong> (<em>int</em>)</p></li>
+<li><p><strong>symbol_index</strong> (<em>int</em>)</p></li>
+<li><p><strong>start_symbol</strong> (<em>int</em>)</p></li>
+<li><p><strong>t_srs</strong> (<em>int</em>)</p></li>
+<li><p><strong>t_offset</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_ant_ports</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_ant_ports</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_syms</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_repetitions</strong> (<em>int</em>)</p></li>
+<li><p><strong>resource_type</strong> (<em>int</em>)</p></li>
+<li><p><strong>usage</strong> (<em>int</em>)</p></li>
+<li><p><strong>frequency_position</strong> (<em>int</em>)</p></li>
+<li><p><strong>frequency_shift</strong> (<em>int</em>)</p></li>
+<li><p><strong>frequency_hopping</strong> (<em>int</em>)</p></li>
+<li><p><strong>group_or_sequence_hopping</strong> (<em>int</em>)</p></li>
+<li><p><strong>bandwidth_idx</strong> (<em>int</em>)</p></li>
+<li><p><strong>band_start_sc</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>measurements</strong> (<a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements" title="aerial_isac.pipeline.capture.SrsMeasurements"><em>SrsMeasurements</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.band_start_sc">
+<span class="sig-name descname"><span class="pre">band_start_sc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.band_start_sc" title="Link to this definition">#</a></dt>
+<dd><p>First subcarrier of the SRS band, as an index into the grid’s subcarrier
+axis. <code class="docutils literal notranslate"><span class="pre">None</span></code> unless set with <code class="xref py py-func docutils literal notranslate"><span class="pre">dataclasses.replace()</span></code>.</p>
+<p>Left unresolved because the mapping is unverified: <code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">*</span> <span class="pre">frequency_shift</span></code>
+is the offset from common resource block 0, and it is the grid index only
+if the grid’s subcarrier 0 is that block. Every capture seen so far has
+<a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.frequency_shift" title="aerial_isac.pipeline.capture.UeStream.frequency_shift"><code class="xref py py-attr docutils literal notranslate"><span class="pre">frequency_shift</span></code></a> 0, so nothing has confirmed it.
+<a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture.read_csi" title="aerial_isac.pipeline.capture.SrsCapture.read_csi"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SrsCapture.read_csi()</span></code></a> therefore reads <code class="docutils literal notranslate"><span class="pre">None</span></code> as 0 when
+<a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.frequency_shift" title="aerial_isac.pipeline.capture.UeStream.frequency_shift"><code class="xref py py-attr docutils literal notranslate"><span class="pre">frequency_shift</span></code></a> is 0, and raises otherwise rather than despread the
+wrong subcarriers.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.bandwidth_idx">
+<span class="sig-name descname"><span class="pre">bandwidth_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.bandwidth_idx" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">B_SRS</span></code>, the row of the 3GPP SRS bandwidth configuration table that
+sets the sounded bandwidth. Non-zero sounds a sub-band of
+<code class="docutils literal notranslate"><span class="pre">m_SRS,B_SRS</span></code> PRBs, possibly hopping; <a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture.read_csi" title="aerial_isac.pipeline.capture.SrsCapture.read_csi"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SrsCapture.read_csi()</span></code></a> builds
+the full-band <code class="docutils literal notranslate"><span class="pre">m_SRS,0</span></code> pilot only and refuses it.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.comb_offset">
+<span class="sig-name descname"><span class="pre">comb_offset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.comb_offset" title="Link to this definition">#</a></dt>
+<dd><p>Which comb branch this UE occupies. With a shared <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.sequence_id" title="aerial_isac.pipeline.capture.UeStream.sequence_id"><code class="xref py py-attr docutils literal notranslate"><span class="pre">sequence_id</span></code></a>
+this is, together with <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.symbol_index" title="aerial_isac.pipeline.capture.UeStream.symbol_index"><code class="xref py py-attr docutils literal notranslate"><span class="pre">symbol_index</span></code></a>, what separates co-scheduled
+UEs.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.comb_size">
+<span class="sig-name descname"><span class="pre">comb_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.comb_size" title="Link to this definition">#</a></dt>
+<dd><p>Subcarrier comb factor. Tone spacing is <code class="docutils literal notranslate"><span class="pre">SCS</span> <span class="pre">*</span> <span class="pre">comb_size</span></code>, which sets
+the delay aperture and hence range resolution and alias period.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.config_idx">
+<span class="sig-name descname"><span class="pre">config_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.config_idx" title="Link to this definition">#</a></dt>
+<dd><p>SRS configuration index <code class="docutils literal notranslate"><span class="pre">C_SRS</span></code>, the row of the 3GPP SRS bandwidth
+configuration table that sets the sounded bandwidth.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.cyclic_shift">
+<span class="sig-name descname"><span class="pre">cyclic_shift</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.cyclic_shift" title="Link to this definition">#</a></dt>
+<dd><p>Cyclic shift of the Zadoff-Chu sequence. UEs sharing a
+<a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.sequence_id" title="aerial_isac.pipeline.capture.UeStream.sequence_id"><code class="xref py py-attr docutils literal notranslate"><span class="pre">sequence_id</span></code></a> and <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.comb_offset" title="aerial_isac.pipeline.capture.UeStream.comb_offset"><code class="xref py py-attr docutils literal notranslate"><span class="pre">comb_offset</span></code></a> are separated by this alone,
+and <a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements.cs_corr_ratio_db" title="aerial_isac.pipeline.capture.SrsMeasurements.cs_corr_ratio_db"><code class="xref py py-attr docutils literal notranslate"><span class="pre">SrsMeasurements.cs_corr_ratio_db</span></code></a> reports how well it worked.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.frequency_hopping">
+<span class="sig-name descname"><span class="pre">frequency_hopping</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.frequency_hopping" title="Link to this definition">#</a></dt>
+<dd><p>Frequency-hopping bandwidth <code class="docutils literal notranslate"><span class="pre">b_hop</span></code> of TS 38.211 section 6.4.1.4.3.
+The band hops only when <code class="docutils literal notranslate"><span class="pre">b_hop</span> <span class="pre">&lt;</span> <span class="pre">B_SRS</span></code>, so with <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.bandwidth_idx" title="aerial_isac.pipeline.capture.UeStream.bandwidth_idx"><code class="xref py py-attr docutils literal notranslate"><span class="pre">bandwidth_idx</span></code></a>
+at 0 – the only value <a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture.read_csi" title="aerial_isac.pipeline.capture.SrsCapture.read_csi"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SrsCapture.read_csi()</span></code></a> accepts – it cannot hop
+whatever this holds.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.frequency_position">
+<span class="sig-name descname"><span class="pre">frequency_position</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.frequency_position" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">n_RRC</span></code> of TS 38.211 section 6.4.1.4.3, which picks the sub-band when
+<a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.bandwidth_idx" title="aerial_isac.pipeline.capture.UeStream.bandwidth_idx"><code class="xref py py-attr docutils literal notranslate"><span class="pre">bandwidth_idx</span></code></a> is non-zero. At <code class="docutils literal notranslate"><span class="pre">B_SRS</span> <span class="pre">=</span> <span class="pre">0</span></code> there is one sub-band,
+so it does not move the pilot; kept for reporting.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.frequency_shift">
+<span class="sig-name descname"><span class="pre">frequency_shift</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.frequency_shift" title="Link to this definition">#</a></dt>
+<dd><p>the SRS band starts
+<code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">*</span> <span class="pre">n_shift</span></code> subcarriers above common resource block 0. Not resolved
+into <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.band_start_sc" title="aerial_isac.pipeline.capture.UeStream.band_start_sc"><code class="xref py py-attr docutils literal notranslate"><span class="pre">band_start_sc</span></code></a>, because nothing records where the grid’s
+subcarrier 0 sits against that grid – see <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.band_start_sc" title="aerial_isac.pipeline.capture.UeStream.band_start_sc"><code class="xref py py-attr docutils literal notranslate"><span class="pre">band_start_sc</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">n_shift</span></code> of TS 38.211 section 6.4.1.4.3</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.group_or_sequence_hopping">
+<span class="sig-name descname"><span class="pre">group_or_sequence_hopping</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.group_or_sequence_hopping" title="Link to this definition">#</a></dt>
+<dd><p>0 for neither, 1 for group hopping, 2 for sequence hopping of the base
+Zadoff-Chu sequence. Non-zero means <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.sequence_id" title="aerial_isac.pipeline.capture.UeStream.sequence_id"><code class="xref py py-attr docutils literal notranslate"><span class="pre">sequence_id</span></code></a>
+alone does not determine the pilot, and <a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture.read_csi" title="aerial_isac.pipeline.capture.SrsCapture.read_csi"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SrsCapture.read_csi()</span></code></a> refuses
+it.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.imsi">
+<span class="sig-name descname"><span class="pre">imsi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.imsi" title="Link to this definition">#</a></dt>
+<dd><p>Permanent subscriber identity; <code class="docutils literal notranslate"><span class="pre">None</span></code> when the capture was made
+without an IMSI map. Prefer it over <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.rnti" title="aerial_isac.pipeline.capture.UeStream.rnti"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rnti</span></code></a> for
+tracking one physical device: RNTIs are reassigned when a UE re-attaches,
+so one RNTI can name two devices within a single run.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.max_ant_ports">
+<span class="sig-name descname"><span class="pre">max_ant_ports</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.max_ant_ports" title="Link to this definition">#</a></dt>
+<dd><p>The most SRS antenna ports the UE was configured with in any record.</p>
+<p>Not a placement field – the first port’s pilot does not depend on it – so
+a UE may change it within a capture, as one moving from one port to two a
+second into a run does. What a second port leaves in the first port’s
+despread CSI depends on whether it was ever there, so a caller removing it
+reads this rather than <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.n_ant_ports" title="aerial_isac.pipeline.capture.UeStream.n_ant_ports"><code class="xref py py-attr docutils literal notranslate"><span class="pre">n_ant_ports</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.measurements">
+<span class="sig-name descname"><span class="pre">measurements</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#aerial_isac.pipeline.capture.SrsMeasurements" title="aerial_isac.pipeline.capture.SrsMeasurements"><span class="pre">SrsMeasurements</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.measurements" title="Link to this definition">#</a></dt>
+<dd><p>What the receiver measured on this pilot, per record. <code class="docutils literal notranslate"><span class="pre">None</span></code> only when
+a <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream" title="aerial_isac.pipeline.capture.UeStream"><code class="xref py py-class docutils literal notranslate"><span class="pre">UeStream</span></code></a> is built by hand rather than read from a capture.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.n_ant_ports">
+<span class="sig-name descname"><span class="pre">n_ant_ports</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.n_ant_ports" title="Link to this definition">#</a></dt>
+<dd><p>SRS antenna ports the UE was configured with, in its first record.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.n_repetitions">
+<span class="sig-name descname"><span class="pre">n_repetitions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.n_repetitions" title="Link to this definition">#</a></dt>
+<dd><p>Repetitions of the SRS symbol, likewise not yet combined.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.n_syms">
+<span class="sig-name descname"><span class="pre">n_syms</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.n_syms" title="Link to this definition">#</a></dt>
+<dd><p>SRS symbols per transmission. This reader despreads one; more than one
+is not yet combined.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.record_index">
+<span class="sig-name descname"><span class="pre">record_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.record_index" title="Link to this definition">#</a></dt>
+<dd><p>Records of the capture this UE appears in, ascending. Slow time is sampled
+at these records, which are periodic at <code class="docutils literal notranslate"><span class="pre">t_srs</span></code> slots apart while the UE
+is scheduled and gapped wherever it was not.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.resource_type">
+<span class="sig-name descname"><span class="pre">resource_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.resource_type" title="Link to this definition">#</a></dt>
+<dd><p>Aperiodic, semi-persistent or periodic, as the RU codes it. Periodic is
+what gives the regular slow-time sampling <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.t_srs" title="aerial_isac.pipeline.capture.UeStream.t_srs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">t_srs</span></code></a> describes.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.rnti">
+<span class="sig-name descname"><span class="pre">rnti</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.rnti" title="Link to this definition">#</a></dt>
+<dd><p>Radio identity of the stream’s first record, which the UE map’s <code class="docutils literal notranslate"><span class="pre">rnti</span></code>
+column writes in hexadecimal.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.sequence_id">
+<span class="sig-name descname"><span class="pre">sequence_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.sequence_id" title="Link to this definition">#</a></dt>
+<dd><p>Identifies the base Zadoff-Chu sequence. Two UEs with
+different sequence ids are separable regardless of comb and shift.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.start_symbol">
+<span class="sig-name descname"><span class="pre">start_symbol</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.start_symbol" title="Link to this definition">#</a></dt>
+<dd><p>Absolute start symbol within the NR slot, kept for reporting.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.symbol_index">
+<span class="sig-name descname"><span class="pre">symbol_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.symbol_index" title="Link to this definition">#</a></dt>
+<dd><p>Index into the IQ grid’s symbol axis, <strong>relative</strong> to the cell’s SRS
+start symbol: <code class="docutils literal notranslate"><span class="pre">start_sym</span> <span class="pre">-</span> <span class="pre">srs_cell_start_sym</span></code>. The grid holds only the
+cell’s SRS symbols, so the absolute <a class="reference internal" href="#aerial_isac.pipeline.capture.UeStream.start_symbol" title="aerial_isac.pipeline.capture.UeStream.start_symbol"><code class="xref py py-attr docutils literal notranslate"><span class="pre">start_symbol</span></code></a> runs past it.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.t_offset">
+<span class="sig-name descname"><span class="pre">t_offset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.t_offset" title="Link to this definition">#</a></dt>
+<dd><p>Slot offset within the <code class="docutils literal notranslate"><span class="pre">t_srs</span></code> period.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.t_srs">
+<span class="sig-name descname"><span class="pre">t_srs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.t_srs" title="Link to this definition">#</a></dt>
+<dd><p>SRS periodicity in slots. Slow time is sampled every <code class="docutils literal notranslate"><span class="pre">t_srs</span></code> slots
+while the UE is scheduled, so it sets the Doppler sampling rate and hence
+the unambiguous velocity span.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.UeStream.usage">
+<span class="sig-name descname"><span class="pre">usage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#aerial_isac.pipeline.capture.UeStream.usage" title="Link to this definition">#</a></dt>
+<dd><p>Beam management, codebook, non-codebook or antenna switching, as the RU
+codes it.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.describe">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.capture.</span></span><span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#describe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.describe" title="Link to this definition">#</a></dt>
+<dd><p>Print what the capture at <code class="docutils literal notranslate"><span class="pre">path</span></code> holds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.open_capture">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.capture.</span></span><span class="sig-name descname"><span class="pre">open_capture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#open_capture"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.open_capture" title="Link to this definition">#</a></dt>
+<dd><p>Open a measured capture with the reader its file format needs.</p>
+<p>Everything after this call uses only what <a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture" title="aerial_isac.pipeline.capture.SrsCapture"><code class="xref py py-class docutils literal notranslate"><span class="pre">SrsCapture</span></code></a>
+lists, so this is the one place the format is chosen: a new format is a new
+reader and a branch here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">os.PathLike</span></code>) – The capture. The format is told by the suffix: <code class="docutils literal notranslate"><span class="pre">.trace</span></code> is an E3
+replay trace, read with the UE map beside it.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If no reader handles the suffix.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture" title="aerial_isac.pipeline.capture.SrsCapture"><em>SrsCapture</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.capture.utc_from_tai">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.capture.</span></span><span class="sig-name descname"><span class="pre">utc_from_tai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestamp_ns</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/capture.html#utc_from_tai"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.capture.utc_from_tai" title="Link to this definition">#</a></dt>
+<dd><p>The UTC time of a TAI timestamp in epoch nanoseconds, such as a record’s
+<a class="reference internal" href="#aerial_isac.pipeline.capture.SrsCapture.timestamp_ns" title="aerial_isac.pipeline.capture.SrsCapture.timestamp_ns"><code class="xref py py-attr docutils literal notranslate"><span class="pre">SrsCapture.timestamp_ns</span></code></a>. Valid from 2017-01-01, the last leap
+second.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timestamp_ns</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>datetime</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.association.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.association</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.channel_synth.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.channel_synth</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.GAP_FACTOR"><code class="docutils literal notranslate"><span class="pre">GAP_FACTOR</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsCapture"><code class="docutils literal notranslate"><span class="pre">SrsCapture</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsCapture.path"><code class="docutils literal notranslate"><span class="pre">path</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsCapture.read_csi"><code class="docutils literal notranslate"><span class="pre">read_csi()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsCapture.timestamp_ns"><code class="docutils literal notranslate"><span class="pre">timestamp_ns</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsCapture.ue"><code class="docutils literal notranslate"><span class="pre">ue()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsCapture.ues"><code class="docutils literal notranslate"><span class="pre">ues()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsMeasurements"><code class="docutils literal notranslate"><span class="pre">SrsMeasurements</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsMeasurements.cs_corr_ratio_db"><code class="docutils literal notranslate"><span class="pre">cs_corr_ratio_db</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsMeasurements.noise_energy"><code class="docutils literal notranslate"><span class="pre">noise_energy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsMeasurements.sc_corr"><code class="docutils literal notranslate"><span class="pre">sc_corr</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsMeasurements.signal_energy"><code class="docutils literal notranslate"><span class="pre">signal_energy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsMeasurements.toa_us"><code class="docutils literal notranslate"><span class="pre">toa_us</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.SrsMeasurements.wideband_snr_db"><code class="docutils literal notranslate"><span class="pre">wideband_snr_db</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.TAI_MINUS_UTC_S"><code class="docutils literal notranslate"><span class="pre">TAI_MINUS_UTC_S</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream"><code class="docutils literal notranslate"><span class="pre">UeStream</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.band_start_sc"><code class="docutils literal notranslate"><span class="pre">band_start_sc</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.bandwidth_idx"><code class="docutils literal notranslate"><span class="pre">bandwidth_idx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.comb_offset"><code class="docutils literal notranslate"><span class="pre">comb_offset</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.comb_size"><code class="docutils literal notranslate"><span class="pre">comb_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.config_idx"><code class="docutils literal notranslate"><span class="pre">config_idx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.cyclic_shift"><code class="docutils literal notranslate"><span class="pre">cyclic_shift</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.frequency_hopping"><code class="docutils literal notranslate"><span class="pre">frequency_hopping</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.frequency_position"><code class="docutils literal notranslate"><span class="pre">frequency_position</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.frequency_shift"><code class="docutils literal notranslate"><span class="pre">frequency_shift</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.group_or_sequence_hopping"><code class="docutils literal notranslate"><span class="pre">group_or_sequence_hopping</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.imsi"><code class="docutils literal notranslate"><span class="pre">imsi</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.max_ant_ports"><code class="docutils literal notranslate"><span class="pre">max_ant_ports</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.measurements"><code class="docutils literal notranslate"><span class="pre">measurements</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.n_ant_ports"><code class="docutils literal notranslate"><span class="pre">n_ant_ports</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.n_repetitions"><code class="docutils literal notranslate"><span class="pre">n_repetitions</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.n_syms"><code class="docutils literal notranslate"><span class="pre">n_syms</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.record_index"><code class="docutils literal notranslate"><span class="pre">record_index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.resource_type"><code class="docutils literal notranslate"><span class="pre">resource_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.rnti"><code class="docutils literal notranslate"><span class="pre">rnti</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.sequence_id"><code class="docutils literal notranslate"><span class="pre">sequence_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.start_symbol"><code class="docutils literal notranslate"><span class="pre">start_symbol</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.symbol_index"><code class="docutils literal notranslate"><span class="pre">symbol_index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.t_offset"><code class="docutils literal notranslate"><span class="pre">t_offset</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.t_srs"><code class="docutils literal notranslate"><span class="pre">t_srs</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.UeStream.usage"><code class="docutils literal notranslate"><span class="pre">usage</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.describe"><code class="docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.open_capture"><code class="docutils literal notranslate"><span class="pre">open_capture()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.capture.utc_from_tai"><code class="docutils literal notranslate"><span class="pre">utc_from_tai()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

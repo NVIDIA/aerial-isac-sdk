@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.sensing.delay &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.sensing.delay';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.sensing.evaluation" href="aerial_isac.sensing.evaluation.html" />
+    <link rel="prev" title="aerial_isac.sensing.crb" href="aerial_isac.sensing.crb.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.sensing.html" class="nav-link">aerial_isac.sensing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.sensing.delay</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.sensing.delay">
+<span id="aerial-isac-sensing-delay"></span><h1>aerial_isac.sensing.delay<a class="headerlink" href="#module-aerial_isac.sensing.delay" title="Link to this heading">#</a></h1>
+<p>The delay axis of comb CSI: moving returns along it, and reading it.</p>
+<p>Comb CSI <code class="docutils literal notranslate"><span class="pre">[...,</span> <span class="pre">M_sc]</span></code> has its tones on the last axis, running from DC and
+spaced <code class="docutils literal notranslate"><span class="pre">df</span></code> apart, so its delay axis is the IFFT over them: cyclic, with
+an unambiguous delay <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">df</span></code>. A phase ramp over the tones moves every return
+along that axis exactly, by any delay, whatever FFT later samples it –
+<a class="reference internal" href="#aerial_isac.sensing.delay.delay_shift" title="aerial_isac.sensing.delay.delay_shift"><code class="xref py py-func docutils literal notranslate"><span class="pre">delay_shift()</span></code></a>, and <a class="reference internal" href="#aerial_isac.sensing.delay.centre_delay_axis" title="aerial_isac.sensing.delay.centre_delay_axis"><code class="xref py py-func docutils literal notranslate"><span class="pre">centre_delay_axis()</span></code></a> for the half-axis shift that
+puts zero delay in the middle. <a class="reference internal" href="#aerial_isac.sensing.delay.delay_window_taps" title="aerial_isac.sensing.delay.delay_window_taps"><code class="xref py py-func docutils literal notranslate"><span class="pre">delay_window_taps()</span></code></a> says which taps of the
+<code class="docutils literal notranslate"><span class="pre">M_sc</span></code>-point delay transform lie in a window of path lengths, the mask
+<a class="reference internal" href="aerial_isac.sensing.corrections.html#aerial_isac.sensing.corrections.delay_gate" title="aerial_isac.sensing.corrections.delay_gate"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.corrections.delay_gate()</span></code></a> takes. <a class="reference internal" href="#aerial_isac.sensing.delay.static_delay_profile" title="aerial_isac.sensing.delay.static_delay_profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_delay_profile()</span></code></a> and
+<a class="reference internal" href="#aerial_isac.sensing.delay.first_arrival_range" title="aerial_isac.sensing.delay.first_arrival_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_arrival_range()</span></code></a> read the static channel off the axis.</p>
+<p>The functions that take CSI also take a torch tensor, and then compute in torch
+and return tensors on its device (see <code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.sensing._backend</span></code>).
+<a class="reference internal" href="#aerial_isac.sensing.delay.first_arrival_range" title="aerial_isac.sensing.delay.first_arrival_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_arrival_range()</span></code></a> returns a float, so it reads its delay profile back
+from the device, <code class="docutils literal notranslate"><span class="pre">n_fft</span></code> values. The axis labels and masks are host-side
+numpy: they describe the axis rather than the data.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.delay.centre_delay_axis" title="aerial_isac.sensing.delay.centre_delay_axis"><code class="xref py py-obj docutils literal notranslate"><span class="pre">centre_delay_axis</span></code></a>(h_csi)</p></td>
+<td><p>Move every return by half the unambiguous delay, centring the delay axis.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.delay.centred_range_bins" title="aerial_isac.sensing.delay.centred_range_bins"><code class="xref py py-obj docutils literal notranslate"><span class="pre">centred_range_bins</span></code></a>(range_bins)</p></td>
+<td><p>Range bins of a delay axis <a class="reference internal" href="#aerial_isac.sensing.delay.centre_delay_axis" title="aerial_isac.sensing.delay.centre_delay_axis"><code class="xref py py-func docutils literal notranslate"><span class="pre">centre_delay_axis()</span></code></a> has centred.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.delay.delay_shift" title="aerial_isac.sensing.delay.delay_shift"><code class="xref py py-obj docutils literal notranslate"><span class="pre">delay_shift</span></code></a>(csi, delay_s, tone_spacing_hz)</p></td>
+<td><p>Delay every return of <code class="docutils literal notranslate"><span class="pre">csi</span></code> by <code class="docutils literal notranslate"><span class="pre">delay_s</span></code>, cyclically.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.delay.delay_window_taps" title="aerial_isac.sensing.delay.delay_window_taps"><code class="xref py py-obj docutils literal notranslate"><span class="pre">delay_window_taps</span></code></a>(n_tones, tone_spacing_hz, ...)</p></td>
+<td><p>Delay taps whose path length lies in <code class="docutils literal notranslate"><span class="pre">window_m</span></code>, round the cyclic axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.delay.first_arrival_in_profile" title="aerial_isac.sensing.delay.first_arrival_in_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">first_arrival_in_profile</span></code></a>(profile, ...)</p></td>
+<td><p><a class="reference internal" href="#aerial_isac.sensing.delay.first_arrival_range" title="aerial_isac.sensing.delay.first_arrival_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_arrival_range()</span></code></a> of a <a class="reference internal" href="#aerial_isac.sensing.delay.static_delay_profile" title="aerial_isac.sensing.delay.static_delay_profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_delay_profile()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">(n_fft,)</span></code>, already on the host.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.delay.first_arrival_range" title="aerial_isac.sensing.delay.first_arrival_range"><code class="xref py py-obj docutils literal notranslate"><span class="pre">first_arrival_range</span></code></a>(h_centred, ...)</p></td>
+<td><p>The path length of the first arrival of the static channel, on the centred delay axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.delay.static_delay_profile" title="aerial_isac.sensing.delay.static_delay_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">static_delay_profile</span></code></a>(h, n_fft, *[, dtype])</p></td>
+<td><p>The power over delay of the static channel, the slow-time mean of <code class="docutils literal notranslate"><span class="pre">h</span></code>, summed over the receive antennas.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.delay.centre_delay_axis">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.delay.</span></span><span class="sig-name descname"><span class="pre">centre_delay_axis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_csi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/delay.html#centre_delay_axis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.delay.centre_delay_axis" title="Link to this definition">#</a></dt>
+<dd><p>Move every return by half the unambiguous delay, centring the delay axis.</p>
+<p>Multiplies the tones by <code class="docutils literal notranslate"><span class="pre">(-1)^k</span></code>, the phase ramp of half the unambiguous
+delay: exact at any FFT size, and no estimate of anything. A delay axis
+whose bins are then labelled from minus to plus half the unambiguous path
+length – <a class="reference internal" href="#aerial_isac.sensing.delay.centred_range_bins" title="aerial_isac.sensing.delay.centred_range_bins"><code class="xref py py-func docutils literal notranslate"><span class="pre">centred_range_bins()</span></code></a> – reads every return at its signed
+path length, so returns just below zero, where a UE’s synchronisation puts
+the direct path, are not wrapped to the far end of the axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>h_csi</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code>) – Comb CSI <code class="docutils literal notranslate"><span class="pre">[...,</span> <span class="pre">M_sc]</span></code>, tones on the last axis and running from DC.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">h_csi</span></code> with half the unambiguous delay added, complex64.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.delay.centred_range_bins">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.delay.</span></span><span class="sig-name descname"><span class="pre">centred_range_bins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range_bins</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/delay.html#centred_range_bins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.delay.centred_range_bins" title="Link to this definition">#</a></dt>
+<dd><p>Range bins of a delay axis <a class="reference internal" href="#aerial_isac.sensing.delay.centre_delay_axis" title="aerial_isac.sensing.delay.centre_delay_axis"><code class="xref py py-func docutils literal notranslate"><span class="pre">centre_delay_axis()</span></code></a> has centred.</p>
+<p>The axis’s bins, starting at zero, shifted down by half its span, so bin 0
+is minus half the unambiguous path length and the centre bin is zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.delay.delay_shift">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.delay.</span></span><span class="sig-name descname"><span class="pre">delay_shift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">csi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tone_spacing_hz</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/delay.html#delay_shift"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.delay.delay_shift" title="Link to this definition">#</a></dt>
+<dd><p>Delay every return of <code class="docutils literal notranslate"><span class="pre">csi</span></code> by <code class="docutils literal notranslate"><span class="pre">delay_s</span></code>, cyclically.</p>
+<p>Multiplies tone <code class="docutils literal notranslate"><span class="pre">k</span></code> by <code class="docutils literal notranslate"><span class="pre">exp(-2j</span> <span class="pre">pi</span> <span class="pre">k</span> <span class="pre">df</span> <span class="pre">delay_s)</span></code>, which moves the
+whole channel along its cyclic delay axis exactly: a return at <code class="docutils literal notranslate"><span class="pre">tau</span></code>
+lands at <code class="docutils literal notranslate"><span class="pre">tau</span> <span class="pre">+</span> <span class="pre">delay_s</span></code>, modulo the unambiguous delay <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">df</span></code>. A
+negative delay advances it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>csi</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code>) – Comb CSI <code class="docutils literal notranslate"><span class="pre">[...,</span> <span class="pre">M_sc]</span></code>, tones on the last axis and running from DC.</p></li>
+<li><p><strong>delay_s</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – The delay added, seconds.</p></li>
+<li><p><strong>tone_spacing_hz</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Spacing of the tones, <code class="docutils literal notranslate"><span class="pre">df</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">csi</span></code>’s shape and dtype.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.delay.delay_window_taps">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.delay.</span></span><span class="sig-name descname"><span class="pre">delay_window_taps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_tones</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tone_spacing_hz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_m</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/delay.html#delay_window_taps"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.delay.delay_window_taps" title="Link to this definition">#</a></dt>
+<dd><p>Delay taps whose path length lies in <code class="docutils literal notranslate"><span class="pre">window_m</span></code>, round the cyclic axis.</p>
+<p>The mask <a class="reference internal" href="aerial_isac.sensing.corrections.html#aerial_isac.sensing.corrections.delay_gate" title="aerial_isac.sensing.corrections.delay_gate"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.corrections.delay_gate()</span></code></a> takes: tap <code class="docutils literal notranslate"><span class="pre">n</span></code> of the
+<code class="docutils literal notranslate"><span class="pre">n_tones</span></code>-point delay transform is the path length <code class="docutils literal notranslate"><span class="pre">n</span></code> bins past zero,
+wrapped into <code class="docutils literal notranslate"><span class="pre">[start_m,</span> <span class="pre">start_m</span> <span class="pre">+</span> <span class="pre">L)</span></code>, <code class="docutils literal notranslate"><span class="pre">L</span></code> the unambiguous path length.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_tones</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Tones of the CSI, and so taps of its delay transform.</p></li>
+<li><p><strong>tone_spacing_hz</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Spacing of the tones.</p></li>
+<li><p><strong>window_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – <code class="docutils literal notranslate"><span class="pre">(start_m,</span> <span class="pre">stop_m)</span></code>, path lengths from zero; <code class="docutils literal notranslate"><span class="pre">start_m</span></code> may be
+negative, reaching back round the axis.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(n_tones,)</span></code> bool.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.delay.first_arrival_in_profile">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.delay.</span></span><span class="sig-name descname"><span class="pre">first_arrival_in_profile</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">profile</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tone_spacing_hz</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">window_m</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">margin_db</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/delay.html#first_arrival_in_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.delay.first_arrival_in_profile" title="Link to this definition">#</a></dt>
+<dd><p><a class="reference internal" href="#aerial_isac.sensing.delay.first_arrival_range" title="aerial_isac.sensing.delay.first_arrival_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_arrival_range()</span></code></a> of a <a class="reference internal" href="#aerial_isac.sensing.delay.static_delay_profile" title="aerial_isac.sensing.delay.static_delay_profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_delay_profile()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">(n_fft,)</span></code>,
+already on the host.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tone_spacing_hz</strong> (<em>float</em>)</p></li>
+<li><p><strong>margin_db</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.delay.first_arrival_range">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.delay.</span></span><span class="sig-name descname"><span class="pre">first_arrival_range</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">h_centred</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tone_spacing_hz</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">window_m</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_fft</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">margin_db</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/delay.html#first_arrival_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.delay.first_arrival_range" title="Link to this definition">#</a></dt>
+<dd><p>The path length of the first arrival of the static channel, on the
+centred delay axis.</p>
+<p>The earliest peak of <a class="reference internal" href="#aerial_isac.sensing.delay.static_delay_profile" title="aerial_isac.sensing.delay.static_delay_profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_delay_profile()</span></code></a> inside <code class="docutils literal notranslate"><span class="pre">window_m</span></code>
+within <code class="docutils literal notranslate"><span class="pre">margin_db</span></code> of the strongest there, refined by a parabola through
+the peak bin and its neighbours in dB. The earliest rather than the
+strongest because the direct path is the shortest path, while the
+strongest can be a reflection or a later copy of the channel; a direct
+path more than the margin weaker than the strongest return is not found.</p>
+<p>The tones are Hann-tapered first. Untapered, a strong path’s sidelobes
+decay only as <code class="docutils literal notranslate"><span class="pre">1/n</span></code> and pull a weaker peak tens of metres away by most of
+a metre; tapered, they fall off fast enough that only paths inside the
+broadened main lobe bias it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h_centred</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code>) – Corrected CSI with its delay axis centred, <code class="docutils literal notranslate"><span class="pre">[n_rx_ant,</span> <span class="pre">n_slots,</span> <span class="pre">M_sc]</span></code>.
+A tensor’s profile is computed on its device and read back.</p></li>
+<li><p><strong>tone_spacing_hz</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Spacing of the comb tones.</p></li>
+<li><p><strong>window_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Shortest and longest path length searched.</p></li>
+<li><p><strong>n_fft</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Points of the delay transform the profile is taken on: oversampling
+it puts bins a fraction of a resolution cell apart, so the parabola
+interpolates rather than extrapolates.</p></li>
+<li><p><strong>margin_db</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – How far below the strongest return in the window an earlier peak is
+still taken for the first arrival. Keep it clear of the Hann taper’s
+-31 dB sidelobes, or a sidelobe is taken for an arrival.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path length, m, on the scale of <a class="reference internal" href="#aerial_isac.sensing.delay.centred_range_bins" title="aerial_isac.sensing.delay.centred_range_bins"><code class="xref py py-func docutils literal notranslate"><span class="pre">centred_range_bins()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.delay.static_delay_profile">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.delay.</span></span><span class="sig-name descname"><span class="pre">static_delay_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_fft</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/delay.html#static_delay_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.delay.static_delay_profile" title="Link to this definition">#</a></dt>
+<dd><p>The power over delay of the static channel, the slow-time mean of <code class="docutils literal notranslate"><span class="pre">h</span></code>,
+summed over the receive antennas.</p>
+<p>The tones are Hann-tapered (see <a class="reference internal" href="#aerial_isac.sensing.delay.first_arrival_range" title="aerial_isac.sensing.delay.first_arrival_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_arrival_range()</span></code></a>) and
+transformed with an <code class="docutils literal notranslate"><span class="pre">n_fft</span></code>-point IFFT, so bin <code class="docutils literal notranslate"><span class="pre">n</span></code> is the path length
+<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">c</span> <span class="pre">/</span> <span class="pre">(n_fft</span> <span class="pre">df)</span></code>, cyclic like the axis of <code class="docutils literal notranslate"><span class="pre">h</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code>) – Corrected CSI <code class="docutils literal notranslate"><span class="pre">[n_rx_ant,</span> <span class="pre">n_slots,</span> <span class="pre">M_sc]</span></code>.</p></li>
+<li><p><strong>n_fft</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Points of the delay transform, at least <code class="docutils literal notranslate"><span class="pre">M_sc</span></code>.</p></li>
+<li><p><strong>dtype</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code>, <em>optional</em>) – Real dtype the profile is computed in – the slow-time mean, the
+transform and the sum over antennas, in its complex counterpart where
+complex: float64 of <code class="docutils literal notranslate"><span class="pre">h</span></code>’s kind when omitted, whatever <code class="docutils literal notranslate"><span class="pre">h</span></code>’s own.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(n_fft,)</span></code>, linear power per delay bin.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.sensing.crb.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.sensing.crb</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.sensing.evaluation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.sensing.evaluation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.delay.centre_delay_axis"><code class="docutils literal notranslate"><span class="pre">centre_delay_axis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.delay.centred_range_bins"><code class="docutils literal notranslate"><span class="pre">centred_range_bins()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.delay.delay_shift"><code class="docutils literal notranslate"><span class="pre">delay_shift()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.delay.delay_window_taps"><code class="docutils literal notranslate"><span class="pre">delay_window_taps()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.delay.first_arrival_in_profile"><code class="docutils literal notranslate"><span class="pre">first_arrival_in_profile()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.delay.first_arrival_range"><code class="docutils literal notranslate"><span class="pre">first_arrival_range()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.delay.static_delay_profile"><code class="docutils literal notranslate"><span class="pre">static_delay_profile()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

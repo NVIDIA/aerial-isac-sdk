@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.rt.monte_carlo &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.rt.monte_carlo';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.rt.nr_models" href="aerial_isac.pipeline.rt.nr_models.html" />
+    <link rel="prev" title="aerial_isac.pipeline.rt.flat_scene" href="aerial_isac.pipeline.rt.flat_scene.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.rt.html" class="nav-link">aerial_isac.pipeline.rt</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.rt.monte_carlo</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.rt.monte_carlo">
+<span id="aerial-isac-pipeline-rt-monte-carlo"></span><h1>aerial_isac.pipeline.rt.monte_carlo<a class="headerlink" href="#module-aerial_isac.pipeline.rt.monte_carlo" title="Link to this heading">#</a></h1>
+<p>Monte Carlo sweeps and trajectory simulation for bistatic ISAC.</p>
+<p>Trajectory interpolation, per-trial noise realizations, SNR sweeps, result
+persistence, and the full step-by-step sensing pipeline used by
+<code class="docutils literal notranslate"><span class="pre">run_trajectory_sim.py</span></code> and related notebooks.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.compute_trajectory_info" title="aerial_isac.pipeline.rt.monte_carlo.compute_trajectory_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_trajectory_info</span></code></a>(waypoints, speeds, ...)</p></td>
+<td><p>Compute trajectory metadata: segment durations, total duration, number of steps.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.ground_truth_doa_deg" title="aerial_isac.pipeline.rt.monte_carlo.ground_truth_doa_deg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ground_truth_doa_deg</span></code></a>(target_pos, rx_center, ...)</p></td>
+<td><p>Ground-truth (azimuth, elevation) [deg] from RX to target (local frame).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials" title="aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_monte_carlo_trials</span></code></a>(rd_model, ...[, ...])</p></td>
+<td><p>Run <code class="docutils literal notranslate"><span class="pre">num_trials</span></code> noise realizations at a fixed Eb/N0.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials_rt_seed" title="aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials_rt_seed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_monte_carlo_trials_rt_seed</span></code></a>(scene, ...[, ...])</p></td>
+<td><p>Monte Carlo with a fresh PathSolver seed per trial (geometry fixed).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.run_snr_sweep_rt_seed" title="aerial_isac.pipeline.rt.monte_carlo.run_snr_sweep_rt_seed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_snr_sweep_rt_seed</span></code></a>(snr_sweep_db, ...[, ...])</p></td>
+<td><p>Eb/N0 sweep with a unique PathSolver seed per (SNR, trial) pair.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.run_trajectory_simulation" title="aerial_isac.pipeline.rt.monte_carlo.run_trajectory_simulation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_trajectory_simulation</span></code></a>(scene, rd_model, ...)</p></td>
+<td><p>Step the target along the trajectory and run the full sensing pipeline.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.save_monte_carlo_results" title="aerial_isac.pipeline.rt.monte_carlo.save_monte_carlo_results"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save_monte_carlo_results</span></code></a>(out_dir, *, ...[, ...])</p></td>
+<td><p>Persist Monte Carlo + SNR-sweep artifacts (msgpack + JSON summary).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.summarize_mc_estimates" title="aerial_isac.pipeline.rt.monte_carlo.summarize_mc_estimates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">summarize_mc_estimates</span></code></a>(estimates_per_ant, ...)</p></td>
+<td><p>Per-antenna RMSE / median / bias / detection-rate metrics dictionary.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.monte_carlo.compute_trajectory_info">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.monte_carlo.</span></span><span class="sig-name descname"><span class="pre">compute_trajectory_info</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">waypoints</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">speeds</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ofdm_symbol_duration_s</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">symbols_per_step</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/monte_carlo.html#compute_trajectory_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.monte_carlo.compute_trajectory_info" title="Link to this definition">#</a></dt>
+<dd><p>Compute trajectory metadata: segment durations, total duration, number of steps.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.monte_carlo.ground_truth_doa_deg">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.monte_carlo.</span></span><span class="sig-name descname"><span class="pre">ground_truth_doa_deg</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_center</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_yaw</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">needs_disambiguation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/monte_carlo.html#ground_truth_doa_deg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.monte_carlo.ground_truth_doa_deg" title="Link to this definition">#</a></dt>
+<dd><p>Ground-truth (azimuth, elevation) [deg] from RX to target (local frame).</p>
+<p>Azimuth is measured relative to the RX yaw and wrapped to (-180, 180];
+elevation is the arcsine of the vertical direction cosine. When
+<code class="docutils literal notranslate"><span class="pre">needs_disambiguation</span></code> is True (isotropic elements), azimuth is folded to
+the front hemisphere to resolve the front-back ambiguity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rx_yaw</strong> (<em>float</em>)</p></li>
+<li><p><strong>needs_disambiguation</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[float, float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.monte_carlo.</span></span><span class="sig-name descname"><span class="pre">run_monte_carlo_trials</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_model</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">channel_model</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ebno_db</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_trials</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_rx_ant</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">batch_size</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_peak_fn</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sub_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">progress_desc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Monte</span> <span class="pre">Carlo</span> <span class="pre">trials'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/monte_carlo.html#run_monte_carlo_trials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials" title="Link to this definition">#</a></dt>
+<dd><p>Run <code class="docutils literal notranslate"><span class="pre">num_trials</span></code> noise realizations at a fixed Eb/N0.</p>
+<p>Geometry and ray-traced CIR are fixed; each trial redraws the PUSCH signal
+and SRS LS noise, then estimates per-antenna range/velocity via <code class="docutils literal notranslate"><span class="pre">rd_peak_fn</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">estimates_per_ant[ant]</span> <span class="pre">=</span> <span class="pre">[(range_m,</span> <span class="pre">vel_mps),</span> <span class="pre">...]</span></code> over trials.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd_model</strong> (<a class="reference internal" href="aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel" title="aerial_isac.pipeline.rt.nr_models.SRSModel"><em>SRSModel</em></a>)</p></li>
+<li><p><strong>ebno_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_trials</strong> (<em>int</em>)</p></li>
+<li><p><strong>num_rx_ant</strong> (<em>int</em>)</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>rd_peak_fn</strong> (<em>Callable</em><em>[</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>list</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>sub_batch_size</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>progress_desc</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials_rt_seed">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.monte_carlo.</span></span><span class="sig-name descname"><span class="pre">run_monte_carlo_trials_rt_seed</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_samples_rt</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_depth_rt</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_model</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ebno_db</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_trials</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_rx_ant</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">batch_size</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_peak_fn</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sampling_frequency</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_srs_slots</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">symbols_per_slot</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">seed_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sub_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">progress_desc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Monte</span> <span class="pre">Carlo</span> <span class="pre">RT-seed</span> <span class="pre">trials'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cir_out_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'torch'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">deterministic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/monte_carlo.html#run_monte_carlo_trials_rt_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials_rt_seed" title="Link to this definition">#</a></dt>
+<dd><p>Monte Carlo with a fresh PathSolver seed per trial (geometry fixed).</p>
+<p>Target / TX / RX positions stay fixed. Each trial:</p>
+<ol class="arabic simple">
+<li><p>Re-runs <code class="xref py py-func docutils literal notranslate"><span class="pre">run_bistatic_path_solver()</span></code> with
+<code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">base_seed</span> <span class="pre">+</span> <span class="pre">seed_offset</span> <span class="pre">+</span> <span class="pre">trial</span></code> and <code class="docutils literal notranslate"><span class="pre">deterministic</span></code>, which
+makes a trial’s paths the same on every run.</p></li>
+<li><p>Rebuilds the CIR channel model from the new paths.</p></li>
+<li><p>Redraws PUSCH + SRS LS noise at <code class="docutils literal notranslate"><span class="pre">ebno_db</span></code> and estimates R/V peaks.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">seed_offset</span></code> lets callers (e.g. SNR sweeps) keep seeds unique across
+blocks of trials. <code class="docutils literal notranslate"><span class="pre">cir_out_type</span></code> is passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">extract_cir()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">estimates_per_ant[ant]</span> <span class="pre">=</span> <span class="pre">[(range_m,</span> <span class="pre">vel_mps),</span> <span class="pre">...]</span></code> over trials.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_samples_rt</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_depth_rt</strong> (<em>int</em>)</p></li>
+<li><p><strong>rd_model</strong> (<a class="reference internal" href="aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel" title="aerial_isac.pipeline.rt.nr_models.SRSModel"><em>SRSModel</em></a>)</p></li>
+<li><p><strong>ebno_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_trials</strong> (<em>int</em>)</p></li>
+<li><p><strong>num_rx_ant</strong> (<em>int</em>)</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>rd_peak_fn</strong> (<em>Callable</em><em>[</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>list</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>sampling_frequency</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_srs_slots</strong> (<em>int</em>)</p></li>
+<li><p><strong>symbols_per_slot</strong> (<em>int</em>)</p></li>
+<li><p><strong>base_seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>seed_offset</strong> (<em>int</em>)</p></li>
+<li><p><strong>sub_batch_size</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>progress_desc</strong> (<em>str</em>)</p></li>
+<li><p><strong>cir_out_type</strong> (<em>str</em>)</p></li>
+<li><p><strong>deterministic</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.monte_carlo.run_snr_sweep_rt_seed">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.monte_carlo.</span></span><span class="sig-name descname"><span class="pre">run_snr_sweep_rt_seed</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">snr_sweep_db</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_trials_sweep</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_samples_rt</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_depth_rt</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_model</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_rx_ant</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">batch_size</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_peak_fn</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sampling_frequency</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_srs_slots</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">symbols_per_slot</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gt_bistatic_range</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gt_bistatic_vel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_resolution</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_resolution</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sub_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gate_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">collect_estimates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cir_out_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'torch'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">deterministic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/monte_carlo.html#run_snr_sweep_rt_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.monte_carlo.run_snr_sweep_rt_seed" title="Link to this definition">#</a></dt>
+<dd><p>Eb/N0 sweep with a unique PathSolver seed per (SNR, trial) pair.</p>
+<p>Seed schedule: <code class="docutils literal notranslate"><span class="pre">base_seed</span> <span class="pre">+</span> <span class="pre">snr_index</span> <span class="pre">*</span> <span class="pre">num_trials_sweep</span> <span class="pre">+</span> <span class="pre">trial</span></code>.
+Geometry stays fixed; only ray-sampling and AWGN vary. <code class="docutils literal notranslate"><span class="pre">cir_out_type</span></code> is
+passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">extract_cir()</span></code>, <code class="docutils literal notranslate"><span class="pre">deterministic</span></code> to
+<a class="reference internal" href="#aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials_rt_seed" title="aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials_rt_seed"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_monte_carlo_trials_rt_seed()</span></code></a>.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">collect_estimates</span></code> is True, returns
+<code class="docutils literal notranslate"><span class="pre">(sweep_results,</span> <span class="pre">estimates_by_snr)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>snr_sweep_db</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em>)</p></li>
+<li><p><strong>num_trials_sweep</strong> (<em>int</em>)</p></li>
+<li><p><strong>num_samples_rt</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_depth_rt</strong> (<em>int</em>)</p></li>
+<li><p><strong>rd_model</strong> (<a class="reference internal" href="aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel" title="aerial_isac.pipeline.rt.nr_models.SRSModel"><em>SRSModel</em></a>)</p></li>
+<li><p><strong>num_rx_ant</strong> (<em>int</em>)</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>rd_peak_fn</strong> (<em>Callable</em><em>[</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>list</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>sampling_frequency</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_srs_slots</strong> (<em>int</em>)</p></li>
+<li><p><strong>symbols_per_slot</strong> (<em>int</em>)</p></li>
+<li><p><strong>gt_bistatic_range</strong> (<em>float</em>)</p></li>
+<li><p><strong>gt_bistatic_vel</strong> (<em>float</em>)</p></li>
+<li><p><strong>range_resolution</strong> (<em>float</em>)</p></li>
+<li><p><strong>velocity_resolution</strong> (<em>float</em>)</p></li>
+<li><p><strong>base_seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>sub_batch_size</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>gate_scale</strong> (<em>float</em>)</p></li>
+<li><p><strong>collect_estimates</strong> (<em>bool</em>)</p></li>
+<li><p><strong>cir_out_type</strong> (<em>str</em>)</p></li>
+<li><p><strong>deterministic</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.monte_carlo.run_trajectory_simulation">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.monte_carlo.</span></span><span class="sig-name descname"><span class="pre">run_trajectory_simulation</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_model</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">trajectory_waypoints</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">trajectory_speeds</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">traj_info</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_center</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">panel_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_yaw</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_rx_mimo</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_rx_ant_per_device</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ebno_db</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_ofdm_symbols_nr</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ofdm_symbols_per_step</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sampling_frequency_ofdm</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_samples_rt</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_depth_rt</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">subcarrier_spacing</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">srs_comb_size</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_fs</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rt_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rt_deterministic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fft_size_doppler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cpi_slots_traj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">clutter_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'subspace_projection'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_fallback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">svd_num_clutter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slow_time_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">estimate_doa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doa_azimuth_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doa_fft_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doa_fft_size_el</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">needs_disambiguation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sphere_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_trajectory_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sub_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">collect_csi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">render_animation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">anim_render_stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">anim_resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(480,</span> <span class="pre">360)</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">anim_frames_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'trajectory_anim_frames'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">anim_camera_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(120.0,</span> <span class="pre">-120.0,</span> <span class="pre">100.0)</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_range_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_velocity_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/monte_carlo.html#run_trajectory_simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.monte_carlo.run_trajectory_simulation" title="Link to this definition">#</a></dt>
+<dd><p>Step the target along the trajectory and run the full sensing pipeline.</p>
+<p>At each step the target is repositioned, the scene is re-traced, and
+CIR -&gt; SRS LS -&gt; clutter suppression -&gt; Range-Doppler is run per RX.
+When <code class="docutils literal notranslate"><span class="pre">estimate_doa</span></code> is True, DOA beamforming and MUSIC follow the R-D
+peak. Ground truth and estimates are stored per step. When
+<code class="docutils literal notranslate"><span class="pre">render_animation</span></code> is True, scene frames plus per-step R-D / DOA / MUSIC
+overlays are captured every <code class="docutils literal notranslate"><span class="pre">anim_render_stride</span></code> steps for later assembly
+by <a class="reference internal" href="aerial_isac.pipeline.plot_channel.html#aerial_isac.pipeline.plot_channel.build_trajectory_animation" title="aerial_isac.pipeline.plot_channel.build_trajectory_animation"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.plot_channel.build_trajectory_animation()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rt_seed</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – <code class="xref py py-func docutils literal notranslate"><span class="pre">run_bistatic_path_solver()</span></code>’s <code class="docutils literal notranslate"><span class="pre">seed</span></code> and <code class="docutils literal notranslate"><span class="pre">deterministic</span></code>. Every
+step is traced with the same seed, so the static scene’s rays are the
+same rays from one step to the next.</p></li>
+<li><p><strong>rt_deterministic</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – <code class="xref py py-func docutils literal notranslate"><span class="pre">run_bistatic_path_solver()</span></code>’s <code class="docutils literal notranslate"><span class="pre">seed</span></code> and <code class="docutils literal notranslate"><span class="pre">deterministic</span></code>. Every
+step is traced with the same seed, so the static scene’s rays are the
+same rays from one step to the next.</p></li>
+<li><p><strong>fft_size_doppler</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Doppler FFT size (zero-pads the CPI when larger than <code class="docutils literal notranslate"><span class="pre">cpi_slots_traj</span></code>).</p></li>
+<li><p><strong>cpi_slots_traj</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Slow-time CPI length in SRS slots per trajectory step.</p></li>
+<li><p><strong>slow_time_window</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – Named symmetric tapers for the range-Doppler FFT.</p></li>
+<li><p><strong>range_window</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – Named symmetric tapers for the range-Doppler FFT.</p></li>
+<li><p><strong>estimate_doa</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If False, skip beamforming / MUSIC and return range+velocity only
+(azimuth/elevation filled with NaN; <code class="docutils literal notranslate"><span class="pre">music_az_per_rx</span></code> left empty).</p></li>
+<li><p><strong>collect_csi</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – If True, keep the noisy SRS-LS comb CSI from every step and return it
+as <code class="docutils literal notranslate"><span class="pre">csi_per_rx</span></code> (list of <code class="docutils literal notranslate"><span class="pre">[n_rx_ant,</span> <span class="pre">n_slots_total,</span> <span class="pre">M_sc]</span></code> arrays,
+one per RX). Off by default to avoid holding a large tensor in memory.</p></li>
+<li><p><strong>range_mode</strong> (<code class="docutils literal notranslate"><span class="pre">{'monostatic',</span> <span class="pre">'bistatic'}</span></code>) – Range-axis / GT convention (default monostatic-equivalent).</p></li>
+<li><p><strong>max_range_plot</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Crop R-D peak search and animation maps to this range (mode units).</p></li>
+<li><p><strong>rd_model</strong> (<a class="reference internal" href="aerial_isac.pipeline.rt.nr_models.html#aerial_isac.pipeline.rt.nr_models.SRSModel" title="aerial_isac.pipeline.rt.nr_models.SRSModel"><em>SRSModel</em></a>)</p></li>
+<li><p><strong>traj_info</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p></li>
+<li><p><strong>rx_yaw</strong> (<em>float</em>)</p></li>
+<li><p><strong>wavelength</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_rx_mimo</strong> (<em>int</em>)</p></li>
+<li><p><strong>num_rx_ant_per_device</strong> (<em>int</em>)</p></li>
+<li><p><strong>ebno_db</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_ofdm_symbols_nr</strong> (<em>int</em>)</p></li>
+<li><p><strong>ofdm_symbols_per_step</strong> (<em>int</em>)</p></li>
+<li><p><strong>sampling_frequency_ofdm</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_samples_rt</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_depth_rt</strong> (<em>int</em>)</p></li>
+<li><p><strong>subcarrier_spacing</strong> (<em>float</em>)</p></li>
+<li><p><strong>srs_comb_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>slow_time_fs</strong> (<em>float</em>)</p></li>
+<li><p><strong>fft_size_delay</strong> (<em>int</em>)</p></li>
+<li><p><strong>clutter_method</strong> (<em>str</em>)</p></li>
+<li><p><strong>svd_fallback</strong> (<em>bool</em>)</p></li>
+<li><p><strong>svd_num_clutter</strong> (<em>int</em>)</p></li>
+<li><p><strong>doa_azimuth_only</strong> (<em>bool</em>)</p></li>
+<li><p><strong>doa_fft_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>doa_fft_size_el</strong> (<em>int</em>)</p></li>
+<li><p><strong>needs_disambiguation</strong> (<em>bool</em>)</p></li>
+<li><p><strong>sphere_scale</strong> (<em>float</em>)</p></li>
+<li><p><strong>target_radius_m</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_trajectory_steps</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>sub_batch_size</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>render_animation</strong> (<em>bool</em>)</p></li>
+<li><p><strong>anim_render_stride</strong> (<em>int</em>)</p></li>
+<li><p><strong>anim_resolution</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>anim_frames_dir</strong> (<em>str</em>)</p></li>
+<li><p><strong>anim_camera_offset</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>]</em>)</p></li>
+<li><p><strong>max_velocity_plot</strong> (<em>float</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Keys: <code class="docutils literal notranslate"><span class="pre">positions</span></code>, <code class="docutils literal notranslate"><span class="pre">times</span></code>, <code class="docutils literal notranslate"><span class="pre">gt_per_rx</span></code>, <code class="docutils literal notranslate"><span class="pre">est_per_rx</span></code>,
+<code class="docutils literal notranslate"><span class="pre">music_az_per_rx</span></code> (all per-step), plus <code class="docutils literal notranslate"><span class="pre">num_steps</span></code>, R-D axis bins /
+resolutions, <code class="docutils literal notranslate"><span class="pre">wall_time_s</span></code>, <code class="docutils literal notranslate"><span class="pre">animation</span></code> (dict or <code class="docutils literal notranslate"><span class="pre">None</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">csi_per_rx</span></code> (list of arrays or <code class="docutils literal notranslate"><span class="pre">None</span></code> when <code class="docutils literal notranslate"><span class="pre">collect_csi</span></code> is False).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.monte_carlo.save_monte_carlo_results">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.monte_carlo.</span></span><span class="sig-name descname"><span class="pre">save_monte_carlo_results</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">estimates_per_ant</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sweep_results</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gt</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">estimates_by_snr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mc_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">wall_time_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gate_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/monte_carlo.html#save_monte_carlo_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.monte_carlo.save_monte_carlo_results" title="Link to this definition">#</a></dt>
+<dd><p>Persist Monte Carlo + SNR-sweep artifacts (msgpack + JSON summary).</p>
+<p>Mirrors the trajectory artifact block in <code class="docutils literal notranslate"><span class="pre">run_trajectory_sim.py</span></code>.</p>
+<section id="writes">
+<h2>Writes<a class="headerlink" href="#writes" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">monte_carlo_results.msgpack</span></code></dt><dd><p>Raw per-trial estimates, sweep estimates (if provided), metrics, GT,
+R-D axes (resolution + bin spacing), detection gate, wall time.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">monte_carlo_config.json</span></code></dt><dd><p>MC / sweep knobs plus a flat metrics summary.</p>
+</dd>
+</dl>
+</section>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>estimates_per_ant</strong> (<em>Sequence</em><em>[</em><em>Sequence</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>sweep_results</strong> (<em>dict</em><em>[</em><em>float</em><em>, </em><em>dict</em><em>[</em><em>int</em><em>, </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>float</em><em>]</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>gt</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p></li>
+<li><p><strong>axes</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p></li>
+<li><p><strong>config</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p></li>
+<li><p><strong>estimates_by_snr</strong> (<em>dict</em><em>[</em><em>float</em><em>, </em><em>Sequence</em><em>[</em><em>Sequence</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>]</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>mc_metrics</strong> (<em>dict</em><em>[</em><em>int</em><em>, </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>float</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>wall_time_s</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>gate_scale</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, <em>Any</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.monte_carlo.summarize_mc_estimates">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.monte_carlo.</span></span><span class="sig-name descname"><span class="pre">summarize_mc_estimates</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">estimates_per_ant</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gt_bistatic_range</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gt_bistatic_vel</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_resolution</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_resolution</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_trials</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gate_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/monte_carlo.html#summarize_mc_estimates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.monte_carlo.summarize_mc_estimates" title="Link to this definition">#</a></dt>
+<dd><p>Per-antenna RMSE / median / bias / detection-rate metrics dictionary.</p>
+<p>A trial is a detection when both range and velocity absolute errors fall
+inside <code class="docutils literal notranslate"><span class="pre">gate_scale</span></code> times the (window-broadened) resolution cell.</p>
+<p>An estimator that found nothing reports <code class="docutils literal notranslate"><span class="pre">(nan,</span> <span class="pre">nan)</span></code>. Such a trial is a
+miss in <code class="docutils literal notranslate"><span class="pre">det_rate</span></code>, is left out of the error statistics, which describe
+the estimates that were made, and is counted by <code class="docutils literal notranslate"><span class="pre">report_rate</span></code>, the
+fraction of trials with an estimate at all.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>estimates_per_ant</strong> (<em>Sequence</em><em>[</em><em>Sequence</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>gt_bistatic_range</strong> (<em>float</em>)</p></li>
+<li><p><strong>gt_bistatic_vel</strong> (<em>float</em>)</p></li>
+<li><p><strong>range_resolution</strong> (<em>float</em>)</p></li>
+<li><p><strong>velocity_resolution</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_trials</strong> (<em>int</em>)</p></li>
+<li><p><strong>gate_scale</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[int, dict[str, float]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.rt.flat_scene.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.flat_scene</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.rt.nr_models.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.nr_models</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.monte_carlo.compute_trajectory_info"><code class="docutils literal notranslate"><span class="pre">compute_trajectory_info()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.monte_carlo.ground_truth_doa_deg"><code class="docutils literal notranslate"><span class="pre">ground_truth_doa_deg()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials"><code class="docutils literal notranslate"><span class="pre">run_monte_carlo_trials()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.monte_carlo.run_monte_carlo_trials_rt_seed"><code class="docutils literal notranslate"><span class="pre">run_monte_carlo_trials_rt_seed()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.monte_carlo.run_snr_sweep_rt_seed"><code class="docutils literal notranslate"><span class="pre">run_snr_sweep_rt_seed()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.monte_carlo.run_trajectory_simulation"><code class="docutils literal notranslate"><span class="pre">run_trajectory_simulation()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.monte_carlo.save_monte_carlo_results"><code class="docutils literal notranslate"><span class="pre">save_monte_carlo_results()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.monte_carlo.summarize_mc_estimates"><code class="docutils literal notranslate"><span class="pre">summarize_mc_estimates()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

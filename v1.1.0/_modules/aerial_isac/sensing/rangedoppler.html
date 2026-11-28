@@ -1,0 +1,1849 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aerial_isac.sensing.rangedoppler &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/aerial_isac/sensing/rangedoppler';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.sensing.rangedoppler</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for aerial_isac.sensing.rangedoppler</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1"># http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="sd">"""Range-Doppler, clutter suppression, and Power-Delay-Profile pipeline (pure numpy).</span>
+
+<span class="sd">This module is the numpy source of truth for the channel -&gt; range-Doppler</span>
+<span class="sd">chain. It provides:</span>
+
+<span class="sd">- slow-time clutter suppression primitives (:func:`mti_filter`,</span>
+<span class="sd">  :func:`svd_clutter_suppression`, :func:`gram_clutter_suppression`,</span>
+<span class="sd">  :func:`clutter_subspace_projection`, :func:`doppler_band_stop`),</span>
+<span class="sd">- the basic FFT-based range-Doppler helpers (``compute_range_doppler`` and</span>
+<span class="sd">  the clutter-aware variants),</span>
+<span class="sd">- the canonical per-antenna pipeline :func:`compute_rd`, its slow-time taper</span>
+<span class="sd">  :func:`apply_slow_time_window`, and the incoherent/coherent PDP helper</span>
+<span class="sd">  :func:`compute_pdp`, and</span>
+<span class="sd">- the range and velocity axes of an SRS comb's map, :func:`compute_srs_rd_axes`.</span>
+
+<span class="sd">The ordering implemented by :func:`compute_rd` is, per antenna::</span>
+
+<span class="sd">    clutter -&gt; slow-time taper -&gt; fftshift(SC) -&gt; ifft(range)</span>
+<span class="sd">            -&gt; fft(Doppler) -&gt; fftshift(Doppler) -&gt; abs</span>
+
+<span class="sd">with clutter removal applied to the *raw* (untapered) window so the filter</span>
+<span class="sd">nulls the true rectangular-window time mean.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.const</span><span class="w"> </span><span class="kn">import</span> <span class="n">SPEED_OF_LIGHT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize_range_mode</span><span class="p">,</span> <span class="n">range_mode_scale</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.preproc</span><span class="w"> </span><span class="kn">import</span> <span class="n">window_broadening_factor</span>
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># Clutter suppression</span>
+<span class="c1"># =============================================================================</span>
+
+<div class="viewcode-block" id="mti_filter">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.mti_filter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mti_filter</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Apply MTI (Moving Target Indication) filter before Doppler FFT.</span>
+
+<span class="sd">    MTI is a high-pass filter in slow-time that cancels static returns.</span>
+<span class="sd">    Implemented as a binomial filter: y[n] = sum(C(k,n) * (-1)^k * x[n-k])</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response [num_time, num_subcarriers]</span>
+<span class="sd">    order : int</span>
+<span class="sd">        MTI filter order (1 = single canceler, 2 = double canceler)</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray</span>
+<span class="sd">        Filtered channel response (shorter in time by 'order' samples)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">order</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="c1"># Single-delay canceler: y[n] = x[n] - x[n-1]</span>
+        <span class="n">h_mti</span> <span class="o">=</span> <span class="n">h_channel</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">h_channel</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="k">elif</span> <span class="n">order</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="c1"># Double-delay canceler: y[n] = x[n] - 2*x[n-1] + x[n-2]</span>
+        <span class="n">h_mti</span> <span class="o">=</span> <span class="n">h_channel</span><span class="p">[</span><span class="mi">2</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">h_channel</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+</span> <span class="n">h_channel</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="k">elif</span> <span class="n">order</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="c1"># Triple-delay canceler: y[n] = x[n] - 3*x[n-1] + 3*x[n-2] - x[n-3]</span>
+        <span class="n">h_mti</span> <span class="o">=</span> <span class="p">(</span><span class="n">h_channel</span><span class="p">[</span><span class="mi">3</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">h_channel</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+</span>
+                 <span class="mi">3</span> <span class="o">*</span> <span class="n">h_channel</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">h_channel</span><span class="p">[:</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MTI order </span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2"> not supported (use 1, 2, or 3)"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">h_mti</span></div>
+
+
+
+<div class="viewcode-block" id="svd_clutter_suppression">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.svd_clutter_suppression">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">svd_clutter_suppression</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">num_clutter_components</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""SVD-based clutter suppression (eigenspace method).</span>
+
+<span class="sd">    Decomposes the channel matrix using SVD and removes the dominant</span>
+<span class="sd">    singular values (assumed to be clutter, which is typically low-rank).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response [num_time, num_subcarriers]</span>
+<span class="sd">    num_clutter_components : int</span>
+<span class="sd">        Number of dominant singular values to remove</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    h_filtered : np.ndarray</span>
+<span class="sd">        Filtered channel response</span>
+<span class="sd">    singular_values : np.ndarray</span>
+<span class="sd">        Original singular values (for analysis)</span>
+<span class="sd">    """</span>
+    <span class="c1"># SVD decomposition</span>
+    <span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="c1"># Zero out the largest singular values (clutter components)</span>
+    <span class="n">S_filtered</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">S_filtered</span><span class="p">[:</span><span class="n">num_clutter_components</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="c1"># Reconstruct filtered channel</span>
+    <span class="n">h_filtered</span> <span class="o">=</span> <span class="n">U</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">S_filtered</span><span class="p">)</span> <span class="o">@</span> <span class="n">Vh</span>
+
+    <span class="k">return</span> <span class="n">h_filtered</span><span class="p">,</span> <span class="n">S</span>  <span class="c1"># Return original singular values for analysis</span></div>
+
+
+
+<div class="viewcode-block" id="gram_clutter_suppression">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.gram_clutter_suppression">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gram_clutter_suppression</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">num_clutter_components</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Same suppression as :func:`svd_clutter_suppression`, reached without an SVD.</span>
+
+<span class="sd">    Zeroing the top ``k`` singular values and rebuilding is identical to</span>
+<span class="sd">    projecting the slow-time axis off the top-``k`` left singular subspace,</span>
+<span class="sd">    because ``h - h_filtered = sum_{i&lt;k} s_i u_i v_i^H = U_k (U_k^H h)``. Those</span>
+<span class="sd">    left singular vectors are the eigenvectors of the Gram matrix ``h h^H``, so</span>
+<span class="sd">    a ``[num_time, num_subcarriers]`` decomposition collapses to a</span>
+<span class="sd">    ``[num_time, num_time]`` Hermitian one: 40 x 40 rather than 40 x 1632 on</span>
+<span class="sd">    the shipped geometry. Exact, not approximate.</span>
+
+<span class="sd">    The torch twin is :func:`sensing.torch_ops.gram_clutter_suppression_torch`,</span>
+<span class="sd">    where the speedup matters; this one keeps the numpy reference covering the</span>
+<span class="sd">    same set of modes.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response [num_time, num_subcarriers]</span>
+<span class="sd">    num_clutter_components : int</span>
+<span class="sd">        Number of dominant components to remove</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    h_filtered : np.ndarray</span>
+<span class="sd">        Filtered channel response</span>
+<span class="sd">    singular_values : np.ndarray</span>
+<span class="sd">        Square roots of the Gram eigenvalues, descending. The leading values</span>
+<span class="sd">        match the SVD's; forming the Gram squares the condition number, so the</span>
+<span class="sd">        tail is coarser than what :func:`svd_clutter_suppression` reports.</span>
+<span class="sd">    """</span>
+    <span class="n">n_time</span><span class="p">,</span> <span class="n">n_sc</span> <span class="o">=</span> <span class="n">h_channel</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">num_clutter_components</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">n_time</span><span class="p">,</span> <span class="n">n_sc</span><span class="p">)))</span>
+
+    <span class="c1"># Decompose whichever side is smaller; the projection is the same either</span>
+    <span class="c1"># way, and on a wideband window that is the slow-time axis by a wide margin.</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="n">n_time</span> <span class="o">&lt;=</span> <span class="n">n_sc</span>
+    <span class="n">gram</span> <span class="o">=</span> <span class="p">(</span><span class="n">h_channel</span> <span class="o">@</span> <span class="n">h_channel</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="k">if</span> <span class="n">left</span>
+            <span class="k">else</span> <span class="n">h_channel</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">h_channel</span><span class="p">)</span>
+    <span class="n">evals</span><span class="p">,</span> <span class="n">evecs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">gram</span><span class="p">)</span>
+
+    <span class="n">evals</span> <span class="o">=</span> <span class="n">evals</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">evecs</span> <span class="o">=</span> <span class="n">evecs</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">singular_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">evals</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">h_channel</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">singular_values</span>
+    <span class="n">basis</span> <span class="o">=</span> <span class="n">evecs</span><span class="p">[:,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">left</span><span class="p">:</span>
+        <span class="n">h_filtered</span> <span class="o">=</span> <span class="n">h_channel</span> <span class="o">-</span> <span class="n">basis</span> <span class="o">@</span> <span class="p">(</span><span class="n">basis</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">h_channel</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">h_filtered</span> <span class="o">=</span> <span class="n">h_channel</span> <span class="o">-</span> <span class="p">(</span><span class="n">h_channel</span> <span class="o">@</span> <span class="n">basis</span><span class="p">)</span> <span class="o">@</span> <span class="n">basis</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="n">h_filtered</span><span class="p">,</span> <span class="n">singular_values</span></div>
+
+
+
+<div class="viewcode-block" id="clutter_subspace_projection">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.clutter_subspace_projection">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">clutter_subspace_projection</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">svd_fallback</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Clutter suppression by projecting out the zero-Doppler (time-mean) subspace.</span>
+
+<span class="sd">    Preserves moving-target phase structure; removes only the DC component.</span>
+<span class="sd">    Optionally applies 1-component SVD on the result (svd_fallback=True).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response [num_time, num_subcarriers] (or [B, T, F] for batch).</span>
+<span class="sd">    svd_fallback : bool</span>
+<span class="sd">        If True, apply 1-component SVD to the projected result.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    h_filtered : np.ndarray</span>
+<span class="sd">        Filtered channel, same shape as h_channel.</span>
+<span class="sd">    clutter_power : np.ndarray or float</span>
+<span class="sd">        Squared norm of clutter vector per batch element (shape [B] or scalar).</span>
+<span class="sd">    """</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="mf">1e-12</span>
+    <span class="k">if</span> <span class="n">h_channel</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">h_channel</span>
+        <span class="c1"># c: [1, F] (time-mean)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">c_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">eps</span><span class="p">)</span>
+        <span class="n">c_hat</span> <span class="o">=</span> <span class="n">c</span> <span class="o">/</span> <span class="n">c_norm</span>
+        <span class="c1"># proj: [T, 1]</span>
+        <span class="n">proj</span> <span class="o">=</span> <span class="n">h</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">c_hat</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+        <span class="n">h_clean</span> <span class="o">=</span> <span class="n">h</span> <span class="o">-</span> <span class="n">proj</span> <span class="o">@</span> <span class="n">c_hat</span>
+        <span class="n">clutter_power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">svd_fallback</span><span class="p">:</span>
+            <span class="n">h_clean</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">svd_clutter_suppression</span><span class="p">(</span><span class="n">h_clean</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">h_clean</span><span class="p">,</span> <span class="n">clutter_power</span>
+    <span class="c1"># Batched [B, T, F]</span>
+    <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">F</span> <span class="o">=</span> <span class="n">h_channel</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># [B, 1, F]</span>
+    <span class="n">c_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">+</span> <span class="n">eps</span><span class="p">)</span>
+    <span class="n">c_hat</span> <span class="o">=</span> <span class="n">c</span> <span class="o">/</span> <span class="n">c_norm</span>
+    <span class="n">proj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">h_channel</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">c_hat</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># [B, T, 1]</span>
+    <span class="n">h_clean</span> <span class="o">=</span> <span class="n">h_channel</span> <span class="o">-</span> <span class="n">proj</span> <span class="o">*</span> <span class="n">c_hat</span>
+    <span class="n">clutter_power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">svd_fallback</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">B</span><span class="p">):</span>
+            <span class="n">h_clean</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">_</span> <span class="o">=</span> <span class="n">svd_clutter_suppression</span><span class="p">(</span><span class="n">h_clean</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h_clean</span><span class="p">,</span> <span class="n">clutter_power</span></div>
+
+
+
+<span class="n">DOPPLER_BAND_TOLERANCE</span> <span class="o">=</span> <span class="mf">1e-2</span>
+<span class="sd">"""Singular values of the band dictionary kept by :func:`doppler_band_basis`,</span>
+<span class="sd">relative to the largest.</span>
+
+<span class="sd">Sets where the stopband ends. Each further singular vector is less</span>
+<span class="sd">concentrated in the band than the last and reaches further outside it, so a</span>
+<span class="sd">smaller tolerance cancels the band more deeply and widens it: at ``1e-2`` a</span>
+<span class="sd">return inside the band is attenuated by some 40 dB or more -- zero Doppler</span>
+<span class="sd">exactly, whatever the tolerance -- and one past its edge by under 1 dB from a</span>
+<span class="sd">cell and a half past for a band up to a cell wide, from two cells past for a</span>
+<span class="sd">wider one: the transition a CPI's own Doppler resolution allows, a Nyquist</span>
+<span class="sd">cell being ``1 / T`` cycles per slot. At ``1e-6`` the attenuation reaches some</span>
+<span class="sd">13 dB two cells past the edge, so the band the width names is no longer the</span>
+<span class="sd">band removed."""</span>
+
+
+<div class="viewcode-block" id="doppler_band_basis">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.doppler_band_basis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">doppler_band_basis</span><span class="p">(</span><span class="n">num_slots</span><span class="p">,</span> <span class="n">half_width</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Orthonormal basis of the slow-time sequences within a Doppler band around zero.</span>
+
+<span class="sd">    Spans ``exp(2j pi f n)`` for every Doppler ``|f| &lt;= half_width`` cycles per</span>
+<span class="sd">    slot, on a grid dense enough that a frequency *between* the DFT bins is</span>
+<span class="sd">    spanned as well as the bins themselves: nulling the bins alone leaves the</span>
+<span class="sd">    leakage of a sub-bin Doppler untouched.</span>
+
+<span class="sd">    The band is a frequency, independent of the CPI, but how sharply its edge</span>
+<span class="sd">    can be drawn is not: the transition is about one Nyquist resolution cell,</span>
+<span class="sd">    ``1 / num_slots`` cycles per slot, wide (:data:`DOPPLER_BAND_TOLERANCE`).</span>
+
+<span class="sd">    The constant sequence, zero Doppler, is the first column whatever the</span>
+<span class="sd">    width, and the rest of the band is spanned orthogonally to it. A band</span>
+<span class="sd">    therefore removes a static return exactly, as the slow-time mean does,</span>
+<span class="sd">    rather than to the tolerance its truncation leaves elsewhere in the band:</span>
+<span class="sd">    some 40 dB, which a direct path stronger than that above the noise</span>
+<span class="sd">    survives.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    num_slots : int</span>
+<span class="sd">        Slow-time samples ``T``.</span>
+<span class="sd">    half_width : float</span>
+<span class="sd">        Half-width of the band in cycles per slot: a Doppler in Hz over the</span>
+<span class="sd">        slot rate. ``0`` is the constant sequence alone, zero Doppler.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray</span>
+<span class="sd">        ``(num_slots, rank)`` complex128, orthonormal columns.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``half_width`` is negative or reaches past the Nyquist frequency.</span>
+<span class="sd">    """</span>
+    <span class="n">num_slots</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_slots</span><span class="p">)</span>
+    <span class="n">half_width</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">half_width</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">half_width</span> <span class="o">&lt;=</span> <span class="mf">0.5</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"half_width must lie in [0, 0.5] cycles per slot, got </span><span class="si">{</span><span class="n">half_width</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">constant</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">num_slots</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">num_slots</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">half_width</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">constant</span>
+    <span class="c1"># Four grid points per Shannon degree of freedom: the density only has to</span>
+    <span class="c1"># exceed the band's, since the rank comes from the tolerance.</span>
+    <span class="n">shannon</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">half_width</span> <span class="o">*</span> <span class="n">num_slots</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">half_width</span><span class="p">,</span> <span class="n">half_width</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">shannon</span><span class="p">)</span>
+    <span class="n">dictionary</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num_slots</span><span class="p">),</span> <span class="n">grid</span><span class="p">))</span>
+    <span class="n">largest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dictionary</span><span class="p">,</span> <span class="nb">ord</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">rest</span> <span class="o">=</span> <span class="n">dictionary</span> <span class="o">-</span> <span class="n">constant</span> <span class="o">@</span> <span class="p">(</span><span class="n">constant</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">dictionary</span><span class="p">)</span>
+    <span class="n">basis</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">spectrum</span> <span class="o">&gt;</span> <span class="n">DOPPLER_BAND_TOLERANCE</span> <span class="o">*</span> <span class="n">largest</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">constant</span><span class="p">,</span> <span class="n">basis</span><span class="p">[:,</span> <span class="p">:</span><span class="n">rank</span><span class="p">]])</span></div>
+
+
+
+<div class="viewcode-block" id="doppler_band_stop">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.doppler_band_stop">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">doppler_band_stop</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">half_width</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Remove every slow-time component within a Doppler band around zero.</span>
+
+<span class="sd">    Projects each subcarrier's slow-time sequence onto the complement of</span>
+<span class="sd">    :func:`doppler_band_basis`, so whatever lies within the band is removed at</span>
+<span class="sd">    every delay, whatever its delay signature -- unlike</span>
+<span class="sd">    :func:`svd_clutter_suppression`, which removes chosen delay signatures at</span>
+<span class="sd">    every Doppler. A target inside the band is removed with the clutter.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : array_like</span>
+<span class="sd">        Channel frequency response ``[..., T, F]``.</span>
+<span class="sd">    half_width : float</span>
+<span class="sd">        Half-width of the band in cycles per slot; see</span>
+<span class="sd">        :func:`doppler_band_basis`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray</span>
+<span class="sd">        Filtered channel, ``h_channel``'s shape, complex of its precision: a</span>
+<span class="sd">        real input is promoted, since the band's basis is complex.</span>
+<span class="sd">    """</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">h_channel</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">result_type</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">doppler_band_basis</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="n">half_width</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">-</span> <span class="n">q</span> <span class="o">@</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">@</span> <span class="n">h</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># Basic range-Doppler</span>
+<span class="c1"># =============================================================================</span>
+
+<div class="viewcode-block" id="compute_range_doppler">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.compute_range_doppler">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_range_doppler</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute range-Doppler spectrum from channel frequency response.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response. Shape can be:</span>
+<span class="sd">        - [num_time, num_subcarriers] for single RX</span>
+<span class="sd">        - [num_rx, num_time, num_subcarriers] for multiple RX</span>
+<span class="sd">    fft_size_delay : int</span>
+<span class="sd">        FFT size for delay (range) dimension</span>
+<span class="sd">    fft_size_doppler : int</span>
+<span class="sd">        FFT size for Doppler (velocity) dimension</span>
+<span class="sd">    normalize : bool, optional</span>
+<span class="sd">        Whether to normalize output to [0, 1]. Default True.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of np.ndarray</span>
+<span class="sd">        Range-Doppler spectra, one per RX. Each has shape [num_doppler, num_range].</span>
+<span class="sd">    """</span>
+    <span class="c1"># Ensure correct shape [num_rx, num_time, num_subcarriers]</span>
+    <span class="k">if</span> <span class="n">h_channel</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">h_channel</span> <span class="o">=</span> <span class="n">h_channel</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+
+    <span class="n">h_delay_doppler_list</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">rx_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h_channel</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">h_channel</span><span class="p">[</span><span class="n">rx_idx</span><span class="p">]</span>
+
+        <span class="c1"># fftshift needed before IFFT because Sionna's subcarrier_frequencies()</span>
+        <span class="c1"># returns frequencies in CENTERED order (DC in middle, not at index 0).</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="c1"># IFFT: frequency -&gt; delay (range)</span>
+        <span class="n">h_delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="c1"># FFT: time -&gt; Doppler (velocity)</span>
+        <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># FFTshift on Doppler dimension to center zero-Doppler</span>
+        <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># Get magnitude</span>
+        <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span>
+
+        <span class="c1"># Normalize if requested</span>
+        <span class="k">if</span> <span class="n">normalize</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">h_delay_doppler</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span>
+
+        <span class="n">h_delay_doppler_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">h_delay_doppler_list</span></div>
+
+
+
+<div class="viewcode-block" id="compute_range_doppler_raw">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.compute_range_doppler_raw">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_range_doppler_raw</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute range-Doppler spectrum WITHOUT normalization.</span>
+
+<span class="sd">    Returns the raw magnitude spectrum for clutter suppression processing.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response [num_rx, num_time, num_subcarriers]</span>
+<span class="sd">        or [num_time, num_subcarriers]</span>
+<span class="sd">    fft_size_delay : int</span>
+<span class="sd">        FFT size for delay (range) dimension</span>
+<span class="sd">    fft_size_doppler : int</span>
+<span class="sd">        FFT size for Doppler (velocity) dimension</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of np.ndarray</span>
+<span class="sd">        Raw range-Doppler spectra (magnitude, not normalized)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">compute_range_doppler</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># Clutter-aware range-Doppler</span>
+<span class="c1"># =============================================================================</span>
+
+<div class="viewcode-block" id="zero_doppler_notch_filter">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.zero_doppler_notch_filter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">zero_doppler_notch_filter</span><span class="p">(</span><span class="n">rd_spectrum</span><span class="p">,</span> <span class="n">notch_width_bins</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Remove zero-Doppler bins to suppress static clutter.</span>
+
+<span class="sd">    This is the simplest clutter suppression technique. It removes bins</span>
+<span class="sd">    around 0 m/s velocity where static clutter is concentrated.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rd_spectrum : np.ndarray</span>
+<span class="sd">        Range-Doppler spectrum [num_doppler, num_range]</span>
+<span class="sd">    notch_width_bins : int</span>
+<span class="sd">        Number of bins on each side of zero-Doppler to remove</span>
+<span class="sd">    normalize : bool</span>
+<span class="sd">        Whether to normalize output to [0, 1]</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray</span>
+<span class="sd">        Filtered range-Doppler spectrum</span>
+<span class="sd">    """</span>
+    <span class="n">rd_filtered</span> <span class="o">=</span> <span class="n">rd_spectrum</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">center</span> <span class="o">=</span> <span class="n">rd_spectrum</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">rd_filtered</span><span class="p">[</span><span class="n">center</span> <span class="o">-</span> <span class="n">notch_width_bins</span><span class="p">:</span> <span class="n">center</span> <span class="o">+</span> <span class="n">notch_width_bins</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="n">normalize</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">rd_filtered</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">rd_filtered</span> <span class="o">=</span> <span class="n">rd_filtered</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">rd_filtered</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">rd_filtered</span></div>
+
+
+
+<div class="viewcode-block" id="compute_range_doppler_with_mti">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_mti">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_range_doppler_with_mti</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span>
+                                    <span class="n">mti_order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute range-Doppler spectrum with MTI pre-filtering.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response [num_time, num_subcarriers]</span>
+<span class="sd">    fft_size_delay : int</span>
+<span class="sd">        FFT size for delay dimension</span>
+<span class="sd">    fft_size_doppler : int</span>
+<span class="sd">        FFT size for Doppler dimension</span>
+<span class="sd">    mti_order : int</span>
+<span class="sd">        MTI filter order</span>
+<span class="sd">    normalize : bool</span>
+<span class="sd">        Whether to normalize output</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray</span>
+<span class="sd">        Range-Doppler spectrum after MTI filtering</span>
+<span class="sd">    """</span>
+    <span class="n">h_mti</span> <span class="o">=</span> <span class="n">mti_filter</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">mti_order</span><span class="p">)</span>
+
+    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_mti</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">h_delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">normalize</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">h_delay_doppler</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">h_delay_doppler</span></div>
+
+
+
+<div class="viewcode-block" id="compute_range_doppler_with_clutter_projection">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_clutter_projection">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_range_doppler_with_clutter_projection</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span>
+                                                   <span class="n">svd_fallback</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                                   <span class="n">return_complex</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">freq_centered</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute range-Doppler spectrum with clutter-subspace projection (zero-Doppler removal).</span>
+
+<span class="sd">    Preserves velocity estimation vs top-K SVD.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response [num_time, num_subcarriers]</span>
+<span class="sd">    fft_size_delay : int</span>
+<span class="sd">        FFT size for delay dimension</span>
+<span class="sd">    fft_size_doppler : int</span>
+<span class="sd">        FFT size for Doppler dimension</span>
+<span class="sd">    svd_fallback : bool</span>
+<span class="sd">        If True, apply 1-component SVD after projection.</span>
+<span class="sd">    normalize : bool</span>
+<span class="sd">        Whether to normalize output</span>
+<span class="sd">    return_complex : bool</span>
+<span class="sd">        If True, return complex range-Doppler; if False, return magnitude (real).</span>
+<span class="sd">    freq_centered : bool</span>
+<span class="sd">        If True (default), fftshift the subcarrier axis before the delay IFFT</span>
+<span class="sd">        (DC-centered wideband grids). Set False for an SRS comb from DC.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    rd_spectrum : np.ndarray</span>
+<span class="sd">        Range-Doppler spectrum after clutter projection (real or complex)</span>
+<span class="sd">    clutter_power : float</span>
+<span class="sd">        Squared norm of clutter vector</span>
+<span class="sd">    """</span>
+    <span class="n">h_clean</span><span class="p">,</span> <span class="n">clutter_power</span> <span class="o">=</span> <span class="n">clutter_subspace_projection</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">svd_fallback</span><span class="o">=</span><span class="n">svd_fallback</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_clean</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">freq_centered</span> <span class="k">else</span> <span class="n">h_clean</span>
+    <span class="n">h_delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">return_complex</span><span class="p">:</span>
+        <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">normalize</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">h_delay_doppler</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">h_delay_doppler</span><span class="p">,</span> <span class="n">clutter_power</span></div>
+
+
+
+<div class="viewcode-block" id="compute_range_doppler_with_svd">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.compute_range_doppler_with_svd">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_range_doppler_with_svd</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span>
+                                   <span class="n">num_clutter_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">return_complex</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                                   <span class="n">freq_centered</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute range-Doppler spectrum with SVD clutter suppression.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    h_channel : np.ndarray</span>
+<span class="sd">        Channel frequency response [num_time, num_subcarriers]</span>
+<span class="sd">    fft_size_delay : int</span>
+<span class="sd">        FFT size for delay dimension</span>
+<span class="sd">    fft_size_doppler : int</span>
+<span class="sd">        FFT size for Doppler dimension</span>
+<span class="sd">    num_clutter_components : int</span>
+<span class="sd">        Number of singular values to remove</span>
+<span class="sd">    normalize : bool</span>
+<span class="sd">        Whether to normalize output</span>
+<span class="sd">    return_complex : bool</span>
+<span class="sd">        If True, return complex range-Doppler; if False, return magnitude (real).</span>
+<span class="sd">    freq_centered : bool</span>
+<span class="sd">        If True (default), fftshift the subcarrier axis before the delay IFFT</span>
+<span class="sd">        (DC-centered wideband grids). Set False for an SRS comb from DC.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    rd_spectrum : np.ndarray</span>
+<span class="sd">        Range-Doppler spectrum after SVD filtering (real or complex)</span>
+<span class="sd">    singular_values : np.ndarray</span>
+<span class="sd">        Original singular values</span>
+<span class="sd">    """</span>
+    <span class="c1"># Apply SVD clutter suppression</span>
+    <span class="n">h_svd</span><span class="p">,</span> <span class="n">singular_values</span> <span class="o">=</span> <span class="n">svd_clutter_suppression</span><span class="p">(</span><span class="n">h_channel</span><span class="p">,</span> <span class="n">num_clutter_components</span><span class="p">)</span>
+
+    <span class="c1"># Compute range-Doppler</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_svd</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">freq_centered</span> <span class="k">else</span> <span class="n">h_svd</span>
+    <span class="n">h_delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">return_complex</span><span class="p">:</span>
+        <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">normalize</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">h_delay_doppler</span> <span class="o">=</span> <span class="n">h_delay_doppler</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_delay_doppler</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">h_delay_doppler</span><span class="p">,</span> <span class="n">singular_values</span></div>
+
+
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># Canonical per-antenna RD pipeline</span>
+<span class="c1"># =============================================================================</span>
+
+<span class="c1"># Symmetric slow-time tapers, numpy equivalents of</span>
+<span class="c1"># ``aerial_isac.sensing.torch_ops.symmetric_window`` (torch ``periodic=False``). Higher</span>
+<span class="c1"># Kaiser beta trades a wider main lobe for deeper sidelobes.</span>
+<span class="n">_SLOW_TIME_WINDOWS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"hann"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">hanning</span><span class="p">,</span>
+    <span class="s2">"hamming"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">hamming</span><span class="p">,</span>
+    <span class="s2">"blackman"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">blackman</span><span class="p">,</span>
+    <span class="s2">"kaiser6"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">kaiser</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">),</span>
+    <span class="s2">"kaiser12"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">kaiser</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">),</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="apply_slow_time_window">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.apply_slow_time_window">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_slow_time_window</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Apply a tapering window along the slow-time (time) axis of h.</span>
+
+<span class="sd">    h: (num_time, num_subcarriers). The window suppresses Doppler sidelobes</span>
+<span class="sd">    of strong static paths (e.g. LOS) whose phase drifts slowly across the</span>
+<span class="sd">    coherent-integration window. Without it, a rectangular Doppler FFT</span>
+<span class="sd">    produces sinc-shaped sidelobes that decay only as 1/df, smearing static</span>
+<span class="sd">    energy across many Doppler bins.</span>
+
+<span class="sd">    Supported ``window`` names: ``none``, ``hann``, ``hamming``, ``blackman``,</span>
+<span class="sd">    ``kaiser6``, ``kaiser12`` (the last four mirror the torch pipeline so the</span>
+<span class="sd">    numpy and GPU RD paths stay numerically in parity).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">window</span> <span class="o">==</span> <span class="s2">"none"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">h</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">_SLOW_TIME_WINDOWS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">window</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown slow-time window: </span><span class="si">{</span><span class="n">window</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">h</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">fn</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="n">w</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_doppler_transform</span><span class="p">(</span><span class="n">h_delay</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                       <span class="n">slow_time_idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""fftshifted Doppler spectrum over axis 0; NUDFT when slow_time_idx given.</span>
+
+<span class="sd">    Reduces exactly to ``fftshift(fft(.,D,axis=0))`` when ``slow_time_idx``</span>
+<span class="sd">    equals ``0..T-1``; otherwise evaluates the DFT at the true slot offsets."""</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">fft_size_doppler</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">slow_time_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">D</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">axes</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">slow_time_idx</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">h_delay</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"slow_time_idx len </span><span class="si">{</span><span class="n">n</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> != T </span><span class="si">{</span><span class="n">h_delay</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">D</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">((</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">D</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>            <span class="c1"># (D, T)</span>
+    <span class="k">return</span> <span class="n">E</span> <span class="o">@</span> <span class="n">h_delay</span>                                        <span class="c1"># (D, R)</span>
+
+
+<div class="viewcode-block" id="compute_rd">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.compute_rd">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_rd</span><span class="p">(</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">fft_size_delay</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">fft_size_doppler</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">clutter</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">svd_num_clutter</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">slow_time_window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"hann"</span><span class="p">,</span>
+    <span class="n">mti_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">slow_time_idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""h: (num_time, num_subcarriers) complex64 -&gt; (num_doppler, num_range) float32 magnitude."""</span>
+    <span class="k">if</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"subspace_projection"</span><span class="p">:</span>
+        <span class="c1"># Window AFTER projection so the projection still nulls the true</span>
+        <span class="c1"># rectangular-window time mean (the LOS DC-component model). If we</span>
+        <span class="c1"># windowed first, the projection direction would change to the</span>
+        <span class="c1"># window-weighted mean and drift-residuals would survive.</span>
+        <span class="n">h_clean</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">clutter_subspace_projection</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">svd_fallback</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">h_win</span> <span class="o">=</span> <span class="n">apply_slow_time_window</span><span class="p">(</span><span class="n">h_clean</span><span class="p">,</span> <span class="n">slow_time_window</span><span class="p">)</span>
+        <span class="n">h_shift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_win</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">h_delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h_shift</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">h_dd</span> <span class="o">=</span> <span class="n">_doppler_transform</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">slow_time_idx</span><span class="p">)</span>
+        <span class="n">rd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_dd</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"svd"</span><span class="p">,</span> <span class="s2">"gram"</span><span class="p">):</span>
+        <span class="n">suppress</span> <span class="o">=</span> <span class="p">(</span><span class="n">svd_clutter_suppression</span> <span class="k">if</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"svd"</span>
+                    <span class="k">else</span> <span class="n">gram_clutter_suppression</span><span class="p">)</span>
+        <span class="n">h_clean</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">suppress</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">svd_num_clutter</span><span class="p">)</span>
+        <span class="n">h_win</span> <span class="o">=</span> <span class="n">apply_slow_time_window</span><span class="p">(</span><span class="n">h_clean</span><span class="p">,</span> <span class="n">slow_time_window</span><span class="p">)</span>
+        <span class="n">h_shift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_win</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">h_delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h_shift</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">h_dd</span> <span class="o">=</span> <span class="n">_doppler_transform</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">slow_time_idx</span><span class="p">)</span>
+        <span class="n">rd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_dd</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"mti"</span><span class="p">:</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">mti_order</span><span class="p">)</span>
+        <span class="n">h_clean</span> <span class="o">=</span> <span class="n">mti_filter</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">)</span>
+        <span class="n">h_win</span> <span class="o">=</span> <span class="n">apply_slow_time_window</span><span class="p">(</span><span class="n">h_clean</span><span class="p">,</span> <span class="n">slow_time_window</span><span class="p">)</span>
+        <span class="n">h_shift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_win</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">h_delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h_shift</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">slow_time_idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">slow_time_idx</span><span class="p">)[</span><span class="n">order</span><span class="p">:]</span>
+        <span class="n">h_dd</span> <span class="o">=</span> <span class="n">_doppler_transform</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+        <span class="n">rd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_dd</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"mti_svd"</span><span class="p">:</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">mti_order</span><span class="p">)</span>
+        <span class="n">h_mti</span> <span class="o">=</span> <span class="n">mti_filter</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">)</span>
+        <span class="n">h_clean</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">svd_clutter_suppression</span><span class="p">(</span><span class="n">h_mti</span><span class="p">,</span> <span class="n">svd_num_clutter</span><span class="p">)</span>
+        <span class="n">h_win</span> <span class="o">=</span> <span class="n">apply_slow_time_window</span><span class="p">(</span><span class="n">h_clean</span><span class="p">,</span> <span class="n">slow_time_window</span><span class="p">)</span>
+        <span class="n">h_shift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">h_win</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">h_delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h_shift</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">slow_time_idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">slow_time_idx</span><span class="p">)[</span><span class="n">order</span><span class="p">:]</span>
+        <span class="n">h_dd</span> <span class="o">=</span> <span class="n">_doppler_transform</span><span class="p">(</span><span class="n">h_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+        <span class="n">rd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h_dd</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">clutter</span> <span class="o">==</span> <span class="s2">"none"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">slow_time_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"nufft requires clutter != 'none'"</span><span class="p">)</span>
+        <span class="n">h_win</span> <span class="o">=</span> <span class="n">apply_slow_time_window</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">slow_time_window</span><span class="p">)</span>
+        <span class="n">rd_list</span> <span class="o">=</span> <span class="n">compute_range_doppler</span><span class="p">(</span>
+            <span class="n">h_win</span><span class="p">,</span> <span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">fft_size_doppler</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+        <span class="n">rd</span> <span class="o">=</span> <span class="n">rd_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown clutter mode: </span><span class="si">{</span><span class="n">clutter</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rd</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># Power-delay profile</span>
+<span class="c1"># =============================================================================</span>
+
+<div class="viewcode-block" id="compute_pdp">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.compute_pdp">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_pdp</span><span class="p">(</span>
+    <span class="n">window</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">fft_size_delay</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">range_keep</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">freq_centered</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Per-antenna Power Delay Profile -- both incoherent and coherent.</span>
+
+<span class="sd">    Returns two arrays so they can be overlaid for comparison:</span>
+
+<span class="sd">    *Incoherent* (matches the live dApp pipeline): per-slot IFFT -&gt; ``|.|^2``</span>
+<span class="sd">    -&gt; mean over slots.  Preserves all scatterers (static + moving).</span>
+
+<span class="sd">    *Coherent*: mean of complex CSI over slots -&gt; IFFT -&gt; ``|.|^2``.</span>
+<span class="sd">    Acts as a Doppler low-pass around v=0, suppressing moving targets and</span>
+<span class="sd">    revealing the static multipath structure with ~10*log10(W) dB gain.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    window : (W, A, SC) complex64</span>
+<span class="sd">    fft_size_delay : IFFT length (number of delay bins).</span>
+<span class="sd">    range_keep : optional index array to crop to the same range bins as the RD map.</span>
+<span class="sd">    freq_centered : bool</span>
+<span class="sd">        If True (default), ``fftshift`` the subcarrier axis before the delay</span>
+<span class="sd">        IFFT (DC-centered layouts). Set False for an SRS comb that runs</span>
+<span class="sd">        naturally from DC, matching the live dApp PDP.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pdp_incoh, pdp_coh : each (A, len(range_keep)) or (A, fft_size_delay) float32.</span>
+<span class="sd">    """</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">freq_centered</span> <span class="k">else</span> <span class="n">window</span>
+
+    <span class="c1"># Incoherent: IFFT per slot, then average the power.</span>
+    <span class="n">cir_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>              <span class="c1"># (W, A, R)</span>
+    <span class="n">pdp_incoh</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">cir_all</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>                  <span class="c1"># (A, R)</span>
+
+    <span class="c1"># Coherent: average complex CSI, then single IFFT.</span>
+    <span class="n">h_avg</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>                                           <span class="c1"># (A, SC)</span>
+    <span class="n">cir_coh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">h_avg</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">fft_size_delay</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>          <span class="c1"># (A, R)</span>
+    <span class="n">pdp_coh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">cir_coh</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>                                   <span class="c1"># (A, R)</span>
+
+    <span class="k">if</span> <span class="n">range_keep</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">pdp_incoh</span> <span class="o">=</span> <span class="n">pdp_incoh</span><span class="p">[:,</span> <span class="n">range_keep</span><span class="p">]</span>
+        <span class="n">pdp_coh</span> <span class="o">=</span> <span class="n">pdp_coh</span><span class="p">[:,</span> <span class="n">range_keep</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">pdp_incoh</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">pdp_coh</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># =============================================================================</span>
+<span class="c1"># Deprecated underscore aliases (kept for backward compatibility)</span>
+<span class="c1"># =============================================================================</span>
+<span class="n">_apply_slow_time_window</span> <span class="o">=</span> <span class="n">apply_slow_time_window</span>
+<span class="n">_compute_rd</span> <span class="o">=</span> <span class="n">compute_rd</span>
+<span class="n">_compute_pdp</span> <span class="o">=</span> <span class="n">compute_pdp</span>
+
+
+<span class="n">DEFAULT_RANGE_MODE</span> <span class="o">=</span> <span class="s2">"monostatic"</span>
+
+
+<div class="viewcode-block" id="compute_srs_rd_axes">
+<a class="viewcode-back" href="../../../docs/generated/aerial_isac.sensing.rangedoppler.html#aerial_isac.sensing.rangedoppler.compute_srs_rd_axes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_srs_rd_axes</span><span class="p">(</span>
+    <span class="n">fft_size_delay</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">fft_size_doppler</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">scs</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">comb_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">slow_time_fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">range_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_RANGE_MODE</span><span class="p">,</span>
+    <span class="n">num_tones</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_slots</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">range_window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">,</span>
+    <span class="n">slow_time_window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">,</span>
+    <span class="n">velocity_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"monostatic"</span><span class="p">,</span>
+    <span class="n">bistatic_angle_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">range_max_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""SRS comb range / Doppler axis bins and true resolution cells.</span>
+
+<span class="sd">    Range bins use ``eff_scs = scs * comb_size`` (comb tone spacing).</span>
+<span class="sd">    Doppler bins use slot-rate ``slow_time_fs`` (one SRS sample per slot).</span>
+
+<span class="sd">    ``range_mode`` selects the range-axis convention:</span>
+
+<span class="sd">    * ``\"monostatic\"`` (default): ``c * tau / 2`` monostatic-equivalent</span>
+<span class="sd">    * ``\"bistatic\"``: ``c * tau`` = ``R_TX + R_RX``</span>
+
+<span class="sd">    ``velocity_mode`` selects the Doppler-axis convention:</span>
+
+<span class="sd">    * ``\"monostatic\"`` (default): ``f_D * lambda / (2 cos(beta / 2))``</span>
+<span class="sd">      monostatic-equivalent velocity, ``beta`` the ``bistatic_angle_deg``</span>
+<span class="sd">    * ``\"range_rate\"``: ``-f_D * lambda``, the rate ``R_TX + R_RX`` changes</span>
+<span class="sd">      (:func:`aerial_isac.sensing.geometry.compute_bistatic_range_rate`). The map's Doppler</span>
+<span class="sd">      rows stay in FFT order, so this axis *descends*.</span>
+
+<span class="sd">    When ``num_tones`` / ``num_slots`` are given, ``range_resolution`` /</span>
+<span class="sd">    ``velocity_resolution`` are the *window-broadened* Rayleigh cells of the</span>
+<span class="sd">    occupied aperture (not the zero-padded FFT bin spacing). The bin spacing</span>
+<span class="sd">    remains available as ``range_bin_spacing`` / ``velocity_bin_spacing``.</span>
+<span class="sd">    Omitting the aperture sizes uses the FFT sizes.</span>
+
+<span class="sd">    ``n_range`` is the number of leading range bins up to ``range_max_m``, in</span>
+<span class="sd">    the ``range_mode`` convention; all ``fft_size_delay`` bins when it is</span>
+<span class="sd">    ``None``.</span>
+<span class="sd">    """</span>
+    <span class="n">range_mode</span> <span class="o">=</span> <span class="n">normalize_range_mode</span><span class="p">(</span><span class="n">range_mode</span><span class="p">)</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">range_mode_scale</span><span class="p">(</span><span class="n">range_mode</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">velocity_mode</span> <span class="o">==</span> <span class="s2">"monostatic"</span><span class="p">:</span>
+        <span class="n">cos_half_beta</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">bistatic_angle_deg</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)),</span> <span class="mf">1e-10</span><span class="p">)</span>
+        <span class="n">velocity_per_hz</span> <span class="o">=</span> <span class="n">wavelength</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">cos_half_beta</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">velocity_mode</span> <span class="o">==</span> <span class="s2">"range_rate"</span><span class="p">:</span>
+        <span class="n">velocity_per_hz</span> <span class="o">=</span> <span class="o">-</span><span class="n">wavelength</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Unknown velocity_mode=</span><span class="si">{</span><span class="n">velocity_mode</span><span class="si">!r}</span><span class="s2">; expected 'monostatic' or 'range_rate'"</span>
+        <span class="p">)</span>
+
+    <span class="n">eff_scs</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">scs</span><span class="p">)</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">comb_size</span><span class="p">)</span>
+    <span class="n">delay_resolution</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">fft_size_delay</span> <span class="o">*</span> <span class="n">eff_scs</span><span class="p">)</span>
+    <span class="n">doppler_resolution</span> <span class="o">=</span> <span class="n">slow_time_fs</span> <span class="o">/</span> <span class="n">fft_size_doppler</span>
+    <span class="c1"># Zero-padded FFT bin spacing (kept for peak-to-bin mapping).</span>
+    <span class="n">range_bin_spacing</span> <span class="o">=</span> <span class="n">delay_resolution</span> <span class="o">*</span> <span class="n">SPEED_OF_LIGHT</span> <span class="o">*</span> <span class="n">scale</span>
+    <span class="n">velocity_bin_spacing</span> <span class="o">=</span> <span class="n">doppler_resolution</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">velocity_per_hz</span><span class="p">)</span>
+
+    <span class="n">n_tones</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_tones</span><span class="p">)</span> <span class="k">if</span> <span class="n">num_tones</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">fft_size_delay</span><span class="p">)</span>
+    <span class="n">n_slots</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_slots</span><span class="p">)</span> <span class="k">if</span> <span class="n">num_slots</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">fft_size_doppler</span><span class="p">)</span>
+    <span class="n">range_oversampling</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">fft_size_delay</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">n_tones</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">velocity_oversampling</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">fft_size_doppler</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">n_slots</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+    <span class="c1"># Unwindowed Rayleigh cells from the occupied aperture.</span>
+    <span class="n">range_resolution_rayleigh</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">SPEED_OF_LIGHT</span> <span class="o">*</span> <span class="n">scale</span> <span class="o">/</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">n_tones</span><span class="p">)</span> <span class="o">*</span> <span class="n">eff_scs</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">slot_period</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">slow_time_fs</span><span class="p">)</span>
+    <span class="n">velocity_resolution_rayleigh</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">abs</span><span class="p">(</span><span class="n">velocity_per_hz</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">n_slots</span><span class="p">)</span> <span class="o">*</span> <span class="n">slot_period</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">br</span> <span class="o">=</span> <span class="n">window_broadening_factor</span><span class="p">(</span><span class="n">range_window</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">)</span>
+    <span class="n">bv</span> <span class="o">=</span> <span class="n">window_broadening_factor</span><span class="p">(</span><span class="n">slow_time_window</span><span class="p">,</span> <span class="n">n_slots</span><span class="p">)</span>
+    <span class="n">range_resolution</span> <span class="o">=</span> <span class="n">range_resolution_rayleigh</span> <span class="o">*</span> <span class="n">br</span>
+    <span class="n">velocity_resolution</span> <span class="o">=</span> <span class="n">velocity_resolution_rayleigh</span> <span class="o">*</span> <span class="n">bv</span>
+
+    <span class="n">velocity_bins</span> <span class="o">=</span> <span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">fft_size_doppler</span><span class="p">)</span> <span class="o">-</span> <span class="n">fft_size_doppler</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+                     <span class="o">*</span> <span class="n">doppler_resolution</span> <span class="o">*</span> <span class="n">velocity_per_hz</span><span class="p">)</span>
+    <span class="n">range_bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">fft_size_delay</span><span class="p">)</span> <span class="o">*</span> <span class="n">delay_resolution</span> <span class="o">*</span> <span class="n">SPEED_OF_LIGHT</span> <span class="o">*</span> <span class="n">scale</span>
+    <span class="n">n_range</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">fft_size_delay</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">range_max_m</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">n_range</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">range_max_m</span><span class="p">)</span> <span class="o">/</span> <span class="n">range_bin_spacing</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">n_range</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"eff_scs"</span><span class="p">:</span> <span class="n">eff_scs</span><span class="p">,</span>
+        <span class="s2">"delay_resolution"</span><span class="p">:</span> <span class="n">delay_resolution</span><span class="p">,</span>
+        <span class="s2">"doppler_resolution"</span><span class="p">:</span> <span class="n">doppler_resolution</span><span class="p">,</span>
+        <span class="s2">"range_bin_spacing"</span><span class="p">:</span> <span class="n">range_bin_spacing</span><span class="p">,</span>
+        <span class="s2">"velocity_bin_spacing"</span><span class="p">:</span> <span class="n">velocity_bin_spacing</span><span class="p">,</span>
+        <span class="s2">"range_resolution"</span><span class="p">:</span> <span class="n">range_resolution</span><span class="p">,</span>
+        <span class="s2">"velocity_resolution"</span><span class="p">:</span> <span class="n">velocity_resolution</span><span class="p">,</span>
+        <span class="s2">"range_resolution_rayleigh"</span><span class="p">:</span> <span class="n">range_resolution_rayleigh</span><span class="p">,</span>
+        <span class="s2">"velocity_resolution_rayleigh"</span><span class="p">:</span> <span class="n">velocity_resolution_rayleigh</span><span class="p">,</span>
+        <span class="s2">"range_oversampling"</span><span class="p">:</span> <span class="n">range_oversampling</span><span class="p">,</span>
+        <span class="s2">"velocity_oversampling"</span><span class="p">:</span> <span class="n">velocity_oversampling</span><span class="p">,</span>
+        <span class="s2">"range_bins"</span><span class="p">:</span> <span class="n">range_bins</span><span class="p">,</span>
+        <span class="s2">"velocity_bins"</span><span class="p">:</span> <span class="n">velocity_bins</span><span class="p">,</span>
+        <span class="s2">"n_range"</span><span class="p">:</span> <span class="n">n_range</span><span class="p">,</span>
+        <span class="s2">"range_mode"</span><span class="p">:</span> <span class="n">range_mode</span><span class="p">,</span>
+        <span class="s2">"velocity_mode"</span><span class="p">:</span> <span class="n">velocity_mode</span><span class="p">,</span>
+        <span class="s2">"num_tones"</span><span class="p">:</span> <span class="n">n_tones</span><span class="p">,</span>
+        <span class="s2">"num_slots"</span><span class="p">:</span> <span class="n">n_slots</span><span class="p">,</span>
+        <span class="s2">"range_window"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">range_window</span><span class="p">),</span>
+        <span class="s2">"slow_time_window"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">slow_time_window</span><span class="p">),</span>
+    <span class="p">}</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+<div class="bd-sidebar-secondary"></div>
+
+
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

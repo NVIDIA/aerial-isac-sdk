@@ -1,0 +1,1771 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aerial_isac.pipeline.neural_mti.impair &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/aerial_isac/pipeline/neural_mti/impair';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.neural_mti.impair</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for aerial_isac.pipeline.neural_mti.impair</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1"># http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="sd">"""The hardware the ray tracer does not have.</span>
+
+<span class="sd">Sionna RT hands back a channel that is perfect in exactly the way that matters</span>
+<span class="sd">here: a path touching nothing that moves has a coefficient constant to the last</span>
+<span class="sd">bit, so its slow-time signature is the all-ones vector. Every static path shares</span>
+<span class="sd">that one vector, so an entire ray-traced city block is a *single* rank-1 term and</span>
+<span class="sd">``svd_num_clutter=1`` deletes all of it. There is then no residue and a clutter</span>
+<span class="sd">remover has nothing to remove.</span>
+
+<span class="sd">Real hardware is not perfect and its clutter is not rank-1: the OTA capture in</span>
+<span class="sd">``runs/ota1`` has an effective rank of twelve. This module adds the impairments</span>
+<span class="sd">that account for the difference.</span>
+
+<span class="sd">Which impairments raise rank, and which cannot</span>
+<span class="sd">----------------------------------------------</span>
+<span class="sd">The suppressor takes the SVD of the slot-by-tone matrix ``H[s, m]``, one per</span>
+<span class="sd">antenna, so "rank" means the number of dimensions *that* matrix occupies. Sorting</span>
+<span class="sd">the candidate impairments by that criterion is not a detail, it is the whole</span>
+<span class="sd">design, and the answer is less obvious than it looks.</span>
+
+<span class="sd">**A per-slot phase cannot change the singular values. At all, and not only for a</span>
+<span class="sd">rank-1 scene.** A carrier frequency offset, oscillator phase noise, any per-slot</span>
+<span class="sd">phase: each multiplies row ``s`` of ``H[s, m]`` by a unit scalar ``p[s]``, which</span>
+<span class="sd">is ``diag(p) H``. A diagonal unitary is a unitary, and unitaries leave singular</span>
+<span class="sd">values *exactly* where they were -- so the whole spectrum is invariant, not just</span>
+<span class="sd">the count of non-zero terms. It holds for a rank-12 capture as surely as for a</span>
+<span class="sd">rank-1 ray trace, and it holds whether the phase is shared across antennas or</span>
+<span class="sd">drawn independently per antenna, since the SVD is taken one antenna at a time.</span>
+<span class="sd">No amount of phase noise lifts a single decibel of clutter above the rank-1 term.</span>
+
+<span class="sd">Two corollaries worth having in writing. First, the shipped inter-slot phase</span>
+<span class="sd">compensation estimates one scalar per slot, so *it* cannot change the spectrum</span>
+<span class="sd">either: the rank measured before and after that correction is identical, and a</span>
+<span class="sd">badly estimated correction is no worse for rank than a good one. Second, the</span>
+<span class="sd">window-median timing correction applies the same tone ramp to every slot, which</span>
+<span class="sd">is ``H diag(q)`` -- unitary on the other side, and equally invariant. The entire</span>
+<span class="sd">correction stage is spectrum-preserving.</span>
+
+<span class="sd">This is worth stating bluntly because the intuition runs the other way -- more</span>
+<span class="sd">noise ought to mean more rank -- and because the correction chain's own comments</span>
+<span class="sd">describe drift as changing "the RD floor", which is easy to read as spreading</span>
+<span class="sd">rank. It does not. It moves the clutter ridge off zero Doppler and smears it,</span>
+<span class="sd">which is a real nuisance and is why ``sensing/corrections.py`` exists, but the</span>
+<span class="sd">ridge keeps the dimensions it had. :func:`verify_phase_rank_neutrality` asserts</span>
+<span class="sd">all of this.</span>
+
+<span class="sd">**A per-slot timing error does raise the rank,** because a delay is a phase that</span>
+<span class="sd">*depends on the tone*: ``exp(-2j*pi*df*tau_s*m)``. Two indices, not separable,</span>
+<span class="sd">so a delay that wanders from slot to slot spans many dimensions.</span>
+
+<span class="sd">And it is uncorrected. The shipped chain sets ``timing_advance.mode: window_median``, which</span>
+<span class="sd">:func:`sensing.corrections.window_median_ta` implements by subtracting one</span>
+<span class="sd">constant from the whole window; variation *within* the window passes straight</span>
+<span class="sd">through to the suppressor. So the physical mechanism is present in every real</span>
+<span class="sd">capture, survives the correction by design, and is absent from the ray tracer.</span>
+
+<span class="sd">**But timing jitter alone cannot reproduce a real capture's spectrum,** and this</span>
+<span class="sd">is what the per-path knobs below are for. Jitter is one scalar per slot, so the</span>
+<span class="sd">perturbed matrix is a rank-1 base plus the Taylor orders of a single parameter,</span>
+<span class="sd">and its singular values fall away geometrically: a sweep against ``runs/ota1``</span>
+<span class="sd">produced 0, -10, -24, -40 dB where the capture reads 0, -18, -26, -34, -37, -39.</span>
+<span class="sd">A staircase against a gentle slope. Turning the knob harder buys more steps of</span>
+<span class="sd">staircase, never the slope, because the number of degrees of freedom is one no</span>
+<span class="sd">matter how large the parameter is.</span>
+
+<span class="sd">The capture's gentle decay is the signature of *many* independent contributions,</span>
+<span class="sd">and its origin is not the hardware: windows of ``runs/ota1`` in which the video</span>
+<span class="sd">labels show nothing moving still read an effective rank of twelve, marginally</span>
+<span class="sd">higher than the windows containing tracked pedestrians. So the rank is the static</span>
+<span class="sd">scene not being static -- foliage, traffic, and everything else a ray tracer</span>
+<span class="sd">freezes -- and it has to enter as one degree of freedom per scatterer.</span>
+
+<span class="sd">That is what ``clutter_doppler_spread_hz`` and ``clutter_decorr_hz`` do, and why</span>
+<span class="sd">they are applied to the per-path coefficients *before* the paths are summed,</span>
+<span class="sd">which is the only place the individual scatterers still exist.</span>
+
+<span class="sd">How much: the prediction</span>
+<span class="sd">------------------------</span>
+<span class="sd">For a small enough phase that ``exp(j*x) ~ 1 + j*x``, projecting out the leading</span>
+<span class="sd">component leaves the part of the perturbation that varies *both* across slots and</span>
+<span class="sd">across tones. Writing ``theta_s = 2*pi*df*tau_s`` for the delay's phase slope,</span>
+<span class="sd">that residue is ``(theta_s - mean_s) * (m - mean_m)``, so</span>
+
+<span class="sd">    sigma_2 / sigma_1  ~  std(theta)  *  sqrt((M^2 - 1) / 12)</span>
+
+<span class="sd">over ``M`` tones. A random walk of per-slot step ``sigma_tau`` accumulates</span>
+<span class="sd">variance ``sigma_tau^2 * W`` across a window of ``W`` slots, and a Brownian</span>
+<span class="sd">path's mean-square deviation about its own average is a sixth of its terminal</span>
+<span class="sd">variance, so ``std(theta) = 2*pi*df*sigma_tau*sqrt(W/6)``.</span>
+
+<span class="sd">Both factors matter and the tone count dominates: at 816 comb tones of 60 kHz</span>
+<span class="sd">each, half a nanosecond of per-slot jitter is already -18 dB of rank spread,</span>
+<span class="sd">which is what the OTA capture shows. :func:`jitter_for_rank_spread` inverts the</span>
+<span class="sd">formula so the calibration sweep starts next to the answer instead of bisecting</span>
+<span class="sd">blind, and :func:`verify_rank_spread` checks that the formula is not a lie.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ImpairConfig"</span><span class="p">,</span> <span class="s2">"slot_phase"</span><span class="p">,</span> <span class="s2">"slot_delay"</span><span class="p">,</span> <span class="s2">"path_phase"</span><span class="p">,</span>
+           <span class="s2">"apply"</span><span class="p">,</span> <span class="s2">"apply_paths"</span><span class="p">,</span> <span class="s2">"per_path_phase_rad"</span><span class="p">,</span> <span class="s2">"predict_rank_spread"</span><span class="p">,</span>
+           <span class="s2">"jitter_for_rank_spread"</span><span class="p">,</span> <span class="s2">"verify_rank_spread"</span><span class="p">,</span>
+           <span class="s2">"verify_phase_rank_neutrality"</span><span class="p">,</span> <span class="s2">"verify_path_dynamics"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="ImpairConfig">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.ImpairConfig">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ImpairConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Local-oscillator and sampling impairments of one radio.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    clutter_doppler_spread_hz : float</span>
+<span class="sd">        Standard deviation of a per-scatterer constant Doppler, in Hz. Each</span>
+<span class="sd">        static path gets its own draw, so the static scene stops being one</span>
+<span class="sd">        slow-time vector and becomes as many as there are paths. **A rank knob,**</span>
+<span class="sd">        and the one that can reproduce a real capture's gentle spectrum rather</span>
+<span class="sd">        than a staircase. Interpretable: a path's Doppler is roughly ``2v/lambda``,</span>
+<span class="sd">        so 20 Hz at 3.6 GHz is a scatterer drifting about 0.8 m/s. Rank starts to</span>
+<span class="sd">        grow once the spread clears one Doppler bin, ``1 / window_span_s``.</span>
+<span class="sd">    clutter_decorr_hz : float</span>
+<span class="sd">        Diffusion rate of an independent phase random walk per static path, in</span>
+<span class="sd">        Hz, defined so that after one second the accumulated phase has standard</span>
+<span class="sd">        deviation ``2*pi*clutter_decorr_hz`` radians. The other rank knob, and</span>
+<span class="sd">        the stochastic counterpart of the one above: a constant Doppler per path</span>
+<span class="sd">        is structure a model could in principle learn to null, whereas a walk</span>
+<span class="sd">        decorrelates and leaves residue no algorithm can predict.</span>
+<span class="sd">    mover_gain_db : float</span>
+<span class="sd">        Gain applied to the mover paths only, so a simulated target can be put</span>
+<span class="sd">        at the same peak-over-noise as a recorded one without touching the link</span>
+<span class="sd">        budget that sets the clutter-to-noise. Zero leaves the ray tracer's own</span>
+<span class="sd">        amplitudes alone.</span>
+<span class="sd">    ta_jitter_ns : float</span>
+<span class="sd">        Standard deviation of the per-slot timing random walk, in nanoseconds.</span>
+<span class="sd">        A rank knob, but a low-order one: see the module docstring for why it</span>
+<span class="sd">        cannot match a capture's spectrum shape on its own.</span>
+<span class="sd">    phase_random_walk_deg : float</span>
+<span class="sd">        Standard deviation of the per-slot carrier phase increment, in degrees.</span>
+<span class="sd">        Realism, not rank: it cannot change the rank. What it does is smear</span>
+<span class="sd">        the clutter ridge in Doppler and give the shipped phase compensation</span>
+<span class="sd">        something to correct.</span>
+<span class="sd">    cfo_hz : float</span>
+<span class="sd">        Constant carrier frequency offset, which shifts the whole clutter ridge</span>
+<span class="sd">        off zero Doppler. Also rank-preserving.</span>
+<span class="sd">    cfo_drift_hz_per_s : float</span>
+<span class="sd">        Linear drift of that offset, chirping the ridge. Rank-preserving too, for</span>
+<span class="sd">        the same reason: it is still one phase per slot.</span>
+<span class="sd">    per_lap_realization : bool</span>
+<span class="sd">        Draw a fresh realization for each noise lap of the same solve. True by</span>
+<span class="sd">        design -- laps exist to give one geometry independent nuisance, and a</span>
+<span class="sd">        frozen impairment would put identical residue in every lap, which the</span>
+<span class="sd">        network could average away for reasons that have nothing to do with the</span>
+<span class="sd">        real problem.</span>
+
+<span class="sd">        It governs the per-slot knobs only. The per-path knobs are drawn once per</span>
+<span class="sd">        solve whatever this says, because they enter before the paths are summed</span>
+<span class="sd">        and re-drawing them would mean re-rendering all three streams for every</span>
+<span class="sd">        lap -- and because scatterer motion belongs to the scene, which is the</span>
+<span class="sd">        thing a lap holds fixed while the noise changes.</span>
+<span class="sd">    """</span>
+
+    <span class="n">clutter_doppler_spread_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">clutter_decorr_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">mover_gain_db</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">ta_jitter_ns</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">phase_random_walk_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">cfo_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">cfo_drift_hz_per_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">per_lap_realization</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">enabled</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Is anything applied after the paths are summed?"""</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ta_jitter_ns</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">phase_random_walk_deg</span>
+                    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">cfo_hz</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">cfo_drift_hz_per_s</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">per_path_enabled</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Is anything applied to the path coefficients before they are summed?"""</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clutter_doppler_spread_hz</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">clutter_decorr_hz</span>
+                    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">mover_gain_db</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">any_enabled</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">enabled</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">per_path_enabled</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">raw</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ImpairConfig</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">raw</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="p">()</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__dataclass_fields__</span><span class="p">)</span>
+        <span class="n">bad</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">-</span> <span class="n">known</span> <span class="o">-</span> <span class="p">{</span><span class="s2">"_comment"</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown impairment keys </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span><span class="si">}</span><span class="s2">; "</span>
+                           <span class="sa">f</span><span class="s2">"have </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">known</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">known</span><span class="p">})</span></div>
+
+
+
+<span class="c1"># ── the realizations ─────────────────────────────────────────────────────────</span>
+
+<div class="viewcode-block" id="slot_phase">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.slot_phase">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">slot_phase</span><span class="p">(</span><span class="n">n_slots</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">ImpairConfig</span><span class="p">,</span> <span class="n">slot_rate_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+               <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Unit-modulus per-slot carrier phase ``[n_slots]``, complex128.</span>
+
+<span class="sd">    One oscillator, so one scalar per slot: common-mode across antennas and</span>
+<span class="sd">    across tones. Per-antenna would model an array whose elements each had their</span>
+<span class="sd">    own LO, which this radio does not have, and it would destroy the</span>
+<span class="sd">    inter-antenna phase the coherent combine downstream depends on.</span>
+
+<span class="sd">    The walk starts at zero. A window's absolute phase is unobservable -- it</span>
+<span class="sd">    multiplies every slot alike and lands entirely in the leading singular</span>
+<span class="sd">    component -- so anchoring it costs nothing and makes runs comparable.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_slots</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">slot_rate_hz</span><span class="p">)</span>
+    <span class="n">phi</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">cfo_hz</span> <span class="o">*</span> <span class="n">t</span>
+                         <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">cfg</span><span class="o">.</span><span class="n">cfo_drift_hz_per_s</span> <span class="o">*</span> <span class="n">t</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">phase_random_walk_deg</span><span class="p">:</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">phase_random_walk_deg</span><span class="p">))</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="n">phi</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">))</span>
+    <span class="n">phi</span> <span class="o">-=</span> <span class="n">phi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">phi</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="path_phase">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.path_phase">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">path_phase</span><span class="p">(</span><span class="n">n_paths</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">ImpairConfig</span><span class="p">,</span> <span class="n">dt_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+               <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Unit-modulus per-path slow-time phase ``[P, T]``, or None when disabled.</span>
+
+<span class="sd">    One independent process per scatterer, which is the whole point: summed over</span>
+<span class="sd">    paths this turns a static scene from a single slow-time vector into as many</span>
+<span class="sd">    as there are illuminated scatterers, and the singular spectrum inherits its</span>
+<span class="sd">    shape from how the path powers are distributed rather than from the Taylor</span>
+<span class="sd">    orders of one parameter.</span>
+
+<span class="sd">    Two components, both optional and additive in phase:</span>
+
+<span class="sd">    * a constant Doppler per path, ``2*pi*f_p*t`` with ``f_p`` drawn at</span>
+<span class="sd">      ``clutter_doppler_spread_hz``. Stationary, and a bounded perturbation: a</span>
+<span class="sd">      path's contribution stays on one Doppler line.</span>
+<span class="sd">    * a random walk per path, diffusing at ``clutter_decorr_hz``. Unbounded, and</span>
+<span class="sd">      it decorrelates -- the residue it leaves is not predictable from the</span>
+<span class="sd">      window's own history.</span>
+
+<span class="sd">    ``t`` runs on the CIR's own time grid, so ``dt_s`` is the OFDM symbol period</span>
+<span class="sd">    rather than the slot period; the despread picks one symbol per slot out of it</span>
+<span class="sd">    and the slow-time sampling follows from that rather than being assumed here.</span>
+
+<span class="sd">    The walk is anchored at ``t = 0`` for the same reason :func:`slot_phase`</span>
+<span class="sd">    anchors its own: a constant phase per path is indistinguishable from that</span>
+<span class="sd">    path's coefficient having a different argument, which the ray tracer already</span>
+<span class="sd">    chose arbitrarily.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">clutter_doppler_spread_hz</span> <span class="ow">or</span> <span class="n">cfg</span><span class="o">.</span><span class="n">clutter_decorr_hz</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_paths</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_steps</span><span class="p">)</span>
+    <span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">dt_s</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">clutter_doppler_spread_hz</span><span class="p">:</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">clutter_doppler_spread_hz</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">phi</span> <span class="o">+=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">t</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+
+    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">clutter_decorr_hz</span><span class="p">:</span>
+        <span class="c1"># Var[phi(t)] = (2 pi rate)^2 t, so a step of sqrt(dt) per sample.</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">clutter_decorr_hz</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">dt_s</span><span class="p">))</span>
+        <span class="n">walk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">phi</span> <span class="o">+=</span> <span class="n">walk</span> <span class="o">-</span> <span class="n">walk</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">phi</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="slot_delay">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.slot_delay">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">slot_delay</span><span class="p">(</span><span class="n">n_slots</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">ImpairConfig</span><span class="p">,</span>
+               <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Per-slot timing error in seconds ``[n_slots]``, or None when disabled.</span>
+
+<span class="sd">    A random walk rather than white jitter, because the sampling instant is</span>
+<span class="sd">    tracked by a loop: its error is correlated from one slot to the next. The</span>
+<span class="sd">    distinction is not cosmetic. White jitter would be independent per slot and</span>
+<span class="sd">    the residue it produced would average away over a window, whereas a walk</span>
+<span class="sd">    stays where it drifts to, which is what makes it survive.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">cfg</span><span class="o">.</span><span class="n">ta_jitter_ns</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">step</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">ta_jitter_ns</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-9</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">n_slots</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">tau</span> <span class="o">-</span> <span class="n">tau</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="apply">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.apply">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">csi_sam</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">phase</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+          <span class="n">delay</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+          <span class="n">freq_bin_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Impair one stream: ``[S, A, M]`` complex in, same shape out.</span>
+
+<span class="sd">    ``phase`` multiplies every antenna and tone of a slot alike. ``delay`` adds</span>
+<span class="sd">    the tone ramp ``exp(-2j*pi*k*df*tau_s)``, signed so that</span>
+<span class="sd">    :func:`sensing.torch_ops.apply_ta_correction_torch` -- which applies</span>
+<span class="sd">    ``exp(+j 2pi k df ta)`` -- undoes it when handed the same numbers, which is</span>
+<span class="sd">    what makes it meaningful to report the injected delay as the run's measured</span>
+<span class="sd">    ``slot_toa_us`` and let the shipped chain do what it can with it.</span>
+
+<span class="sd">    Both factors are unit modulus, and that is what licenses applying this</span>
+<span class="sd">    *after* noise has been added rather than re-rendering the solve: circularly</span>
+<span class="sd">    symmetric complex Gaussian noise is invariant in distribution under a</span>
+<span class="sd">    deterministic phase rotation, so impair-then-noise and noise-then-impair have</span>
+<span class="sd">    the same law. Exact, not an approximation.</span>
+<span class="sd">    """</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">csi_sam</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected [S, A, M], got </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">n_slots</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">phase</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ph</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">phase</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ph</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">n_slots</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"phase has </span><span class="si">{</span><span class="n">ph</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> slots, stream has </span><span class="si">{</span><span class="n">n_slots</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">*=</span> <span class="n">ph</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">delay</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">freq_bin_hz</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a delay needs freq_bin_hz to become a tone ramp"</span><span class="p">)</span>
+        <span class="n">tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">delay</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tau</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">n_slots</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"delay has </span><span class="si">{</span><span class="n">tau</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> slots, stream has </span><span class="si">{</span><span class="n">n_slots</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">*=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">freq_bin_hz</span><span class="p">)</span>
+                      <span class="o">*</span> <span class="n">tau</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">k</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="apply_paths">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.apply_paths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_paths</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">ImpairConfig</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mover_mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">inplace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Impair path coefficients: ``[..., P, T]`` in, same shape, dtype and device.</span>
+
+<span class="sd">    The per-path counterpart of :func:`apply`, and it has to run *before* the</span>
+<span class="sd">    paths are summed, which is the only reason it takes Sionna's array layout</span>
+<span class="sd">    rather than the ``[S, A, M]`` the rest of this module speaks.</span>
+
+<span class="sd">    ``mover_mask`` is a per-path boolean marking the paths that touch something</span>
+<span class="sd">    already moving. The scatterer dynamics go to the static paths only -- a</span>
+<span class="sd">    pedestrian does not need help drifting -- and ``mover_gain_db`` goes to the</span>
+<span class="sd">    movers only. Pass the mask computed on the *unimpaired* coefficients: a</span>
+<span class="sd">    static path given a Doppler looks exactly like a mover path to any</span>
+<span class="sd">    Doppler-based classifier, so classifying afterwards would</span>
+<span class="sd">    quietly move the scene into the movers-only stream and destroy the very</span>
+<span class="sd">    reference the training target is made of.</span>
+
+<span class="sd">    ``inplace=True`` multiplies into ``a`` itself instead of making a copy; for a</span>
+<span class="sd">    CPI with many paths ``a`` is gigabytes and the copy is what runs a GPU out of</span>
+<span class="sd">    memory. Only for callers that do not use the unimpaired ``a`` afterwards.</span>
+
+<span class="sd">    Applying this to one array and deriving all three streams from it by masking</span>
+<span class="sd">    is what keeps ``full = clean + clutter`` exact, which the post-sum path can</span>
+<span class="sd">    only approximate by applying the same factor three times.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  <span class="c1"># local: this module is otherwise numpy-only</span>
+
+    <span class="n">a</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">n_paths</span><span class="p">,</span> <span class="n">n_steps</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">mover_mask</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">mover</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_paths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bool</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">mover</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">mover_mask</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">bool</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">mover</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">!=</span> <span class="n">n_paths</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mask has </span><span class="si">{</span><span class="n">mover</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="si">}</span><span class="s2"> paths, "</span>
+                             <span class="sa">f</span><span class="s2">"coefficients have </span><span class="si">{</span><span class="n">n_paths</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">static</span> <span class="o">=</span> <span class="o">~</span><span class="n">mover</span>
+
+    <span class="n">out</span> <span class="o">=</span> <span class="n">a</span>
+    <span class="n">n_static</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">static</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">pp</span> <span class="o">=</span> <span class="n">path_phase</span><span class="p">(</span><span class="n">n_static</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">dt_s</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span> <span class="k">if</span> <span class="n">n_static</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">pp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">factor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">n_paths</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">factor</span><span class="p">[</span><span class="n">static</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">pp</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">mul_</span><span class="p">(</span><span class="n">factor</span><span class="p">)</span> <span class="k">if</span> <span class="n">inplace</span> <span class="k">else</span> <span class="n">out</span> <span class="o">*</span> <span class="n">factor</span>
+    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">mover_gain_db</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">mover</span><span class="o">.</span><span class="n">sum</span><span class="p">()):</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">n_paths</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">g</span><span class="p">[</span><span class="n">mover</span><span class="p">]</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">**</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">mover_gain_db</span><span class="p">)</span> <span class="o">/</span> <span class="mf">20.0</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">mul_</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">if</span> <span class="n">inplace</span> <span class="k">else</span> <span class="n">out</span> <span class="o">*</span> <span class="n">g</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="per_path_phase_rad">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.per_path_phase_rad">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">per_path_phase_rad</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">ImpairConfig</span><span class="p">,</span> <span class="n">window_span_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How far each knob turns a scatterer's phase across one window, in radians.</span>
+
+<span class="sd">    The knobs are in hertz and the two hertz do not mean the same thing, which is</span>
+<span class="sd">    exactly the trap this exists to close. ``clutter_doppler_spread_hz`` is a</span>
+<span class="sd">    frequency, so its phase excursion is ``2*pi*f*T`` and grows *linearly* in the</span>
+<span class="sd">    window; ``clutter_decorr_hz`` is a diffusion rate, so its excursion is</span>
+<span class="sd">    ``2*pi*rate*sqrt(T)`` and grows as the square root. Comparing either number</span>
+<span class="sd">    to a Doppler bin is right for one and badly wrong for the other -- 0.55 Hz of</span>
+<span class="sd">    diffusion looks like a twentieth of a bin and in fact turns a scatterer</span>
+<span class="sd">    through a radian.</span>
+
+<span class="sd">    Radians is the common currency because it is what the rank responds to. Below</span>
+<span class="sd">    a quarter of a radian a window cannot tell the scatterers apart and their sum</span>
+<span class="sd">    stays rank-1; around one radian the measured effective rank is ten.</span>
+<span class="sd">    """</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">window_span_s</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"spread_rad"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">cfg</span><span class="o">.</span><span class="n">clutter_doppler_spread_hz</span> <span class="o">*</span> <span class="n">t</span><span class="p">),</span>
+        <span class="s2">"walk_rad"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">cfg</span><span class="o">.</span><span class="n">clutter_decorr_hz</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">t</span><span class="p">)),</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="c1"># ── the prediction, and its inverse ──────────────────────────────────────────</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tone_rms</span><span class="p">(</span><span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Rms of the tone index about its own mean, ``sqrt((M^2 - 1) / 12)``."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_tones</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">m</span> <span class="o">*</span> <span class="n">m</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">12.0</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="predict_rank_spread">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.predict_rank_spread">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">predict_rank_spread</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">ImpairConfig</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                        <span class="n">freq_bin_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Expected ``sigma_2 / sigma_1`` in dB, from the timing jitter alone.</span>
+
+<span class="sd">    The small-angle formula from the module docstring. The phase knobs are</span>
+<span class="sd">    absent on purpose and their absence is the model's main claim: a common-mode</span>
+<span class="sd">    phase is an outer-product factor and cannot appear in a rank prediction.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">ta_jitter_ns</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"-inf"</span><span class="p">)</span>
+    <span class="n">sigma_tau</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">ta_jitter_ns</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-9</span>
+    <span class="n">std_theta</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">freq_bin_hz</span><span class="p">)</span> <span class="o">*</span> <span class="n">sigma_tau</span>
+                 <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">window_size</span><span class="p">)</span> <span class="o">/</span> <span class="mf">6.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="mf">20.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">std_theta</span> <span class="o">*</span> <span class="n">_tone_rms</span><span class="p">(</span><span class="n">n_tones</span><span class="p">)))</span></div>
+
+
+
+<div class="viewcode-block" id="jitter_for_rank_spread">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.jitter_for_rank_spread">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">jitter_for_rank_spread</span><span class="p">(</span><span class="n">target_db</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                           <span class="n">freq_bin_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The ``ta_jitter_ns`` predicted to reach ``target_db``.</span>
+
+<span class="sd">    :func:`predict_rank_spread` inverted, which is the direction the calibration</span>
+<span class="sd">    sweep wants: it knows the OTA capture's spread and needs the knob that gets</span>
+<span class="sd">    there.</span>
+<span class="sd">    """</span>
+    <span class="n">want</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">**</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">target_db</span><span class="p">)</span> <span class="o">/</span> <span class="mf">20.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">_tone_rms</span><span class="p">(</span><span class="n">n_tones</span><span class="p">)</span>
+    <span class="n">sigma_tau</span> <span class="o">=</span> <span class="n">want</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">freq_bin_hz</span><span class="p">)</span>
+                        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">window_size</span><span class="p">)</span> <span class="o">/</span> <span class="mf">6.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">sigma_tau</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ── self-check ───────────────────────────────────────────────────────────────</span>
+
+<div class="viewcode-block" id="verify_phase_rank_neutrality">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.verify_phase_rank_neutrality">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_phase_rank_neutrality</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
+                                 <span class="n">n_ant</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">freq_bin_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">60e3</span><span class="p">,</span>
+                                 <span class="n">rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+                                 <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-9</span><span class="p">,</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+                                 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Assert no per-slot phase moves a singular value, on high-rank input.</span>
+
+<span class="sd">    :func:`verify_rank_spread` makes the weaker claim on a rank-1 scene, where</span>
+<span class="sd">    "still rank-1" could be read as an artefact of starting there. The claim the</span>
+<span class="sd">    calibration rests on is the general one, so the input here is deliberately</span>
+<span class="sd">    rank-``rank`` -- the OTA capture's rank, not the ray tracer's -- and the</span>
+<span class="sd">    assertion is on the whole spectrum rather than on a count.</span>
+
+<span class="sd">    Four checks:</span>
+
+<span class="sd">    ``common_mode_phase``</span>
+<span class="sd">        A per-slot phase shared by every antenna and tone leaves every singular</span>
+<span class="sd">        value where it was. Why no phase model, however elaborate, can supply</span>
+<span class="sd">        residual clutter for a suppressor to learn on.</span>
+
+<span class="sd">    ``per_antenna_phase``</span>
+<span class="sd">        The same when each antenna gets its own independent phase. Worth its own</span>
+<span class="sd">        check because per-antenna structure is the obvious next thing to reach</span>
+<span class="sd">        for once common-mode is ruled out, and it is equally powerless: the SVD</span>
+<span class="sd">        is taken per antenna, so a phase constant across one antenna's slots is</span>
+<span class="sd">        still a diagonal unitary on that antenna's matrix.</span>
+
+<span class="sd">    ``window_median_ta``</span>
+<span class="sd">        One tone ramp applied to every slot -- what ``timing_advance.mode: window_median``</span>
+<span class="sd">        does -- is also invariant. Together with the check above this says the</span>
+<span class="sd">        shipped correction stage cannot change the rank it hands the suppressor.</span>
+
+<span class="sd">    ``per_slot_delay_moves_it``</span>
+<span class="sd">        A delay that differs from slot to slot *does* move the spectrum. Present</span>
+<span class="sd">        so that a bug making the comparison insensitive fails the suite instead</span>
+<span class="sd">        of passing three checks for free.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">window_size</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_tones</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">rank</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">spectrum</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Singular values per antenna, ``[A, min(W, M)]``, on ``[S, A, M]``."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">compute_uv</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">rel_shift</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Largest singular-value move, as a fraction of that antenna's sigma_1."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">a</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">],</span> <span class="mf">1e-300</span><span class="p">)))</span>
+
+    <span class="c1"># Rank-r input: r independent slow-time profiles, not one repeated slot.</span>
+    <span class="n">mix</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">r</span><span class="p">)))</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">n_ant</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">n_ant</span><span class="p">,</span> <span class="n">m</span><span class="p">)))</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"wr,ram-&gt;wam"</span><span class="p">,</span> <span class="n">mix</span><span class="p">,</span> <span class="n">resp</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="n">s0</span> <span class="o">=</span> <span class="n">spectrum</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+    <span class="n">eff</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">s0</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">s0</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e-6</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+    <span class="n">common</span><span class="p">,</span> <span class="n">per_ant</span><span class="p">,</span> <span class="n">ta</span><span class="p">,</span> <span class="n">delay</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">trials</span><span class="p">)):</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2000</span> <span class="o">+</span> <span class="n">i</span><span class="p">)</span>
+        <span class="n">ph</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">g</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">w</span><span class="p">))</span>
+        <span class="n">common</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rel_shift</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">(</span><span class="n">base</span> <span class="o">*</span> <span class="n">ph</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">])))</span>
+
+        <span class="n">ph_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">g</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">n_ant</span><span class="p">)))</span>
+        <span class="n">per_ant</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rel_shift</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">(</span><span class="n">base</span> <span class="o">*</span> <span class="n">ph_a</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">])))</span>
+
+        <span class="c1"># One delay for the whole window, the correction's own granularity.</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">one</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">20e-9</span><span class="p">))</span>
+        <span class="n">ramp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">freq_bin_hz</span><span class="p">)</span> <span class="o">*</span> <span class="n">one</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">ta</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rel_shift</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">(</span><span class="n">base</span> <span class="o">*</span> <span class="n">ramp</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:])))</span>
+
+        <span class="n">tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2e-9</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">w</span><span class="p">))</span>
+        <span class="n">walk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">freq_bin_hz</span><span class="p">)</span> <span class="o">*</span> <span class="n">tau</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">delay</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rel_shift</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">(</span><span class="n">base</span> <span class="o">*</span> <span class="n">walk</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:])))</span>
+
+    <span class="n">got</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"common_mode_phase"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">common</span><span class="p">)),</span>
+           <span class="s2">"per_antenna_phase"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">per_ant</span><span class="p">)),</span>
+           <span class="s2">"window_median_ta"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">ta</span><span class="p">)),</span>
+           <span class="s2">"per_slot_delay"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">delay</span><span class="p">))}</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"effective_rank_in"</span><span class="p">:</span> <span class="n">eff</span><span class="p">,</span> <span class="s2">"shift"</span><span class="p">:</span> <span class="n">got</span><span class="p">,</span> <span class="s2">"tol"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">tol</span><span class="p">),</span>
+           <span class="s2">"checks"</span><span class="p">:</span> <span class="p">{</span>
+               <span class="s2">"common_mode_phase"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">got</span><span class="p">[</span><span class="s2">"common_mode_phase"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">),</span>
+               <span class="s2">"per_antenna_phase"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">got</span><span class="p">[</span><span class="s2">"per_antenna_phase"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">),</span>
+               <span class="s2">"window_median_ta"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">got</span><span class="p">[</span><span class="s2">"window_median_ta"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">),</span>
+               <span class="s2">"per_slot_delay_moves_it"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">got</span><span class="p">[</span><span class="s2">"per_slot_delay"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">1e-3</span><span class="p">),</span>
+           <span class="p">}}</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"checks"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"phase rank-neutrality: rank-</span><span class="si">{</span><span class="n">eff</span><span class="si">}</span><span class="s2"> input, W=</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2"> slots, "</span>
+              <span class="sa">f</span><span class="s2">"M=</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2"> tones, </span><span class="si">{</span><span class="n">n_ant</span><span class="si">}</span><span class="s2"> antennas"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  largest singular-value move, as a fraction of sigma_1:"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">got</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"invariant"</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="k">else</span> <span class="s2">"moves the spectrum"</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">22s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">10.2e</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">verdict</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="s1">'OK'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="s1">'ok'</span><span class="p">]</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'FAILED'</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'checks'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="verify_path_dynamics">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.verify_path_dynamics">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_path_dynamics</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">n_paths</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">64</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span>
+                         <span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">128</span><span class="p">,</span> <span class="n">n_ant</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+                         <span class="n">freq_bin_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">60e3</span><span class="p">,</span> <span class="n">slot_rate_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">400.0</span><span class="p">,</span>
+                         <span class="n">spread_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">25.0</span><span class="p">,</span> <span class="n">jitter_ns</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+                         <span class="n">max_drop_db</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">min_rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span>
+                         <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Assert per-path dynamics give a gentle spectrum where jitter gives a stair.</span>
+
+<span class="sd">    Runs a miniature of the real pipeline -- ``P`` paths at their own delays, each</span>
+<span class="sd">    with its own slow-time phase, summed into ``H[s, a, m]`` -- because the claim</span>
+<span class="sd">    being checked is about what survives the *sum*, and a check on the per-path</span>
+<span class="sd">    array before summation could not see it.</span>
+
+<span class="sd">    Four checks:</span>
+
+<span class="sd">    ``rank1_before``</span>
+<span class="sd">        The unimpaired sum of static paths is rank-1, however many paths went</span>
+<span class="sd">        into it. The premise of the whole module: path count is not rank.</span>
+
+<span class="sd">    ``rank_rises``</span>
+<span class="sd">        Per-path dynamics take the effective rank to at least ``min_rank``.</span>
+
+<span class="sd">    ``decay_is_gentle``</span>
+<span class="sd">        The mean fall per singular value over the leading indices stays under</span>
+<span class="sd">        ``max_drop_db``, and is smaller than timing jitter's. This is the</span>
+<span class="sd">        property that matters and the reason these knobs exist: matching a</span>
+<span class="sd">        capture needs the *shape* of the decay, and one scalar per slot can only</span>
+<span class="sd">        produce steps of about 25 dB whatever its size.</span>
+
+<span class="sd">    ``mover_gain_isolated``</span>
+<span class="sd">        ``mover_gain_db`` moves the mover paths and leaves the static ones alone.</span>
+
+<span class="sd">    ``power_ratio`` is reported and deliberately *not* checked. Unlike</span>
+<span class="sd">    :func:`apply`, this is not a unitary on the summed matrix: giving each path an</span>
+<span class="sd">    independent phase changes how the paths interfere, so the total moves. That is</span>
+<span class="sd">    physics, not a defect -- but it does mean the clutter-to-noise ratio shifts</span>
+<span class="sd">    when these knobs are turned, so ``ebno_db`` has to be set jointly with the</span>
+<span class="sd">    spread rather than after it.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_paths</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">window_size</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_tones</span><span class="p">)</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">slot_rate_hz</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+    <span class="c1"># An exponential power profile, the usual shape of a real one, so the</span>
+    <span class="c1"># spectrum's decay is inherited from something defensible rather than from</span>
+    <span class="c1"># paths of equal strength.</span>
+    <span class="n">gain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">p</span><span class="p">))</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">3e-7</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">arg</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n_ant</span><span class="p">))</span>
+    <span class="c1"># [P, A, M]: each path's frequency response, per antenna.</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="p">(</span><span class="n">gain</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">arg</span><span class="p">)[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span>
+            <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">freq_bin_hz</span> <span class="o">*</span> <span class="n">tau</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">k</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">summed</span><span class="p">(</span><span class="n">pp</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Sum paths into ``[S, A, M]``, with optional per-path slow-time phase."""</span>
+        <span class="k">if</span> <span class="n">pp</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)[</span><span class="kc">None</span><span class="p">],</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">n_ant</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"pt,pam-&gt;tam"</span><span class="p">,</span> <span class="n">pp</span><span class="p">,</span> <span class="n">resp</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">spec_db</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">compute_uv</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">],</span> <span class="mf">1e-300</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">20.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="mf">1e-300</span><span class="p">))</span>
+
+    <span class="n">base</span> <span class="o">=</span> <span class="n">summed</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="n">spec_db</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+
+    <span class="n">cfg_pp</span> <span class="o">=</span> <span class="n">ImpairConfig</span><span class="p">(</span><span class="n">clutter_doppler_spread_hz</span><span class="o">=</span><span class="n">spread_hz</span><span class="p">)</span>
+    <span class="n">pp</span> <span class="o">=</span> <span class="n">path_phase</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">cfg_pp</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">after</span> <span class="o">=</span> <span class="n">spec_db</span><span class="p">(</span><span class="n">summed</span><span class="p">(</span><span class="n">pp</span><span class="p">))</span>
+
+    <span class="c1"># Same base, perturbed by one scalar per slot instead, for the contrast.</span>
+    <span class="n">cfg_j</span> <span class="o">=</span> <span class="n">ImpairConfig</span><span class="p">(</span><span class="n">ta_jitter_ns</span><span class="o">=</span><span class="n">jitter_ns</span><span class="p">)</span>
+    <span class="n">tau_s</span> <span class="o">=</span> <span class="n">slot_delay</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">cfg_j</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">jit</span> <span class="o">=</span> <span class="n">spec_db</span><span class="p">(</span><span class="n">apply</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">tau_s</span><span class="p">,</span> <span class="n">freq_bin_hz</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="n">db</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Mean fall per index over the leading ``n`` singular values."""</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">db</span><span class="p">[:</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">d</span><span class="p">)))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eff</span><span class="p">(</span><span class="n">db</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="n">plateau</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">db</span><span class="p">[</span><span class="n">db</span><span class="o">.</span><span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">:]))</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">((</span><span class="n">db</span> <span class="o">&gt;</span> <span class="n">plateau</span> <span class="o">+</span> <span class="mf">3.0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+    <span class="n">g_cfg</span> <span class="o">=</span> <span class="n">ImpairConfig</span><span class="p">(</span><span class="n">mover_gain_db</span><span class="o">=</span><span class="mf">6.0</span><span class="p">)</span>
+    <span class="n">a_paths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">resp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>      <span class="c1"># [2, P, M] as [..., P, T]</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+    <span class="n">mask</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">scaled</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">apply_paths</span><span class="p">(</span><span class="n">a_paths</span><span class="p">,</span> <span class="n">g_cfg</span><span class="p">,</span> <span class="n">mover_mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span>
+                                    <span class="n">dt_s</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)))</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">scaled</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a_paths</span><span class="p">),</span> <span class="mf">1e-30</span><span class="p">)</span>
+    <span class="n">mover_ok</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">ratio</span><span class="p">[:,</span> <span class="n">mask</span><span class="p">],</span> <span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="mf">6.0</span> <span class="o">/</span> <span class="mf">20.0</span><span class="p">),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">ratio</span><span class="p">[:,</span> <span class="o">~</span><span class="n">mask</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">))</span>
+
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"spectrum_before_db"</span><span class="p">:</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">before</span><span class="p">[:</span><span class="mi">8</span><span class="p">]],</span>
+        <span class="s2">"spectrum_per_path_db"</span><span class="p">:</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">after</span><span class="p">[:</span><span class="mi">8</span><span class="p">]],</span>
+        <span class="s2">"spectrum_jitter_db"</span><span class="p">:</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">jit</span><span class="p">[:</span><span class="mi">8</span><span class="p">]],</span>
+        <span class="s2">"drop_per_index_per_path_db"</span><span class="p">:</span> <span class="n">drop</span><span class="p">(</span><span class="n">after</span><span class="p">),</span>
+        <span class="s2">"drop_per_index_jitter_db"</span><span class="p">:</span> <span class="n">drop</span><span class="p">(</span><span class="n">jit</span><span class="p">),</span>
+        <span class="s2">"effective_rank_per_path"</span><span class="p">:</span> <span class="n">eff</span><span class="p">(</span><span class="n">after</span><span class="p">),</span>
+        <span class="s2">"power_ratio"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">summed</span><span class="p">(</span><span class="n">pp</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+                             <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">base</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+        <span class="s2">"checks"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"rank1_before"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">before</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">100.0</span><span class="p">),</span>
+            <span class="s2">"rank_rises"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">eff</span><span class="p">(</span><span class="n">after</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">min_rank</span><span class="p">)),</span>
+            <span class="s2">"decay_is_gentle"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">drop</span><span class="p">(</span><span class="n">after</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">max_drop_db</span>
+                                    <span class="ow">and</span> <span class="n">drop</span><span class="p">(</span><span class="n">after</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">drop</span><span class="p">(</span><span class="n">jit</span><span class="p">)),</span>
+            <span class="s2">"mover_gain_isolated"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">mover_ok</span><span class="p">),</span>
+        <span class="p">},</span>
+    <span class="p">}</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"checks"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"path dynamics: </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> paths, W=</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2"> slots at "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">slot_rate_hz</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> Hz, M=</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2"> tones, </span><span class="si">{</span><span class="n">n_ant</span><span class="si">}</span><span class="s2"> antennas"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Doppler bin </span><span class="si">{</span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> Hz, "</span>
+              <span class="sa">f</span><span class="s2">"spread </span><span class="si">{</span><span class="n">spread_hz</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">lbl</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"static (ray tracer)"</span><span class="p">,</span> <span class="n">before</span><span class="p">),</span>
+                       <span class="p">(</span><span class="sa">f</span><span class="s2">"per-path spread </span><span class="si">{</span><span class="n">spread_hz</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">,</span> <span class="n">after</span><span class="p">),</span>
+                       <span class="p">(</span><span class="sa">f</span><span class="s2">"per-slot jitter </span><span class="si">{</span><span class="n">jitter_ns</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> ns"</span><span class="p">,</span> <span class="n">jit</span><span class="p">)):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">lbl</span><span class="si">:</span><span class="s2">28s</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="p">[:</span><span class="mi">8</span><span class="p">]))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  mean fall per index: per-path "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'drop_per_index_per_path_db'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> dB, jitter "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'drop_per_index_jitter_db'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> dB"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  effective rank </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'effective_rank_per_path'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+              <span class="sa">f</span><span class="s2">"power ratio </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'power_ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="s1">'OK'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="s1">'ok'</span><span class="p">]</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'FAILED'</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'checks'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="verify_rank_spread">
+<a class="viewcode-back" href="../../../../docs/generated/aerial_isac.pipeline.neural_mti.impair.html#aerial_isac.pipeline.neural_mti.impair.verify_rank_spread">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_rank_spread</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="n">n_tones</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">816</span><span class="p">,</span>
+                       <span class="n">n_ant</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">freq_bin_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">60e3</span><span class="p">,</span>
+                       <span class="n">jitter_ns</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">walk_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+                       <span class="n">cfo_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">slot_rate_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">400.0</span><span class="p">,</span>
+                       <span class="n">trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="n">tol_db</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+                       <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Assert the model does what the docstring claims, on synthetic rank-1 input.</span>
+
+<span class="sd">    Five checks, in the style of</span>
+<span class="sd">    :func:`aerial_isac.pipeline.neural_mti.rdchain.assert_fft_order_equivalence`:</span>
+
+<span class="sd">    ``rank1_before``</span>
+<span class="sd">        The synthetic static scene really is rank-1 before impairment. Without</span>
+<span class="sd">        it the rest could pass on input that was never the thing being modelled.</span>
+
+<span class="sd">    ``power``</span>
+<span class="sd">        Total power is unchanged, both factors being unit modulus. This is the</span>
+<span class="sd">        check that licenses applying the impairment after noise rather than</span>
+<span class="sd">        re-rendering the solve.</span>
+
+<span class="sd">    ``phase_is_rank1``</span>
+<span class="sd">        A phase random walk, however large, leaves the matrix rank-1. The</span>
+<span class="sd">        module's central and least intuitive claim, and the one whose failure</span>
+<span class="sd">        would send a calibration sweep after a knob that does nothing.</span>
+
+<span class="sd">    ``cfo_is_rank1``</span>
+<span class="sd">        The same for a constant frequency offset.</span>
+
+<span class="sd">    ``jitter_predicted``</span>
+<span class="sd">        Timing jitter raises ``sigma_2/sigma_1`` from nothing to within</span>
+<span class="sd">        ``tol_db`` of :func:`predict_rank_spread`. A formula nobody checks is a</span>
+<span class="sd">        comment.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">window_size</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_tones</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">ratios</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``sigma_2/sigma_1`` per antenna, linear, on ``[S, A, M]``."""</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">compute_uv</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="mf">1e-300</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="mf">1e-300</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">db</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="mf">20.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="mf">1e-300</span><span class="p">)))</span>
+
+    <span class="c1"># A static scene: one frequency response per antenna, identical in every</span>
+    <span class="c1"># slot. What a ray tracer produces, and exactly rank-1.</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n_ant</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n_ant</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">resp</span><span class="p">[</span><span class="kc">None</span><span class="p">],</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">n_ant</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+
+    <span class="n">before</span> <span class="o">=</span> <span class="n">db</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">ratios</span><span class="p">(</span><span class="n">base</span><span class="p">)))</span>
+    <span class="n">jit</span><span class="p">,</span> <span class="n">phw</span><span class="p">,</span> <span class="n">cfo</span><span class="p">,</span> <span class="n">powers</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">trials</span><span class="p">)):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1000</span> <span class="o">+</span> <span class="n">i</span><span class="p">)</span>
+        <span class="n">cj</span> <span class="o">=</span> <span class="n">ImpairConfig</span><span class="p">(</span><span class="n">ta_jitter_ns</span><span class="o">=</span><span class="n">jitter_ns</span><span class="p">)</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">apply</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">slot_delay</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">cj</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">freq_bin_hz</span><span class="p">)</span>
+        <span class="n">jit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ratios</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+        <span class="n">powers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">base</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+
+        <span class="n">cp</span> <span class="o">=</span> <span class="n">ImpairConfig</span><span class="p">(</span><span class="n">phase_random_walk_deg</span><span class="o">=</span><span class="n">walk_deg</span><span class="p">)</span>
+        <span class="n">phw</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ratios</span><span class="p">(</span><span class="n">apply</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">slot_phase</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">cp</span><span class="p">,</span> <span class="n">slot_rate_hz</span><span class="p">,</span> <span class="n">r</span><span class="p">))))</span>
+        <span class="n">cc</span> <span class="o">=</span> <span class="n">ImpairConfig</span><span class="p">(</span><span class="n">cfo_hz</span><span class="o">=</span><span class="n">cfo_hz</span><span class="p">)</span>
+        <span class="n">cfo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ratios</span><span class="p">(</span><span class="n">apply</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">slot_phase</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">cc</span><span class="p">,</span> <span class="n">slot_rate_hz</span><span class="p">,</span> <span class="n">r</span><span class="p">))))</span>
+
+    <span class="n">jit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">jit</span><span class="p">)</span>
+    <span class="c1"># The rms, not the median, is what the formula predicts: it is the ensemble</span>
+    <span class="c1"># mean of a quadratic form in a Brownian path, and a single window's</span>
+    <span class="c1"># realization of that is skewed well below its own mean. The median is</span>
+    <span class="c1"># reported beside it because it is what a single run will actually read,</span>
+    <span class="c1"># and the gap between the two -- a couple of decibels -- is the reason to</span>
+    <span class="c1"># fit the spread on a median over many windows rather than on one.</span>
+    <span class="n">rms</span> <span class="o">=</span> <span class="n">db</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">jit</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+    <span class="n">med</span> <span class="o">=</span> <span class="n">db</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">jit</span><span class="p">))</span>
+    <span class="n">want</span> <span class="o">=</span> <span class="n">predict_rank_spread</span><span class="p">(</span><span class="n">ImpairConfig</span><span class="p">(</span><span class="n">ta_jitter_ns</span><span class="o">=</span><span class="n">jitter_ns</span><span class="p">),</span>
+                               <span class="n">w</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">freq_bin_hz</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"rank1_before_db"</span><span class="p">:</span> <span class="n">before</span><span class="p">,</span>
+        <span class="s2">"jitter_spread_rms_db"</span><span class="p">:</span> <span class="n">rms</span><span class="p">,</span>
+        <span class="s2">"jitter_spread_median_db"</span><span class="p">:</span> <span class="n">med</span><span class="p">,</span>
+        <span class="s2">"predicted_db"</span><span class="p">:</span> <span class="n">want</span><span class="p">,</span>
+        <span class="s2">"phase_walk_spread_db"</span><span class="p">:</span> <span class="n">db</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">phw</span><span class="p">))),</span>
+        <span class="s2">"cfo_spread_db"</span><span class="p">:</span> <span class="n">db</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">cfo</span><span class="p">))),</span>
+        <span class="s2">"power_ratio"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">powers</span><span class="p">)),</span>
+        <span class="s2">"checks"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"rank1_before"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">before</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">100.0</span><span class="p">),</span>
+            <span class="s2">"power"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">powers</span><span class="p">))</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">),</span>
+            <span class="s2">"phase_is_rank1"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">db</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">phw</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">100.0</span><span class="p">),</span>
+            <span class="s2">"cfo_is_rank1"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">db</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">cfo</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">100.0</span><span class="p">),</span>
+            <span class="s2">"jitter_predicted"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">rms</span> <span class="o">-</span> <span class="n">want</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol_db</span><span class="p">),</span>
+        <span class="p">},</span>
+    <span class="p">}</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"checks"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"impair self-check: W=</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2"> slots, M=</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2"> tones of "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">freq_bin_hz</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> kHz, </span><span class="si">{</span><span class="n">n_ant</span><span class="si">}</span><span class="s2"> antennas"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  sigma2/sigma1 of the static scene, by impairment:"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    none (ray tracer)         </span><span class="si">{</span><span class="n">before</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> dB   rank-1"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    phase walk </span><span class="si">{</span><span class="n">walk_deg</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2"> deg/slot  "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'phase_walk_spread_db'</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> dB   still rank-1"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    CFO </span><span class="si">{</span><span class="n">cfo_hz</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2"> Hz              "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'cfo_spread_db'</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> dB   still rank-1"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    TA jitter </span><span class="si">{</span><span class="n">jitter_ns</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> ns/slot  </span><span class="si">{</span><span class="n">rms</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> dB   "</span>
+              <span class="sa">f</span><span class="s2">"predicted </span><span class="si">{</span><span class="n">want</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> dB  (median window </span><span class="si">{</span><span class="n">med</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  power ratio </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'power_ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">.9f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="s1">'OK'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="s1">'ok'</span><span class="p">]</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'FAILED'</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'checks'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+<div class="bd-sidebar-secondary"></div>
+
+
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

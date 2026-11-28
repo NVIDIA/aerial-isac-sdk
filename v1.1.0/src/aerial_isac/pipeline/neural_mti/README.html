@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>NeuralMTI &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'src/aerial_isac/pipeline/neural_mti/README';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="API Reference" href="../../../../docs/api.html" />
+    <link rel="prev" title="Aerial ISAC SDK Sensing Pipeline" href="../README.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">NeuralMTI</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="neuralmti">
+<h1>NeuralMTI<a class="headerlink" href="#neuralmti" title="Link to this heading">#</a></h1>
+<p>NeuralMTI is a learned clutter suppressor for range-Doppler maps, a small U-Net with windowed attention that cleans each CPI’s map after the rank-1 SVD clutter suppression, removing the residue near zero Doppler and keeping the movers. This package holds the network, the detection stage, and the tools to generate training data with this SDK’s ray tracer and to train and evaluate the network.</p>
+<blockquote>
+<div><p><strong>Early access: NeuralMTI v0.1.0.</strong> v0.1.0 was trained on simulation only, with metallic-sphere targets on boresight-cone trajectories (3–8.4 m/s, plus slow 0.5–2 m/s walks) in the SF 8-site scene, with simulated receiver impairments (timing and phase drift, carrier offset, clutter decorrelation). It carries over to TR 38.901 targets, whose maps look alike, but other trajectories, scenes and captures are untested. Interfaces and checkpoints may change.</p>
+</div></blockquote>
+<p><a class="reference internal" href="../../../../examples/neural_mti_model_walkthrough.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">examples/neural_mti_model_walkthrough.ipynb</span></code></span></a> walks through all of what follows on one site, with figures.</p>
+<section id="architecture-and-references">
+<h2>Architecture and references<a class="headerlink" href="#architecture-and-references" title="Link to this heading">#</a></h2>
+<p>NeuralMTI is a learned denoiser fed with aligned history, a convolutional U-Net [1] with a shifted-window (Swin) transformer bottleneck [2], an arrangement in the family of Swin-Unet [3]. It aligns its history with the Doppler shear, which every range-Doppler map carries exactly (<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/neural_mti/warp.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">warp</span></code></span></a>), so it needs no motion estimate or track. The network is trained from scratch, in this case using synthetic sensing data. It can also be trained with measured captures, assuming accurate tracking data for the moving targets is available.</p>
+<ol class="arabic simple">
+<li><p>O. Ronneberger, P. Fischer and T. Brox, “U-Net: Convolutional Networks for Biomedical Image Segmentation,” MICCAI 2015. <a class="reference external" href="https://arxiv.org/abs/1505.04597">arXiv:1505.04597</a></p></li>
+<li><p>Z. Liu et al., “Swin Transformer: Hierarchical Vision Transformer using Shifted Windows,” ICCV 2021. <a class="reference external" href="https://arxiv.org/abs/2103.14030">arXiv:2103.14030</a></p></li>
+<li><p>H. Cao et al., “Swin-Unet: Unet-like Pure Transformer for Medical Image Segmentation,” ECCV Workshops 2022. <a class="reference external" href="https://arxiv.org/abs/2105.05537">arXiv:2105.05537</a></p></li>
+</ol>
+</section>
+<section id="how-the-model-works">
+<h2>How the model works<a class="headerlink" href="#how-the-model-works" title="Link to this heading">#</a></h2>
+<p>The design follows from what a range-Doppler (RD) map made by this SDK looks like after rank-1 SVD clutter suppression. SVD removes the static scene, but two things are left. Timing jitter and phase decorrelation across the CPI raise the rank of the static clutter, so a residue remains around zero Doppler. And a slow mover sits close to the clutter subspace, so the projection removes it too. A network that saw only the suppressed map would have to tell residue from a mover by shape alone. NeuralMTI is given more evidence, and is trained against a target that is exact.</p>
+<section id="what-the-network-sees">
+<h3>What the network sees<a class="headerlink" href="#what-the-network-sees" title="Link to this heading">#</a></h3>
+<p>Each window becomes a stack of maps in dB above that window’s own noise floor (the median magnitude outside the zero-Doppler notch), clipped to −10 to +50 dB. Every channel is relative to its window’s floor, so the network cannot learn an absolute gain. v0.1.0 reads seven channels (<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/neural_mti/inference.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">input_stack</span></code></span></a>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>ch</p></th>
+<th class="head"><p>name</p></th>
+<th class="head"><p>what it carries</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svd</span></code></p></td>
+<td><p>the SVD k=1 map, what a detector uses today; the output is built on it</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw</span></code></p></td>
+<td><p>the unsuppressed map, which still holds the evidence SVD removed</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temporal_mean</span></code></p></td>
+<td><p>mean of the current SVD map and its shear-aligned predecessors (up to <code class="docutils literal notranslate"><span class="pre">temporal_span</span></code> = 8)</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temporal_std</span></code></p></td>
+<td><p>per-cell standard deviation of that same aligned stack</p></td>
+</tr>
+<tr class="row-even"><td><p>4, 5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw_temporal_mean</span></code>, <code class="docutils literal notranslate"><span class="pre">raw_temporal_std</span></code></p></td>
+<td><p>the same two statistics on the raw maps</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temporal_count</span></code></p></td>
+<td><p>a constant plane, the share of the predecessors that are real windows</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The alignment is the Doppler shear (<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/neural_mti/warp.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">warp</span></code></span></a>). A scatterer’s range changes at its own radial velocity, and every Doppler row of an RD map is a velocity, so an earlier map is aligned onto the current one by translating each row in range by that row’s velocity times the time difference. This needs no tracker, no detections and no label, and it holds for any number of movers, including none. After alignment, a mover whose velocity matches its row stays in the same range bin, so its standard deviation over the stack is low. Clutter residue sits in a row whose velocity is not its own, so the shear displaces it from frame to frame and its standard deviation is high. That contrast is what lets the network separate the two, and it costs one extra standard deviation on the stack the mean already needs. The frames are aligned in position, not phase, so they are combined in power, and noise falls as the square root of the number of frames. The shear is also first order in the time difference, exact for a constant velocity; a strongly manoeuvring mover drifts off its own velocity row over the span.</p>
+<p>The raw statistics (channels 4 and 5) are there because SVD can partly cancel a slow mover; its evidence survives in the unsuppressed maps. The count plane (channel 6) is there because at the start of a segment, or after a gap, fewer than <code class="docutils literal notranslate"><span class="pre">temporal_span</span></code> predecessors exist. With the <code class="docutils literal notranslate"><span class="pre">real</span></code> fallback (v0.1.0’s) only existing predecessors are stacked, so a standard deviation built from the current window alone is zero in every cell, which would look like a mover everywhere; the count tells the network how far channels 2 to 5 can be trusted.</p>
+</section>
+<section id="what-it-predicts">
+<h3>What it predicts<a class="headerlink" href="#what-it-predicts" title="Link to this heading">#</a></h3>
+<p>The output is channel 0 plus a learned correction in dB. In v0.1.0’s attenuation-only form the correction is <code class="docutils literal notranslate"><span class="pre">−softplus(head)</span></code>, so the network can lower any cell of the SVD map but can never raise one, so it cannot invent a target the SVD map did not show. The last layer of the head starts near zero, a correction of about 0.05 dB, so an untrained network is close to the identity, and every departure from the SVD map has to be paid for by the loss.</p>
+<p>The network is a U-Net with two downsamples (widths 40, 80, 160), two shifted-window attention blocks at the bottleneck (8 × 8 windows, 4 heads, a relative position bias) and 1.35 M parameters (<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/neural_mti/model.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">model</span></code></span></a>). The receptive field is tens of cells, not thousands, because a point target in these maps is several cells wide and its sidelobes sit at fixed offsets from the main lobe; attention lets a sidelobe be matched to the main lobe that produced it. Its normalization is over the channels at each cell and uses no spatial statistics, so the response to a target does not depend on how much empty map surrounds it; training on crops therefore agrees with inference on full maps.</p>
+<p><img alt="NeuralMTI v0.1.0 architecture: the 7-channel input stack, a U-Net with two downsamples and two shifted-window attention blocks at the bottleneck, and an attenuation-only head added to channel 0" src="../../../../_images/neural_mti_architecture.png" /></p>
+</section>
+<section id="where-the-training-target-comes-from">
+<h3>Where the training target comes from<a class="headerlink" href="#where-the-training-target-comes-from" title="Link to this heading">#</a></h3>
+<p>A real capture holds movers and clutter together, so a “movers only” map to learn from does not exist. The ray tracer provides one. <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/neural_mti/export_training_data.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">export_training_data</span></code></span></a> traces each run once and splits the solved paths into those that touch a target and the rest. It sounds the same CPIs three ways:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">full</span></code>: every path, plus the link’s receiver noise;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">clean</span></code>: the target paths only;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">clutter</span></code>: the noiseless <code class="docutils literal notranslate"><span class="pre">full</span></code> minus <code class="docutils literal notranslate"><span class="pre">clean</span></code>, so that <code class="docutils literal notranslate"><span class="pre">clean</span> <span class="pre">+</span> <span class="pre">clutter</span></code> is the noiseless full channel by construction (<code class="docutils literal notranslate"><span class="pre">export_training_data</span> <span class="pre">check</span></code> compares it with the sounding of the non-target paths).</p></li>
+</ul>
+<p>The receiver impairments of the run (timing walk, phase walk, carrier offset) are applied to all three alike. The data-driven inter-slot phase correction is estimated once, on <code class="docutils literal notranslate"><span class="pre">full</span></code>, and applied to all three. Estimated on the target stream it would read the mover’s own Doppler as phase drift and remove it, dragging the target to zero. The training target of a window is its <code class="docutils literal notranslate"><span class="pre">clean</span></code> RD map plus noise matched to the floor of the network’s input (<code class="docutils literal notranslate"><span class="pre">--clean-target-noise</span> <span class="pre">matched</span></code>, the default). A run with no mover has a target that is only that floor, so the network is also trained not to make targets appear. None of this depends on how many targets there are.</p>
+<p><img alt="The training pipeline. The network sees the full stream through impairments, DSP chain and 7-channel stack, and the target is the clean stream through the same impairments and DSP chain" src="../../../../_images/neural_mti_pipeline.png" /></p>
+</section>
+<section id="the-training-objective">
+<h3>The training objective<a class="headerlink" href="#the-training-objective" title="Link to this heading">#</a></h3>
+<p>Write <code class="docutils literal notranslate"><span class="pre">y</span></code> for the target map and <code class="docutils literal notranslate"><span class="pre">o</span></code> for the network’s output, both in dB above the floor, and <code class="docutils literal notranslate"><span class="pre">e</span> <span class="pre">=</span> <span class="pre">o</span> <span class="pre">−</span> <span class="pre">y</span></code>, with <code class="docutils literal notranslate"><span class="pre">e⁺</span> <span class="pre">=</span> <span class="pre">max(e,</span> <span class="pre">0)</span></code> (clutter left standing) and <code class="docutils literal notranslate"><span class="pre">e⁻</span> <span class="pre">=</span> <span class="pre">max(−e,</span> <span class="pre">0)</span></code> (signal taken away). The loss (<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/neural_mti/train.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">train</span></code></span></a>) is</p>
+<div class="math notranslate nohighlight">
+\[L = T_f(e^+) + T_f(e^-) + \lambda_{floor}\,\mathrm{mean}(e^+) + \lambda_{keep}\,\mathrm{mean}\big(\sigma\big(\tfrac{y-\theta}{3}\big)\,e^-\big) + \lambda_{cons}\,L_{cons}\]</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">T_f(d)</span></code> is the mean of the largest <code class="docutils literal notranslate"><span class="pre">f·N</span></code> values of <code class="docutils literal notranslate"><span class="pre">sqrt(d²</span> <span class="pre">+</span> <span class="pre">ε²)</span></code> over all <code class="docutils literal notranslate"><span class="pre">N</span></code> cells of the batch (a Charbonnier error, a smooth L1, in dB). v0.1.0 uses <code class="docutils literal notranslate"><span class="pre">f</span></code> = 0.05, <code class="docutils literal notranslate"><span class="pre">ε</span></code> = 10⁻³, <code class="docutils literal notranslate"><span class="pre">λ_floor</span></code> = 0.10, <code class="docutils literal notranslate"><span class="pre">λ_keep</span></code> = 0.30, <code class="docutils literal notranslate"><span class="pre">θ</span></code> = 5 dB and <code class="docutils literal notranslate"><span class="pre">λ_cons</span></code> = 0.10 (<code class="docutils literal notranslate"><span class="pre">--cvar-frac</span></code>, <code class="docutils literal notranslate"><span class="pre">--lambda-floor</span></code>, <code class="docutils literal notranslate"><span class="pre">--traj-weight</span></code>, <code class="docutils literal notranslate"><span class="pre">--traj-threshold-db</span></code>, <code class="docutils literal notranslate"><span class="pre">--consistency</span></code>).</p>
+<p><strong>A tail, not a mean.</strong> About 87% of the cells of an RD map are floor, so a mean is mostly a mean over the floor. The first network trained on a weighted mean learned to emit the floor everywhere. Stratifying the mean fixed that and produced a network that smoothed the floor while leaving a 34 dB error on a clutter ridge covering 1% of the map, enough to take detection to zero and not enough to matter to an average. Reweighting cannot escape this, because however large a multiplier the bright cells get, they stay a small share of a mean, and the multiplier and the threshold that selects them have no source outside the data they were tuned on. So the main terms average only the worst 5% of cells, in dB because the useful dynamic range spans about 50 of them. Whatever is failing worst sets the gradient, and as it improves, the next failure takes its place, so the movers need no term of their own.</p>
+<p><strong>Split by the sign of the error.</strong> A single tail was not enough. Residual clutter costs about 30 dB and a lost mover about 16, so clutter fills the tail. In the worst 5% cells of a network trained that way, 98.1% were clutter and 0.63% were mover, and the objective could not see what it was destroying. A lost mover is the output below the target and surviving clutter is the output above it, so taking the tail of each side separately, <code class="docutils literal notranslate"><span class="pre">T_f(e⁺)</span> <span class="pre">+</span> <span class="pre">T_f(e⁻)</span></code>, gives each failure its own budget. No threshold is needed, since the sign is in the data. On the same network the movers go from 0.63% of one tail to 22% of the under-prediction tail. The two are summed, not maximized, so that neither branch is let drift while the other is worked on, and both use the same denominator (every cell in the batch), so <code class="docutils literal notranslate"><span class="pre">f</span></code> means the same thing in each.</p>
+<p><strong>Floor term.</strong> <code class="docutils literal notranslate"><span class="pre">λ_floor·mean(e⁺)</span></code> pulls every cell that is above the target down, not only those in the tail, which keeps noise and residue above the target down everywhere.</p>
+<p><strong>Keep term.</strong> <code class="docutils literal notranslate"><span class="pre">λ_keep·mean(σ((y−θ)/3)·e⁻)</span></code> penalizes suppression where the target has energy. The sigmoid gate opens for cells more than <code class="docutils literal notranslate"><span class="pre">θ</span></code> above the floor (a mover’s main lobe) and is closed at the floor, so it protects movers without asking the network to reproduce target speckle. It is off by default (<code class="docutils literal notranslate"><span class="pre">--traj-weight</span> <span class="pre">0</span></code>) and on in v0.1.0’s recipe.</p>
+<p><strong>Shear consistency.</strong> The network is run over <code class="docutils literal notranslate"><span class="pre">--rollout</span></code> consecutive windows. The output for one window, warped forward onto the next by the same analytic shear as the input channels, should agree with the next window’s output, over the cells the warp validly covers (the mask <code class="docutils literal notranslate"><span class="pre">shear_map</span></code> returns, which is also the validity the dataset gives the network as a channel). <code class="docutils literal notranslate"><span class="pre">L_cons</span></code> is the Charbonnier error between them. It is weighted low on purpose, because pushed hard it buys consistency by making the output constant in time, which scores perfectly and denoises nothing. v0.1.0’s recipe uses <code class="docutils literal notranslate"><span class="pre">--rollout</span> <span class="pre">2</span></code>; the default is 8, the whole temporal span.</p>
+<p>The trainer also has three further optional terms (a near-zero-Doppler keep term, a peak-preservation term and a per-window tail); all are off by default and off in v0.1.0. During training it logs diagnostics that are read and not optimized, <code class="docutils literal notranslate"><span class="pre">keep_bias_db</span></code> (the mean signed error over the cells that must survive; strongly negative means a collapse in progress) and the share of each tail made of movers and of bright clutter. v0.1.0’s recipe stops training early on the validation score (<code class="docutils literal notranslate"><span class="pre">--patience</span> <span class="pre">40</span></code>; off by default).</p>
+</section>
+</section>
+<section id="using-a-checkpoint-in-the-detection-chain">
+<h2>Using a checkpoint in the detection chain<a class="headerlink" href="#using-a-checkpoint-in-the-detection-chain" title="Link to this heading">#</a></h2>
+<p>A detection config turns the stage on by naming its block:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"neural_mti"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"checkpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkpoints/neural_mti_v0.1.0.pt"</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">device</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cuda&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">n_integrated</span></code> are optional. Every detection command also takes <code class="docutils literal notranslate"><span class="pre">--neural-mti</span> <span class="pre">CHECKPOINT</span></code>, which sets the checkpoint over the config’s, and <code class="docutils literal notranslate"><span class="pre">--no-neural-mti</span></code>, which drops the block. Without the block the chain is the plain one. With it, both the ray-traced and the measured application put each CPI’s antenna-combined map through the network (<code class="docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection.neural_mti_map</span></code>) before the detector. The run refuses a radar chain the checkpoint was not trained on. For v0.1.0 that is 400 slots/s, 40-slot CPIs, 128 × 4096 FFTs (<code class="docutils literal notranslate"><span class="pre">oversampling_doppler</span></code> 3.2, <code class="docutils literal notranslate"><span class="pre">oversampling_delay</span></code> 2.5), and a rank-1 SVD with no Doppler band and no spatial null. The antennas are combined as the chain does, by summed power; v0.1.0 was trained on the mean of the antennas’ magnitudes (<code class="docutils literal notranslate"><span class="pre">ant_combine=magnitude_avg</span></code>). The two agree up to a constant when the antennas respond alike; on the walkthrough runs v0.1.0’s target-to-clutter ratio (TCR) stayed within 0.7 dB. A checkpoint trained for the power sum avoids the difference.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">P</span><span class="o">=</span>examples/simulation/parking-lot
+aerial-isac<span class="w"> </span>detect-simulated<span class="w"> </span>-n<span class="w"> </span><span class="nv">$P</span>/network.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-w<span class="w"> </span><span class="nv">$P</span>/walk-world.json<span class="w"> </span>--sim<span class="w"> </span><span class="nv">$P</span>/neural-mti-sim.json<span class="w"> </span>--cpi-slots<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span><span class="nv">$P</span>/neural-mti.json<span class="w"> </span>-o<span class="w"> </span>run_on
+</pre></div>
+</div>
+<p>The same command with <code class="docutils literal notranslate"><span class="pre">--no-neural-mti</span></code> is the baseline without the network.</p>
+<p><code class="docutils literal notranslate"><span class="pre">neural-mti.json</span></code> expects the checkpoint at <code class="docutils literal notranslate"><span class="pre">checkpoints/neural_mti_v0.1.0.pt</span></code> under the directory the command runs in. The v0.1.0 weights are on Hugging Face, <a class="reference external" href="https://huggingface.co/nvidia/aerial-isac-neural-mti"><code class="docutils literal notranslate"><span class="pre">nvidia/aerial-isac-neural-mti</span></code></a>. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;from</span> <span class="pre">aerial_isac.pipeline.neural_mti.weights</span> <span class="pre">import</span> <span class="pre">download_weights;</span> <span class="pre">download_weights()&quot;</span></code> puts them there (the walkthrough does it on its first run; <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code> if the repository needs one), or train a checkpoint as below and point <code class="docutils literal notranslate"><span class="pre">neural_mti.checkpoint</span></code> at its file. A run whose checkpoint is missing stops before it traces or opens a capture, and names <code class="docutils literal notranslate"><span class="pre">download_weights()</span></code>.</p>
+</section>
+<section id="training-a-checkpoint">
+<h2>Training a checkpoint<a class="headerlink" href="#training-a-checkpoint" title="Link to this heading">#</a></h2>
+<p>Five steps, all <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">neural-mti</span> <span class="pre">&lt;tool&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">neural-mti</span> <span class="pre">--help</span></code> lists the tools). This is v0.1.0’s recipe on its own training set. Run them from the repository root; <code class="docutils literal notranslate"><span class="pre">$DS</span></code> is any directory with room for the dataset.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">NM</span><span class="o">=</span><span class="s2">"aerial-isac neural-mti"</span>
+<span class="nv">DS</span><span class="o">=</span>&lt;out&gt;/nmti_sf8_sphere
+
+<span class="c1"># 1. plan: every site of the SF 8-site scene, v0.1.0's 352 runs, targets as metallic spheres</span>
+<span class="c1">#    (--target-model tr38901 for TR 38.901 targets instead)</span>
+<span class="nv">$NM</span><span class="w"> </span>plan<span class="w"> </span>--scene<span class="w"> </span>neural-mti-training<span class="w"> </span>--target-model<span class="w"> </span>sphere<span class="w"> </span>--out<span class="w"> </span><span class="nv">$DS</span>/plan
+
+<span class="c1"># 2. trace and export every run, one shard per GPU</span>
+<span class="k">for</span><span class="w"> </span>g<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="m">7</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="nv">$g</span><span class="w"> </span><span class="nv">$NM</span><span class="w"> </span><span class="nb">export</span><span class="w"> </span>--dataset<span class="w"> </span><span class="nv">$DS</span><span class="w"> </span>--impair<span class="w"> </span>rx_drift<span class="w"> </span>--shard<span class="w"> </span><span class="nv">$g</span>/8<span class="w"> </span><span class="p">&amp;</span>
+<span class="k">done</span><span class="p">;</span><span class="w"> </span><span class="nb">wait</span>
+<span class="nv">$NM</span><span class="w"> </span>index<span class="w"> </span>--dataset<span class="w"> </span><span class="nv">$DS</span><span class="w">       </span><span class="c1"># dataset.json, window split 0.8/0.1/0.1 in every run</span>
+<span class="nv">$NM</span><span class="w"> </span>check<span class="w"> </span>--dataset<span class="w"> </span><span class="nv">$DS</span><span class="w">       </span><span class="c1"># split residual, truth-cell hit rate, corpus load</span>
+
+<span class="c1"># 3. the variant cache of every exported link</span>
+<span class="k">for</span><span class="w"> </span>d<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nv">$DS</span>/export/*/link*/<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">$NM</span><span class="w"> </span>cache<span class="w"> </span>--export<span class="w"> </span><span class="nv">$d</span><span class="w"> </span>--build<span class="w"> </span>--span<span class="w"> </span><span class="m">5</span><span class="w"> </span>--variants<span class="w"> </span><span class="m">2</span><span class="w"> </span>--temporal-span<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--temporal-fallback<span class="w"> </span>real<span class="w"> </span>--precompute-temporal<span class="w"> </span>--no-report
+<span class="k">done</span>
+
+mkdir<span class="w"> </span>-p<span class="w"> </span>checkpoints
+<span class="c1"># 4. train (v0.1.0's recipe: slow-mover runs thinned to every 4th training window)</span>
+<span class="nv">$NM</span><span class="w"> </span>train<span class="w"> </span>--dataset<span class="w"> </span><span class="nv">$DS</span><span class="w"> </span>--span<span class="w"> </span><span class="m">5</span><span class="w"> </span>--channels<span class="w"> </span><span class="m">7</span><span class="w"> </span>--temporal-span<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--epochs<span class="w"> </span><span class="m">240</span><span class="w"> </span>--batch<span class="w"> </span><span class="m">32</span><span class="w"> </span>--lr<span class="w"> </span>8e-4<span class="w"> </span>--workers<span class="w"> </span><span class="m">16</span><span class="w"> </span>--rollout<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--consistency<span class="w"> </span><span class="m">0</span>.10<span class="w"> </span>--lambda-floor<span class="w"> </span><span class="m">0</span>.10<span class="w"> </span>--traj-weight<span class="w"> </span><span class="m">0</span>.30<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--attenuate-only<span class="w"> </span>--patience<span class="w"> </span><span class="m">40</span><span class="w"> </span>--thin-runs<span class="w"> </span>_ped_<span class="w"> </span>--thin-stride<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>checkpoints/neural_mti.pt
+
+<span class="c1"># 5. evaluate on the test windows, on the checkpoint's own processing</span>
+<span class="nv">$NM</span><span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--dataset<span class="w"> </span><span class="nv">$DS</span><span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--span<span class="w"> </span><span class="m">5</span><span class="w"> </span>--own-processing<span class="w"> </span>--checkpoint<span class="w"> </span>checkpoints/neural_mti.pt
+</pre></div>
+</div>
+<p>Then set <code class="docutils literal notranslate"><span class="pre">neural_mti.checkpoint</span></code> to the new file and run <code class="docutils literal notranslate"><span class="pre">detect-simulated</span></code> as above.</p>
+<p><strong>What it costs.</strong></p>
+<ul class="simple">
+<li><p><strong>Data.</strong> Step 2 ray-traces 352 runs (8 sites, 1–3 targets each or none). It is the long step, sharded over the GPUs; the slow-mover runs take longest, as their targets walk for up to about a minute.</p></li>
+<li><p><strong>Training.</strong> Training v0.1.0 on the resulting 31,188 windows takes about 70 minutes on one A100.</p></li>
+</ul>
+<p><strong>What it reads.</strong> This repository and the installed Sionna RT:</p>
+<ul class="simple">
+<li><p>the scene, <code class="docutils literal notranslate"><span class="pre">examples/simulation/neural-mti-training/scene</span></code>: Sionna RT’s <code class="docutils literal notranslate"><span class="pre">san_francisco</span></code> on flat ground plus the meshes included there, its <code class="docutils literal notranslate"><span class="pre">scene.xml</span></code> built on first use;</p></li>
+<li><p>the sites, targets and run composition, <code class="docutils literal notranslate"><span class="pre">examples/simulation/neural-mti-training</span></code>.</p></li>
+</ul>
+<p>The tracing uses this SDK’s ray tracer, <code class="docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt</span></code>. <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">neural-mti</span> <span class="pre">plan</span> <span class="pre">--scene</span> <span class="pre">parking-lot</span></code> plans runs of the smaller parking-lot scene instead, with random TR 38.901 targets.</p>
+</section>
+<section id="the-modules">
+<h2>The modules<a class="headerlink" href="#the-modules" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>module</p></th>
+<th class="head"><p>what it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cli</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">neural-mti</span></code> with the tools <code class="docutils literal notranslate"><span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">export</span></code>, <code class="docutils literal notranslate"><span class="pre">index</span></code>, <code class="docutils literal notranslate"><span class="pre">check</span></code>, <code class="docutils literal notranslate"><span class="pre">cache</span></code>, <code class="docutils literal notranslate"><span class="pre">train</span></code>, <code class="docutils literal notranslate"><span class="pre">eval</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code>, <code class="docutils literal notranslate"><span class="pre">config</span></code>, <code class="docutils literal notranslate"><span class="pre">inference</span></code></p></td>
+<td><p>the network, its DSP config, and its input stack (7 channels: suppressed and raw maps, their shear-aligned temporal mean and STD, the share of real predecessors)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stage</span></code></p></td>
+<td><p>the network as a causal per-link stage of the detection chain, with the checks against the trained chain</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plan_runs</span></code></p></td>
+<td><p>plans the runs to trace</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">export_training_data</span></code></p></td>
+<td><p>traces a plan and exports each run (CSI streams full / clean / clutter, RD maps, truth)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">export</span></code></p></td>
+<td><p>the run format the other tools read (<code class="docutils literal notranslate"><span class="pre">write_run</span></code>, <code class="docutils literal notranslate"><span class="pre">load_run</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">corpus</span></code></p></td>
+<td><p>the per-run variant cache and the dataset of all runs, with its leak-free window split</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">train</span></code>, <code class="docutils literal notranslate"><span class="pre">eval</span></code>, <code class="docutils literal notranslate"><span class="pre">metrics</span></code>, <code class="docutils literal notranslate"><span class="pre">baselines</span></code></p></td>
+<td><p>training, scoring against the SVD / MTI baselines, the metrics</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">download_weights()</span></code>, the v0.1.0 checkpoint from Hugging Face at a pinned revision, checked against its SHA-256</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rdchain</span></code>, <code class="docutils literal notranslate"><span class="pre">warp</span></code>, <code class="docutils literal notranslate"><span class="pre">impair</span></code></p></td>
+<td><p>the range-Doppler chain, the temporal shear, the receiver impairment model, the TA / phase corrections (libraries with no command of their own)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="known-limitations">
+<h2>Known limitations<a class="headerlink" href="#known-limitations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Simulation only.</strong> v0.1.0 was trained on ray-traced data. The <code class="docutils literal notranslate"><span class="pre">rx_drift</span></code> impairments model a receive chain’s timing and phase drift but are not a measured chain, and the per-scatterer clutter decorrelation of v0.1.0’s training data is not reproduced by the training-data export. Results against the SVD baselines are on simulation; evaluation on captures is future work.</p></li>
+<li><p><strong>The training-data export and the detection chain render maps differently.</strong> The export (<code class="docutils literal notranslate"><span class="pre">export_training_data</span></code>) applies its own impairments, timing and phase corrections, a mean-of-magnitudes antenna combination and a 65 m crop; <code class="docutils literal notranslate"><span class="pre">detect-simulated</span></code> does not. With impairments in the simulation it feeds the model residue it was not trained on, and <code class="docutils literal notranslate"><span class="pre">check_chain</span></code> does not flag the difference. v0.1.0’s reported results describe the training path; a shared path is planned.</p></li>
+<li><p><strong>One numerology.</strong> The training-data export and the detection stage assume v0.1.0’s chain (400 slots/s, 30 kHz, 40-slot CPIs, 4 receive antennas, SRS config 61 on comb 2) and refuse another.</p></li>
+<li><p><strong>Path lengths from 0 to about 129 m.</strong> The stage sees the span v0.1.0 was trained on and drops the map outside it, negative path lengths included. A run whose reporting window (<code class="docutils literal notranslate"><span class="pre">plot.min_range_plot</span></code> to <code class="docutils literal notranslate"><span class="pre">plot.max_range_plot</span></code>) reaches outside it is refused at start-up; <code class="docutils literal notranslate"><span class="pre">neural-mti.json</span></code> reports from 0 to 125 m, with and without <code class="docutils literal notranslate"><span class="pre">--no-neural-mti</span></code>, so the two runs compare like with like. A measured run with the stage loses the returns its synchronisation puts just below zero.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../README.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Aerial ISAC SDK Sensing Pipeline</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../../../docs/api.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">API Reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture-and-references">Architecture and references</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-model-works">How the model works</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-network-sees">What the network sees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-predicts">What it predicts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-training-target-comes-from">Where the training target comes from</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-training-objective">The training objective</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-checkpoint-in-the-detection-chain">Using a checkpoint in the detection chain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-a-checkpoint">Training a checkpoint</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-modules">The modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-limitations">Known limitations</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1255 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.sensing.geometry &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.sensing.geometry';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.sensing.localization" href="aerial_isac.sensing.localization.html" />
+    <link rel="prev" title="aerial_isac.sensing.evaluation" href="aerial_isac.sensing.evaluation.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.sensing.html" class="nav-link">aerial_isac.sensing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.sensing.geometry</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.sensing.geometry">
+<span id="aerial-isac-sensing-geometry"></span><h1>aerial_isac.sensing.geometry<a class="headerlink" href="#module-aerial_isac.sensing.geometry" title="Link to this heading">#</a></h1>
+<p>Bistatic geometry and Doppler&lt;-&gt;velocity conversions.</p>
+<p>Numpy, except that the bistatic range and range-rate functions – the
+forward model, from <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_and_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_and_rate()</span></code></a> through
+<a class="reference internal" href="#aerial_isac.sensing.geometry.bistatic_sphere_path_offset" title="aerial_isac.sensing.geometry.bistatic_sphere_path_offset"><code class="xref py py-func docutils literal notranslate"><span class="pre">bistatic_sphere_path_offset()</span></code></a> – also run on torch tensors: given any tensor they
+compute in torch and return tensors on its device (see <code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.sensing._backend</span></code>).</p>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.FloatArray" title="aerial_isac.sensing.geometry.FloatArray"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FloatArray</span></code></a></p></td>
+<td><p>the type of results and output buffers.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.bistatic_sphere_path_offset" title="aerial_isac.sensing.geometry.bistatic_sphere_path_offset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bistatic_sphere_path_offset</span></code></a>(tx_pos, rx_pos, ...)</p></td>
+<td><p>Path-length shortening for a specular reflection off a sphere surface.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_angle" title="aerial_isac.sensing.geometry.compute_bistatic_angle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_angle</span></code></a>(tx_pos, rx_pos, ...)</p></td>
+<td><p>Compute the bistatic angle beta at the target (angle between TX-target and RX-target directions).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_bisector" title="aerial_isac.sensing.geometry.compute_bistatic_bisector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_bisector</span></code></a>(tx_pos, rx_pos, ...)</p></td>
+<td><p>Unit bisector at the target, the direction of the bistatic radial velocity.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_radial_velocity_gt" title="aerial_isac.sensing.geometry.compute_bistatic_radial_velocity_gt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_radial_velocity_gt</span></code></a>(tx_pos, ...)</p></td>
+<td><p>Ground-truth bistatic radial velocity <code class="docutils literal notranslate"><span class="pre">dot(v,</span> <span class="pre">b_hat)</span></code>, broadcasting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range</span></code></a>(tx_pos, rx_pos, ...)</p></td>
+<td><p>Bistatic range (total path length <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>), broadcasting.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_and_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range_and_rate</span></code></a>(tx_pos, ...)</p></td>
+<td><p>Bistatic range, its rate of change, and their Jacobians, in one pass.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_jacobian" title="aerial_isac.sensing.geometry.compute_bistatic_range_jacobian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range_jacobian</span></code></a>(tx_pos, ...)</p></td>
+<td><p>Derivative of <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a> with respect to <code class="docutils literal notranslate"><span class="pre">target_pos</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range_rate</span></code></a>(tx_pos, rx_pos, ...)</p></td>
+<td><p>Bistatic range rate, <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">(R_TX</span> <span class="pre">+</span> <span class="pre">R_RX)</span> <span class="pre">/</span> <span class="pre">dt</span></code>, broadcasting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_sphere" title="aerial_isac.sensing.geometry.compute_bistatic_range_sphere"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range_sphere</span></code></a>(tx_pos, ...)</p></td>
+<td><p>Bistatic path length to the specular point on a sphere surface.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.doppler_to_bistatic_velocity" title="aerial_isac.sensing.geometry.doppler_to_bistatic_velocity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">doppler_to_bistatic_velocity</span></code></a>(doppler_freq, ...)</p></td>
+<td><p>Convert Doppler frequency to bistatic radial velocity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.fold_to_front_hemisphere" title="aerial_isac.sensing.geometry.fold_to_front_hemisphere"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fold_to_front_hemisphere</span></code></a>(theta_rad)</p></td>
+<td><p>Fold DOA angle to front hemisphere [-pi/2, pi/2].</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.normalize_range_mode" title="aerial_isac.sensing.geometry.normalize_range_mode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">normalize_range_mode</span></code></a>(range_mode)</p></td>
+<td><p>Map aliases to <code class="docutils literal notranslate"><span class="pre">&quot;monostatic&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;bistatic&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.range_axis_label" title="aerial_isac.sensing.geometry.range_axis_label"><code class="xref py py-obj docutils literal notranslate"><span class="pre">range_axis_label</span></code></a>(range_mode)</p></td>
+<td><p>Axis / legend label for the selected range convention.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.geometry.range_mode_scale" title="aerial_isac.sensing.geometry.range_mode_scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">range_mode_scale</span></code></a>(range_mode)</p></td>
+<td><p>Scale from bistatic path length to the selected R-D range convention.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.FloatArray">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">FloatArray</span></span><a class="headerlink" href="#aerial_isac.sensing.geometry.FloatArray" title="Link to this definition">#</a></dt>
+<dd><p>the type of
+results and output buffers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A floating-point numpy array of any width, or a torch tensor</p>
+</dd>
+</dl>
+<p>alias of <code class="xref py py-class docutils literal notranslate"><span class="pre">NDArray</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">floating</span></code>] | <code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.bistatic_sphere_path_offset">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">bistatic_sphere_path_offset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#bistatic_sphere_path_offset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.bistatic_sphere_path_offset" title="Link to this definition">#</a></dt>
+<dd><p>Path-length shortening for a specular reflection off a sphere surface.</p>
+<p>For a convex sphere of radius <code class="docutils literal notranslate"><span class="pre">radius</span></code> centered at <code class="docutils literal notranslate"><span class="pre">center</span></code>, the
+specular bistatic path is shorter than the center-to-center path by
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">radius</span> <span class="pre">*</span> <span class="pre">cos(beta</span> <span class="pre">/</span> <span class="pre">2)</span></code>, where <code class="docutils literal notranslate"><span class="pre">beta</span></code> is the bistatic angle at
+the center. In the monostatic limit (<code class="docutils literal notranslate"><span class="pre">beta</span> <span class="pre">=</span> <span class="pre">0</span></code>) this is exactly
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">radius</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter, receiver, and sphere-center positions [m], broadcast as
+in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter, receiver, and sphere-center positions [m], broadcast as
+in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>center</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter, receiver, and sphere-center positions [m], broadcast as
+in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>radius</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – Sphere radius [m], broadcast against the positions’ leading shape.
+Finite and non-negative; not checked, as in
+<a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_and_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_and_rate()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path-length offset [m] (<code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code>). Scalar (0-d) for three single
+positions. A center on the transmitter or receiver has no bistatic
+angle; the offset there is <code class="docutils literal notranslate"><span class="pre">radius</span></code>, from the one leg
+<a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_jacobian" title="aerial_isac.sensing.geometry.compute_bistatic_range_jacobian"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_jacobian()</span></code></a> keeps.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...)</span></code></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If any position lacks a trailing axis of length 3, or if a number or
+    numpy <code class="docutils literal notranslate"><span class="pre">radius</span></code> is negative or non-finite.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range</span></code></a></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">target_shape</span></code>, the path to the specular point itself, which is the center range less this offset, clamped at zero.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.compute_bistatic_angle">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">compute_bistatic_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#compute_bistatic_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.compute_bistatic_angle" title="Link to this definition">#</a></dt>
+<dd><p>Compute the bistatic angle beta at the target (angle between TX-target and RX-target directions).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Transmitter position [x, y, z] in meters.</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Receiver position [x, y, z] in meters.</p></li>
+<li><p><strong>target_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Target position [x, y, z] in meters.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bistatic angle in radians (0 = monostatic, pi = forward scatter).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.compute_bistatic_bisector">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">compute_bistatic_bisector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#compute_bistatic_bisector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.compute_bistatic_bisector" title="Link to this definition">#</a></dt>
+<dd><p>Unit bisector at the target, the direction of the bistatic radial velocity.</p>
+<p><code class="docutils literal notranslate"><span class="pre">u_hat</span> <span class="pre">+</span> <span class="pre">g_hat</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">cos(beta</span> <span class="pre">/</span> <span class="pre">2)</span> <span class="pre">b_hat</span></code>, so the bisector is the range
+gradient <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_jacobian" title="aerial_isac.sensing.geometry.compute_bistatic_range_jacobian"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_jacobian()</span></code></a> normalized.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions [m], broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions [m], broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions [m], broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Unit bisector direction, pointing away from the TX-target-RX angle.
+Zero for forward scatter (<code class="docutils literal notranslate"><span class="pre">beta</span> <span class="pre">=</span> <span class="pre">pi</span></code>), where the two unit vectors
+cancel and no bisector exists.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.compute_bistatic_radial_velocity_gt">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">compute_bistatic_radial_velocity_gt</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_velocity</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#compute_bistatic_radial_velocity_gt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.compute_bistatic_radial_velocity_gt" title="Link to this definition">#</a></dt>
+<dd><p>Ground-truth bistatic radial velocity <code class="docutils literal notranslate"><span class="pre">dot(v,</span> <span class="pre">b_hat)</span></code>, broadcasting.</p>
+<p>The target velocity projected on <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_bisector" title="aerial_isac.sensing.geometry.compute_bistatic_bisector"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_bisector()</span></code></a>, which is
+<a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_rate()</span></code></a> divided by <code class="docutils literal notranslate"><span class="pre">|u_hat</span> <span class="pre">+</span> <span class="pre">g_hat|</span>
+<span class="pre">=</span> <span class="pre">2</span> <span class="pre">cos(beta</span> <span class="pre">/</span> <span class="pre">2)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions [m], broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions [m], broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions [m], broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_velocity</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Target velocity [m/s], broadcast against the positions.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bistatic radial velocity [m/s], positive when the path lengthens.
+Scalar (0-d) for single inputs; zero for forward scatter.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.compute_bistatic_range">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">compute_bistatic_range</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">jacobian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#compute_bistatic_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="Link to this definition">#</a></dt>
+<dd><p>Bistatic range (total path length <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>), broadcasting.</p>
+<p>The three positions broadcast against each other on a trailing axis of 3,
+so one call covers the shapes the multistatic geometries need: an
+<code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> set of transmitters against a single <code class="docutils literal notranslate"><span class="pre">(3,)</span></code> receiver is the
+shared-receiver multi-UE case, <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> against <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> pairs each
+transmitter with its own receiver (BS-BS links), and passing the same
+array as both makes the link monostatic (<code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">T|</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter position(s) [x, y, z].</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Receiver position(s) [x, y, z].</p></li>
+<li><p><strong>target_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Target position(s) [x, y, z].</p></li>
+<li><p><strong>target_shape</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">1)</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">(...</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – An extended target centred on <code class="docutils literal notranslate"><span class="pre">target_pos</span></code> – a sphere’s radius or
+an ellipsoid’s shape matrix – as in
+<a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_and_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_and_rate()</span></code></a>: the range is then the path
+to its specular point, shorter by its support along the bisector
+(for a sphere, <a class="reference internal" href="#aerial_isac.sensing.geometry.bistatic_sphere_path_offset" title="aerial_isac.sensing.geometry.bistatic_sphere_path_offset"><code class="xref py py-func docutils literal notranslate"><span class="pre">bistatic_sphere_path_offset()</span></code></a>) and clamped at
+zero, and <code class="docutils literal notranslate"><span class="pre">jacobian</span></code> its exact gradient.</p></li>
+<li><p><strong>jacobian</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <em>optional</em>) – Pre-allocated output buffer for the derivative of the range with
+respect to <code class="docutils literal notranslate"><span class="pre">target_pos</span></code>. When given, it must be a floating-point
+array of shape <code class="docutils literal notranslate"><span class="pre">broadcast_shape</span> <span class="pre">+</span> <span class="pre">(3,)</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">u_hat</span> <span class="pre">+</span> <span class="pre">g_hat</span></code> is written into it in place (<code class="docutils literal notranslate"><span class="pre">u_hat</span></code>
+points from the transmitter toward the target, <code class="docutils literal notranslate"><span class="pre">g_hat</span></code> from the
+receiver). The derivative costs almost nothing here because it reuses
+the difference vectors and norms the range itself needs; see
+<a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_jacobian" title="aerial_isac.sensing.geometry.compute_bistatic_range_jacobian"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_jacobian()</span></code></a> for the allocating form.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bistatic range <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code>, in whatever unit the positions were
+given in. Scalar (0-d) for three single positions.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...)</span></code></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If any position lacks a trailing axis of length 3, if
+    <code class="docutils literal notranslate"><span class="pre">target_shape</span></code> is invalid, or if <code class="docutils literal notranslate"><span class="pre">jacobian</span></code> has the wrong shape
+    or dtype.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Four links sharing one receiver, against a single target:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">compute_bistatic_range</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">])</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(4,)</span>
+</pre></div>
+</div>
+<p>Every position against every link, by giving the positions their own
+axis. What the stacked positions mean is the caller’s business –
+several targets at one instant, one target at several instants, or a
+grid of hypotheses. The explicit <code class="docutils literal notranslate"><span class="pre">np.newaxis</span></code> is what distinguishes this
+from pairing position <code class="docutils literal notranslate"><span class="pre">k</span></code> with link <code class="docutils literal notranslate"><span class="pre">k</span></code>, which the bare <code class="docutils literal notranslate"><span class="pre">(M,</span> <span class="pre">3)</span></code>
+shape means instead:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">3.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">],</span>
+<span class="gp">... </span>                      <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">],</span>
+<span class="gp">... </span>                      <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">compute_bistatic_range</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">positions</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:])</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(5, 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">compute_bistatic_range</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">positions</span><span class="p">[:</span><span class="mi">4</span><span class="p">])</span><span class="o">.</span><span class="n">shape</span>      <span class="c1"># paired, not outer</span>
+<span class="go">(4,)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.compute_bistatic_range_and_rate">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">compute_bistatic_range_and_rate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_velocity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">bistatic_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_jacobian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_rate_jacobian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_shape_jacobian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_rate_shape_jacobian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#compute_bistatic_range_and_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate" title="Link to this definition">#</a></dt>
+<dd><p>Bistatic range, its rate of change, and their Jacobians, in one pass.</p>
+<p>Computes whichever of the quantities the caller passes an output buffer
+for, and nothing else. All are built from the same difference vectors,
+norms and unit vectors, so asking for several together – as an extended
+Kalman filter tracking position and velocity does – costs little more
+than asking for one. For a link from a static transmitter <code class="docutils literal notranslate"><span class="pre">T</span></code> to a
+static receiver <code class="docutils literal notranslate"><span class="pre">R</span></code> and a target at <code class="docutils literal notranslate"><span class="pre">p</span></code> moving at <code class="docutils literal notranslate"><span class="pre">v</span></code>, with unit
+vectors <code class="docutils literal notranslate"><span class="pre">u_hat</span></code> from <code class="docutils literal notranslate"><span class="pre">T</span></code> and <code class="docutils literal notranslate"><span class="pre">g_hat</span></code> from <code class="docutils literal notranslate"><span class="pre">R</span></code> toward the target:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bistatic_range</span></code>: <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">T|</span> <span class="pre">+</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">R|</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_jacobian</span></code>: <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">u_hat</span> <span class="pre">+</span> <span class="pre">g_hat</span></code>, which is also
+<code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r_dot</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">v</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_rate</span></code>: the bistatic range rate <code class="docutils literal notranslate"><span class="pre">r_dot</span> <span class="pre">=</span> <span class="pre">(u_hat</span> <span class="pre">+</span> <span class="pre">g_hat)</span> <span class="pre">.</span> <span class="pre">v</span></code>,
+the rate the path length changes, positive when it lengthens;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_rate_jacobian</span></code>: <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r_dot</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">p</span></code>, the gradient of
+<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">.</span> <span class="pre">(p</span> <span class="pre">-</span> <span class="pre">T)</span> <span class="pre">/</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">T|</span> <span class="pre">+</span> <span class="pre">v</span> <span class="pre">.</span> <span class="pre">(p</span> <span class="pre">-</span> <span class="pre">R)</span> <span class="pre">/</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">R|</span></code> at fixed <code class="docutils literal notranslate"><span class="pre">v</span></code>, which
+is <code class="docutils literal notranslate"><span class="pre">J</span> <span class="pre">v</span></code> with <code class="docutils literal notranslate"><span class="pre">J</span> <span class="pre">=</span> <span class="pre">(I</span> <span class="pre">-</span> <span class="pre">u_hat</span> <span class="pre">u_hat^T)</span> <span class="pre">/</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">T|</span> <span class="pre">+</span> <span class="pre">(I</span> <span class="pre">-</span> <span class="pre">g_hat</span> <span class="pre">g_hat^T)</span>
+<span class="pre">/</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">R|</span></code>, the derivative of <code class="docutils literal notranslate"><span class="pre">u_hat</span> <span class="pre">+</span> <span class="pre">g_hat</span></code>: the component of <code class="docutils literal notranslate"><span class="pre">v</span></code>
+across each leg, divided by that leg’s length.</p></li>
+</ul>
+<p>A target exactly on a node is a cone point of that leg, where no
+direction is correct. That leg is dropped from the Jacobians and from the
+rate – the minimum-norm subgradient – rather than given an invented
+direction.</p>
+<p><strong>Extended target.</strong> With <code class="docutils literal notranslate"><span class="pre">target_shape</span></code>, the target is a convex body
+centred on <code class="docutils literal notranslate"><span class="pre">p</span></code> and the path is to its specular point, which is shorter
+than the path to the centre by the body’s support along the bisector
+direction <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">=</span> <span class="pre">u_hat</span> <span class="pre">+</span> <span class="pre">g_hat</span></code>. The body is an ellipsoid of shape matrix
+<code class="docutils literal notranslate"><span class="pre">M</span></code> – the points <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">+</span> <span class="pre">x</span></code> with <code class="docutils literal notranslate"><span class="pre">x^T</span> <span class="pre">M^-1</span> <span class="pre">x</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>, so <code class="docutils literal notranslate"><span class="pre">M</span></code> holds the
+squared half-axes on its eigenvectors – whose support is <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">sqrt(w^T</span>
+<span class="pre">M</span> <span class="pre">w)</span></code>; a sphere of radius <code class="docutils literal notranslate"><span class="pre">a</span></code> is <code class="docutils literal notranslate"><span class="pre">M</span> <span class="pre">=</span> <span class="pre">a^2</span> <span class="pre">I</span></code> and <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">a</span> <span class="pre">|w|</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">a</span>
+<span class="pre">cos(beta</span> <span class="pre">/</span> <span class="pre">2)</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code> the bistatic angle. <code class="docutils literal notranslate"><span class="pre">target_shape</span></code> is a radius
+as a number or an array of shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">1)</span></code>, or <code class="docutils literal notranslate"><span class="pre">M</span></code> as an array of
+shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3,</span> <span class="pre">3)</span></code>. With <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">=</span> <span class="pre">M</span> <span class="pre">w</span></code>, <code class="docutils literal notranslate"><span class="pre">M</span></code> held fixed:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bistatic_range</span></code>: <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">T|</span> <span class="pre">+</span> <span class="pre">|p</span> <span class="pre">-</span> <span class="pre">R|</span> <span class="pre">-</span> <span class="pre">s</span></code>, clamped at zero;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_jacobian</span></code>: <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">w</span> <span class="pre">-</span> <span class="pre">J</span> <span class="pre">m</span> <span class="pre">/</span> <span class="pre">s</span></code>, the exact gradient
+(<code class="docutils literal notranslate"><span class="pre">J</span></code> symmetric turns <code class="docutils literal notranslate"><span class="pre">w</span></code> as the range rate does);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_rate</span></code>: <code class="docutils literal notranslate"><span class="pre">(d</span> <span class="pre">r</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">p)</span> <span class="pre">.</span> <span class="pre">v</span></code>, the rate of that shorter path for a
+body translating at <code class="docutils literal notranslate"><span class="pre">v</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_rate_jacobian</span></code>: <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r_dot</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">H</span> <span class="pre">v</span></code>, with <code class="docutils literal notranslate"><span class="pre">H</span></code> the
+Hessian of <code class="docutils literal notranslate"><span class="pre">r</span></code>: <code class="docutils literal notranslate"><span class="pre">J</span> <span class="pre">-</span> <span class="pre">((dJ/dp)[m]</span> <span class="pre">+</span> <span class="pre">J</span> <span class="pre">M</span> <span class="pre">J)</span> <span class="pre">/</span> <span class="pre">s</span> <span class="pre">+</span> <span class="pre">(J</span> <span class="pre">m)(J</span> <span class="pre">m)^T</span> <span class="pre">/</span> <span class="pre">s^3</span></code>,
+<code class="docutils literal notranslate"><span class="pre">(dJ/dp)[m]</span></code> the derivative of <code class="docutils literal notranslate"><span class="pre">J</span> <span class="pre">m</span></code> at fixed <code class="docutils literal notranslate"><span class="pre">m</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_shape_jacobian</span></code>: <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">M</span> <span class="pre">=</span> <span class="pre">-w</span> <span class="pre">w^T</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">s)</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range_rate_shape_jacobian</span></code>: <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r_dot</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">M</span></code>, <code class="docutils literal notranslate"><span class="pre">r_dot</span> <span class="pre">=</span> <span class="pre">w</span> <span class="pre">.</span> <span class="pre">v</span> <span class="pre">-</span>
+<span class="pre">w^T</span> <span class="pre">M</span> <span class="pre">J</span> <span class="pre">v</span> <span class="pre">/</span> <span class="pre">s</span></code> differentiated, symmetrised:
+<code class="docutils literal notranslate"><span class="pre">-(w</span> <span class="pre">a^T</span> <span class="pre">+</span> <span class="pre">a</span> <span class="pre">w^T)</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">s)</span> <span class="pre">+</span> <span class="pre">(m</span> <span class="pre">.</span> <span class="pre">a)</span> <span class="pre">w</span> <span class="pre">w^T</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">s^3)</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">J</span> <span class="pre">v</span></code>.</p></li>
+</ul>
+<p>The derivatives with respect to <code class="docutils literal notranslate"><span class="pre">M</span></code> take its entries as independent and
+are symmetric, so contracting them with a symmetric change <code class="docutils literal notranslate"><span class="pre">dM</span></code> – as
+<code class="docutils literal notranslate"><span class="pre">M</span></code>’s dependence on another variable gives – yields that change’s
+effect on <code class="docutils literal notranslate"><span class="pre">r</span></code> and <code class="docutils literal notranslate"><span class="pre">r_dot</span></code>: a caller whose body turns with the
+velocity forms its <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">v</span></code> that way.</p>
+<p>The offset is first order in the body’s extent over the leg lengths: it
+is exact for a monostatic link and in forward scatter, and otherwise reads
+slightly short, by under 0.4 cm for a 1 m sphere 10 m or more from the
+nodes, by several centimetres within a few radii of one, and by up to
+about a metre for a car-sized ellipsoid passing 2-3 m from a node. Where
+the clamp is active (a node inside the body) the range and all its
+derivatives are zero; where the support vanishes (a zero radius or shape,
+or forward scatter) the derivatives keep only the centre terms, and the
+derivatives with respect to <code class="docutils literal notranslate"><span class="pre">M</span></code> are zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_velocity</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – Target velocity, broadcast against the positions. Required for
+<code class="docutils literal notranslate"><span class="pre">range_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">range_rate_jacobian</span></code> and
+<code class="docutils literal notranslate"><span class="pre">range_rate_shape_jacobian</span></code>.</p></li>
+<li><p><strong>target_shape</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">1)</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">(...</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – The extended target: a sphere’s radius, as a number or one per target
+on a trailing axis of 1, or an ellipsoid’s shape matrix <code class="docutils literal notranslate"><span class="pre">M</span></code>, one per
+target. The leading shape broadcasts against the positions’ leading
+shape (and is part of the output shape). <code class="docutils literal notranslate"><span class="pre">None</span></code> models a point
+target and skips the extent arithmetic entirely; <code class="docutils literal notranslate"><span class="pre">0.0</span></code> gives the
+same values by the longer route. A radius must be finite and
+non-negative, a matrix finite, symmetric and positive semidefinite;
+the values are not checked.</p></li>
+<li><p><strong>bistatic_range</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...)</span></code>, <em>optional</em>) – Floating-point output buffers of exactly the broadcast of the inputs’
+leading shapes.</p></li>
+<li><p><strong>range_rate</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...)</span></code>, <em>optional</em>) – Floating-point output buffers of exactly the broadcast of the inputs’
+leading shapes.</p></li>
+<li><p><strong>range_jacobian</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – Floating-point output buffers of exactly that shape plus a trailing
+axis of 3.</p></li>
+<li><p><strong>range_rate_jacobian</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – Floating-point output buffers of exactly that shape plus a trailing
+axis of 3.</p></li>
+<li><p><strong>range_shape_jacobian</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – Floating-point output buffers of exactly that shape plus trailing
+axes of 3 and 3. They need <code class="docutils literal notranslate"><span class="pre">target_shape</span></code>.</p></li>
+<li><p><strong>range_rate_shape_jacobian</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – Floating-point output buffers of exactly that shape plus trailing
+axes of 3 and 3. They need <code class="docutils literal notranslate"><span class="pre">target_shape</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If any position or the velocity lacks a trailing axis of length 3, if
+    a rate is asked for without <code class="docutils literal notranslate"><span class="pre">target_velocity</span></code>, if a derivative with
+    respect to the shape is asked for without <code class="docutils literal notranslate"><span class="pre">target_shape</span></code>, if
+    <code class="docutils literal notranslate"><span class="pre">target_shape</span></code> has neither trailing shape, or if a buffer has the
+    wrong type, shape or dtype.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range</span></code></a></dt><dd><p>The range alone, optionally with its Jacobian.</p>
+</dd>
+<dt><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_jacobian" title="aerial_isac.sensing.geometry.compute_bistatic_range_jacobian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range_jacobian</span></code></a></dt><dd><p>The range Jacobian alone.</p>
+</dd>
+<dt><a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_bistatic_range_rate</span></code></a></dt><dd><p>The range rate alone.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.compute_bistatic_range_jacobian">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">compute_bistatic_range_jacobian</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#compute_bistatic_range_jacobian"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.compute_bistatic_range_jacobian" title="Link to this definition">#</a></dt>
+<dd><p>Derivative of <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a> with respect to <code class="docutils literal notranslate"><span class="pre">target_pos</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">r</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">u_hat</span> <span class="pre">+</span> <span class="pre">g_hat</span></code>, the sum of the unit vectors pointing from
+the transmitter and from the receiver toward the target. This is the
+allocating form of <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>’s <code class="docutils literal notranslate"><span class="pre">jacobian</span></code> output, for
+callers that want the derivative without the range (e.g.
+<a class="reference internal" href="aerial_isac.sensing.crb.html#aerial_isac.sensing.crb.position_fisher_information" title="aerial_isac.sensing.crb.position_fisher_information"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.crb.position_fisher_information()</span></code></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_shape</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">1)</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">(...</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – An extended target, as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Range gradients [dimensionless].</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.compute_bistatic_range_rate">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">compute_bistatic_range_rate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_velocity</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#compute_bistatic_range_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.compute_bistatic_range_rate" title="Link to this definition">#</a></dt>
+<dd><p>Bistatic range rate, <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">(R_TX</span> <span class="pre">+</span> <span class="pre">R_RX)</span> <span class="pre">/</span> <span class="pre">dt</span></code>, broadcasting.</p>
+<p><code class="docutils literal notranslate"><span class="pre">r_dot</span> <span class="pre">=</span> <span class="pre">(u_hat</span> <span class="pre">+</span> <span class="pre">g_hat)</span> <span class="pre">.</span> <span class="pre">v</span></code> for static nodes: the target velocity
+projected on <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_jacobian" title="aerial_isac.sensing.geometry.compute_bistatic_range_jacobian"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_jacobian()</span></code></a>. It equals
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">cos(beta</span> <span class="pre">/</span> <span class="pre">2)</span></code> times <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_radial_velocity_gt" title="aerial_isac.sensing.geometry.compute_bistatic_radial_velocity_gt"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_radial_velocity_gt()</span></code></a>. A
+range-Doppler map’s velocity axis <code class="docutils literal notranslate"><span class="pre">f_D</span> <span class="pre">*</span> <span class="pre">lambda</span> <span class="pre">/</span> <span class="pre">2</span></code> reads <code class="docutils literal notranslate"><span class="pre">-r_dot</span> <span class="pre">/</span> <span class="pre">2</span></code>.
+The allocating form of <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate" title="aerial_isac.sensing.geometry.compute_bistatic_range_and_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range_and_rate()</span></code></a>’s
+<code class="docutils literal notranslate"><span class="pre">range_rate</span></code> output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Positions, broadcast as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>target_velocity</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Target velocity, broadcast against the positions.</p></li>
+<li><p><strong>target_shape</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">1)</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">(...</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>, <em>optional</em>) – An extended target, as in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>; the rate is
+then that of the path to its specular point.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Range rate, positive when the path lengthens, in the velocity’s unit.
+Scalar (0-d) for single inputs.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.compute_bistatic_range_sphere">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">compute_bistatic_range_sphere</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#compute_bistatic_range_sphere"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.compute_bistatic_range_sphere" title="Link to this definition">#</a></dt>
+<dd><p>Bistatic path length to the specular point on a sphere surface.</p>
+<p><code class="docutils literal notranslate"><span class="pre">compute_bistatic_range(tx_pos,</span> <span class="pre">rx_pos,</span> <span class="pre">center,</span> <span class="pre">target_shape=radius)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">radius</span></code> on a trailing axis of 1:
+the center range less <a class="reference internal" href="#aerial_isac.sensing.geometry.bistatic_sphere_path_offset" title="aerial_isac.sensing.geometry.bistatic_sphere_path_offset"><code class="xref py py-func docutils literal notranslate"><span class="pre">bistatic_sphere_path_offset()</span></code></a>, clamped at
+zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter, receiver, and sphere-center positions [m], broadcast as
+in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter, receiver, and sphere-center positions [m], broadcast as
+in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>center</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter, receiver, and sphere-center positions [m], broadcast as
+in <a class="reference internal" href="#aerial_isac.sensing.geometry.compute_bistatic_range" title="aerial_isac.sensing.geometry.compute_bistatic_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a>.</p></li>
+<li><p><strong>radius</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – Sphere radius [m], broadcast against the positions’ leading shape.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Specular bistatic path length [m]. Scalar (0-d) for three single
+positions.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(...)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.doppler_to_bistatic_velocity">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">doppler_to_bistatic_velocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doppler_freq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bistatic_angle</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#doppler_to_bistatic_velocity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.doppler_to_bistatic_velocity" title="Link to this definition">#</a></dt>
+<dd><p>Convert Doppler frequency to bistatic radial velocity.</p>
+<p>v_r = -f_d * lambda / (2 * cos(beta/2))</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>doppler_freq</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Doppler frequency in Hz (positive = target moving away from radar).</p></li>
+<li><p><strong>wavelength</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Wavelength in meters.</p></li>
+<li><p><strong>bistatic_angle</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – Bistatic angle at target in radians.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bistatic radial velocity in m/s (same shape as doppler_freq).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.fold_to_front_hemisphere">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">fold_to_front_hemisphere</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">theta_rad</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#fold_to_front_hemisphere"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.fold_to_front_hemisphere" title="Link to this definition">#</a></dt>
+<dd><p>Fold DOA angle to front hemisphere [-pi/2, pi/2].</p>
+<p>For planar arrays with azimuthally isotropic elements (e.g. dipole),
+sin(theta) = sin(pi - theta), so both angles produce identical array
+responses.  This function maps any angle to its front-hemisphere
+equivalent so that ground-truth and estimates can be compared in the
+observable domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>theta_rad</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>) – DOA angle(s) in radians, RX local frame (0 = boresight).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Angle(s) folded to [-pi/2, pi/2].</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.normalize_range_mode">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">normalize_range_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#normalize_range_mode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.normalize_range_mode" title="Link to this definition">#</a></dt>
+<dd><p>Map aliases to <code class="docutils literal notranslate"><span class="pre">&quot;monostatic&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;bistatic&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>range_mode</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.range_axis_label">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">range_axis_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#range_axis_label"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.range_axis_label" title="Link to this definition">#</a></dt>
+<dd><p>Axis / legend label for the selected range convention.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>range_mode</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.geometry.range_mode_scale">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.geometry.</span></span><span class="sig-name descname"><span class="pre">range_mode_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/geometry.html#range_mode_scale"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.geometry.range_mode_scale" title="Link to this definition">#</a></dt>
+<dd><p>Scale from bistatic path length to the selected R-D range convention.</p>
+<p><code class="docutils literal notranslate"><span class="pre">monostatic</span></code> uses <code class="docutils literal notranslate"><span class="pre">(R_TX</span> <span class="pre">+</span> <span class="pre">R_RX)</span> <span class="pre">/</span> <span class="pre">2</span></code> (<code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">*</span> <span class="pre">tau</span> <span class="pre">/</span> <span class="pre">2</span></code>); <code class="docutils literal notranslate"><span class="pre">bistatic</span></code>
+keeps the full path length <code class="docutils literal notranslate"><span class="pre">R_TX</span> <span class="pre">+</span> <span class="pre">R_RX</span></code> (<code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">*</span> <span class="pre">tau</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>range_mode</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.sensing.evaluation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.sensing.evaluation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.sensing.localization.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.sensing.localization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.FloatArray"><code class="docutils literal notranslate"><span class="pre">FloatArray</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.bistatic_sphere_path_offset"><code class="docutils literal notranslate"><span class="pre">bistatic_sphere_path_offset()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.compute_bistatic_angle"><code class="docutils literal notranslate"><span class="pre">compute_bistatic_angle()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.compute_bistatic_bisector"><code class="docutils literal notranslate"><span class="pre">compute_bistatic_bisector()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.compute_bistatic_radial_velocity_gt"><code class="docutils literal notranslate"><span class="pre">compute_bistatic_radial_velocity_gt()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.compute_bistatic_range"><code class="docutils literal notranslate"><span class="pre">compute_bistatic_range()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.compute_bistatic_range_and_rate"><code class="docutils literal notranslate"><span class="pre">compute_bistatic_range_and_rate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.compute_bistatic_range_jacobian"><code class="docutils literal notranslate"><span class="pre">compute_bistatic_range_jacobian()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.compute_bistatic_range_rate"><code class="docutils literal notranslate"><span class="pre">compute_bistatic_range_rate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.compute_bistatic_range_sphere"><code class="docutils literal notranslate"><span class="pre">compute_bistatic_range_sphere()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.doppler_to_bistatic_velocity"><code class="docutils literal notranslate"><span class="pre">doppler_to_bistatic_velocity()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.fold_to_front_hemisphere"><code class="docutils literal notranslate"><span class="pre">fold_to_front_hemisphere()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.normalize_range_mode"><code class="docutils literal notranslate"><span class="pre">normalize_range_mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.range_axis_label"><code class="docutils literal notranslate"><span class="pre">range_axis_label()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.geometry.range_mode_scale"><code class="docutils literal notranslate"><span class="pre">range_mode_scale()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

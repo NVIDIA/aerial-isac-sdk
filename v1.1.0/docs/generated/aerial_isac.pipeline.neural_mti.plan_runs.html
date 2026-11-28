@@ -1,0 +1,1287 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.neural_mti.plan_runs &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.neural_mti.plan_runs';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.neural_mti.rdchain" href="aerial_isac.pipeline.neural_mti.rdchain.html" />
+    <link rel="prev" title="aerial_isac.pipeline.neural_mti.model" href="aerial_isac.pipeline.neural_mti.model.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.neural_mti.html" class="nav-link">aerial_isac.pipeline.neural_mti</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.neural_mti.plan_runs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.neural_mti.plan_runs">
+<span id="aerial-isac-pipeline-neural-mti-plan-runs"></span><h1>aerial_isac.pipeline.neural_mti.plan_runs<a class="headerlink" href="#module-aerial_isac.pipeline.neural_mti.plan_runs" title="Link to this heading">#</a></h1>
+<p>Plan the runs <a class="reference internal" href="aerial_isac.pipeline.neural_mti.export_training_data.html#module-aerial_isac.pipeline.neural_mti.export_training_data" title="aerial_isac.pipeline.neural_mti.export_training_data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.neural_mti.export_training_data</span></code></a> traces and exports.</p>
+<p>Two scenes (<code class="docutils literal notranslate"><span class="pre">--scene</span></code>), each written as <code class="docutils literal notranslate"><span class="pre">runs.json</span></code> plus per-run configs:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">neural-mti-training</span></code>: the San Francisco eight-site scene NeuralMTI v0.1.0 was
+trained in (<code class="docutils literal notranslate"><span class="pre">examples/simulation/neural-mti-training</span></code>: sites, targets and runs, and in
+<code class="docutils literal notranslate"><span class="pre">scene/</span></code> Sionna RT’s <code class="docutils literal notranslate"><span class="pre">san_francisco</span></code> on flat ground, its <code class="docutils literal notranslate"><span class="pre">scene.xml</span></code> built on first
+use by <a class="reference internal" href="aerial_isac.pipeline.rt.flat_scene.html#aerial_isac.pipeline.rt.flat_scene.sf_8site_xml" title="aerial_isac.pipeline.rt.flat_scene.sf_8site_xml"><code class="xref py py-func docutils literal notranslate"><span class="pre">sf_8site_xml()</span></code></a>), one site per run:
+<code class="docutils literal notranslate"><span class="pre">&lt;tag&gt;/network.json</span></code> (the site’s UE -&gt; O-RU link, 40-slot CPIs), <code class="docutils literal notranslate"><span class="pre">&lt;tag&gt;/world.json</span></code>
+(the scene and the run’s targets on their trajectories) and <code class="docutils literal notranslate"><span class="pre">&lt;tag&gt;/sim.json</span></code> (dense ray tracing
+with diffuse reflection). What scatters is chosen here (<code class="docutils literal notranslate"><span class="pre">--target-model</span></code>):
+<code class="docutils literal notranslate"><span class="pre">sphere</span></code> (v0.1.0’s metallic sphere, a run’s gain applied as a radius scale),
+<code class="docutils literal notranslate"><span class="pre">tr38901</span></code> (<code class="docutils literal notranslate"><span class="pre">cone</span></code> runs as <code class="docutils literal notranslate"><span class="pre">tr38901.uav-small-size</span></code>, <code class="docutils literal notranslate"><span class="pre">ped</span></code> runs as
+<code class="docutils literal notranslate"><span class="pre">tr38901.human.model-2</span></code>) or any <code class="docutils literal notranslate"><span class="pre">tr38901.*</span></code> name. <code class="docutils literal notranslate"><span class="pre">--runs</span></code> (default:
+<code class="docutils literal notranslate"><span class="pre">runs.json</span></code>, v0.1.0’s training set) says which targets form each run:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">aerial_isac</span><span class="o">.</span><span class="n">pipeline</span><span class="o">.</span><span class="n">neural_mti</span><span class="o">.</span><span class="n">plan_runs</span> <span class="o">--</span><span class="n">scene</span> <span class="n">neural</span><span class="o">-</span><span class="n">mti</span><span class="o">-</span><span class="n">training</span> <span class="o">--</span><span class="n">out</span> <span class="o">&lt;</span><span class="n">ds</span><span class="o">&gt;/</span><span class="n">plan</span>         <span class="o">--</span><span class="n">target</span><span class="o">-</span><span class="n">model</span> <span class="n">sphere</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parking-lot</span></code> (default): random TR 38.901 targets in the small parking-lot scene
+(4 UEs -&gt; 1 BS), one <code class="docutils literal notranslate"><span class="pre">WorldConfig</span></code> per run (the parking lot’s obstacles plus 1-2
+<code class="docutils literal notranslate"><span class="pre">tr38901.*</span></code> targets on a <code class="docutils literal notranslate"><span class="pre">SplineTrajectory</span></code>):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">aerial_isac</span><span class="o">.</span><span class="n">pipeline</span><span class="o">.</span><span class="n">neural_mti</span><span class="o">.</span><span class="n">plan_runs</span> <span class="o">--</span><span class="n">out</span> <span class="o">&lt;</span><span class="n">ds</span><span class="o">&gt;/</span><span class="n">plan</span> <span class="o">--</span><span class="n">runs</span><span class="o">-</span><span class="n">per</span><span class="o">-</span><span class="nb">type</span> <span class="mi">8</span> <span class="o">--</span><span class="n">seed</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>The rest of this docstring is about the parking-lot scene.</p>
+<p>Every target is moved by a small kinematic follower (bounded turn rate and
+acceleration) through random waypoints, sampled every 0.25 s with its velocity
+and yaw given explicitly, so the Hermite spline dev-isac interpolates with
+agrees with the motion and a TR 38.901 target faces where it goes.</p>
+<p>Per type (run tags <code class="docutils literal notranslate"><span class="pre">r{NNN}_{type}_{n}t</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">human</span></code> (<code class="docutils literal notranslate"><span class="pre">tr38901.human.model-2</span></code>, z 0.875 m): 0.3-2 m/s inside the
+surveillance region, stops of 1-3 s and turns; 30 % of runs walk a leg along
+or across a UE-BS line (near-zero bistatic range rate on that link), 15 %
+include a slow dwell at 0.2-0.5 m/s.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uavS</span></code> / <code class="docutils literal notranslate"><span class="pre">uavL</span></code> (<code class="docutils literal notranslate"><span class="pre">tr38901.uav-small-size</span></code> / <code class="docutils literal notranslate"><span class="pre">-large-size</span></code>): 1-10 m/s
+at 3-20 m, hovers, straight passes over (and beyond) the region, some legs
+above a UE-BS line.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">veh</span></code> (<code class="docutils literal notranslate"><span class="pre">tr38901.vehicle-single-sp</span></code>, z 0.8 m): 2-10 m/s passes through
+or along the area, entering and leaving it, kept clear of the parked cars.</p></li>
+</ul>
+<p>A target is redrawn when it <em>follows</em> one of the evaluation trajectories (the
+parking lot’s walk, two-people and UAV worlds) for more than 2 s: moving within
+1 m of it and along it (heading within 30 deg of its tangent, either way). The
+literal “within 1 m for 2 s” is unsatisfiable here – those paths are
+east-west lanes covering most of the region, and crossing one takes 2 s – see
+<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.test_path_overlap_s" title="aerial_isac.pipeline.neural_mti.plan_runs.test_path_overlap_s"><code class="xref py py-func docutils literal notranslate"><span class="pre">test_path_overlap_s()</span></code></a>.</p>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.PARKING_LOT_CONFIG" title="aerial_isac.pipeline.neural_mti.plan_runs.PARKING_LOT_CONFIG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PARKING_LOT_CONFIG</span></code></a></p></td>
+<td><p>The parking-lot scenario's configs (network, worlds, tracking regions, neural-mti-sim).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.TRAINING_CONFIG" title="aerial_isac.pipeline.neural_mti.plan_runs.TRAINING_CONFIG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TRAINING_CONFIG</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sites.json</span></code> (scene, sites, radios, signal, ray tracing), <code class="docutils literal notranslate"><span class="pre">targets.json</span></code> (each target's waypoints and speeds) and <code class="docutils literal notranslate"><span class="pre">runs.json</span></code> (which targets, at which gains, form each run of NeuralMTI v0.1.0's training set).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.bistatic_range_rate" title="aerial_isac.pipeline.neural_mti.plan_runs.bistatic_range_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bistatic_range_rate</span></code></a>(site, pos, vel)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(T,</span> <span class="pre">n_links)</span></code> rate of change of the UE-&gt;target-&gt;BS path length [m/s].</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.building_footprints" title="aerial_isac.pipeline.neural_mti.plan_runs.building_footprints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">building_footprints</span></code></a>(scene_file)</p></td>
+<td><p>Every roof face of a scene, projected on the ground: <code class="docutils literal notranslate"><span class="pre">[k,</span> <span class="pre">2]</span></code> polygons.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.generate" title="aerial_isac.pipeline.neural_mti.plan_runs.generate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate</span></code></a>(out, *[, types, runs_per_type, ...])</p></td>
+<td><p>Write <code class="docutils literal notranslate"><span class="pre">out/&lt;tag&gt;/world.json</span></code> per run and <code class="docutils literal notranslate"><span class="pre">out/runs.json</span></code>; returns the plan.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.generate_sf8" title="aerial_isac.pipeline.neural_mti.plan_runs.generate_sf8"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_sf8</span></code></a>(out, *[, target_model_mode, ...])</p></td>
+<td><p>Plan runs of the SF 8-site scene, one site per run: write <code class="docutils literal notranslate"><span class="pre">out/&lt;tag&gt;/{network,world,sim}.json</span></code> and <code class="docutils literal notranslate"><span class="pre">out/runs.json</span></code>; returns the plan.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.kind_of" title="aerial_isac.pipeline.neural_mti.plan_runs.kind_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kind_of</span></code></a>(target_name)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cone</span></code> (<code class="docutils literal notranslate"><span class="pre">gen_*</span></code>: boresight cone, 3-8.4 m/s) or <code class="docutils literal notranslate"><span class="pre">ped</span></code> (0.5-2 m/s) of a target.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.load_sf8" title="aerial_isac.pipeline.neural_mti.plan_runs.load_sf8"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_sf8</span></code></a>([config_dir])</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sites.json</span></code> of the SF 8-site scene, with <code class="docutils literal notranslate"><span class="pre">scene_file</span></code> resolved (and the scene's XML built from the installed Sionna RT if missing or stale) and the targets of <code class="docutils literal notranslate"><span class="pre">targets.json</span></code> by name under <code class="docutils literal notranslate"><span class="pre">targets</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_site</span></code>([config_dir])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code>([argv])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.make_run" title="aerial_isac.pipeline.neural_mti.plan_runs.make_run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_run</span></code></a>(site, ttype, seed, *[, max_tries])</p></td>
+<td><p>One run of <code class="docutils literal notranslate"><span class="pre">ttype</span></code>: 1-2 targets, redrawn until clear of the test paths.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.near_dc_share" title="aerial_isac.pipeline.neural_mti.plan_runs.near_dc_share"><code class="xref py py-obj docutils literal notranslate"><span class="pre">near_dc_share</span></code></a>(site, trs, *[, thr, window_s, ...])</p></td>
+<td><p>Per link, the share of (window, target) pairs with <code class="docutils literal notranslate"><span class="pre">|bistatic</span> <span class="pre">range</span> <span class="pre">rate|</span> <span class="pre">&lt;</span> <span class="pre">thr</span></code>, also excluding targets at rest (speed &lt; 0.05 m/s).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">plan_human</span></code>(site, rng)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">plan_uav</span></code>(site, rng)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">plan_vehicle</span></code>(site, rng)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.scene_faces" title="aerial_isac.pipeline.neural_mti.plan_runs.scene_faces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scene_faces</span></code></a>(scene_file, *[, kinds, near])</p></td>
+<td><p>The building faces of a scene as <code class="docutils literal notranslate"><span class="pre">[k,</span> <span class="pre">3]</span></code> polygons in the scene frame, for plots.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_network_json" title="aerial_isac.pipeline.neural_mti.plan_runs.sf8_network_json"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sf8_network_json</span></code></a>(sf, site, *, tx_power_dbm)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NetworkConfig</span></code> of one site: its UE -&gt; O-RU link, 40-slot CPIs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_runs" title="aerial_isac.pipeline.neural_mti.plan_runs.sf8_runs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sf8_runs</span></code></a>(sf, runs_file, *[, kinds])</p></td>
+<td><p>The runs of <code class="docutils literal notranslate"><span class="pre">runs_file</span></code> (<code class="docutils literal notranslate"><span class="pre">runs[].targets</span> <span class="pre">=</span> <span class="pre">[[name,</span> <span class="pre">gain_db],</span> <span class="pre">...]</span></code>), tagged <code class="docutils literal notranslate"><span class="pre">&lt;site&gt;_&lt;kind&gt;_&lt;NNN&gt;_&lt;n&gt;t</span></code> in file order per site and kind.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_sim_json" title="aerial_isac.pipeline.neural_mti.plan_runs.sf8_sim_json"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sf8_sim_json</span></code></a>(sf, *, seed[, start_s, end_s])</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SimulationConfig</span></code>: the scene's ray-tracing budget and mechanisms.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_world_json" title="aerial_isac.pipeline.neural_mti.plan_runs.sf8_world_json"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sf8_world_json</span></code></a>(sf, targets, *, mode)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WorldConfig</span></code>: the scene file and <code class="docutils literal notranslate"><span class="pre">targets</span></code> (target, gain dB).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.simulate" title="aerial_isac.pipeline.neural_mti.plan_runs.simulate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate</span></code></a>(start, heading, plan, lim, *[, ...])</p></td>
+<td><p>Follow <code class="docutils literal notranslate"><span class="pre">plan</span></code> -- <code class="docutils literal notranslate"><span class="pre">(&quot;goto&quot;,</span> <span class="pre">xyz,</span> <span class="pre">speed)</span></code>, <code class="docutils literal notranslate"><span class="pre">(&quot;stop&quot;,</span> <span class="pre">s)</span></code> -- for <code class="docutils literal notranslate"><span class="pre">duration</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.site_nodes" title="aerial_isac.pipeline.neural_mti.plan_runs.site_nodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">site_nodes</span></code></a>(sf, site)</p></td>
+<td><p>The site's radios in the scene frame: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">role</span></code>, <code class="docutils literal notranslate"><span class="pre">device</span></code>, <code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">yaw_deg</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.target_model" title="aerial_isac.pipeline.neural_mti.plan_runs.target_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">target_model</span></code></a>(kind, mode)</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">TargetConfig.model</span></code> of a target of <code class="docutils literal notranslate"><span class="pre">kind</span></code> under <code class="docutils literal notranslate"><span class="pre">mode</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.target_trajectory" title="aerial_isac.pipeline.neural_mti.plan_runs.target_trajectory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">target_trajectory</span></code></a>(t, *[, dt])</p></td>
+<td><p>A target (waypoints, a speed per leg, a start offset) as a sampled <code class="docutils literal notranslate"><span class="pre">SplineTrajectory</span></code>: constant velocity along each leg, heading as yaw.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.test_path_overlap_s" title="aerial_isac.pipeline.neural_mti.plan_runs.test_path_overlap_s"><code class="xref py py-obj docutils literal notranslate"><span class="pre">test_path_overlap_s</span></code></a>(site, tr, *[, radius_m, ...])</p></td>
+<td><p>Longest continuous time [s] the trajectory <em>follows</em> one evaluation trajectory.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory_json</span></code>(tr)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">vehicle_clear</span></code>(site, tr)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">world_json</span></code>(site, targets)</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.Limits" title="aerial_isac.pipeline.neural_mti.plan_runs.Limits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Limits</span></code></a>(turn_rate, accel[, climb])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.Site" title="aerial_isac.pipeline.neural_mti.plan_runs.Site"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Site</span></code></a>(region, ues, bs, cars, obstacles, ...)</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.Limits">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">Limits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">turn_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">climb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#Limits"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.Limits" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>turn_rate</strong> (<em>float</em>)</p></li>
+<li><p><strong>accel</strong> (<em>float</em>)</p></li>
+<li><p><strong>climb</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.PARKING_LOT_CONFIG">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">PARKING_LOT_CONFIG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PosixPath('/tmp/isac-v1.1.0/examples/simulation/parking-lot')</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.PARKING_LOT_CONFIG" title="Link to this definition">#</a></dt>
+<dd><p>The parking-lot scenario’s configs (network, worlds, tracking regions, neural-mti-sim).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.Site">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">Site</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'np.ndarray'</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ues</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'dict'</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">bs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'np.ndarray'</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'list'</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">obstacles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'list'</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">test_paths</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'list'</span></span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#Site"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.Site" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>region</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>ues</strong> (<em>dict</em>)</p></li>
+<li><p><strong>bs</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cars</strong> (<em>list</em>)</p></li>
+<li><p><strong>obstacles</strong> (<em>list</em>)</p></li>
+<li><p><strong>test_paths</strong> (<em>list</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.TRAINING_CONFIG">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">TRAINING_CONFIG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PosixPath('/tmp/isac-v1.1.0/examples/simulation/neural-mti-training')</span></span><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.TRAINING_CONFIG" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">sites.json</span></code> (scene, sites, radios, signal, ray tracing), <code class="docutils literal notranslate"><span class="pre">targets.json</span></code> (each
+target’s waypoints and speeds) and <code class="docutils literal notranslate"><span class="pre">runs.json</span></code> (which targets, at which gains,
+form each run of NeuralMTI v0.1.0’s training set).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.bistatic_range_rate">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">bistatic_range_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">site</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#bistatic_range_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.bistatic_range_rate" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(T,</span> <span class="pre">n_links)</span></code> rate of change of the UE-&gt;target-&gt;BS path length [m/s].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>site</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.Site" title="aerial_isac.pipeline.neural_mti.plan_runs.Site"><em>Site</em></a>)</p></li>
+<li><p><strong>pos</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>vel</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.building_footprints">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">building_footprints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene_file</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#building_footprints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.building_footprints" title="Link to this definition">#</a></dt>
+<dd><p>Every roof face of a scene, projected on the ground: <code class="docutils literal notranslate"><span class="pre">[k,</span> <span class="pre">2]</span></code> polygons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scene_file</strong> (<em>str</em><em> | </em><em>Path</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.generate">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">out</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('human',</span> <span class="pre">'uavS',</span> <span class="pre">'uavL',</span> <span class="pre">'veh')</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">runs_per_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">first_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">config_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">PosixPath('/tmp/isac-v1.1.0/examples/simulation/parking-lot')</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#generate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.generate" title="Link to this definition">#</a></dt>
+<dd><p>Write <code class="docutils literal notranslate"><span class="pre">out/&lt;tag&gt;/world.json</span></code> per run and <code class="docutils literal notranslate"><span class="pre">out/runs.json</span></code>; returns the plan.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">i</span></code> of type number <code class="docutils literal notranslate"><span class="pre">ti</span></code> is tagged <code class="docutils literal notranslate"><span class="pre">r{first_index</span> <span class="pre">+</span> <span class="pre">100*ti</span> <span class="pre">+</span> <span class="pre">i:03d}</span></code>
+and seeded from <code class="docutils literal notranslate"><span class="pre">(seed,</span> <span class="pre">ti,</span> <span class="pre">i)</span></code>, so a larger set extends a smaller one: the
+same <code class="docutils literal notranslate"><span class="pre">seed</span></code> reproduces the same runs under the same tags.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>out</strong> (<em>str</em><em> | </em><em>Path</em>)</p></li>
+<li><p><strong>runs_per_type</strong> (<em>int</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>first_index</strong> (<em>int</em>)</p></li>
+<li><p><strong>config_dir</strong> (<em>str</em><em> | </em><em>Path</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.generate_sf8">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">generate_sf8</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">out</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_model_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sphere'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">runs_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sites</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">kinds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_runs_per_site</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">config_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">PosixPath('/tmp/isac-v1.1.0/examples/simulation/neural-mti-training')</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#generate_sf8"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.generate_sf8" title="Link to this definition">#</a></dt>
+<dd><p>Plan runs of the SF 8-site scene, one site per run: write
+<code class="docutils literal notranslate"><span class="pre">out/&lt;tag&gt;/{network,world,sim}.json</span></code> and <code class="docutils literal notranslate"><span class="pre">out/runs.json</span></code>; returns the plan.</p>
+<p><code class="docutils literal notranslate"><span class="pre">runs_file</span></code> (default: v0.1.0’s) says which targets form each run; <code class="docutils literal notranslate"><span class="pre">sites</span></code>,
+<code class="docutils literal notranslate"><span class="pre">kinds</span></code> and <code class="docutils literal notranslate"><span class="pre">max_runs_per_site</span></code> take a subset of it. A plan is extended, not
+rewritten: runs already in <code class="docutils literal notranslate"><span class="pre">runs.json</span></code> are kept, and extending one made with a
+different target model is refused (its worlds hold the other model).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>out</strong> (<em>str</em><em> | </em><em>Path</em>)</p></li>
+<li><p><strong>target_model_mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>runs_file</strong> (<em>str</em><em> | </em><em>Path</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>max_runs_per_site</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>config_dir</strong> (<em>str</em><em> | </em><em>Path</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.kind_of">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">kind_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#kind_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.kind_of" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">cone</span></code> (<code class="docutils literal notranslate"><span class="pre">gen_*</span></code>: boresight cone, 3-8.4 m/s) or <code class="docutils literal notranslate"><span class="pre">ped</span></code> (0.5-2 m/s) of a target.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>target_name</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.load_sf8">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">load_sf8</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">config_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">PosixPath('/tmp/isac-v1.1.0/examples/simulation/neural-mti-training')</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#load_sf8"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.load_sf8" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">sites.json</span></code> of the SF 8-site scene, with <code class="docutils literal notranslate"><span class="pre">scene_file</span></code> resolved (and the
+scene’s XML built from the installed Sionna RT if missing or stale) and the
+targets of <code class="docutils literal notranslate"><span class="pre">targets.json</span></code> by name under <code class="docutils literal notranslate"><span class="pre">targets</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config_dir</strong> (<em>str</em><em> | </em><em>Path</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.make_run">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">make_run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">site</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ttype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_tries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#make_run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.make_run" title="Link to this definition">#</a></dt>
+<dd><p>One run of <code class="docutils literal notranslate"><span class="pre">ttype</span></code>: 1-2 targets, redrawn until clear of the test paths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>site</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.Site" title="aerial_isac.pipeline.neural_mti.plan_runs.Site"><em>Site</em></a>)</p></li>
+<li><p><strong>ttype</strong> (<em>str</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_tries</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.near_dc_share">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">near_dc_share</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">site</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">trs</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">thr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">window_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.125</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cpi_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#near_dc_share"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.near_dc_share" title="Link to this definition">#</a></dt>
+<dd><p>Per link, the share of (window, target) pairs with <code class="docutils literal notranslate"><span class="pre">|bistatic</span> <span class="pre">range</span> <span class="pre">rate|</span> <span class="pre">&lt;</span> <span class="pre">thr</span></code>,
+also excluding targets at rest (speed &lt; 0.05 m/s).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>site</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.Site" title="aerial_isac.pipeline.neural_mti.plan_runs.Site"><em>Site</em></a>)</p></li>
+<li><p><strong>trs</strong> (<em>list</em><em>[</em><em>dict</em><em>]</em>)</p></li>
+<li><p><strong>thr</strong> (<em>float</em>)</p></li>
+<li><p><strong>window_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>cpi_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>duration</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.scene_faces">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">scene_faces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene_file</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kinds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('roof',</span> <span class="pre">'wall')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">near</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#scene_faces"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.scene_faces" title="Link to this definition">#</a></dt>
+<dd><p>The building faces of a scene as <code class="docutils literal notranslate"><span class="pre">[k,</span> <span class="pre">3]</span></code> polygons in the scene frame, for plots.</p>
+<p><code class="docutils literal notranslate"><span class="pre">kinds</span></code>: which meshes, by the suffix of their PLY name (<code class="docutils literal notranslate"><span class="pre">&lt;building&gt;-roof.ply</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-wall.ply</span></code>; the ground plane is neither). <code class="docutils literal notranslate"><span class="pre">near</span> <span class="pre">=</span> <span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">r)</span></code> keeps only the
+meshes with a vertex within <code class="docutils literal notranslate"><span class="pre">r</span></code> metres of <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scene_file</strong> (<em>str</em><em> | </em><em>Path</em>)</p></li>
+<li><p><strong>near</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.sf8_network_json">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">sf8_network_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tx_power_dbm</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#sf8_network_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_network_json" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">NetworkConfig</span></code> of one site: its UE -&gt; O-RU link, 40-slot CPIs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sf</strong> (<em>dict</em>)</p></li>
+<li><p><strong>site</strong> (<em>dict</em>)</p></li>
+<li><p><strong>tx_power_dbm</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.sf8_runs">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">sf8_runs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">runs_file</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kinds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#sf8_runs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_runs" title="Link to this definition">#</a></dt>
+<dd><p>The runs of <code class="docutils literal notranslate"><span class="pre">runs_file</span></code> (<code class="docutils literal notranslate"><span class="pre">runs[].targets</span> <span class="pre">=</span> <span class="pre">[[name,</span> <span class="pre">gain_db],</span> <span class="pre">...]</span></code>), tagged
+<code class="docutils literal notranslate"><span class="pre">&lt;site&gt;_&lt;kind&gt;_&lt;NNN&gt;_&lt;n&gt;t</span></code> in file order per site and kind.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sf</strong> (<em>dict</em>)</p></li>
+<li><p><strong>runs_file</strong> (<em>str</em><em> | </em><em>Path</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[dict]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.sf8_sim_json">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">sf8_sim_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sf</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#sf8_sim_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_sim_json" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">SimulationConfig</span></code>: the scene’s ray-tracing budget and mechanisms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sf</strong> (<em>dict</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>start_s</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>end_s</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.sf8_world_json">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">sf8_world_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#sf8_world_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_world_json" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">WorldConfig</span></code>: the scene file and <code class="docutils literal notranslate"><span class="pre">targets</span></code> (target, gain dB). A sphere’s
+gain is a radius scale, <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">**</span> <span class="pre">(gain_db</span> <span class="pre">/</span> <span class="pre">20)</span></code>; a TR 38.901 model fixes its own
+RCS, so its gain is recorded in the plan only.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sf</strong> (<em>dict</em>)</p></li>
+<li><p><strong>targets</strong> (<em>list</em><em>[</em><em>tuple</em><em>[</em><em>dict</em><em>, </em><em>float</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>mode</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.simulate">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">heading</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">plan</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">lim</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.025</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sample_dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">extend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">v0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#simulate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.simulate" title="Link to this definition">#</a></dt>
+<dd><p>Follow <code class="docutils literal notranslate"><span class="pre">plan</span></code> – <code class="docutils literal notranslate"><span class="pre">(&quot;goto&quot;,</span> <span class="pre">xyz,</span> <span class="pre">speed)</span></code>, <code class="docutils literal notranslate"><span class="pre">(&quot;stop&quot;,</span> <span class="pre">s)</span></code> – for <code class="docutils literal notranslate"><span class="pre">duration</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">extend(state)</span> <span class="pre">-&gt;</span> <span class="pre">list</span></code> supplies more segments when the plan runs out.
+Returns samples every <code class="docutils literal notranslate"><span class="pre">sample_dt</span></code>: time, position, velocity, yaw (unwrapped).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>heading</strong> (<em>float</em>)</p></li>
+<li><p><strong>plan</strong> (<em>list</em>)</p></li>
+<li><p><strong>lim</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.Limits" title="aerial_isac.pipeline.neural_mti.plan_runs.Limits"><em>Limits</em></a>)</p></li>
+<li><p><strong>duration</strong> (<em>float</em>)</p></li>
+<li><p><strong>dt</strong> (<em>float</em>)</p></li>
+<li><p><strong>sample_dt</strong> (<em>float</em>)</p></li>
+<li><p><strong>v0</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.site_nodes">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">site_nodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#site_nodes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.site_nodes" title="Link to this definition">#</a></dt>
+<dd><p>The site’s radios in the scene frame: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">role</span></code>, <code class="docutils literal notranslate"><span class="pre">device</span></code>,
+<code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">yaw_deg</span></code>. A node’s <code class="docutils literal notranslate"><span class="pre">offset_m</span></code> is in the site frame (rotated by
+the site’s yaw); <code class="docutils literal notranslate"><span class="pre">height_agl_m</span></code>, when given, replaces its height (flat ground).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sf</strong> (<em>dict</em>)</p></li>
+<li><p><strong>site</strong> (<em>dict</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[dict]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.target_model">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">target_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#target_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.target_model" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">TargetConfig.model</span></code> of a target of <code class="docutils literal notranslate"><span class="pre">kind</span></code> under <code class="docutils literal notranslate"><span class="pre">mode</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kind</strong> (<em>str</em>)</p></li>
+<li><p><strong>mode</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.target_trajectory">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">target_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#target_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.target_trajectory" title="Link to this definition">#</a></dt>
+<dd><p>A target (waypoints, a speed per leg, a start offset) as a sampled
+<code class="docutils literal notranslate"><span class="pre">SplineTrajectory</span></code>: constant velocity along each leg, heading as yaw.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t</strong> (<em>dict</em>)</p></li>
+<li><p><strong>dt</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.neural_mti.plan_runs.test_path_overlap_s">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.neural_mti.plan_runs.</span></span><span class="sig-name descname"><span class="pre">test_path_overlap_s</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">site</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tr</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_angle_deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/neural_mti/plan_runs.html#test_path_overlap_s"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.neural_mti.plan_runs.test_path_overlap_s" title="Link to this definition">#</a></dt>
+<dd><p>Longest continuous time [s] the trajectory <em>follows</em> one evaluation trajectory.</p>
+<p>Following: moving (&gt; 0.1 m/s) within <code class="docutils literal notranslate"><span class="pre">radius_m</span></code> (3-D) of that trajectory’s
+densely sampled path, along it (heading within <code class="docutils literal notranslate"><span class="pre">max_angle_deg</span></code> of its
+tangent at the closest point, either direction). <code class="docutils literal notranslate"><span class="pre">max_angle_deg=None</span></code> drops
+the heading condition, which is the literal “within 1 m”: the evaluation
+paths are east-west lanes covering ~30 % of the region each, so that
+rejects every human run (crossing a 2 m wide tube takes 2 s at 1 m/s).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>site</strong> (<a class="reference internal" href="#aerial_isac.pipeline.neural_mti.plan_runs.Site" title="aerial_isac.pipeline.neural_mti.plan_runs.Site"><em>Site</em></a>)</p></li>
+<li><p><strong>tr</strong> (<em>dict</em>)</p></li>
+<li><p><strong>radius_m</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_angle_deg</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>dt</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.neural_mti.model.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.model</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.neural_mti.rdchain.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.neural_mti.rdchain</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.Limits"><code class="docutils literal notranslate"><span class="pre">Limits</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.PARKING_LOT_CONFIG"><code class="docutils literal notranslate"><span class="pre">PARKING_LOT_CONFIG</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.Site"><code class="docutils literal notranslate"><span class="pre">Site</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.TRAINING_CONFIG"><code class="docutils literal notranslate"><span class="pre">TRAINING_CONFIG</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.bistatic_range_rate"><code class="docutils literal notranslate"><span class="pre">bistatic_range_rate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.building_footprints"><code class="docutils literal notranslate"><span class="pre">building_footprints()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.generate"><code class="docutils literal notranslate"><span class="pre">generate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.generate_sf8"><code class="docutils literal notranslate"><span class="pre">generate_sf8()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.kind_of"><code class="docutils literal notranslate"><span class="pre">kind_of()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.load_sf8"><code class="docutils literal notranslate"><span class="pre">load_sf8()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.make_run"><code class="docutils literal notranslate"><span class="pre">make_run()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.near_dc_share"><code class="docutils literal notranslate"><span class="pre">near_dc_share()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.scene_faces"><code class="docutils literal notranslate"><span class="pre">scene_faces()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_network_json"><code class="docutils literal notranslate"><span class="pre">sf8_network_json()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_runs"><code class="docutils literal notranslate"><span class="pre">sf8_runs()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_sim_json"><code class="docutils literal notranslate"><span class="pre">sf8_sim_json()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.sf8_world_json"><code class="docutils literal notranslate"><span class="pre">sf8_world_json()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.site_nodes"><code class="docutils literal notranslate"><span class="pre">site_nodes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.target_model"><code class="docutils literal notranslate"><span class="pre">target_model()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.target_trajectory"><code class="docutils literal notranslate"><span class="pre">target_trajectory()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.neural_mti.plan_runs.test_path_overlap_s"><code class="docutils literal notranslate"><span class="pre">test_path_overlap_s()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.rt.scene &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.rt.scene';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.run_measured_detection" href="aerial_isac.pipeline.run_measured_detection.html" />
+    <link rel="prev" title="aerial_isac.pipeline.rt.run_trajectory_sim" href="aerial_isac.pipeline.rt.run_trajectory_sim.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.rt.html" class="nav-link">aerial_isac.pipeline.rt</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.rt.scene</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.rt.scene">
+<span id="aerial-isac-pipeline-rt-scene"></span><h1>aerial_isac.pipeline.rt.scene<a class="headerlink" href="#module-aerial_isac.pipeline.rt.scene" title="Link to this heading">#</a></h1>
+<p>RT scene setup, target placement, and rendering helpers for bistatic ISAC.</p>
+<p>Contains Sionna-RT scene construction utilities (TX/RX placement, path solver,
+radio map, rendering) and the target sphere manager used by notebooks and
+trajectory simulation scripts.</p>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.TARGET_MATERIAL_NAME" title="aerial_isac.pipeline.rt.scene.TARGET_MATERIAL_NAME"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TARGET_MATERIAL_NAME</span></code></a></p></td>
+<td><p>The radio material of the target spheres, one per scene, which every <a class="reference internal" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager" title="aerial_isac.pipeline.rt.scene.TargetSphereManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetSphereManager</span></code></a> there shares.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.antenna_positions_world" title="aerial_isac.pipeline.rt.scene.antenna_positions_world"><code class="xref py py-obj docutils literal notranslate"><span class="pre">antenna_positions_world</span></code></a>(center, yaw_rad, ...)</p></td>
+<td><p>Map local (x, y, z) element offsets [m] to world coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.hide_target" title="aerial_isac.pipeline.rt.scene.hide_target"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hide_target</span></code></a>(scene)</p></td>
+<td><p>Hide the default bistatic target sphere.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.panel_positions_world" title="aerial_isac.pipeline.rt.scene.panel_positions_world"><code class="xref py py-obj docutils literal notranslate"><span class="pre">panel_positions_world</span></code></a>(rx_center, yaw_rad, ...)</p></td>
+<td><p>World positions for a URA panel at <code class="docutils literal notranslate"><span class="pre">rx_center</span></code> with yaw.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.place_target" title="aerial_isac.pipeline.rt.scene.place_target"><code class="xref py py-obj docutils literal notranslate"><span class="pre">place_target</span></code></a>(scene, position, velocity[, scale])</p></td>
+<td><p>Place/reposition the default bistatic target sphere (module singleton).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.preview_bistatic_scene" title="aerial_isac.pipeline.rt.scene.preview_bistatic_scene"><code class="xref py py-obj docutils literal notranslate"><span class="pre">preview_bistatic_scene</span></code></a>(scene, paths, ...[, ...])</p></td>
+<td><p>Interactive Sionna-RT preview (paths ± optional Terrain radio map).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.render_bistatic_scene_2d" title="aerial_isac.pipeline.rt.scene.render_bistatic_scene_2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render_bistatic_scene_2d</span></code></a>(scene, paths, ...)</p></td>
+<td><p>Render the bistatic scene to a 2D PNG (paths + optional Terrain radio map).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.restore_target" title="aerial_isac.pipeline.rt.scene.restore_target"><code class="xref py py-obj docutils literal notranslate"><span class="pre">restore_target</span></code></a>(scene[, scale])</p></td>
+<td><p>Restore the default bistatic target sphere after <a class="reference internal" href="#aerial_isac.pipeline.rt.scene.hide_target" title="aerial_isac.pipeline.rt.scene.hide_target"><code class="xref py py-func docutils literal notranslate"><span class="pre">hide_target()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.run_bistatic_path_solver" title="aerial_isac.pipeline.rt.scene.run_bistatic_path_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_bistatic_path_solver</span></code></a>(scene, num_samples, ...)</p></td>
+<td><p>Run Sionna-RT <code class="xref py py-class docutils literal notranslate"><span class="pre">PathSolver</span></code> with the standard ISAC flags.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.setup_bistatic_tx_rx" title="aerial_isac.pipeline.rt.scene.setup_bistatic_tx_rx"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup_bistatic_tx_rx</span></code></a>(scene_source, ...)</p></td>
+<td><p>Load a Sionna-RT scene and add one TX + one RX.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.target_sphere_radius" title="aerial_isac.pipeline.rt.scene.target_sphere_radius"><code class="xref py py-obj docutils literal notranslate"><span class="pre">target_sphere_radius</span></code></a>([scale])</p></td>
+<td><p>Scaled radius of the default Sionna target sphere mesh [m].</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager" title="aerial_isac.pipeline.rt.scene.TargetSphereManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TargetSphereManager</span></code></a>([name])</p></td>
+<td><p>Stateful manager for the metallic bistatic target sphere.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.TARGET_MATERIAL_NAME">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">TARGET_MATERIAL_NAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'target-metal'</span></span><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.TARGET_MATERIAL_NAME" title="Link to this definition">#</a></dt>
+<dd><p>The radio material of the target spheres, one per scene, which every
+<a class="reference internal" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager" title="aerial_isac.pipeline.rt.scene.TargetSphereManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetSphereManager</span></code></a> there shares.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.TargetSphereManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">TargetSphereManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'bistatic_target_sphere'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#TargetSphereManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Stateful manager for the metallic bistatic target sphere.</p>
+<p>Keeps material / scene-object handles so place / hide / restore can be
+called repeatedly (trajectory loops, with/without-UAV passes).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.TargetSphereManager.hide">
+<span class="sig-name descname"><span class="pre">hide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#TargetSphereManager.hide"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager.hide" title="Link to this definition">#</a></dt>
+<dd><p>Temporarily remove the target from the scene.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.TargetSphereManager.place">
+<span class="sig-name descname"><span class="pre">place</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#TargetSphereManager.place"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager.place" title="Link to this definition">#</a></dt>
+<dd><p>Place or reposition the target sphere in <code class="docutils literal notranslate"><span class="pre">scene</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scene</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sionna.rt.Scene</span></code>) – Scene to edit.</p></li>
+<li><p><strong>position</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – World-frame position [m] and velocity [m/s], length 3.</p></li>
+<li><p><strong>velocity</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – World-frame position [m] and velocity [m/s], length 3.</p></li>
+<li><p><strong>scale</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Sphere scaling factor.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The target sphere object.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">SceneObject</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.TargetSphereManager.restore">
+<span class="sig-name descname"><span class="pre">restore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#TargetSphereManager.restore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager.restore" title="Link to this definition">#</a></dt>
+<dd><p>Re-add a previously created target after <a class="reference internal" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager.hide" title="aerial_isac.pipeline.rt.scene.TargetSphereManager.hide"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hide()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scale</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.antenna_positions_world">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">antenna_positions_world</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yaw_rad</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offsets_local_m</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#antenna_positions_world"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.antenna_positions_world" title="Link to this definition">#</a></dt>
+<dd><p>Map local (x, y, z) element offsets [m] to world coordinates.</p>
+<p>Local x/y are rotated by <code class="docutils literal notranslate"><span class="pre">yaw_rad</span></code> about world +z; z stays vertical.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>center</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Radio center in world coordinates [m].</p></li>
+<li><p><strong>yaw_rad</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Yaw of the radio [rad].</p></li>
+<li><p><strong>offsets_local_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Local element offsets [m].</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shape <code class="docutils literal notranslate"><span class="pre">[N,</span> <span class="pre">3]</span></code> world XYZ [m].</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.hide_target">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">hide_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#hide_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.hide_target" title="Link to this definition">#</a></dt>
+<dd><p>Hide the default bistatic target sphere.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.panel_positions_world">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">panel_positions_world</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_center</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">yaw_rad</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ura_rows</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ura_cols</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">spacing_h_m</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">spacing_v_m</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#panel_positions_world"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.panel_positions_world" title="Link to this definition">#</a></dt>
+<dd><p>World positions for a URA panel at <code class="docutils literal notranslate"><span class="pre">rx_center</span></code> with yaw.</p>
+<p>Column-major ordering matches Sionna <code class="xref py py-class docutils literal notranslate"><span class="pre">PlanarArray</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shape <code class="docutils literal notranslate"><span class="pre">[ura_rows</span> <span class="pre">*</span> <span class="pre">ura_cols,</span> <span class="pre">3]</span></code> world XYZ [m].</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>yaw_rad</strong> (<em>float</em>)</p></li>
+<li><p><strong>ura_rows</strong> (<em>int</em>)</p></li>
+<li><p><strong>ura_cols</strong> (<em>int</em>)</p></li>
+<li><p><strong>spacing_h_m</strong> (<em>float</em>)</p></li>
+<li><p><strong>spacing_v_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.place_target">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">place_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#place_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.place_target" title="Link to this definition">#</a></dt>
+<dd><p>Place/reposition the default bistatic target sphere (module singleton).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scale</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.preview_bistatic_scene">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">preview_bistatic_scene</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_samples</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_depth</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">run_radio_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">terrain_z_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.5</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rm_vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-100.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1000,</span> <span class="pre">600)</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#preview_bistatic_scene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.preview_bistatic_scene" title="Link to this definition">#</a></dt>
+<dd><p>Interactive Sionna-RT preview (paths ± optional Terrain radio map).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">radio_map</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>num_samples</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_depth</strong> (<em>int</em>)</p></li>
+<li><p><strong>run_radio_map</strong> (<em>bool</em>)</p></li>
+<li><p><strong>terrain_z_offset</strong> (<em>float</em>)</p></li>
+<li><p><strong>rm_vmin</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.render_bistatic_scene_2d">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">render_bistatic_scene_2d</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">out_path</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">look_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">camera_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(120.0,</span> <span class="pre">-120.0,</span> <span class="pre">100.0)</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100000</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">run_radio_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">terrain_z_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.5</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rm_vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-100.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1000,</span> <span class="pre">600)</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#render_bistatic_scene_2d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.render_bistatic_scene_2d" title="Link to this definition">#</a></dt>
+<dd><p>Render the bistatic scene to a 2D PNG (paths + optional Terrain radio map).</p>
+<p>Static counterpart of <a class="reference internal" href="#aerial_isac.pipeline.rt.scene.preview_bistatic_scene" title="aerial_isac.pipeline.rt.scene.preview_bistatic_scene"><code class="xref py py-func docutils literal notranslate"><span class="pre">preview_bistatic_scene()</span></code></a>: instead of the
+interactive 3D widget it writes a single image, which keeps the notebook
+lightweight and renders identically when there is no live kernel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>look_at</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code>) – World point the camera aims at. Defaults to the first transmitter.</p></li>
+<li><p><strong>camera_offset</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>) – Camera position relative to <code class="docutils literal notranslate"><span class="pre">look_at</span></code> [m].</p></li>
+<li><p><strong>num_samples</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_depth</strong> (<em>int</em>)</p></li>
+<li><p><strong>run_radio_map</strong> (<em>bool</em>)</p></li>
+<li><p><strong>terrain_z_offset</strong> (<em>float</em>)</p></li>
+<li><p><strong>rm_vmin</strong> (<em>float</em>)</p></li>
+<li><p><strong>resolution</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The written PNG and the radio map (<code class="docutils literal notranslate"><span class="pre">None</span></code> unless <code class="docutils literal notranslate"><span class="pre">run_radio_map</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">(pathlib.Path</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">radio_map</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">None)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.restore_target">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">restore_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#restore_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.restore_target" title="Link to this definition">#</a></dt>
+<dd><p>Restore the default bistatic target sphere after <a class="reference internal" href="#aerial_isac.pipeline.rt.scene.hide_target" title="aerial_isac.pipeline.rt.scene.hide_target"><code class="xref py py-func docutils literal notranslate"><span class="pre">hide_target()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scale</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.run_bistatic_path_solver">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">run_bistatic_path_solver</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">num_samples</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_depth</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rcs_samples_per_point</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">deterministic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">sensing_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">los</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">specular_reflection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">diffuse_reflection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">diffraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">refraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#run_bistatic_path_solver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.run_bistatic_path_solver" title="Link to this definition">#</a></dt>
+<dd><p>Run Sionna-RT <code class="xref py py-class docutils literal notranslate"><span class="pre">PathSolver</span></code> with the standard ISAC flags.</p>
+<p>The scene’s sensing targets (<code class="xref py py-class docutils literal notranslate"><span class="pre">SensingTarget</span></code>, such
+as a point target of constant radar cross-section) are absorbers to the
+path solver, so their returns are solved separately, by
+<code class="xref py py-class docutils literal notranslate"><span class="pre">RCSSolver</span></code> to the same depth, with <code class="docutils literal notranslate"><span class="pre">sensing_seed</span></code>,
+and appended. The result is every path of the scene either way.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seed</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – PathSolver sampling seed. Distinct seeds resample stochastic rays
+(diffuse / diffraction) for the same geometry.</p></li>
+<li><p><strong>rcs_samples_per_point</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>default</em> <code class="xref py py-class docutils literal notranslate"><span class="pre">1</span> <span class="pre">000</span> <span class="pre">000</span></code>) – Rays the RCS solver casts from each scattering point of a sensing
+target, and its cap on the legs kept per point (Sionna’s
+<code class="docutils literal notranslate"><span class="pre">samples_per_sp</span></code> and <code class="docutils literal notranslate"><span class="pre">buffer_size_per_sp</span></code>). Per point, so a target
+of several points costs that many times this.</p></li>
+<li><p><strong>deterministic</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>default</em> <code class="xref py py-obj docutils literal notranslate"><span class="pre">False</span></code>) – Have the solvers return the same paths for the same seed. Without it a
+fixed seed does not guarantee that; with it the solvers use more memory.</p></li>
+<li><p><strong>sensing_seed</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>optional</em>) – Seed of the RCS solver, which also draws the sensing targets’ random
+RCS components; <code class="docutils literal notranslate"><span class="pre">None</span></code> uses <code class="docutils literal notranslate"><span class="pre">seed</span></code>.</p></li>
+<li><p><strong>los</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – The propagation mechanisms traced, all on by default. The RCS solver
+has no diffuse reflection or diffraction, so only the other three
+apply to the sensing targets’ paths.</p></li>
+<li><p><strong>specular_reflection</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – The propagation mechanisms traced, all on by default. The RCS solver
+has no diffuse reflection or diffraction, so only the other three
+apply to the sensing targets’ paths.</p></li>
+<li><p><strong>diffuse_reflection</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – The propagation mechanisms traced, all on by default. The RCS solver
+has no diffuse reflection or diffraction, so only the other three
+apply to the sensing targets’ paths.</p></li>
+<li><p><strong>diffraction</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – The propagation mechanisms traced, all on by default. The RCS solver
+has no diffuse reflection or diffraction, so only the other three
+apply to the sensing targets’ paths.</p></li>
+<li><p><strong>refraction</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – The propagation mechanisms traced, all on by default. The RCS solver
+has no diffuse reflection or diffraction, so only the other three
+apply to the sensing targets’ paths.</p></li>
+<li><p><strong>num_samples</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_depth</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">path_solver</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">paths</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.setup_bistatic_tx_rx">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">setup_bistatic_tx_rx</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">scene_source</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">carrier_frequency</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_array</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_array</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_position</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_position</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_yaw_deg</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_yaw_deg</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#setup_bistatic_tx_rx"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.setup_bistatic_tx_rx" title="Link to this definition">#</a></dt>
+<dd><p>Load a Sionna-RT scene and add one TX + one RX.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scene_source</strong> – Path or Sionna scene handle (e.g. <code class="docutils literal notranslate"><span class="pre">sn.rt.scene.san_francisco</span></code>).</p></li>
+<li><p><strong>carrier_frequency</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Carrier frequency [Hz].</p></li>
+<li><p><strong>tx_array</strong> – Sionna-RT antenna arrays assigned to the scene.</p></li>
+<li><p><strong>rx_array</strong> – Sionna-RT antenna arrays assigned to the scene.</p></li>
+<li><p><strong>tx_position</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – World positions [m].</p></li>
+<li><p><strong>rx_position</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – World positions [m].</p></li>
+<li><p><strong>tx_yaw_deg</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Yaw angles in degrees (converted to rad for Sionna orientations).</p></li>
+<li><p><strong>rx_yaw_deg</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Yaw angles in degrees (converted to rad for Sionna orientations).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">scene</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">tx_yaw_rad</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">rx_yaw_rad</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.rt.scene.target_sphere_radius">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.rt.scene.</span></span><span class="sig-name descname"><span class="pre">target_sphere_radius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/rt/scene.html#target_sphere_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.rt.scene.target_sphere_radius" title="Link to this definition">#</a></dt>
+<dd><p>Scaled radius of the default Sionna target sphere mesh [m].</p>
+<p>Loads <code class="docutils literal notranslate"><span class="pre">sn.rt.scene.sphere</span></code> once and caches the base (unscaled) radius so
+notebooks can query the geometric radius without touching a scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scale</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.rt.run_trajectory_sim.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.rt.run_trajectory_sim</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.run_measured_detection.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.run_measured_detection</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.TARGET_MATERIAL_NAME"><code class="docutils literal notranslate"><span class="pre">TARGET_MATERIAL_NAME</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager"><code class="docutils literal notranslate"><span class="pre">TargetSphereManager</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager.hide"><code class="docutils literal notranslate"><span class="pre">hide()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager.place"><code class="docutils literal notranslate"><span class="pre">place()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.TargetSphereManager.restore"><code class="docutils literal notranslate"><span class="pre">restore()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.antenna_positions_world"><code class="docutils literal notranslate"><span class="pre">antenna_positions_world()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.hide_target"><code class="docutils literal notranslate"><span class="pre">hide_target()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.panel_positions_world"><code class="docutils literal notranslate"><span class="pre">panel_positions_world()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.place_target"><code class="docutils literal notranslate"><span class="pre">place_target()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.preview_bistatic_scene"><code class="docutils literal notranslate"><span class="pre">preview_bistatic_scene()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.render_bistatic_scene_2d"><code class="docutils literal notranslate"><span class="pre">render_bistatic_scene_2d()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.restore_target"><code class="docutils literal notranslate"><span class="pre">restore_target()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.run_bistatic_path_solver"><code class="docutils literal notranslate"><span class="pre">run_bistatic_path_solver()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.setup_bistatic_tx_rx"><code class="docutils literal notranslate"><span class="pre">setup_bistatic_tx_rx()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.rt.scene.target_sphere_radius"><code class="docutils literal notranslate"><span class="pre">target_sphere_radius()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1575 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.evaluation &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.evaluation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.pipeline.gen_srs_trace" href="aerial_isac.pipeline.gen_srs_trace.html" />
+    <link rel="prev" title="aerial_isac.pipeline.e3_trace" href="aerial_isac.pipeline.e3_trace.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.evaluation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.evaluation">
+<span id="aerial-isac-pipeline-evaluation"></span><h1>aerial_isac.pipeline.evaluation<a class="headerlink" href="#module-aerial_isac.pipeline.evaluation" title="Link to this heading">#</a></h1>
+<p>Measuring how well the detection and tracking stages perform.</p>
+<p>Two questions are asked of a detector, over many realisations, and each has
+its experiment here:</p>
+<ul class="simple">
+<li><p><strong>How often does it raise a false alarm?</strong> <a class="reference internal" href="#aerial_isac.pipeline.evaluation.count_false_alarms" title="aerial_isac.pipeline.evaluation.count_false_alarms"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_false_alarms()</span></code></a> runs
+the CFAR stage on maps with nothing in them and counts what it flags, at
+every false-alarm probability asked for, so the measured rate can be put
+next to the configured one.</p></li>
+<li><p><strong>How often does it find a target, and how accurately?</strong>
+<a class="reference internal" href="#aerial_isac.pipeline.evaluation.run_detection_trials" title="aerial_isac.pipeline.evaluation.run_detection_trials"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_detection_trials()</span></code></a> runs a caller-supplied detection over a grid of
+operating points (an SNR, say) and noise realisations, and scores every run
+against known truth with
+<a class="reference internal" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth" title="aerial_isac.pipeline.evaluation.match_observations_to_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">match_observations_to_truth()</span></code></a>.
+The resulting <a class="reference internal" href="#aerial_isac.pipeline.evaluation.DetectionTrials" title="aerial_isac.pipeline.evaluation.DetectionTrials"><code class="xref py py-class docutils literal notranslate"><span class="pre">DetectionTrials</span></code></a> gives the detection probability and
+the spread of the estimates, next to the uncertainty the observations
+reported.</p></li>
+</ul>
+<p>Detections already made – a measured run’s, which cannot be repeated with a
+fresh noise draw – are scored with <a class="reference internal" href="#aerial_isac.pipeline.evaluation.score_snapshots" title="aerial_isac.pipeline.evaluation.score_snapshots"><code class="xref py py-func docutils literal notranslate"><span class="pre">score_snapshots()</span></code></a>, one snapshot at a
+time against the truth at that snapshot: the same matching, the targets found,
+and every observation no target claims counted as a false alarm.</p>
+<p>A tracker’s output is scored with <a class="reference internal" href="#aerial_isac.pipeline.evaluation.score_tracks" title="aerial_isac.pipeline.evaluation.score_tracks"><code class="xref py py-func docutils literal notranslate"><span class="pre">score_tracks()</span></code></a>, frame by frame: the
+estimates it reports are assigned to the targets present by the GOSPA
+assignment (<a class="reference internal" href="aerial_isac.sensing.evaluation.html#aerial_isac.sensing.evaluation.gospa" title="aerial_isac.sensing.evaluation.gospa"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.evaluation.gospa()</span></code></a>), which counts the targets
+tracked, the false tracks – ghosts, or a second track on a target – and the
+errors of the assigned estimates. <a class="reference internal" href="#aerial_isac.pipeline.evaluation.target_errors" title="aerial_isac.pipeline.evaluation.target_errors"><code class="xref py py-func docutils literal notranslate"><span class="pre">target_errors()</span></code></a> keeps those errors per
+target, for their distributions.</p>
+<section id="matching-a-target-to-an-observation">
+<h2>Matching a target to an observation<a class="headerlink" href="#matching-a-target-to-an-observation" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth" title="aerial_isac.pipeline.evaluation.match_observations_to_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">match_observations_to_truth()</span></code></a> pairs each known target with the
+observation that measured it, so range and velocity error can be read off and
+misses counted. Each target is scored on its own: it takes the nearest
+observation inside its gate, whatever any other target took. That makes a
+target’s result a property of the target and the observation set alone, so no
+ordering of <code class="docutils literal notranslate"><span class="pre">ground_truth</span></code> can change what is reported.</p>
+<p>The cost is that two targets the detector did not resolve – one observation
+covering both – are scored as two detections rather than one detection and one
+miss, so the detection rate here does not measure resolution. Nothing evaluates
+close-target resolution yet. A study that wants to will need the one-to-one
+form, which is a different question rather than a stricter version of this one.</p>
+</section>
+<section id="the-truth-of-a-measured-link">
+<h2>The truth of a measured link<a class="headerlink" href="#the-truth-of-a-measured-link" title="Link to this heading">#</a></h2>
+<p>A capture names its UEs by IMSI and records no geometry; a network file places
+the radios and a world file moves the targets. <a class="reference internal" href="#aerial_isac.pipeline.evaluation.link_truths" title="aerial_isac.pipeline.evaluation.link_truths"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_truths()</span></code></a> joins the
+three for each UE named on the command line (<code class="docutils literal notranslate"><span class="pre">--ue-node</span> <span class="pre">IMSI=NODE</span></code>), or,
+when none is, for each node of the network that names its IMSI
+(<a class="reference internal" href="#aerial_isac.pipeline.evaluation.network_ue_nodes" title="aerial_isac.pipeline.evaluation.network_ue_nodes"><code class="xref py py-func docutils literal notranslate"><span class="pre">network_ue_nodes()</span></code></a>), and <a class="reference internal" href="#aerial_isac.pipeline.evaluation.truth_returns" title="aerial_isac.pipeline.evaluation.truth_returns"><code class="xref py py-func docutils literal notranslate"><span class="pre">truth_returns()</span></code></a> turns a link’s targets
+into the returns its map should show at a time, on the observations’ own
+path-length scale.
+<a class="reference internal" href="aerial_isac.pipeline.plot_channel.html#module-aerial_isac.pipeline.plot_channel" title="aerial_isac.pipeline.plot_channel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.plot_channel</span></code></a> draws it and
+<a class="reference internal" href="aerial_isac.pipeline.score_observations.html#module-aerial_isac.pipeline.score_observations" title="aerial_isac.pipeline.score_observations"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.score_observations</span></code></a> scores against it.</p>
+<p>None of it knows where the data comes from. The maps, the detection and the
+tracks are the caller’s, so the same experiment runs on ray-traced, synthetic
+or measured data; like <a class="reference internal" href="aerial_isac.pipeline.detection.html#module-aerial_isac.pipeline.detection" title="aerial_isac.pipeline.detection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.detection</span></code></a>, this module does not
+import Sionna, nor the capture reader or matplotlib, so a scorer needs neither.</p>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.MATCH_DISTANCE_M" title="aerial_isac.pipeline.evaluation.MATCH_DISTANCE_M"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MATCH_DISTANCE_M</span></code></a></p></td>
+<td><p>the furthest a reported estimate may be from a target and still be its track, the GOSPA cutoff.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.assign_frames" title="aerial_isac.pipeline.evaluation.assign_frames"><code class="xref py py-obj docutils literal notranslate"><span class="pre">assign_frames</span></code></a>(frame_times, estimates, truths)</p></td>
+<td><p>The GOSPA assignment of the estimates to the targets, frame by frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.count_false_alarms" title="aerial_isac.pipeline.evaluation.count_false_alarms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">count_false_alarms</span></code></a>(power_maps, cfar, *, ...)</p></td>
+<td><p>Run the CFAR stage on target-free maps and count what it flags.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.excess_path_and_rate" title="aerial_isac.pipeline.evaluation.excess_path_and_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">excess_path_and_rate</span></code></a>(truth, target, time_s)</p></td>
+<td><p>A target's excess path [m] and range rate [m/s] at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> outside its trajectory's time span.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.link_truths" title="aerial_isac.pipeline.evaluation.link_truths"><code class="xref py py-obj docutils literal notranslate"><span class="pre">link_truths</span></code></a>(world_path, network_path, ue_nodes)</p></td>
+<td><p>Each named UE's <a class="reference internal" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="aerial_isac.pipeline.evaluation.LinkTruth"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinkTruth</span></code></a>, from a world and a network file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth" title="aerial_isac.pipeline.evaluation.match_observations_to_truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_observations_to_truth</span></code></a>(observations, ...)</p></td>
+<td><p>Associate each target with its closest in-gate observation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.network_ue_nodes" title="aerial_isac.pipeline.evaluation.network_ue_nodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">network_ue_nodes</span></code></a>(network_path)</p></td>
+<td><p>IMSI to node name, for each node of a network file that names its IMSI and transmits a link: the <code class="docutils literal notranslate"><span class="pre">--ue-node</span></code> pairs the network implies when none are given.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.parse_ue_nodes" title="aerial_isac.pipeline.evaluation.parse_ue_nodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_ue_nodes</span></code></a>(pairs)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IMSI=NODE</span></code> strings to a dict, refusing anything else.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.run_detection_trials" title="aerial_isac.pipeline.evaluation.run_detection_trials"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_detection_trials</span></code></a>(detect, truth, points, ...)</p></td>
+<td><p>Run <code class="docutils literal notranslate"><span class="pre">detect</span></code> at every operating point and trial, and score it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.sample_trajectory" title="aerial_isac.pipeline.evaluation.sample_trajectory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_trajectory</span></code></a>(trajectory, times)</p></td>
+<td><p>Positions <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> of <code class="docutils literal notranslate"><span class="pre">trajectory</span></code> at each of <code class="docutils literal notranslate"><span class="pre">times</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.score_snapshots" title="aerial_isac.pipeline.evaluation.score_snapshots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">score_snapshots</span></code></a>(snapshots, *, range_gate_m, ...)</p></td>
+<td><p>Score each snapshot's observations against the truth at that snapshot.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.score_tracks" title="aerial_isac.pipeline.evaluation.score_tracks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">score_tracks</span></code></a>(frame_times, estimates, truths, *)</p></td>
+<td><p>Reliability and accuracy of a tracker's reported estimates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.target_errors" title="aerial_isac.pipeline.evaluation.target_errors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">target_errors</span></code></a>(frame_times, estimates, truths, *)</p></td>
+<td><p>Per target, the errors of the estimates assigned to it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.truth_returns" title="aerial_isac.pipeline.evaluation.truth_returns"><code class="xref py py-obj docutils literal notranslate"><span class="pre">truth_returns</span></code></a>(truth, time_s, los_range_m)</p></td>
+<td><p>Each target's return at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>, its path length measured from where the direct path sits on the map; targets outside their span are left out.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.ue_truth" title="aerial_isac.pipeline.evaluation.ue_truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ue_truth</span></code></a>(truths, imsi, rnti)</p></td>
+<td><p>The truth <code class="docutils literal notranslate"><span class="pre">--ue-node</span></code> gave a UE, which may name it by its IMSI or by its RNTI: under the IMSI if there is one there, else under the RNTI; <code class="docutils literal notranslate"><span class="pre">None</span></code> when neither was given.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.wilson_interval" title="aerial_isac.pipeline.evaluation.wilson_interval"><code class="xref py py-obj docutils literal notranslate"><span class="pre">wilson_interval</span></code></a>(successes, trials[, z])</p></td>
+<td><p>Wilson score interval of a binomial proportion.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.DetectionTrials" title="aerial_isac.pipeline.evaluation.DetectionTrials"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DetectionTrials</span></code></a>(points, truth, detected, ...)</p></td>
+<td><p>Every trial of a detection experiment, scored against the truth.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts" title="aerial_isac.pipeline.evaluation.FalseAlarmCounts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FalseAlarmCounts</span></code></a>(pfa, n_cells, flagged, groups)</p></td>
+<td><p>What CA-CFAR flagged on target-free maps, per false-alarm probability.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="aerial_isac.pipeline.evaluation.LinkTruth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LinkTruth</span></code></a>(tx_position, rx_position, targets)</p></td>
+<td><p>What a UE's link is measured against: where its radios are, and the targets the world file moves through it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.SnapshotScores" title="aerial_isac.pipeline.evaluation.SnapshotScores"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SnapshotScores</span></code></a>(snapshot, truth, detected, ...)</p></td>
+<td><p>Detections of a series of snapshots, scored against the truth at each.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="aerial_isac.pipeline.evaluation.TruthReturn"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TruthReturn</span></code></a>(name, range_m, velocity_mps)</p></td>
+<td><p>One known return an observation can be matched to, in the observations' own coordinates.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">DetectionTrials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detected</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reported_std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#DetectionTrials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Every trial of a detection experiment, scored against the truth.</p>
+<p>Indexed <code class="docutils literal notranslate"><span class="pre">[point,</span> <span class="pre">trial,</span> <span class="pre">return]</span></code>: the operating point (an SNR, say), the
+noise realisation, and the scored return. A return that was missed has
+<code class="docutils literal notranslate"><span class="pre">detected</span></code> false and NaN in every estimate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>points</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>truth</strong> (<em>list</em><em>[</em><a class="reference internal" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="aerial_isac.pipeline.evaluation.TruthReturn"><em>TruthReturn</em></a><em>]</em>)</p></li>
+<li><p><strong>detected</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>estimate</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>reported_std</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>snr</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.detected">
+<span class="sig-name descname"><span class="pre">detected</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.detected" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[n_points,</span> <span class="pre">n_trials,</span> <span class="pre">n_returns]</span></code> bool.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.detection_probability">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">detection_probability</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.detection_probability" title="Link to this definition">#</a></dt>
+<dd><p>Fraction of trials each return was found in, <code class="docutils literal notranslate"><span class="pre">[n_points,</span> <span class="pre">n_returns]</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.error">
+<span class="sig-name descname"><span class="pre">error</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#DetectionTrials.error"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.error" title="Link to this definition">#</a></dt>
+<dd><p>Estimate minus truth, <code class="docutils literal notranslate"><span class="pre">[n_points,</span> <span class="pre">n_trials,</span> <span class="pre">n_returns,</span> <span class="pre">2]</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.estimate">
+<span class="sig-name descname"><span class="pre">estimate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.estimate" title="Link to this definition">#</a></dt>
+<dd><p>Matched observation’s <code class="docutils literal notranslate"><span class="pre">(range_m,</span> <span class="pre">velocity_mps)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">[n_points,</span> <span class="pre">n_trials,</span> <span class="pre">n_returns,</span> <span class="pre">2]</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.median_reported_std">
+<span class="sig-name descname"><span class="pre">median_reported_std</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#DetectionTrials.median_reported_std"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.median_reported_std" title="Link to this definition">#</a></dt>
+<dd><p>Median reported standard deviation over the trials that found the
+return, <code class="docutils literal notranslate"><span class="pre">[n_points,</span> <span class="pre">n_returns,</span> <span class="pre">2]</span></code>; NaN where none did.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.median_snr">
+<span class="sig-name descname"><span class="pre">median_snr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#DetectionTrials.median_snr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.median_snr" title="Link to this definition">#</a></dt>
+<dd><p>Median linear SNR over the trials that found the return,
+<code class="docutils literal notranslate"><span class="pre">[n_points,</span> <span class="pre">n_returns]</span></code>; NaN where none did.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.points">
+<span class="sig-name descname"><span class="pre">points</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.points" title="Link to this definition">#</a></dt>
+<dd><p>The operating points, <code class="docutils literal notranslate"><span class="pre">[n_points]</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.reported_std">
+<span class="sig-name descname"><span class="pre">reported_std</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.reported_std" title="Link to this definition">#</a></dt>
+<dd><p>Its reported <code class="docutils literal notranslate"><span class="pre">(range_std_m,</span> <span class="pre">velocity_std_mps)</span></code>, same shape.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.snr">
+<span class="sig-name descname"><span class="pre">snr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.snr" title="Link to this definition">#</a></dt>
+<dd><p>Its linear SNR, <code class="docutils literal notranslate"><span class="pre">[n_points,</span> <span class="pre">n_trials,</span> <span class="pre">n_returns]</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.spread">
+<span class="sig-name descname"><span class="pre">spread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_detections</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#DetectionTrials.spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.spread" title="Link to this definition">#</a></dt>
+<dd><p>Standard deviation of the estimates over the trials,
+<code class="docutils literal notranslate"><span class="pre">[n_points,</span> <span class="pre">n_returns,</span> <span class="pre">2]</span></code>.</p>
+<p>The precision of the estimator, free of any bias in it or in the truth;
+what the reported standard deviation should match. NaN where a return
+was found in fewer than <code class="docutils literal notranslate"><span class="pre">min_detections</span></code> trials.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>min_detections</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.DetectionTrials.truth">
+<span class="sig-name descname"><span class="pre">truth</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="aerial_isac.pipeline.evaluation.TruthReturn"><span class="pre">TruthReturn</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.DetectionTrials.truth" title="Link to this definition">#</a></dt>
+<dd><p>The scored returns, as passed in.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.FalseAlarmCounts">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">FalseAlarmCounts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pfa</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_cells</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flagged</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groups</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#FalseAlarmCounts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>What CA-CFAR flagged on target-free maps, per false-alarm probability.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pfa</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>n_cells</strong> (<em>int</em>)</p></li>
+<li><p><strong>flagged</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>groups</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.FalseAlarmCounts.flagged">
+<span class="sig-name descname"><span class="pre">flagged</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.flagged" title="Link to this definition">#</a></dt>
+<dd><p>Flagged cells, <code class="docutils literal notranslate"><span class="pre">[n_pfa,</span> <span class="pre">n_maps]</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.FalseAlarmCounts.group_rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">group_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.group_rate" title="Link to this definition">#</a></dt>
+<dd><p>Groups per cell, <code class="docutils literal notranslate"><span class="pre">[n_pfa]</span></code>; below <a class="reference internal" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.rate" title="aerial_isac.pipeline.evaluation.FalseAlarmCounts.rate"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rate</span></code></a> by however many
+cells one noise peak spans.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.FalseAlarmCounts.groups">
+<span class="sig-name descname"><span class="pre">groups</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.groups" title="Link to this definition">#</a></dt>
+<dd><p>the
+observations the detector would report.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Groups the flagged cells are reduced to, <code class="docutils literal notranslate"><span class="pre">[n_pfa,</span> <span class="pre">n_maps]</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.FalseAlarmCounts.n_cells">
+<span class="sig-name descname"><span class="pre">n_cells</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.n_cells" title="Link to this definition">#</a></dt>
+<dd><p>Cells per map.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.FalseAlarmCounts.pfa">
+<span class="sig-name descname"><span class="pre">pfa</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.pfa" title="Link to this definition">#</a></dt>
+<dd><p>The configured false-alarm probabilities, <code class="docutils literal notranslate"><span class="pre">[n_pfa]</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.FalseAlarmCounts.rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.rate" title="Link to this definition">#</a></dt>
+<dd><p>Measured false-alarm rate per cell, <code class="docutils literal notranslate"><span class="pre">[n_pfa]</span></code>, to compare with
+<a class="reference internal" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.pfa" title="aerial_isac.pipeline.evaluation.FalseAlarmCounts.pfa"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pfa</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.LinkTruth">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">LinkTruth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx_position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx_position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#LinkTruth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>What a UE’s link is measured against: where its radios are, and the
+targets the world file moves through it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_position</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rx_position</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>targets</strong> (<em>list</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.TargetConfig" title="aerial_isac.pipeline.scenario_config.TargetConfig"><em>TargetConfig</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.MATCH_DISTANCE_M">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">MATCH_DISTANCE_M</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3.0</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.MATCH_DISTANCE_M" title="Link to this definition">#</a></dt>
+<dd><p>the furthest a reported estimate may be
+from a target and still be its track, the GOSPA cutoff.</p>
+<p>3 m, the distance the Scene B results are scored at: a track there
+follows a person to a metre or two, and a car is several metres long.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default for <a class="reference internal" href="#aerial_isac.pipeline.evaluation.score_tracks" title="aerial_isac.pipeline.evaluation.score_tracks"><code class="xref py py-func docutils literal notranslate"><span class="pre">score_tracks()</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">SnapshotScores</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">detected</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">estimate</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">snr</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_observations</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">false_alarms</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#SnapshotScores"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Detections of a series of snapshots, scored against the truth at each.</p>
+<p>Per truth return, flattened over the snapshots, and per snapshot. A return
+that was missed has <code class="docutils literal notranslate"><span class="pre">detected</span></code> false and NaN in its estimate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>snapshot</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>truth</strong> (<em>list</em><em>[</em><a class="reference internal" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="aerial_isac.pipeline.evaluation.TruthReturn"><em>TruthReturn</em></a><em>]</em>)</p></li>
+<li><p><strong>detected</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>estimate</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>snr</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>n_observations</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>false_alarms</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.detected">
+<span class="sig-name descname"><span class="pre">detected</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.detected" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[n_returns]</span></code> bool.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.detection_probability">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">detection_probability</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.detection_probability" title="Link to this definition">#</a></dt>
+<dd><p>Fraction of the scored returns found; NaN when there are none.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.error">
+<span class="sig-name descname"><span class="pre">error</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#SnapshotScores.error"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.error" title="Link to this definition">#</a></dt>
+<dd><p>Estimate minus truth, <code class="docutils literal notranslate"><span class="pre">[n_returns,</span> <span class="pre">2]</span></code>; NaN where missed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.estimate">
+<span class="sig-name descname"><span class="pre">estimate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.estimate" title="Link to this definition">#</a></dt>
+<dd><p>Matched observation’s <code class="docutils literal notranslate"><span class="pre">(range_m,</span> <span class="pre">velocity_mps)</span></code>, <code class="docutils literal notranslate"><span class="pre">[n_returns,</span> <span class="pre">2]</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.false_alarms">
+<span class="sig-name descname"><span class="pre">false_alarms</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.false_alarms" title="Link to this definition">#</a></dt>
+<dd><p>Observations per snapshot that no truth return claimed,
+<code class="docutils literal notranslate"><span class="pre">[n_snapshots]</span></code>. On a measurement these include returns of a target the
+truth does not model – its multipath, its limbs – as well as noise and
+clutter residue; a figure is the place to tell them apart.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.n_observations">
+<span class="sig-name descname"><span class="pre">n_observations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.n_observations" title="Link to this definition">#</a></dt>
+<dd><p>Observations per snapshot, <code class="docutils literal notranslate"><span class="pre">[n_snapshots]</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.snapshot" title="Link to this definition">#</a></dt>
+<dd><p>Which snapshot each scored return belongs to, <code class="docutils literal notranslate"><span class="pre">[n_returns]</span></code> int.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.snr">
+<span class="sig-name descname"><span class="pre">snr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.snr" title="Link to this definition">#</a></dt>
+<dd><p>Its linear SNR, <code class="docutils literal notranslate"><span class="pre">[n_returns]</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.subset">
+<span class="sig-name descname"><span class="pre">subset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keep</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#SnapshotScores.subset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.subset" title="Link to this definition">#</a></dt>
+<dd><p>The scores of the returns <code class="docutils literal notranslate"><span class="pre">keep</span></code> selects, <code class="docutils literal notranslate"><span class="pre">[n_returns]</span></code> bool.</p>
+<p>The per-snapshot counts are kept whole: they belong to the snapshots,
+not to the returns. A breakdown by a property of the truth – its range
+rate, say – selects with this.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.SnapshotScores" title="aerial_isac.pipeline.evaluation.SnapshotScores"><em>SnapshotScores</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.SnapshotScores.truth">
+<span class="sig-name descname"><span class="pre">truth</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="aerial_isac.pipeline.evaluation.TruthReturn"><span class="pre">TruthReturn</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.SnapshotScores.truth" title="Link to this definition">#</a></dt>
+<dd><p>The scored returns, <code class="docutils literal notranslate"><span class="pre">[n_returns]</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.TruthReturn">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">TruthReturn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_mps</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#TruthReturn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One known return an observation can be matched to, in the
+observations’ own coordinates.</p>
+<p>The fields matching needs, and nothing a particular source of truth adds:
+the ray-traced truth extends it with how the return arose
+(<code class="xref py py-class docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.run_rt_detection.RayTracedReturn</span></code>), and a study with
+a closed-form truth can use it as it is.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>range_m</strong> (<em>float</em>)</p></li>
+<li><p><strong>velocity_mps</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.TruthReturn.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.TruthReturn.name" title="Link to this definition">#</a></dt>
+<dd><p>Unique among the returns of one run; it is what a match reports.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.TruthReturn.range_m">
+<span class="sig-name descname"><span class="pre">range_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.TruthReturn.range_m" title="Link to this definition">#</a></dt>
+<dd><p>Bistatic path length [m], as <code class="xref py py-attr docutils literal notranslate"><span class="pre">Observation.range_m</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.TruthReturn.velocity_mps">
+<span class="sig-name descname"><span class="pre">velocity_mps</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#aerial_isac.pipeline.evaluation.TruthReturn.velocity_mps" title="Link to this definition">#</a></dt>
+<dd><p>Range rate [m/s], as <code class="xref py py-attr docutils literal notranslate"><span class="pre">Observation.velocity_mps</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.assign_frames">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">assign_frames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame_times</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">truths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match_distance_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#assign_frames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.assign_frames" title="Link to this definition">#</a></dt>
+<dd><p>The GOSPA assignment of the estimates to the targets, frame by frame.</p>
+<p>At every frame where at least one target is inside its trajectory’s time
+span, the frame’s estimates are assigned to the targets present by
+horizontal distance (<a class="reference internal" href="aerial_isac.sensing.evaluation.html#aerial_isac.sensing.evaluation.gospa" title="aerial_isac.sensing.evaluation.gospa"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.evaluation.gospa()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">2</span></code>, cutoff
+<code class="docutils literal notranslate"><span class="pre">match_distance_m</span></code>). Frames where no target is present are skipped:
+with no truth there, an estimate cannot be called right or false.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame_times</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Every frame’s time, frames that report nothing included, so that
+their targets count as missed.</p></li>
+<li><p><strong>estimates</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>) – Per frame, the positions <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> reported then.</p></li>
+<li><p><strong>truths</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">SplineTrajectory</span></code>) – The targets’ trajectories.</p></li>
+<li><p><strong>match_distance_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>targets</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Indices into <code class="docutils literal notranslate"><span class="pre">truths</span></code> of the targets present.</p></li>
+<li><p><strong>truth</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(m</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Their positions.</p></li>
+<li><p><strong>est</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(n</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – The frame’s estimates.</p></li>
+<li><p><strong>result</strong> (<a class="reference internal" href="aerial_isac.sensing.evaluation.html#aerial_isac.sensing.evaluation.Gospa" title="aerial_isac.sensing.evaluation.Gospa"><code class="xref py py-class docutils literal notranslate"><span class="pre">aerial_isac.sensing.evaluation.Gospa</span></code></a>) – The assignment, with <code class="docutils literal notranslate"><span class="pre">pairs</span></code> indexing <code class="docutils literal notranslate"><span class="pre">truth</span></code> and <code class="docutils literal notranslate"><span class="pre">est</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.count_false_alarms">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">count_false_alarms</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">power_maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cfar</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">pfa_grid</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">axis_oversampling</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">axis_bin_spacing</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_integrated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#count_false_alarms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.count_false_alarms" title="Link to this definition">#</a></dt>
+<dd><p>Run the CFAR stage on target-free maps and count what it flags.</p>
+<p>Every flagged cell is a false alarm, so the measured rate is the flagged
+count over the cells examined. It is measured at each <code class="docutils literal notranslate"><span class="pre">pfa</span></code> in
+<code class="docutils literal notranslate"><span class="pre">pfa_grid</span></code>, with <code class="docutils literal notranslate"><span class="pre">cfar</span></code>’s other settings, on the same maps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>power_maps</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">iterable</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code>) – Antenna-combined power maps of one shape, with no target in them;
+a generator keeps only one in memory at a time.</p></li>
+<li><p><strong>cfar</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">CfarConfig</span></code>) – Window widths, wrap and grouping; its own <code class="docutils literal notranslate"><span class="pre">pfa</span></code> is replaced by each
+of <code class="docutils literal notranslate"><span class="pre">pfa_grid</span></code> in turn.</p></li>
+<li><p><strong>pfa_grid</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – The false-alarm probabilities to measure at.</p></li>
+<li><p><strong>axis_oversampling</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Bins per Nyquist cell per axis; see <a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.cfar_stage" title="aerial_isac.pipeline.detection.cfar_stage"><code class="xref py py-func docutils literal notranslate"><span class="pre">cfar_stage()</span></code></a>.</p></li>
+<li><p><strong>axis_bin_spacing</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Bin spacing per axis in its units; see
+<a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.cfar_stage" title="aerial_isac.pipeline.detection.cfar_stage"><code class="xref py py-func docutils literal notranslate"><span class="pre">cfar_stage()</span></code></a>.</p></li>
+<li><p><strong>n_integrated</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">1</span></code>) – Independent power samples summed into each cell.</p></li>
+<li><p><strong>progress</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>default</em> <code class="xref py py-obj docutils literal notranslate"><span class="pre">False</span></code>) – Print a line per map, with the elapsed time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts" title="aerial_isac.pipeline.evaluation.FalseAlarmCounts"><em>FalseAlarmCounts</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.excess_path_and_rate">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">excess_path_and_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#excess_path_and_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.excess_path_and_rate" title="Link to this definition">#</a></dt>
+<dd><p>A target’s excess path [m] and range rate [m/s] at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> outside its trajectory’s time span.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>truth</strong> (<a class="reference internal" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="aerial_isac.pipeline.evaluation.LinkTruth"><em>LinkTruth</em></a>)</p></li>
+<li><p><strong>target</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.TargetConfig" title="aerial_isac.pipeline.scenario_config.TargetConfig"><em>TargetConfig</em></a>)</p></li>
+<li><p><strong>time_s</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.link_truths">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">link_truths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">world_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ue_nodes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#link_truths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.link_truths" title="Link to this definition">#</a></dt>
+<dd><p>Each named UE’s <a class="reference internal" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="aerial_isac.pipeline.evaluation.LinkTruth"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinkTruth</span></code></a>, from a world and a network file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>world_path</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – <a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorldConfig</span></code></a> and
+<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">NetworkConfig</span></code></a> JSON files: the
+targets with their trajectories, and the radios with their links.</p></li>
+<li><p><strong>network_path</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – <a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.WorldConfig" title="aerial_isac.pipeline.scenario_config.WorldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorldConfig</span></code></a> and
+<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.NetworkConfig" title="aerial_isac.pipeline.scenario_config.NetworkConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">NetworkConfig</span></code></a> JSON files: the
+targets with their trajectories, and the radios with their links.</p></li>
+<li><p><strong>ue_nodes</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> to <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>) – IMSI or RNTI to network node name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Keyed as <code class="docutils literal notranslate"><span class="pre">ue_nodes</span></code>. The receiver is the one the node’s link in the
+network file sounds.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> to <a class="reference internal" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="aerial_isac.pipeline.evaluation.LinkTruth"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinkTruth</span></code></a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>SystemExit</strong> – When a node is not in the network file, or has no single link of its
+    own.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.match_observations_to_truth">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">match_observations_to_truth</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">observations</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ground_truth</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_gate_m</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_gate_mps</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#match_observations_to_truth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth" title="Link to this definition">#</a></dt>
+<dd><p>Associate each target with its closest in-gate observation.</p>
+<p>Each target is matched independently, so the result does not depend on the
+order of <code class="docutils literal notranslate"><span class="pre">ground_truth</span></code> and one observation may be claimed by more than
+one target. Two targets inside one resolution cell therefore count as two
+detections: this scores whether each target was found, not whether the
+detector resolved them from each other. See the module docstring.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>observations</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">Observation</span></code>) – The detector’s output, in the same axis convention as the truth.</p></li>
+<li><p><strong>ground_truth</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <a class="reference internal" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="aerial_isac.pipeline.evaluation.TruthReturn"><code class="xref py py-class docutils literal notranslate"><span class="pre">TruthReturn</span></code></a>) – The known returns.</p></li>
+<li><p><strong>range_gate_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Gate half-width on each axis, applied independently. A study
+expressing it in resolution cells – as the Monte Carlo one does –
+multiplies the window-broadened cell by that count itself, which keeps
+this function free of any notion of what a cell is.</p></li>
+<li><p><strong>velocity_gate_mps</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Gate half-width on each axis, applied independently. A study
+expressing it in resolution cells – as the Monte Carlo one does –
+multiplies the window-broadened cell by that count itself, which keeps
+this function free of any notion of what a cell is.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One row per target in the order given, carrying <code class="docutils literal notranslate"><span class="pre">target</span></code>,
+<code class="docutils literal notranslate"><span class="pre">detected</span></code> and <code class="docutils literal notranslate"><span class="pre">unmatched_observations</span></code>. A matched row adds
+<code class="docutils literal notranslate"><span class="pre">observation_index</span></code>, the <code class="docutils literal notranslate"><span class="pre">est_*</span></code> estimates and the <code class="docutils literal notranslate"><span class="pre">*_error_*</span></code>
+differences; a missed row carries only the <code class="docutils literal notranslate"><span class="pre">gt_*</span></code> values.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.network_ue_nodes">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">network_ue_nodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">network_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#network_ue_nodes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.network_ue_nodes" title="Link to this definition">#</a></dt>
+<dd><p>IMSI to node name, for each node of a network file that names its IMSI
+and transmits a link: the <code class="docutils literal notranslate"><span class="pre">--ue-node</span></code> pairs the network implies when
+none are given. A node without a link is not in the run, so not paired.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>SystemExit</strong> – When two such nodes name the same IMSI.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.parse_ue_nodes">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">parse_ue_nodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pairs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#parse_ue_nodes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.parse_ue_nodes" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">IMSI=NODE</span></code> strings to a dict, refusing anything else.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.run_detection_trials">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">run_detection_trials</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">detect</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">points</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_trials</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_gate_m</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_gate_mps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#run_detection_trials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.run_detection_trials" title="Link to this definition">#</a></dt>
+<dd><p>Run <code class="docutils literal notranslate"><span class="pre">detect</span></code> at every operating point and trial, and score it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>detect</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">callable</span></code>) – <code class="docutils literal notranslate"><span class="pre">detect(point,</span> <span class="pre">trial)</span></code> returns the observations of one realisation,
+e.g. an <a class="reference internal" href="aerial_isac.pipeline.detection.html#aerial_isac.pipeline.detection.ObservationSet" title="aerial_isac.pipeline.detection.ObservationSet"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObservationSet</span></code></a>’s
+<code class="docutils literal notranslate"><span class="pre">observations</span></code>. It owns the randomness: the same <code class="docutils literal notranslate"><span class="pre">(point,</span> <span class="pre">trial)</span></code>
+should draw the same noise, for the experiment to be repeatable.</p></li>
+<li><p><strong>truth</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <a class="reference internal" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="aerial_isac.pipeline.evaluation.TruthReturn"><code class="xref py py-class docutils literal notranslate"><span class="pre">TruthReturn</span></code></a>) – The returns to score.</p></li>
+<li><p><strong>points</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – The operating points, e.g. Eb/N0 in dB.</p></li>
+<li><p><strong>n_trials</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Realisations per point.</p></li>
+<li><p><strong>range_gate_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Match gate half-widths; see
+<a class="reference internal" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth" title="aerial_isac.pipeline.evaluation.match_observations_to_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">match_observations_to_truth()</span></code></a>.</p></li>
+<li><p><strong>velocity_gate_mps</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Match gate half-widths; see
+<a class="reference internal" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth" title="aerial_isac.pipeline.evaluation.match_observations_to_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">match_observations_to_truth()</span></code></a>.</p></li>
+<li><p><strong>progress</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>default</em> <code class="xref py py-obj docutils literal notranslate"><span class="pre">False</span></code>) – Print a line per point, with the elapsed time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.DetectionTrials" title="aerial_isac.pipeline.evaluation.DetectionTrials"><em>DetectionTrials</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.sample_trajectory">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">sample_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trajectory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#sample_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.sample_trajectory" title="Link to this definition">#</a></dt>
+<dd><p>Positions <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> of <code class="docutils literal notranslate"><span class="pre">trajectory</span></code> at each of <code class="docutils literal notranslate"><span class="pre">times</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>trajectory</strong> (<a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SplineTrajectory" title="aerial_isac.pipeline.scenario_config.SplineTrajectory"><em>SplineTrajectory</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.score_snapshots">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">score_snapshots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshots</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_gate_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_gate_mps</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#score_snapshots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.score_snapshots" title="Link to this definition">#</a></dt>
+<dd><p>Score each snapshot’s observations against the truth at that snapshot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>snapshots</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">iterable</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">(observations</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">truth)</span></code>) – Per snapshot, what the detector reported and the returns it should
+have found, in the same coordinates. A snapshot without truth – an
+empty scene, or a target outside its known trajectory – contributes
+only false alarms.</p></li>
+<li><p><strong>range_gate_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Gate half-widths, as
+<a class="reference internal" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth" title="aerial_isac.pipeline.evaluation.match_observations_to_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">match_observations_to_truth()</span></code></a>
+takes them.</p></li>
+<li><p><strong>velocity_gate_mps</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Gate half-widths, as
+<a class="reference internal" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth" title="aerial_isac.pipeline.evaluation.match_observations_to_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">match_observations_to_truth()</span></code></a>
+takes them.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.SnapshotScores" title="aerial_isac.pipeline.evaluation.SnapshotScores"><code class="xref py py-class docutils literal notranslate"><span class="pre">SnapshotScores</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.score_tracks">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">score_tracks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame_times</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">truths</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">match_distance_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#score_tracks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.score_tracks" title="Link to this definition">#</a></dt>
+<dd><p>Reliability and accuracy of a tracker’s reported estimates.</p>
+<p>The estimates are assigned to the targets frame by frame
+(<a class="reference internal" href="#aerial_isac.pipeline.evaluation.assign_frames" title="aerial_isac.pipeline.evaluation.assign_frames"><code class="xref py py-func docutils literal notranslate"><span class="pre">assign_frames()</span></code></a>). A target left unassigned is missed; an estimate
+left unassigned is a false track – a ghost, or a second track on a
+target.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target_tracked</span></code>: share of target-frames with an assigned estimate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">false_track_share</span></code>: share of reported estimates that are false, the
+chance that a reported track is not on a target.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">false_per_frame</span></code>, <code class="docutils literal notranslate"><span class="pre">frames_with_false_track</span></code>: how many false tracks
+a frame holds on average, and how often it holds any.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">horizontal_*</span></code>, <code class="docutils literal notranslate"><span class="pre">vertical_rmse_m</span></code>: errors of the assigned estimates
+only, so at most <code class="docutils literal notranslate"><span class="pre">match_distance_m</span></code> horizontally; a larger error
+counts as a miss and a false track instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gospa_m</span></code>: the GOSPA distance per frame (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">=</span> <span class="pre">match_distance_m</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">2</span></code>), averaged over frames:
+localisation error, misses and false tracks in one number.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">baseline_horizontal_rmse_m</span></code>: a constant guess at each target’s mean
+position, for scale.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame_times</strong> (<em>Sequence</em><em>[</em><em>float</em><em>] </em><em>| </em><em>np.ndarray</em>)</p></li>
+<li><p><strong>estimates</strong> (<em>Sequence</em><em>[</em><em>np.ndarray</em><em>]</em>)</p></li>
+<li><p><strong>truths</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SplineTrajectory" title="aerial_isac.pipeline.scenario_config.SplineTrajectory"><em>SplineTrajectory</em></a><em>]</em>)</p></li>
+<li><p><strong>match_distance_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.target_errors">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">target_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame_times</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">truths</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">match_distance_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#target_errors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.target_errors" title="Link to this definition">#</a></dt>
+<dd><p>Per target, the errors of the estimates assigned to it.</p>
+<p>The assignment is <a class="reference internal" href="#aerial_isac.pipeline.evaluation.assign_frames" title="aerial_isac.pipeline.evaluation.assign_frames"><code class="xref py py-func docutils literal notranslate"><span class="pre">assign_frames()</span></code></a>’s; <code class="docutils literal notranslate"><span class="pre">match_distance_m=inf</span></code>
+assigns a lone target its closest estimate however far. Returns
+<code class="docutils literal notranslate"><span class="pre">[(errors,</span> <span class="pre">n_frames),</span> <span class="pre">...]</span></code> in the order of <code class="docutils literal notranslate"><span class="pre">truths</span></code>: <code class="docutils literal notranslate"><span class="pre">errors</span></code> is
+<code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code>, the assigned position minus the truth at each of the <code class="docutils literal notranslate"><span class="pre">n</span></code>
+frames the target has an estimate, and <code class="docutils literal notranslate"><span class="pre">n_frames</span></code> counts every frame
+the target is present, assigned or not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame_times</strong> (<em>Sequence</em><em>[</em><em>float</em><em>] </em><em>| </em><em>np.ndarray</em>)</p></li>
+<li><p><strong>estimates</strong> (<em>Sequence</em><em>[</em><em>np.ndarray</em><em>]</em>)</p></li>
+<li><p><strong>truths</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="aerial_isac.pipeline.scenario_config.html#aerial_isac.pipeline.scenario_config.SplineTrajectory" title="aerial_isac.pipeline.scenario_config.SplineTrajectory"><em>SplineTrajectory</em></a><em>]</em>)</p></li>
+<li><p><strong>match_distance_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[np.ndarray, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.truth_returns">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">truth_returns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">los_range_m</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#truth_returns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.truth_returns" title="Link to this definition">#</a></dt>
+<dd><p>Each target’s return at <code class="docutils literal notranslate"><span class="pre">time_s</span></code>, its path length measured from where
+the direct path sits on the map; targets outside their span are left out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>truth</strong> (<a class="reference internal" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="aerial_isac.pipeline.evaluation.LinkTruth"><em>LinkTruth</em></a>)</p></li>
+<li><p><strong>time_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>los_range_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="#aerial_isac.pipeline.evaluation.TruthReturn" title="aerial_isac.pipeline.evaluation.TruthReturn"><em>TruthReturn</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.ue_truth">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">ue_truth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">imsi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rnti</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#ue_truth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.ue_truth" title="Link to this definition">#</a></dt>
+<dd><p>The truth <code class="docutils literal notranslate"><span class="pre">--ue-node</span></code> gave a UE, which may name it by its IMSI or by
+its RNTI: under the IMSI if there is one there, else under the RNTI;
+<code class="docutils literal notranslate"><span class="pre">None</span></code> when neither was given.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>truths</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="aerial_isac.pipeline.evaluation.LinkTruth"><em>LinkTruth</em></a><em>]</em>)</p></li>
+<li><p><strong>imsi</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>rnti</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.evaluation.LinkTruth" title="aerial_isac.pipeline.evaluation.LinkTruth"><em>LinkTruth</em></a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.evaluation.wilson_interval">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.evaluation.</span></span><span class="sig-name descname"><span class="pre">wilson_interval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">successes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trials</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/evaluation.html#wilson_interval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.evaluation.wilson_interval" title="Link to this definition">#</a></dt>
+<dd><p>Wilson score interval of a binomial proportion.</p>
+<p>Unlike the normal approximation it stays inside <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> and does not
+collapse to zero width at 0 or <code class="docutils literal notranslate"><span class="pre">trials</span></code> successes, which is where a
+detection probability measured on a few trials usually sits.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>successes</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code>) – Counts, broadcast against each other.</p></li>
+<li><p><strong>trials</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array_like</span></code>) – Counts, broadcast against each other.</p></li>
+<li><p><strong>z</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">1.0</span></code>) – Width in standard deviations; 1 is a one-sigma interval, 1.96 a 95 %
+one.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>(low, high)</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.e3_trace.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.e3_trace</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.pipeline.gen_srs_trace.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.pipeline.gen_srs_trace</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matching-a-target-to-an-observation">Matching a target to an observation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-truth-of-a-measured-link">The truth of a measured link</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials"><code class="docutils literal notranslate"><span class="pre">DetectionTrials</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.detected"><code class="docutils literal notranslate"><span class="pre">detected</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.detection_probability"><code class="docutils literal notranslate"><span class="pre">detection_probability</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.error"><code class="docutils literal notranslate"><span class="pre">error()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.estimate"><code class="docutils literal notranslate"><span class="pre">estimate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.median_reported_std"><code class="docutils literal notranslate"><span class="pre">median_reported_std()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.median_snr"><code class="docutils literal notranslate"><span class="pre">median_snr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.points"><code class="docutils literal notranslate"><span class="pre">points</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.reported_std"><code class="docutils literal notranslate"><span class="pre">reported_std</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.snr"><code class="docutils literal notranslate"><span class="pre">snr</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.spread"><code class="docutils literal notranslate"><span class="pre">spread()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.DetectionTrials.truth"><code class="docutils literal notranslate"><span class="pre">truth</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts"><code class="docutils literal notranslate"><span class="pre">FalseAlarmCounts</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.flagged"><code class="docutils literal notranslate"><span class="pre">flagged</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.group_rate"><code class="docutils literal notranslate"><span class="pre">group_rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.groups"><code class="docutils literal notranslate"><span class="pre">groups</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.n_cells"><code class="docutils literal notranslate"><span class="pre">n_cells</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.pfa"><code class="docutils literal notranslate"><span class="pre">pfa</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.FalseAlarmCounts.rate"><code class="docutils literal notranslate"><span class="pre">rate</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.LinkTruth"><code class="docutils literal notranslate"><span class="pre">LinkTruth</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.MATCH_DISTANCE_M"><code class="docutils literal notranslate"><span class="pre">MATCH_DISTANCE_M</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores"><code class="docutils literal notranslate"><span class="pre">SnapshotScores</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.detected"><code class="docutils literal notranslate"><span class="pre">detected</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.detection_probability"><code class="docutils literal notranslate"><span class="pre">detection_probability</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.error"><code class="docutils literal notranslate"><span class="pre">error()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.estimate"><code class="docutils literal notranslate"><span class="pre">estimate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.false_alarms"><code class="docutils literal notranslate"><span class="pre">false_alarms</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.n_observations"><code class="docutils literal notranslate"><span class="pre">n_observations</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.snapshot"><code class="docutils literal notranslate"><span class="pre">snapshot</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.snr"><code class="docutils literal notranslate"><span class="pre">snr</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.subset"><code class="docutils literal notranslate"><span class="pre">subset()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.SnapshotScores.truth"><code class="docutils literal notranslate"><span class="pre">truth</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.TruthReturn"><code class="docutils literal notranslate"><span class="pre">TruthReturn</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.TruthReturn.name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.TruthReturn.range_m"><code class="docutils literal notranslate"><span class="pre">range_m</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.TruthReturn.velocity_mps"><code class="docutils literal notranslate"><span class="pre">velocity_mps</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.assign_frames"><code class="docutils literal notranslate"><span class="pre">assign_frames()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.count_false_alarms"><code class="docutils literal notranslate"><span class="pre">count_false_alarms()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.excess_path_and_rate"><code class="docutils literal notranslate"><span class="pre">excess_path_and_rate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.link_truths"><code class="docutils literal notranslate"><span class="pre">link_truths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.match_observations_to_truth"><code class="docutils literal notranslate"><span class="pre">match_observations_to_truth()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.network_ue_nodes"><code class="docutils literal notranslate"><span class="pre">network_ue_nodes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.parse_ue_nodes"><code class="docutils literal notranslate"><span class="pre">parse_ue_nodes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.run_detection_trials"><code class="docutils literal notranslate"><span class="pre">run_detection_trials()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.sample_trajectory"><code class="docutils literal notranslate"><span class="pre">sample_trajectory()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.score_snapshots"><code class="docutils literal notranslate"><span class="pre">score_snapshots()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.score_tracks"><code class="docutils literal notranslate"><span class="pre">score_tracks()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.target_errors"><code class="docutils literal notranslate"><span class="pre">target_errors()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.truth_returns"><code class="docutils literal notranslate"><span class="pre">truth_returns()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.ue_truth"><code class="docutils literal notranslate"><span class="pre">ue_truth()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.evaluation.wilson_interval"><code class="docutils literal notranslate"><span class="pre">wilson_interval()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

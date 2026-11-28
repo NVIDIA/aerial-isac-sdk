@@ -1,0 +1,2088 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.sensing.localization &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.sensing.localization';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="aerial_isac.sensing.multilateration" href="aerial_isac.sensing.multilateration.html" />
+    <link rel="prev" title="aerial_isac.sensing.geometry" href="aerial_isac.sensing.geometry.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.sensing.html" class="nav-link">aerial_isac.sensing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.sensing.localization</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.sensing.localization">
+<span id="aerial-isac-sensing-localization"></span><h1>aerial_isac.sensing.localization<a class="headerlink" href="#module-aerial_isac.sensing.localization" title="Link to this heading">#</a></h1>
+<p>Multistatic target localization from bistatic range / Doppler (pure numpy).</p>
+<p>Inverse counterpart to <a class="reference internal" href="aerial_isac.sensing.geometry.html#module-aerial_isac.sensing.geometry" title="aerial_isac.sensing.geometry"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.sensing.geometry</span></code></a>: several transmitters (UEs) share
+one receiver (O-RU), so each TX contributes a bistatic range measurement whose
+locus is a prolate ellipsoid with foci at that TX and the RX. Intersecting the
+ellipsoids yields the target position, and the corresponding Doppler
+measurements yield the 3-D velocity vector.</p>
+<p>Two fusion routes are provided and are meant to be used together:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#aerial_isac.sensing.localization.backproject_rd_to_grid" title="aerial_isac.sensing.localization.backproject_rd_to_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">backproject_rd_to_grid()</span></code></a> maps every range-Doppler map onto a common
+voxel grid and sums them, giving a localization heatmap that needs no peak
+detection and shows the geometry’s ambiguity structure directly.
+<a class="reference internal" href="#aerial_isac.sensing.localization.grid_argmax_position" title="aerial_isac.sensing.localization.grid_argmax_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">grid_argmax_position()</span></code></a> turns that volume into a coarse position.</p></li>
+<li><p><a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position" title="aerial_isac.sensing.localization.solve_target_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position()</span></code></a> refines per-TX range peaks with a
+Levenberg-Marquardt least-squares fit, which is the accurate estimator once
+the coarse position has resolved which basin to descend into.</p></li>
+</ul>
+<p>In a city scene a transmitter’s strongest range-Doppler peak is not always the
+direct target echo: a double-bounce off a building can dominate, putting that
+one measurement tens of meters off while the others are within a resolution
+cell. Three mechanisms defend against it, and <a class="reference internal" href="#aerial_isac.sensing.localization.fuse_rd_maps_to_position" title="aerial_isac.sensing.localization.fuse_rd_maps_to_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">fuse_rd_maps_to_position()</span></code></a>
+chains all of them: <code class="docutils literal notranslate"><span class="pre">trim_worst</span></code> drops the least-supportive maps per voxel so
+one ghost cannot veto the true position, <a class="reference internal" href="#aerial_isac.sensing.localization.associate_rd_peaks" title="aerial_isac.sensing.localization.associate_rd_peaks"><code class="xref py py-func docutils literal notranslate"><span class="pre">associate_rd_peaks()</span></code></a> re-picks
+each map’s peak inside a gate around the coarse position, and
+<a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position_robust" title="aerial_isac.sensing.localization.solve_target_position_robust"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position_robust()</span></code></a> gates the remaining residuals.</p>
+<p>Range convention follows <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> exactly as in
+<a class="reference internal" href="aerial_isac.sensing.geometry.html#aerial_isac.sensing.geometry.range_mode_scale" title="aerial_isac.sensing.geometry.range_mode_scale"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.geometry.range_mode_scale()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">monostatic</span></code> measurements are
+<code class="docutils literal notranslate"><span class="pre">(R_TX</span> <span class="pre">+</span> <span class="pre">R_RX)</span> <span class="pre">/</span> <span class="pre">2</span></code> and <code class="docutils literal notranslate"><span class="pre">bistatic</span></code> ones are the full path length.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.associate_rd_peaks" title="aerial_isac.sensing.localization.associate_rd_peaks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">associate_rd_peaks</span></code></a>(rd_maps, range_bins, ...)</p></td>
+<td><p>Re-pick each map's peak inside a range gate around <code class="docutils literal notranslate"><span class="pre">position</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.backproject_rd_to_grid" title="aerial_isac.sensing.localization.backproject_rd_to_grid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">backproject_rd_to_grid</span></code></a>(rd_maps, range_bins, ...)</p></td>
+<td><p>Sum per-TX range-Doppler maps onto a common voxel grid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.fuse_rd_maps_to_position" title="aerial_isac.sensing.localization.fuse_rd_maps_to_position"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fuse_rd_maps_to_position</span></code></a>(rd_maps, ...[, ...])</p></td>
+<td><p>Grid back-projection, optional peak re-association, least-squares fit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.gate_by_reference" title="aerial_isac.sensing.localization.gate_by_reference"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gate_by_reference</span></code></a>(tx_positions, rx_pos, ...)</p></td>
+<td><p>Mask the links whose range disagrees with a reference position.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.grid_argmax_position" title="aerial_isac.sensing.localization.grid_argmax_position"><code class="xref py py-obj docutils literal notranslate"><span class="pre">grid_argmax_position</span></code></a>(volume, grid)</p></td>
+<td><p>Peak of a fused volume with per-axis parabolic sub-voxel refinement.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.make_fusion_grid" title="aerial_isac.sensing.localization.make_fusion_grid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_fusion_grid</span></code></a>(center, extent, spacing, *)</p></td>
+<td><p>Axis-aligned voxel grid around <code class="docutils literal notranslate"><span class="pre">center</span></code> for back-projection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.map_velocity_to_range_rate" title="aerial_isac.sensing.localization.map_velocity_to_range_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map_velocity_to_range_rate</span></code></a>(map_velocities)</p></td>
+<td><p>Convert range-Doppler map velocities to bistatic path rates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.position_gdop" title="aerial_isac.sensing.localization.position_gdop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">position_gdop</span></code></a>(tx_positions, rx_pos, ...[, ...])</p></td>
+<td><p>Geometric dilution of precision of the range-only position fix.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.rd_map_peak" title="aerial_isac.sensing.localization.rd_map_peak"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rd_map_peak</span></code></a>(rd_map, range_bins, velocity_bins, *)</p></td>
+<td><p>Strongest range-Doppler bin with parabolic sub-bin refinement.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position" title="aerial_isac.sensing.localization.solve_target_position"><code class="xref py py-obj docutils literal notranslate"><span class="pre">solve_target_position</span></code></a>(tx_positions, rx_pos, ...)</p></td>
+<td><p>Least-squares target position from several bistatic ranges.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position_robust" title="aerial_isac.sensing.localization.solve_target_position_robust"><code class="xref py py-obj docutils literal notranslate"><span class="pre">solve_target_position_robust</span></code></a>(tx_positions, ...)</p></td>
+<td><p>Position fit that discards measurements inconsistent with <code class="docutils literal notranslate"><span class="pre">x0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_velocity" title="aerial_isac.sensing.localization.solve_target_velocity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">solve_target_velocity</span></code></a>(tx_positions, rx_pos, ...)</p></td>
+<td><p>Least-squares 3-D velocity from per-TX range-Doppler velocities.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.FusedPosition" title="aerial_isac.sensing.localization.FusedPosition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FusedPosition</span></code></a>(position, position_grid, ...)</p></td>
+<td><p>End-to-end fix from <a class="reference internal" href="#aerial_isac.sensing.localization.fuse_rd_maps_to_position" title="aerial_isac.sensing.localization.fuse_rd_maps_to_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">fuse_rd_maps_to_position()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.FusionGrid" title="aerial_isac.sensing.localization.FusionGrid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FusionGrid</span></code></a>(x, y, z, shape)</p></td>
+<td><p>Axis-aligned voxel grid from <a class="reference internal" href="#aerial_isac.sensing.localization.make_fusion_grid" title="aerial_isac.sensing.localization.make_fusion_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_fusion_grid()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.GeometryDOP" title="aerial_isac.sensing.localization.GeometryDOP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeometryDOP</span></code></a>(gdop, hdop, vdop, dop_x, dop_y, ...)</p></td>
+<td><p>Dilution of precision of a range-only position fix.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.GridPeak" title="aerial_isac.sensing.localization.GridPeak"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GridPeak</span></code></a>(position, position_voxel, index, value)</p></td>
+<td><p>Peak of a fused volume from <a class="reference internal" href="#aerial_isac.sensing.localization.grid_argmax_position" title="aerial_isac.sensing.localization.grid_argmax_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">grid_argmax_position()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.RDPeak" title="aerial_isac.sensing.localization.RDPeak"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RDPeak</span></code></a>(range, velocity, index, value, windowed)</p></td>
+<td><p>Range-Doppler peak from <a class="reference internal" href="#aerial_isac.sensing.localization.rd_map_peak" title="aerial_isac.sensing.localization.rd_map_peak"><code class="xref py py-func docutils literal notranslate"><span class="pre">rd_map_peak()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.RDPeakAssociation" title="aerial_isac.sensing.localization.RDPeakAssociation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RDPeakAssociation</span></code></a>(ranges, velocities, ...)</p></td>
+<td><p>Per-map peaks re-picked by <a class="reference internal" href="#aerial_isac.sensing.localization.associate_rd_peaks" title="aerial_isac.sensing.localization.associate_rd_peaks"><code class="xref py py-func docutils literal notranslate"><span class="pre">associate_rd_peaks()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.RangeGate" title="aerial_isac.sensing.localization.RangeGate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RangeGate</span></code></a>(inlier_mask, residuals)</p></td>
+<td><p>Outcome of <a class="reference internal" href="#aerial_isac.sensing.localization.gate_by_reference" title="aerial_isac.sensing.localization.gate_by_reference"><code class="xref py py-func docutils literal notranslate"><span class="pre">gate_by_reference()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.TargetPositionFit" title="aerial_isac.sensing.localization.TargetPositionFit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TargetPositionFit</span></code></a>(position, residuals, cost, ...)</p></td>
+<td><p>Position fit from bistatic ranges.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.sensing.localization.TargetVelocityFit" title="aerial_isac.sensing.localization.TargetVelocityFit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TargetVelocityFit</span></code></a>(velocity, speed, ...)</p></td>
+<td><p>Velocity fit from per-link range-Doppler velocities.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">FusedPosition</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">position_grid</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">grid_peak_db</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">map_velocities</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">associated</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fit</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fit_lsq</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fallback</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#FusedPosition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>End-to-end fix from <a class="reference internal" href="#aerial_isac.sensing.localization.fuse_rd_maps_to_position" title="aerial_isac.sensing.localization.fuse_rd_maps_to_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">fuse_rd_maps_to_position()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>position_grid</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>grid_peak_db</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>ranges</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>map_velocities</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>velocity</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.TargetVelocityFit" title="aerial_isac.sensing.localization.TargetVelocityFit"><em>TargetVelocityFit</em></a>)</p></li>
+<li><p><strong>associated</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.RDPeakAssociation" title="aerial_isac.sensing.localization.RDPeakAssociation"><em>RDPeakAssociation</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>fit</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.TargetPositionFit" title="aerial_isac.sensing.localization.TargetPositionFit"><em>TargetPositionFit</em></a>)</p></li>
+<li><p><strong>fit_lsq</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.TargetPositionFit" title="aerial_isac.sensing.localization.TargetPositionFit"><em>TargetPositionFit</em></a>)</p></li>
+<li><p><strong>fallback</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>volume</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>grid</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.FusionGrid" title="aerial_isac.sensing.localization.FusionGrid"><em>FusionGrid</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.position">
+<span class="sig-name descname"><span class="pre">position</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.position" title="Link to this definition">#</a></dt>
+<dd><p>Reported position: the least-squares fit, or the volume argmax when
+<code class="docutils literal notranslate"><span class="pre">fallback</span></code> is set [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.position_grid">
+<span class="sig-name descname"><span class="pre">position_grid</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.position_grid" title="Link to this definition">#</a></dt>
+<dd><p>Volume argmax [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.grid_peak_db">
+<span class="sig-name descname"><span class="pre">grid_peak_db</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.grid_peak_db" title="Link to this definition">#</a></dt>
+<dd><p>Fused volume value at the argmax voxel [dB].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">ranges,</span> <span class="pre">map_velocities</span></span></dt>
+<dd><p>Per-link measurements actually fused.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.velocity">
+<span class="sig-name descname"><span class="pre">velocity</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.velocity" title="Link to this definition">#</a></dt>
+<dd><p>Velocity solved at <code class="docutils literal notranslate"><span class="pre">position</span></code> over <code class="docutils literal notranslate"><span class="pre">fit.inlier_mask</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.TargetVelocityFit" title="aerial_isac.sensing.localization.TargetVelocityFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetVelocityFit</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.associated">
+<span class="sig-name descname"><span class="pre">associated</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.associated" title="Link to this definition">#</a></dt>
+<dd><p>Re-associated peaks, when association ran.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.RDPeakAssociation" title="aerial_isac.sensing.localization.RDPeakAssociation"><code class="xref py py-class docutils literal notranslate"><span class="pre">RDPeakAssociation</span></code></a>, <em>optional</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.fit" title="Link to this definition">#</a></dt>
+<dd><p>Describes the reported <code class="docutils literal notranslate"><span class="pre">position</span></code>: equal to <code class="docutils literal notranslate"><span class="pre">fit_lsq</span></code> unless
+<code class="docutils literal notranslate"><span class="pre">fallback</span></code> is set, in which case it is re-derived at the volume
+argmax with <code class="docutils literal notranslate"><span class="pre">n_iter</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.TargetPositionFit" title="aerial_isac.sensing.localization.TargetPositionFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetPositionFit</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.fit_lsq">
+<span class="sig-name descname"><span class="pre">fit_lsq</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.fit_lsq" title="Link to this definition">#</a></dt>
+<dd><p>The least-squares fit as it ran, before the fallback check.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.TargetPositionFit" title="aerial_isac.sensing.localization.TargetPositionFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetPositionFit</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.fallback">
+<span class="sig-name descname"><span class="pre">fallback</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.fallback" title="Link to this definition">#</a></dt>
+<dd><p>Whether the fit was rejected in favor of the volume argmax.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.volume" title="Link to this definition">#</a></dt>
+<dd><p>Fused volume <code class="docutils literal notranslate"><span class="pre">[z,</span> <span class="pre">y,</span> <span class="pre">x]</span></code> in dB, when requested.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <em>optional</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusedPosition.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusedPosition.grid" title="Link to this definition">#</a></dt>
+<dd><p>Grid of <code class="docutils literal notranslate"><span class="pre">volume</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.FusionGrid" title="aerial_isac.sensing.localization.FusionGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">FusionGrid</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusionGrid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">FusionGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#FusionGrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.FusionGrid" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Axis-aligned voxel grid from <a class="reference internal" href="#aerial_isac.sensing.localization.make_fusion_grid" title="aerial_isac.sensing.localization.make_fusion_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_fusion_grid()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>y</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>z</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>shape</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span></span></dt>
+<dd><p>Axis coordinates [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.FusionGrid.shape">
+<span class="sig-name descname"><span class="pre">shape</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.FusionGrid.shape" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(nz,</span> <span class="pre">ny,</span> <span class="pre">nx)</span></code>, the shape of a volume on this grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.GeometryDOP">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">GeometryDOP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gdop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hdop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vdop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dop_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dop_y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dop_z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cond</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rank</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#GeometryDOP"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.GeometryDOP" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Dilution of precision of a range-only position fix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gdop</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>hdop</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>vdop</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>dop_x</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>dop_y</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>dop_z</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cond</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rank</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">gdop,</span> <span class="pre">hdop,</span> <span class="pre">vdop</span></span></dt>
+<dd><p>Total, horizontal and vertical DOP.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dop_x,</span> <span class="pre">dop_y,</span> <span class="pre">dop_z</span></span></dt>
+<dd><p>Per-axis DOP.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.GeometryDOP.cond">
+<span class="sig-name descname"><span class="pre">cond</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.GeometryDOP.cond" title="Link to this definition">#</a></dt>
+<dd><p>Condition number of the range Jacobian.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.GeometryDOP.rank">
+<span class="sig-name descname"><span class="pre">rank</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.GeometryDOP.rank" title="Link to this definition">#</a></dt>
+<dd><p>Numerical rank of the Fisher information. Below 3 every DOP is
+<code class="docutils literal notranslate"><span class="pre">inf</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.GridPeak">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">GridPeak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_voxel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#GridPeak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.GridPeak" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Peak of a fused volume from <a class="reference internal" href="#aerial_isac.sensing.localization.grid_argmax_position" title="aerial_isac.sensing.localization.grid_argmax_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">grid_argmax_position()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>position_voxel</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>index</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>value</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.GridPeak.position">
+<span class="sig-name descname"><span class="pre">position</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.GridPeak.position" title="Link to this definition">#</a></dt>
+<dd><p>Sub-voxel refined peak position [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.GridPeak.position_voxel">
+<span class="sig-name descname"><span class="pre">position_voxel</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.GridPeak.position_voxel" title="Link to this definition">#</a></dt>
+<dd><p>Center of the peak voxel [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.GridPeak.index">
+<span class="sig-name descname"><span class="pre">index</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.GridPeak.index" title="Link to this definition">#</a></dt>
+<dd><p>Peak voxel index <code class="docutils literal notranslate"><span class="pre">(iz,</span> <span class="pre">iy,</span> <span class="pre">ix)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.GridPeak.value">
+<span class="sig-name descname"><span class="pre">value</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.GridPeak.value" title="Link to this definition">#</a></dt>
+<dd><p>Volume value at the peak voxel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeak">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">RDPeak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windowed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#RDPeak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeak" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Range-Doppler peak from <a class="reference internal" href="#aerial_isac.sensing.localization.rd_map_peak" title="aerial_isac.sensing.localization.rd_map_peak"><code class="xref py py-func docutils literal notranslate"><span class="pre">rd_map_peak()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>range</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>velocity</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>index</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>value</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>windowed</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeak.range">
+<span class="sig-name descname"><span class="pre">range</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeak.range" title="Link to this definition">#</a></dt>
+<dd><p>Refined range [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeak.velocity">
+<span class="sig-name descname"><span class="pre">velocity</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeak.velocity" title="Link to this definition">#</a></dt>
+<dd><p>Refined velocity [m/s].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeak.index">
+<span class="sig-name descname"><span class="pre">index</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeak.index" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(vel_idx,</span> <span class="pre">range_idx)</span></code> into the full map.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(2,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeak.value">
+<span class="sig-name descname"><span class="pre">value</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeak.value" title="Link to this definition">#</a></dt>
+<dd><p>Map magnitude at the peak bin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeak.windowed">
+<span class="sig-name descname"><span class="pre">windowed</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeak.windowed" title="Link to this definition">#</a></dt>
+<dd><p>Whether a range window restricted the search.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeakAssociation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">RDPeakAssociation</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocities</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">indices</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">predicted_ranges</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#RDPeakAssociation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeakAssociation" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Per-map peaks re-picked by <a class="reference internal" href="#aerial_isac.sensing.localization.associate_rd_peaks" title="aerial_isac.sensing.localization.associate_rd_peaks"><code class="xref py py-func docutils literal notranslate"><span class="pre">associate_rd_peaks()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ranges</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>velocities</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>indices</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>values</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>predicted_ranges</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">ranges,</span> <span class="pre">velocities,</span> <span class="pre">values</span></span></dt>
+<dd><p>Re-picked peak range [m], velocity [m/s] and magnitude per map.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeakAssociation.indices">
+<span class="sig-name descname"><span class="pre">indices</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeakAssociation.indices" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(vel_idx,</span> <span class="pre">range_idx)</span></code> per map.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">2)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RDPeakAssociation.predicted_ranges">
+<span class="sig-name descname"><span class="pre">predicted_ranges</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RDPeakAssociation.predicted_ranges" title="Link to this definition">#</a></dt>
+<dd><p>Ranges predicted at the hypothesized position [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RangeGate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">RangeGate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inlier_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#RangeGate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.RangeGate" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Outcome of <a class="reference internal" href="#aerial_isac.sensing.localization.gate_by_reference" title="aerial_isac.sensing.localization.gate_by_reference"><code class="xref py py-func docutils literal notranslate"><span class="pre">gate_by_reference()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>inlier_mask</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>residuals</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RangeGate.inlier_mask">
+<span class="sig-name descname"><span class="pre">inlier_mask</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RangeGate.inlier_mask" title="Link to this definition">#</a></dt>
+<dd><p>Links in the caller’s <code class="docutils literal notranslate"><span class="pre">mask</span></code> that the gate kept.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.RangeGate.residuals">
+<span class="sig-name descname"><span class="pre">residuals</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.RangeGate.residuals" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">predicted</span> <span class="pre">-</span> <span class="pre">measured</span></code> range at the gate reference [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">TargetPositionFit</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cost</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">n_iter</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">converged</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rmse</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cov</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gdop</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">inlier_mask</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#TargetPositionFit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Position fit from bistatic ranges.</p>
+<p>The first five fields match <code class="docutils literal notranslate"><span class="pre">PositionFit</span></code> from the
+<code class="docutils literal notranslate"><span class="pre">aerial_isac.sensing.multilateration</span></code> module in name, order and meaning.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>residuals</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cost</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>n_iter</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>converged</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rmse</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cov</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>gdop</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.GeometryDOP" title="aerial_isac.sensing.localization.GeometryDOP"><em>GeometryDOP</em></a>)</p></li>
+<li><p><strong>inlier_mask</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>gate</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.RangeGate" title="aerial_isac.sensing.localization.RangeGate"><em>RangeGate</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.position">
+<span class="sig-name descname"><span class="pre">position</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.position" title="Link to this definition">#</a></dt>
+<dd><p>Estimated target position [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.residuals">
+<span class="sig-name descname"><span class="pre">residuals</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.residuals" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">predicted</span> <span class="pre">-</span> <span class="pre">measured</span></code> range at <code class="docutils literal notranslate"><span class="pre">position</span></code> for every link, masked
+ones included [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.cost">
+<span class="sig-name descname"><span class="pre">cost</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.cost" title="Link to this definition">#</a></dt>
+<dd><p>Final weighted sum of squares over the inlier links.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.n_iter">
+<span class="sig-name descname"><span class="pre">n_iter</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.n_iter" title="Link to this definition">#</a></dt>
+<dd><p>Levenberg-Marquardt iterations (0 when no fit produced <code class="docutils literal notranslate"><span class="pre">position</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.converged">
+<span class="sig-name descname"><span class="pre">converged</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.converged" title="Link to this definition">#</a></dt>
+<dd><p>Whether the position update fell below the tolerance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.rmse">
+<span class="sig-name descname"><span class="pre">rmse</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.rmse" title="Link to this definition">#</a></dt>
+<dd><p>Residual RMS over the inlier links [m].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.cov">
+<span class="sig-name descname"><span class="pre">cov</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.cov" title="Link to this definition">#</a></dt>
+<dd><p>Position covariance over the inlier links: the inverse Fisher
+information (<a class="reference internal" href="aerial_isac.sensing.crb.html#aerial_isac.sensing.crb.position_fisher_information" title="aerial_isac.sensing.crb.position_fisher_information"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.crb.position_fisher_information()</span></code></a>) of the
+fit’s <code class="docutils literal notranslate"><span class="pre">weights</span></code> when it had them, otherwise of unit weights scaled
+by the residual variance – <code class="docutils literal notranslate"><span class="pre">nan</span></code> with only three inlier links,
+where the fit is exact and the residuals carry no variance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.gdop">
+<span class="sig-name descname"><span class="pre">gdop</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.gdop" title="Link to this definition">#</a></dt>
+<dd><p>Dilution of precision of the inlier links at <code class="docutils literal notranslate"><span class="pre">position</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.GeometryDOP" title="aerial_isac.sensing.localization.GeometryDOP"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeometryDOP</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.inlier_mask">
+<span class="sig-name descname"><span class="pre">inlier_mask</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.inlier_mask" title="Link to this definition">#</a></dt>
+<dd><p>Links the fit used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.gate">
+<span class="sig-name descname"><span class="pre">gate</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.gate" title="Link to this definition">#</a></dt>
+<dd><p>The residual gate that produced <code class="docutils literal notranslate"><span class="pre">inlier_mask</span></code>, when one ran.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.RangeGate" title="aerial_isac.sensing.localization.RangeGate"><code class="xref py py-class docutils literal notranslate"><span class="pre">RangeGate</span></code></a>, <em>optional</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.gate_residuals">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">gate_residuals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.gate_residuals" title="Link to this definition">#</a></dt>
+<dd><p>Residuals at the gate reference, or <code class="docutils literal notranslate"><span class="pre">None</span></code> without a gate.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.inliers">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inliers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.inliers" title="Link to this definition">#</a></dt>
+<dd><p>Indices of the inlier links.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetPositionFit.outliers">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outliers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetPositionFit.outliers" title="Link to this definition">#</a></dt>
+<dd><p>Indices of the masked links.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetVelocityFit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">TargetVelocityFit</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">speed</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rmse</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_rates</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rank</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cond</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">inlier_mask</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#TargetVelocityFit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.TargetVelocityFit" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Velocity fit from per-link range-Doppler velocities.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>velocity</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>speed</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>residuals</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rmse</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>range_rates</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rank</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>cond</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>inlier_mask</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetVelocityFit.velocity">
+<span class="sig-name descname"><span class="pre">velocity</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetVelocityFit.velocity" title="Link to this definition">#</a></dt>
+<dd><p>Estimated 3-D velocity [m/s].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetVelocityFit.speed">
+<span class="sig-name descname"><span class="pre">speed</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetVelocityFit.speed" title="Link to this definition">#</a></dt>
+<dd><p>Its norm [m/s].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetVelocityFit.residuals">
+<span class="sig-name descname"><span class="pre">residuals</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetVelocityFit.residuals" title="Link to this definition">#</a></dt>
+<dd><p>Path-rate residuals for every link, masked ones included [m/s].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetVelocityFit.rmse">
+<span class="sig-name descname"><span class="pre">rmse</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetVelocityFit.rmse" title="Link to this definition">#</a></dt>
+<dd><p>Residual RMS over the inlier links [m/s].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetVelocityFit.range_rates">
+<span class="sig-name descname"><span class="pre">range_rates</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetVelocityFit.range_rates" title="Link to this definition">#</a></dt>
+<dd><p>Bistatic path rates the fit inverted [m/s].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">rank,</span> <span class="pre">cond</span></span></dt>
+<dd><p>Rank and condition number of the inlier design matrix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">()</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.TargetVelocityFit.inlier_mask">
+<span class="sig-name descname"><span class="pre">inlier_mask</span></span><a class="headerlink" href="#aerial_isac.sensing.localization.TargetVelocityFit.inlier_mask" title="Link to this definition">#</a></dt>
+<dd><p>Links the fit used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.associate_rd_peaks">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">associate_rd_peaks</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_gate_m</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#associate_rd_peaks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.associate_rd_peaks" title="Link to this definition">#</a></dt>
+<dd><p>Re-pick each map’s peak inside a range gate around <code class="docutils literal notranslate"><span class="pre">position</span></code>.</p>
+<p>The global maximum of a map can belong to a building double-bounce rather
+than the target. Given a position hypothesis that does not depend on that
+single map (a trimmed back-projection argmax), the target echo is the
+strongest bin within a gate of the predicted range, which recovers a usable
+measurement instead of discarding the transmitter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>range_gate_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Half-width of the search interval [m] around each predicted range.</p></li>
+<li><p><strong>range_mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>target_radius_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.sensing.localization.RDPeakAssociation" title="aerial_isac.sensing.localization.RDPeakAssociation"><code class="xref py py-class docutils literal notranslate"><span class="pre">RDPeakAssociation</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.backproject_rd_to_grid">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">backproject_rd_to_grid</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_gate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doppler_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">db_floor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-60.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">trim_worst</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#backproject_rd_to_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.backproject_rd_to_grid" title="Link to this definition">#</a></dt>
+<dd><p>Sum per-TX range-Doppler maps onto a common voxel grid.</p>
+<p>Every voxel is assigned the predicted range for each TX, the corresponding
+magnitude is read off that TX’s range profile by linear interpolation, and
+the per-TX values are added in dB. Summing logs multiplies magnitudes, so a
+voxel only lights up when <em>all</em> transmitters agree; each single map alone
+contributes a thin ellipsoidal shell.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">trim_worst</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> the lowest contributions are dropped per voxel
+before summing, so a transmitter whose strongest peak is a multipath ghost
+cannot veto the true position.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd_maps</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">each</span> <span class="pre">``[n_doppler</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">n_range]``</span></code>) – Per-TX range-Doppler magnitude maps (antennas already combined).</p></li>
+<li><p><strong>range_bins</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – R-D axes from <code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.radar_processing.compute_srs_rd_axes()</span></code>.</p></li>
+<li><p><strong>velocity_bins</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – R-D axes from <code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.radar_processing.compute_srs_rd_axes()</span></code>.</p></li>
+<li><p><strong>tx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter (UE) positions [m].</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Shared receiver position [m].</p></li>
+<li><p><strong>grid</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.FusionGrid" title="aerial_isac.sensing.localization.FusionGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">FusionGrid</span></code></a>) – Output of <a class="reference internal" href="#aerial_isac.sensing.localization.make_fusion_grid" title="aerial_isac.sensing.localization.make_fusion_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_fusion_grid()</span></code></a>.</p></li>
+<li><p><strong>range_mode</strong> (<code class="docutils literal notranslate"><span class="pre">{'monostatic',</span> <span class="pre">'bistatic'}</span></code>) – Convention of <code class="docutils literal notranslate"><span class="pre">range_bins</span></code>.</p></li>
+<li><p><strong>target_radius_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Target sphere radius [m], applied in the forward model.</p></li>
+<li><p><strong>velocity_gate</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">(float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">float)</span></code>, <em>optional</em>) – Restrict the Doppler reduction to this velocity window [m/s], which
+suppresses the residual static clutter ridge.</p></li>
+<li><p><strong>doppler_indices</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">sequence</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <em>optional</em>) – Use one fixed Doppler bin per TX (e.g. each map’s detected peak)
+instead of reducing over Doppler.</p></li>
+<li><p><strong>db_floor</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Clip each per-TX contribution at this level below its own maximum.</p></li>
+<li><p><strong>trim_worst</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Discard this many weakest per-TX contributions at every voxel before
+summing (<code class="docutils literal notranslate"><span class="pre">1</span></code> tolerates one ghost-dominated map out of four).</p></li>
+<li><p><strong>normalize</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – Shift the summed volume so its maximum is 0 dB.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fused volume in dB, indexed <code class="docutils literal notranslate"><span class="pre">[z,</span> <span class="pre">y,</span> <span class="pre">x]</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">``grid.shape``</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.fuse_rd_maps_to_position">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">fuse_rd_maps_to_position</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">rd_maps</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_bins</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ranges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">map_velocities</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_gate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">doppler_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">trim_worst</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">associate_gate_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">outlier_gate_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fallback_rmse_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">fallback_gdop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">z_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">return_volume</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#fuse_rd_maps_to_position"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.fuse_rd_maps_to_position" title="Link to this definition">#</a></dt>
+<dd><p>Grid back-projection, optional peak re-association, least-squares fit.</p>
+<p>The estimator used by the multistatic notebook and trajectory loop, in
+three stages: the (optionally trimmed) volume argmax picks the basin,
+<a class="reference internal" href="#aerial_isac.sensing.localization.associate_rd_peaks" title="aerial_isac.sensing.localization.associate_rd_peaks"><code class="xref py py-func docutils literal notranslate"><span class="pre">associate_rd_peaks()</span></code></a> re-picks each map’s peak near that basin, and
+<a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position_robust" title="aerial_isac.sensing.localization.solve_target_position_robust"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position_robust()</span></code></a> fits what survives the residual gate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ranges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <em>optional</em>) – Per-TX range peaks [m]. Computed from the maps’ global maxima when
+omitted.</p></li>
+<li><p><strong>map_velocities</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <em>optional</em>) – Per-TX R-D velocities [m/s]. Also taken from the maps when omitted;
+the 3-D velocity is always solved at the refined position.</p></li>
+<li><p><strong>trim_worst</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Passed to <a class="reference internal" href="#aerial_isac.sensing.localization.backproject_rd_to_grid" title="aerial_isac.sensing.localization.backproject_rd_to_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">backproject_rd_to_grid()</span></code></a>.</p></li>
+<li><p><strong>associate_gate_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <em>optional</em>) – When set, re-associate the peaks within this half-width [m] of the
+ranges predicted at the coarse position.</p></li>
+<li><p><strong>max_outliers</strong> (<em>int</em>) – Passed to <a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position_robust" title="aerial_isac.sensing.localization.solve_target_position_robust"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position_robust()</span></code></a>.</p></li>
+<li><p><strong>outlier_gate_m</strong> (<em>float</em>) – Passed to <a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position_robust" title="aerial_isac.sensing.localization.solve_target_position_robust"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position_robust()</span></code></a>.</p></li>
+<li><p><strong>fallback_rmse_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <em>optional</em>) – Trustworthiness limits on the fit. When either is exceeded the volume
+argmax is reported instead. This covers the case the residual gate
+cannot: with N measurements and 3 unknowns, <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">-</span> <span class="pre">3</span></code> ghosts can be
+dropped, and beyond that every subset still contains one, whereas the
+trimmed volume tolerates <code class="docutils literal notranslate"><span class="pre">trim_worst</span></code> of them by construction.</p></li>
+<li><p><strong>fallback_gdop</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <em>optional</em>) – Trustworthiness limits on the fit. When either is exceeded the volume
+argmax is reported instead. This covers the case the residual gate
+cannot: with N measurements and 3 unknowns, <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">-</span> <span class="pre">3</span></code> ghosts can be
+dropped, and beyond that every subset still contains one, whereas the
+trimmed volume tolerates <code class="docutils literal notranslate"><span class="pre">trim_worst</span></code> of them by construction.</p></li>
+<li><p><strong>return_volume</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>) – Keep the fused volume in the result. Turn off inside long loops to
+avoid holding one volume per step.</p></li>
+<li><p><strong>range_mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>target_radius_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.sensing.localization.FusedPosition" title="aerial_isac.sensing.localization.FusedPosition"><code class="xref py py-class docutils literal notranslate"><span class="pre">FusedPosition</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.gate_by_reference">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">gate_by_reference</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">reference</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">gate_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#gate_by_reference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.gate_by_reference" title="Link to this definition">#</a></dt>
+<dd><p>Mask the links whose range disagrees with a reference position.</p>
+<p>Up to <code class="docutils literal notranslate"><span class="pre">max_outliers</span></code> of the links in <code class="docutils literal notranslate"><span class="pre">mask</span></code> are masked, worst residual
+first, and only if their residual against <code class="docutils literal notranslate"><span class="pre">reference</span></code> exceeds
+<code class="docutils literal notranslate"><span class="pre">gate_m</span></code>. At least three of them always stay. The result is a
+fixed-shape mask rather than an index subset, so it can be applied as zero
+weights in a batched solve.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>reference</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Position the ranges are checked against. It must come from a source a
+single ghost cannot capture, e.g. a trimmed back-projection volume or
+the previous frame’s track.</p></li>
+<li><p><strong>max_outliers</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Maximum number of links to mask.</p></li>
+<li><p><strong>gate_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Residual threshold [m]. A few range resolution cells is the right
+order.</p></li>
+<li><p><strong>mask</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>optional</em>) – Links to consider; the rest are neither ranked nor kept. <code class="docutils literal notranslate"><span class="pre">None</span></code>
+considers every link.</p></li>
+<li><p><strong>range_mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>target_radius_m</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.sensing.localization.RangeGate" title="aerial_isac.sensing.localization.RangeGate"><code class="xref py py-class docutils literal notranslate"><span class="pre">RangeGate</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.grid_argmax_position">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">grid_argmax_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#grid_argmax_position"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.grid_argmax_position" title="Link to this definition">#</a></dt>
+<dd><p>Peak of a fused volume with per-axis parabolic sub-voxel refinement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>volume</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">``grid.shape``</span></code>) – Fused volume indexed <code class="docutils literal notranslate"><span class="pre">[z,</span> <span class="pre">y,</span> <span class="pre">x]</span></code>, e.g. from
+<a class="reference internal" href="#aerial_isac.sensing.localization.backproject_rd_to_grid" title="aerial_isac.sensing.localization.backproject_rd_to_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">backproject_rd_to_grid()</span></code></a>.</p></li>
+<li><p><strong>grid</strong> (<a class="reference internal" href="#aerial_isac.sensing.localization.FusionGrid" title="aerial_isac.sensing.localization.FusionGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">FusionGrid</span></code></a>) – The grid the volume was built on.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.sensing.localization.GridPeak" title="aerial_isac.sensing.localization.GridPeak"><code class="xref py py-class docutils literal notranslate"><span class="pre">GridPeak</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.make_fusion_grid">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">make_fusion_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#make_fusion_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.make_fusion_grid" title="Link to this definition">#</a></dt>
+<dd><p>Axis-aligned voxel grid around <code class="docutils literal notranslate"><span class="pre">center</span></code> for back-projection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>center</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Grid center [m].</p></li>
+<li><p><strong>extent</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Full side length per axis [m].</p></li>
+<li><p><strong>spacing</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Voxel pitch per axis [m].</p></li>
+<li><p><strong>z_bounds</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">(float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">float)</span></code>, <em>optional</em>) – Hard clip on the height axis, applied after the extent.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.sensing.localization.FusionGrid" title="aerial_isac.sensing.localization.FusionGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">FusionGrid</span></code></a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">z_bounds</span></code> excludes every height sample of the grid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.map_velocity_to_range_rate">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">map_velocity_to_range_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">map_velocities</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#map_velocity_to_range_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.map_velocity_to_range_rate" title="Link to this definition">#</a></dt>
+<dd><p>Convert range-Doppler map velocities to bistatic path rates.</p>
+<p>The R-D velocity axis is <code class="docutils literal notranslate"><span class="pre">f_d</span> <span class="pre">*</span> <span class="pre">lambda</span> <span class="pre">/</span> <span class="pre">2</span></code> and the map reading for a
+bistatic pair is <code class="docutils literal notranslate"><span class="pre">v_map</span> <span class="pre">=</span> <span class="pre">-cos(beta</span> <span class="pre">/</span> <span class="pre">2)</span> <span class="pre">*</span> <span class="pre">(v</span> <span class="pre">.</span> <span class="pre">b_hat)</span></code> (see
+<a class="reference internal" href="aerial_isac.pipeline.rt.radar_processing.html#aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth" title="aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.radar_processing.bistatic_rd_ground_truth()</span></code></a>). Since
+<code class="docutils literal notranslate"><span class="pre">u_hat</span> <span class="pre">+</span> <span class="pre">g_hat</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">cos(beta</span> <span class="pre">/</span> <span class="pre">2)</span> <span class="pre">*</span> <span class="pre">b_hat</span></code>, the rate of change of the
+total path length is <code class="docutils literal notranslate"><span class="pre">d/dt</span> <span class="pre">(R_TX</span> <span class="pre">+</span> <span class="pre">R_RX)</span> <span class="pre">=</span> <span class="pre">-2</span> <span class="pre">*</span> <span class="pre">v_map</span></code>, independent of
+<code class="docutils literal notranslate"><span class="pre">range_mode</span></code> (that mode only scales the range axis, never the velocity
+axis).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bistatic path rates [m/s], positive when the path is lengthening.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">np.ndarray</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.position_gdop">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">position_gdop</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#position_gdop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.position_gdop" title="Link to this definition">#</a></dt>
+<dd><p>Geometric dilution of precision of the range-only position fix.</p>
+<p>The Cramer-Rao bound at unit range variance: the position error
+covariance is then the inverse of the Fisher information <code class="docutils literal notranslate"><span class="pre">J^T</span> <span class="pre">J</span></code>
+(<a class="reference internal" href="aerial_isac.sensing.crb.html#aerial_isac.sensing.crb.position_fisher_information" title="aerial_isac.sensing.crb.position_fisher_information"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.crb.position_fisher_information()</span></code></a>), so
+<code class="docutils literal notranslate"><span class="pre">gdop</span> <span class="pre">=</span> <span class="pre">sqrt(trace(inv(J^T</span> <span class="pre">J)))</span></code> states how many meters of position
+error one meter of range error buys. The per-axis <code class="docutils literal notranslate"><span class="pre">dop_x</span></code> / <code class="docutils literal notranslate"><span class="pre">dop_y</span></code> /
+<code class="docutils literal notranslate"><span class="pre">dop_z</span></code> split shows which axis is the weak one, which matters for a
+coplanar UE layout where height is poorly observed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mask</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>optional</em>) – Links to include. A masked link contributes no information, which is
+the same as leaving it out.</p></li>
+<li><p><strong>range_mode</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">inf</span></code> DOPs where the Fisher information is singular to double
+precision: a degenerate geometry, or one so nearly flat that the
+condition number of <code class="docutils literal notranslate"><span class="pre">J</span></code> exceeds about <code class="docutils literal notranslate"><span class="pre">1e8</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.GeometryDOP" title="aerial_isac.sensing.localization.GeometryDOP"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeometryDOP</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.rd_map_peak">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">rd_map_peak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rd_map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_bins</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#rd_map_peak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.rd_map_peak" title="Link to this definition">#</a></dt>
+<dd><p>Strongest range-Doppler bin with parabolic sub-bin refinement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rd_map</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(n_doppler</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">n_range)</span></code>) – Magnitude map.</p></li>
+<li><p><strong>range_bins</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – Axes matching <code class="docutils literal notranslate"><span class="pre">rd_map</span></code>.</p></li>
+<li><p><strong>velocity_bins</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>) – Axes matching <code class="docutils literal notranslate"><span class="pre">rd_map</span></code>.</p></li>
+<li><p><strong>range_window</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">(float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">float)</span></code>, <em>optional</em>) – Restrict the search to this range interval [m], which is how a peak is
+associated with an already-hypothesized position.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.sensing.localization.RDPeak" title="aerial_isac.sensing.localization.RDPeak"><code class="xref py py-class docutils literal notranslate"><span class="pre">RDPeak</span></code></a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">range_window</span></code> contains no range bin.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.solve_target_position">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">solve_target_position</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">z_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-09</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">damping_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#solve_target_position"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.solve_target_position" title="Link to this definition">#</a></dt>
+<dd><p>Least-squares target position from several bistatic ranges.</p>
+<p><a class="reference internal" href="aerial_isac.sensing.multilateration.html#aerial_isac.sensing.multilateration.least_squares_position" title="aerial_isac.sensing.multilateration.least_squares_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.multilateration.least_squares_position()</span></code></a> in this module’s
+conventions: ranges in <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> units, per-link <code class="docutils literal notranslate"><span class="pre">weights</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">mask</span></code> in place of standard deviations, a height-only bound, and a
+<a class="reference internal" href="#aerial_isac.sensing.localization.TargetPositionFit" title="aerial_isac.sensing.localization.TargetPositionFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetPositionFit</span></code></a> carrying <code class="docutils literal notranslate"><span class="pre">rmse</span></code>, <code class="docutils literal notranslate"><span class="pre">cov</span></code> and <code class="docutils literal notranslate"><span class="pre">gdop</span></code>.
+Levenberg-Marquardt on the residual <code class="docutils literal notranslate"><span class="pre">predicted</span> <span class="pre">-</span> <span class="pre">measured</span></code>, which
+interpolates between Gauss-Newton (fast near the solution) and gradient
+descent (safe when the initial guess is poor). At least three ranges are
+needed for a 3-D fix; with exactly three the fit is exact and the residual
+carries no information about measurement quality.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter (UE) positions [m].</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Shared receiver position [m].</p></li>
+<li><p><strong>ranges</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>) – Measured ranges in <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> units [m].</p></li>
+<li><p><strong>x0</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Initial position guess, e.g. from <a class="reference internal" href="#aerial_isac.sensing.localization.grid_argmax_position" title="aerial_isac.sensing.localization.grid_argmax_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">grid_argmax_position()</span></code></a>.</p></li>
+<li><p><strong>range_mode</strong> (<code class="docutils literal notranslate"><span class="pre">{'monostatic',</span> <span class="pre">'bistatic'}</span></code>) – Measurement convention.</p></li>
+<li><p><strong>target_radius_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Target sphere radius [m], applied in the forward model and its
+Jacobian; the fitted position is the sphere’s centre. Non-positive
+values model a point target.</p></li>
+<li><p><strong>z_bounds</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">(float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">float)</span></code>, <em>optional</em>) – Bound the height. Useful when the UEs are coplanar and height is
+weakly observable. The seed is clamped to it, and a fit whose minimum
+lies on the bound converges there.</p></li>
+<li><p><strong>weights</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <em>optional</em>) – Inverse range variances [1/m^2], in <code class="docutils literal notranslate"><span class="pre">range_mode</span></code> units. They weight
+the fit, and <code class="docutils literal notranslate"><span class="pre">cov</span></code> is then the Cramer-Rao bound they imply at the
+fitted position. <code class="docutils literal notranslate"><span class="pre">None</span></code> is uniform, with <code class="docutils literal notranslate"><span class="pre">cov</span></code> scaled by the
+residual variance instead. A zero weight drops the link like <code class="docutils literal notranslate"><span class="pre">mask</span></code>.</p></li>
+<li><p><strong>mask</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>optional</em>) – Links to fit. A masked link gets zero weight and is left out of
+<code class="docutils literal notranslate"><span class="pre">rmse</span></code>, <code class="docutils literal notranslate"><span class="pre">cov</span></code> and <code class="docutils literal notranslate"><span class="pre">gdop</span></code>, which gives the same result as dropping
+it while keeping every array at length N. At least three links must
+remain, with positive weight.</p></li>
+<li><p><strong>max_iter</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Maximum LM iterations.</p></li>
+<li><p><strong>tol</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Relative convergence threshold, on the position update and on its
+predicted cost reduction; see
+<a class="reference internal" href="aerial_isac.sensing.multilateration.html#aerial_isac.sensing.multilateration.least_squares_position" title="aerial_isac.sensing.multilateration.least_squares_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">least_squares_position()</span></code></a>.</p></li>
+<li><p><strong>damping_init</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Initial LM damping, relative to the mean diagonal of <code class="docutils literal notranslate"><span class="pre">J^T</span> <span class="pre">J</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.sensing.localization.TargetPositionFit" title="aerial_isac.sensing.localization.TargetPositionFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetPositionFit</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.solve_target_position_robust">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">solve_target_position_robust</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">max_outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">outlier_gate_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">range_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monostatic'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">z_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">solver_kwargs</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#solve_target_position_robust"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.solve_target_position_robust" title="Link to this definition">#</a></dt>
+<dd><p>Position fit that discards measurements inconsistent with <code class="docutils literal notranslate"><span class="pre">x0</span></code>.</p>
+<p>A multipath-dominated peak sits tens of meters off while the rest agree to
+within a resolution cell, so the outlier is identified by its residual
+against the initial position (which must come from a source the outlier
+cannot capture, e.g. a trimmed back-projection volume) rather than by the
+fit residual: with N measurements and 3 unknowns, dropping down to 3 always
+fits exactly and residuals stop discriminating.</p>
+<p><a class="reference internal" href="#aerial_isac.sensing.localization.gate_by_reference" title="aerial_isac.sensing.localization.gate_by_reference"><code class="xref py py-func docutils literal notranslate"><span class="pre">gate_by_reference()</span></code></a> followed by <a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position" title="aerial_isac.sensing.localization.solve_target_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position()</span></code></a> on the
+links it keeps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_outliers</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>) – Maximum number of measurements to drop. At least three are always kept.</p></li>
+<li><p><strong>outlier_gate_m</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>) – Residual gate against the reference [m]. A few range resolution cells
+is the right order.</p></li>
+<li><p><strong>reference</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>, <em>optional</em>) – Gate reference. Defaults to <code class="docutils literal notranslate"><span class="pre">x0</span></code>, so the seed and the reference
+coincide unless a separate one (e.g. the previous track position) is
+given. Its height is clamped to <code class="docutils literal notranslate"><span class="pre">z_bounds</span></code>, like the seed.</p></li>
+<li><p><strong>**solver_kwargs</strong> – Passed to <a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position" title="aerial_isac.sensing.localization.solve_target_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">weights</span></code> stay full-length;
+a <code class="docutils literal notranslate"><span class="pre">mask</span></code> limits the links the gate considers.</p></li>
+<li><p><strong>range_mode</strong> (<em>str</em>)</p></li>
+<li><p><strong>target_radius_m</strong> (<em>float</em>)</p></li>
+<li><p><strong>z_bounds</strong> (<em>Sequence</em><em>[</em><em>float</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>With <code class="docutils literal notranslate"><span class="pre">gate</span></code> set; <code class="docutils literal notranslate"><span class="pre">outliers</span></code> lists the links the caller or the gate
+masked.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#aerial_isac.sensing.localization.TargetPositionFit" title="aerial_isac.sensing.localization.TargetPositionFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetPositionFit</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.sensing.localization.solve_target_velocity">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.sensing.localization.</span></span><span class="sig-name descname"><span class="pre">solve_target_velocity</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx_positions</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">target_pos</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">map_velocities</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/sensing/localization.html#solve_target_velocity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.sensing.localization.solve_target_velocity" title="Link to this definition">#</a></dt>
+<dd><p>Least-squares 3-D velocity from per-TX range-Doppler velocities.</p>
+<p>With the position known, each measurement is linear in the velocity:
+<code class="docutils literal notranslate"><span class="pre">(u_hat_i</span> <span class="pre">+</span> <span class="pre">g_hat)</span> <span class="pre">.</span> <span class="pre">v</span> <span class="pre">=</span> <span class="pre">-2</span> <span class="pre">*</span> <span class="pre">v_map_i</span></code>. Three independent geometries
+determine all three components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tx_positions</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">3)</span></code>) – Transmitter (UE) positions [m].</p></li>
+<li><p><strong>rx_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Shared receiver position [m].</p></li>
+<li><p><strong>target_pos</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(3,)</span></code>) – Target position [m], e.g. from <a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position" title="aerial_isac.sensing.localization.solve_target_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position()</span></code></a>.</p></li>
+<li><p><strong>map_velocities</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>) – Per-TX velocities read off the R-D maps [m/s].</p></li>
+<li><p><strong>weights</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <em>optional</em>) – Per-measurement weights. Defaults to uniform.</p></li>
+<li><p><strong>mask</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N,)</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <em>optional</em>) – Links to fit, as in <a class="reference internal" href="#aerial_isac.sensing.localization.solve_target_position" title="aerial_isac.sensing.localization.solve_target_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_target_position()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.sensing.localization.TargetVelocityFit" title="aerial_isac.sensing.localization.TargetVelocityFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">TargetVelocityFit</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.sensing.geometry.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.sensing.geometry</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aerial_isac.sensing.multilateration.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">aerial_isac.sensing.multilateration</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition"><code class="docutils literal notranslate"><span class="pre">FusedPosition</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.position"><code class="docutils literal notranslate"><span class="pre">position</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.position_grid"><code class="docutils literal notranslate"><span class="pre">position_grid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.grid_peak_db"><code class="docutils literal notranslate"><span class="pre">grid_peak_db</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.velocity"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.associated"><code class="docutils literal notranslate"><span class="pre">associated</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.fit"><code class="docutils literal notranslate"><span class="pre">fit</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.fit_lsq"><code class="docutils literal notranslate"><span class="pre">fit_lsq</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.fallback"><code class="docutils literal notranslate"><span class="pre">fallback</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.volume"><code class="docutils literal notranslate"><span class="pre">volume</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusedPosition.grid"><code class="docutils literal notranslate"><span class="pre">grid</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusionGrid"><code class="docutils literal notranslate"><span class="pre">FusionGrid</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.FusionGrid.shape"><code class="docutils literal notranslate"><span class="pre">shape</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.GeometryDOP"><code class="docutils literal notranslate"><span class="pre">GeometryDOP</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.GeometryDOP.cond"><code class="docutils literal notranslate"><span class="pre">cond</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.GeometryDOP.rank"><code class="docutils literal notranslate"><span class="pre">rank</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.GridPeak"><code class="docutils literal notranslate"><span class="pre">GridPeak</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.GridPeak.position"><code class="docutils literal notranslate"><span class="pre">position</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.GridPeak.position_voxel"><code class="docutils literal notranslate"><span class="pre">position_voxel</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.GridPeak.index"><code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.GridPeak.value"><code class="docutils literal notranslate"><span class="pre">value</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeak"><code class="docutils literal notranslate"><span class="pre">RDPeak</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeak.range"><code class="docutils literal notranslate"><span class="pre">range</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeak.velocity"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeak.index"><code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeak.value"><code class="docutils literal notranslate"><span class="pre">value</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeak.windowed"><code class="docutils literal notranslate"><span class="pre">windowed</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeakAssociation"><code class="docutils literal notranslate"><span class="pre">RDPeakAssociation</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeakAssociation.indices"><code class="docutils literal notranslate"><span class="pre">indices</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RDPeakAssociation.predicted_ranges"><code class="docutils literal notranslate"><span class="pre">predicted_ranges</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RangeGate"><code class="docutils literal notranslate"><span class="pre">RangeGate</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RangeGate.inlier_mask"><code class="docutils literal notranslate"><span class="pre">inlier_mask</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.RangeGate.residuals"><code class="docutils literal notranslate"><span class="pre">residuals</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit"><code class="docutils literal notranslate"><span class="pre">TargetPositionFit</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.position"><code class="docutils literal notranslate"><span class="pre">position</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.residuals"><code class="docutils literal notranslate"><span class="pre">residuals</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.cost"><code class="docutils literal notranslate"><span class="pre">cost</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.n_iter"><code class="docutils literal notranslate"><span class="pre">n_iter</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.converged"><code class="docutils literal notranslate"><span class="pre">converged</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.rmse"><code class="docutils literal notranslate"><span class="pre">rmse</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.cov"><code class="docutils literal notranslate"><span class="pre">cov</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.gdop"><code class="docutils literal notranslate"><span class="pre">gdop</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.inlier_mask"><code class="docutils literal notranslate"><span class="pre">inlier_mask</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.gate"><code class="docutils literal notranslate"><span class="pre">gate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.gate_residuals"><code class="docutils literal notranslate"><span class="pre">gate_residuals</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.inliers"><code class="docutils literal notranslate"><span class="pre">inliers</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetPositionFit.outliers"><code class="docutils literal notranslate"><span class="pre">outliers</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetVelocityFit"><code class="docutils literal notranslate"><span class="pre">TargetVelocityFit</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetVelocityFit.velocity"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetVelocityFit.speed"><code class="docutils literal notranslate"><span class="pre">speed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetVelocityFit.residuals"><code class="docutils literal notranslate"><span class="pre">residuals</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetVelocityFit.rmse"><code class="docutils literal notranslate"><span class="pre">rmse</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetVelocityFit.range_rates"><code class="docutils literal notranslate"><span class="pre">range_rates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.TargetVelocityFit.inlier_mask"><code class="docutils literal notranslate"><span class="pre">inlier_mask</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.associate_rd_peaks"><code class="docutils literal notranslate"><span class="pre">associate_rd_peaks()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.backproject_rd_to_grid"><code class="docutils literal notranslate"><span class="pre">backproject_rd_to_grid()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.fuse_rd_maps_to_position"><code class="docutils literal notranslate"><span class="pre">fuse_rd_maps_to_position()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.gate_by_reference"><code class="docutils literal notranslate"><span class="pre">gate_by_reference()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.grid_argmax_position"><code class="docutils literal notranslate"><span class="pre">grid_argmax_position()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.make_fusion_grid"><code class="docutils literal notranslate"><span class="pre">make_fusion_grid()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.map_velocity_to_range_rate"><code class="docutils literal notranslate"><span class="pre">map_velocity_to_range_rate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.position_gdop"><code class="docutils literal notranslate"><span class="pre">position_gdop()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.rd_map_peak"><code class="docutils literal notranslate"><span class="pre">rd_map_peak()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.solve_target_position"><code class="docutils literal notranslate"><span class="pre">solve_target_position()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.solve_target_position_robust"><code class="docutils literal notranslate"><span class="pre">solve_target_position_robust()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.sensing.localization.solve_target_velocity"><code class="docutils literal notranslate"><span class="pre">solve_target_velocity()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

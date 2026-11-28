@@ -1,0 +1,1168 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>aerial_isac.pipeline.window_tracking &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/generated/aerial_isac.pipeline.window_tracking';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Changelog" href="../../CHANGELOG.html" />
+    <link rel="prev" title="aerial_isac.pipeline.tracking" href="aerial_isac.pipeline.tracking.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2 current active"><a class="reference internal" href="aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="aerial_isac.pipeline.html" class="nav-link">aerial_isac.pipeline</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">aerial_isac.pipeline.window_tracking</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-aerial_isac.pipeline.window_tracking">
+<span id="aerial-isac-pipeline-window-tracking"></span><h1>aerial_isac.pipeline.window_tracking<a class="headerlink" href="#module-aerial_isac.pipeline.window_tracking" title="Link to this heading">#</a></h1>
+<p>Multistatic tracking on a sliding window of each track’s trajectory.</p>
+<p>The factor-graph counterpart of the EKF in <a class="reference internal" href="aerial_isac.pipeline.tracking.html#module-aerial_isac.pipeline.tracking" title="aerial_isac.pipeline.tracking"><code class="xref py py-mod docutils literal notranslate"><span class="pre">aerial_isac.pipeline.tracking</span></code></a>, chosen
+with <code class="docutils literal notranslate"><span class="pre">TrackingConfig.estimator</span> <span class="pre">=</span> <span class="pre">&quot;window&quot;</span></code>. It runs on the same scans,
+births, association, lifecycle and output, and differs in how a track’s state
+is estimated – and, with <code class="docutils literal notranslate"><span class="pre">window_rejoin</span></code> and <code class="docutils literal notranslate"><span class="pre">window_reassociate</span></code>, in how
+a lost track is continued and how the scans in the window are assigned.</p>
+<ul class="simple">
+<li><p><strong>Knots.</strong> A track’s trajectory is held as its states every
+<code class="docutils literal notranslate"><span class="pre">window_knot_interval_s</span></code> (by default a frame) from its birth on, the last
+<code class="docutils literal notranslate"><span class="pre">window_s</span></code> of them. The constant-velocity model’s white-noise
+acceleration makes the trajectory a Gaussian process, so between two knots
+the state follows from them (<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.cv_interpolation" title="aerial_isac.pipeline.tracking.cv_interpolation"><code class="xref py py-func docutils literal notranslate"><span class="pre">cv_interpolation()</span></code></a>).</p></li>
+<li><p><strong>Factors.</strong> A prior on the oldest knot (the birth prior, or what
+marginalisation left); the motion model between consecutive knots; each
+measurement on the two knots around its scan, through the interpolation –
+its Jacobians on them by the chain rule, <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">Lambda</span></code> and <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">Psi</span></code> – whose
+conditional covariance adds to the measurement noise; and the height prior
+on every knot, its variance scaled by the knot spacing so that its
+strength per second is the EKF’s, which applies it once per frame.</p></li>
+<li><p><strong>Online.</strong> The knot after a scan is made when the scan arrives, held by
+the motion model alone, so the state predicted at a scan is the EKF’s.
+Adding a knot or a factor only adds it; the tracker solves before it next
+reads the states, every window with new factors at once
+(<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.solve_windows" title="aerial_isac.pipeline.window_tracking.solve_windows"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_windows()</span></code></a>): Levenberg-Marquardt on the block-tridiagonal
+normal equations (<a class="reference internal" href="aerial_isac.sensing.tracking.html#aerial_isac.sensing.tracking.solve_block_tridiagonal" title="aerial_isac.sensing.tracking.solve_block_tridiagonal"><code class="xref py py-func docutils literal notranslate"><span class="pre">aerial_isac.sensing.tracking.solve_block_tridiagonal()</span></code></a>),
+batched, until the solve settles (<code class="docutils literal notranslate"><span class="pre">window_tolerance</span></code>).</p></li>
+<li><p><strong>Marginalisation.</strong> At every frame’s close, knots older than <code class="docutils literal notranslate"><span class="pre">window_s</span></code> are
+removed: the factors on the oldest knot, linearised at the current
+estimate, are reduced by a Schur complement to a Gaussian prior on the
+next.</p></li>
+<li><p><strong>Output.</strong> Every frame the window is recorded as the track’s
+<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.StateWindow" title="aerial_isac.pipeline.tracking.StateWindow"><code class="xref py py-class docutils literal notranslate"><span class="pre">StateWindow</span></code></a>, so the states can be read at
+any lag up to <code class="docutils literal notranslate"><span class="pre">window_s</span></code> (<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.lagged_tracks" title="aerial_isac.pipeline.tracking.lagged_tracks"><code class="xref py py-func docutils literal notranslate"><span class="pre">lagged_tracks()</span></code></a>).</p></li>
+</ul>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.joined_window" title="aerial_isac.pipeline.window_tracking.joined_window"><code class="xref py py-obj docutils literal notranslate"><span class="pre">joined_window</span></code></a>(lost, new, knot_s, gap)</p></td>
+<td><p>One window holding both windows' factors, for a new track that continues a lost one: the lost window's knots and then the gap's, every <code class="docutils literal notranslate"><span class="pre">knot_s</span></code>, up to half a knot before the new one's birth, then the new window's.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.marginalise_windows" title="aerial_isac.pipeline.window_tracking.marginalise_windows"><code class="xref py py-obj docutils literal notranslate"><span class="pre">marginalise_windows</span></code></a>(windows, t)</p></td>
+<td><p>Remove each solved window's knots before <code class="docutils literal notranslate"><span class="pre">t</span></code>, keeping at least one: the factors on the oldest knot, linearised at the current estimate, become a prior on the next by a Schur complement.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.measurement_model_batch" title="aerial_isac.pipeline.window_tracking.measurement_model_batch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measurement_model_batch</span></code></a>(states, tx, rx, ...)</p></td>
+<td><p><a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.measurement_model" title="aerial_isac.pipeline.tracking.measurement_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">measurement_model()</span></code></a> of <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">6)</span></code> states on their links, <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> positions each, the horizontal velocities of covariance <code class="docutils literal notranslate"><span class="pre">velocity_cov</span></code> <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">2,</span> <span class="pre">2)</span></code>: <code class="docutils literal notranslate"><span class="pre">(zhat</span> <span class="pre">(n,</span> <span class="pre">m),</span> <span class="pre">H</span> <span class="pre">(n,</span> <span class="pre">m,</span> <span class="pre">6))</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.predicted_measurements" title="aerial_isac.pipeline.window_tracking.predicted_measurements"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predicted_measurements</span></code></a>(windows, times, tx, rx)</p></td>
+<td><p>The measurement each solved window predicts at its time on its link <code class="docutils literal notranslate"><span class="pre">(m,</span> <span class="pre">3)</span></code>, and its covariance, measurement noise excluded: <code class="docutils literal notranslate"><span class="pre">(zhat</span> <span class="pre">(m,</span> <span class="pre">d),</span> <span class="pre">cov</span> <span class="pre">(m,</span> <span class="pre">d,</span> <span class="pre">d))</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.solve_windows" title="aerial_isac.pipeline.window_tracking.solve_windows"><code class="xref py py-obj docutils literal notranslate"><span class="pre">solve_windows</span></code></a>(windows[, iterations])</p></td>
+<td><p>Solve every window with factors added since it was last solved, all together, by Levenberg-Marquardt from the current estimates; then the covariance blocks at the solution.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.Measurement" title="aerial_isac.pipeline.window_tracking.Measurement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Measurement</span></code></a>(time, z, std, tx, rx, key[, carrier])</p></td>
+<td><p>One detection a track took: its scan's time and link geometry, the measured bistatic range (and rate) and their standard deviations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.Prior" title="aerial_isac.pipeline.window_tracking.Prior"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Prior</span></code></a>(time, mean, information)</p></td>
+<td><p>A Gaussian on the knot at <code class="docutils literal notranslate"><span class="pre">time</span></code>, in information form.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrajectoryWindow</span></code></a>(t0, x0, p0, config)</p></td>
+<td><p>One track's knots in the window, the factors on them, and the solution.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.WindowTracker" title="aerial_isac.pipeline.window_tracking.WindowTracker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WindowTracker</span></code></a>(config, nodes, links)</p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">MultistaticTracker</span></code> with each track's state estimated on a sliding window of its trajectory (<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrajectoryWindow</span></code></a>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.Measurement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">Measurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">carrier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#Measurement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.Measurement" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One detection a track took: its scan’s time and link geometry, the
+measured bistatic range (and rate) and their standard deviations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time</strong> (<em>float</em>)</p></li>
+<li><p><strong>z</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>std</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>tx</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rx</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>key</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>carrier</strong> (<em>tuple</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.Measurement.carrier">
+<span class="sig-name descname"><span class="pre">carrier</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.Measurement.carrier" title="Link to this definition">#</a></dt>
+<dd><p>the knot times it was carried from, and how
+(<code class="xref py py-meth docutils literal notranslate"><span class="pre">TrajectoryWindow._carrier_pair()</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Cache</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.Measurement.key">
+<span class="sig-name descname"><span class="pre">key</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.Measurement.key" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(scan</span> <span class="pre">time,</span> <span class="pre">link,</span> <span class="pre">detection</span> <span class="pre">index)</span></code>, as <code class="xref py py-attr docutils literal notranslate"><span class="pre">Track.taken</span></code> has it.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.Prior">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">Prior</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">information</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#Prior"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.Prior" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A Gaussian on the knot at <code class="docutils literal notranslate"><span class="pre">time</span></code>, in information form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time</strong> (<em>float</em>)</p></li>
+<li><p><strong>mean</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>information</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">TrajectoryWindow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One track’s knots in the window, the factors on them, and the solution.</p>
+<p>The knots lie <code class="docutils literal notranslate"><span class="pre">window_knot_interval_s</span></code> apart from the track’s birth.
+Factors refer to them by time, so that removing the oldest knot, or
+joining two windows, renumbers nothing; a factor at a time between two
+knots is on both, through the interpolation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t0</strong> (<em>float</em>)</p></li>
+<li><p><strong>x0</strong> (<em>np.ndarray</em>)</p></li>
+<li><p><strong>p0</strong> (<em>np.ndarray</em>)</p></li>
+<li><p><strong>config</strong> (<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.TrackingConfig" title="aerial_isac.pipeline.tracking.TrackingConfig"><em>TrackingConfig</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.add_knot">
+<span class="sig-name descname"><span class="pre">add_knot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.add_knot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.add_knot" title="Link to this definition">#</a></dt>
+<dd><p>A knot at <code class="docutils literal notranslate"><span class="pre">t</span></code>, after the last, started at the motion model’s
+prediction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>t</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.cost">
+<span class="sig-name descname"><span class="pre">cost</span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.cost" title="Link to this definition">#</a></dt>
+<dd><p>Sum of the squared whitened residuals at the solution.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.cov_diag">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cov_diag</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.cov_diag" title="Link to this definition">#</a></dt>
+<dd><p>Each knot’s covariance at the solution, <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">6,</span> <span class="pre">6)</span></code>, of the solved window.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.cov_next">
+<span class="sig-name descname"><span class="pre">cov_next</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.cov_next" title="Link to this definition">#</a></dt>
+<dd><p>The cross-covariance of each knot and the next, <code class="docutils literal notranslate"><span class="pre">(n</span> <span class="pre">-</span> <span class="pre">1,</span> <span class="pre">6,</span> <span class="pre">6)</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.damping">
+<span class="sig-name descname"><span class="pre">damping</span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.damping" title="Link to this definition">#</a></dt>
+<dd><p>Levenberg-Marquardt damping, carried from one solve to the next
+(<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.solve_windows" title="aerial_isac.pipeline.window_tracking.solve_windows"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_windows()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.iterations">
+<span class="sig-name descname"><span class="pre">iterations</span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.iterations" title="Link to this definition">#</a></dt>
+<dd><p>Levenberg-Marquardt iterations of the last solve.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.manoeuvres">
+<span class="sig-name descname"><span class="pre">manoeuvres</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.manoeuvres" title="Link to this definition">#</a></dt>
+<dd><p>their
+process noise is <code class="docutils literal notranslate"><span class="pre">window_rejoin_maneuver_scale</span></code> times the model’s,
+and the knots inside have a zero-mean prior on horizontal velocity of
+spread <code class="docutils literal notranslate"><span class="pre">max_speed_mps</span></code>, so that the looser motion model cannot
+bridge a gap faster than the target goes. A joined window has one,
+across the gap it bridges.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Spans <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> whose motion factors allow a manoeuvre</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.marginalise_before">
+<span class="sig-name descname"><span class="pre">marginalise_before</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.marginalise_before"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.marginalise_before" title="Link to this definition">#</a></dt>
+<dd><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.marginalise_windows" title="aerial_isac.pipeline.window_tracking.marginalise_windows"><code class="xref py py-func docutils literal notranslate"><span class="pre">marginalise_windows()</span></code></a> of this window alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>t</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.mean_at">
+<span class="sig-name descname"><span class="pre">mean_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.mean_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.mean_at" title="Link to this definition">#</a></dt>
+<dd><p>The current estimate of the state at <code class="docutils literal notranslate"><span class="pre">t</span></code>, solved or not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>t</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.measurement_fit">
+<span class="sig-name descname"><span class="pre">measurement_fit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.measurement_fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.measurement_fit" title="Link to this definition">#</a></dt>
+<dd><p>The measurements’ share of the cost at the current estimate, and
+their number of dimensions: how well the noise model fits them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[float, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.next_knot_time">
+<span class="sig-name descname"><span class="pre">next_knot_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">knot_s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.next_knot_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.next_knot_time" title="Link to this definition">#</a></dt>
+<dd><p>The time of the knot after the last, <code class="docutils literal notranslate"><span class="pre">knot_s</span></code> on from it,
+counted from <a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.origin" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow.origin"><code class="xref py py-attr docutils literal notranslate"><span class="pre">origin</span></code></a> so that no rounding accumulates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>knot_s</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.origin">
+<span class="sig-name descname"><span class="pre">origin</span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.origin" title="Link to this definition">#</a></dt>
+<dd><p>The track’s birth, which every knot is a whole number of knot
+intervals from (<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.next_knot_time" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow.next_knot_time"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_knot_time()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.predicted_measurement">
+<span class="sig-name descname"><span class="pre">predicted_measurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">without</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.predicted_measurement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.predicted_measurement" title="Link to this definition">#</a></dt>
+<dd><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.predicted_measurements" title="aerial_isac.pipeline.window_tracking.predicted_measurements"><code class="xref py py-func docutils literal notranslate"><span class="pre">predicted_measurements()</span></code></a> of this window alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t</strong> (<em>float</em>)</p></li>
+<li><p><strong>tx</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rx</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>without</strong> (<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.Measurement" title="aerial_isac.pipeline.window_tracking.Measurement"><em>Measurement</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<em>ndarray</em>, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">since</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.snapshot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.snapshot" title="Link to this definition">#</a></dt>
+<dd><p>The knots from <code class="docutils literal notranslate"><span class="pre">since</span></code> on, of the solved window, as a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">StateWindow</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>since</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.StateWindow" title="aerial_isac.pipeline.tracking.StateWindow"><em>StateWindow</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.solve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.solve" title="Link to this definition">#</a></dt>
+<dd><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.solve_windows" title="aerial_isac.pipeline.window_tracking.solve_windows"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_windows()</span></code></a> of this window alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>iterations</strong> (<em>int</em><em> | </em><em>None</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.state_at">
+<span class="sig-name descname"><span class="pre">state_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#TrajectoryWindow.state_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.state_at" title="Link to this definition">#</a></dt>
+<dd><p>The state at <code class="docutils literal notranslate"><span class="pre">t</span></code> and its covariance, of the solved window.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>t</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<em>ndarray</em>, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.velocity_cov">
+<span class="sig-name descname"><span class="pre">velocity_cov</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.velocity_cov" title="Link to this definition">#</a></dt>
+<dd><p>Each knot’s horizontal velocity covariance at the last solve, by
+time: how sure the extent’s orientation is (<code class="docutils literal notranslate"><span class="pre">target_half_width_m</span></code>).
+Kept while a factor added since awaits a solve, so that the
+linearisation has one; a knot without one takes the newest.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.TrajectoryWindow.x">
+<span class="sig-name descname"><span class="pre">x</span></span><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.x" title="Link to this definition">#</a></dt>
+<dd><p>The knots’ current estimates, <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">6)</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.WindowTracker">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">WindowTracker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">links</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#WindowTracker"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.WindowTracker" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.MultistaticTracker" title="aerial_isac.pipeline.tracking.MultistaticTracker"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultistaticTracker</span></code></a></p>
+<p><code class="xref py py-class docutils literal notranslate"><span class="pre">MultistaticTracker</span></code> with each track’s state estimated on a
+sliding window of its trajectory (<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrajectoryWindow</span></code></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.TrackingConfig" title="aerial_isac.pipeline.tracking.TrackingConfig"><em>TrackingConfig</em></a>)</p></li>
+<li><p><strong>nodes</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>np.ndarray</em><em>]</em>)</p></li>
+<li><p><strong>links</strong> (<em>Sequence</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.joined_window">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">joined_window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lost</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">knot_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gap</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#joined_window"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.joined_window" title="Link to this definition">#</a></dt>
+<dd><p>One window holding both windows’ factors, for a new track that
+continues a lost one: the lost window’s knots and then the gap’s, every
+<code class="docutils literal notranslate"><span class="pre">knot_s</span></code>, up to half a knot before the new one’s birth, then the new
+window’s. The birth knot holds the new track’s prior and so stays
+wherever the birth falls, also before the lost window’s last knot when
+the lost track coasted past it; the lost window’s first knot, which holds
+its prior, stays too. <code class="docutils literal notranslate"><span class="pre">gap</span></code>, from
+the lost track’s last measurement to the new one’s first, may hold a
+manoeuvre (<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.manoeuvres" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow.manoeuvres"><code class="xref py py-attr docutils literal notranslate"><span class="pre">TrajectoryWindow.manoeuvres</span></code></a>): a target is often lost
+where it turns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lost</strong> (<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><em>TrajectoryWindow</em></a>)</p></li>
+<li><p><strong>new</strong> (<a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><em>TrajectoryWindow</em></a>)</p></li>
+<li><p><strong>knot_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>gap</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><em>TrajectoryWindow</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.marginalise_windows">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">marginalise_windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">windows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#marginalise_windows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.marginalise_windows" title="Link to this definition">#</a></dt>
+<dd><p>Remove each solved window’s knots before <code class="docutils literal notranslate"><span class="pre">t</span></code>, keeping at least one:
+the factors on the oldest knot, linearised at the current estimate,
+become a prior on the next by a Schur complement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>windows</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><em>TrajectoryWindow</em></a><em>]</em>)</p></li>
+<li><p><strong>t</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.measurement_model_batch">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">measurement_model_batch</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">states</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">use_range_rate</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">half_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">half_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">velocity_cov</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#measurement_model_batch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.measurement_model_batch" title="Link to this definition">#</a></dt>
+<dd><p><a class="reference internal" href="aerial_isac.pipeline.tracking.html#aerial_isac.pipeline.tracking.measurement_model" title="aerial_isac.pipeline.tracking.measurement_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">measurement_model()</span></code></a> of <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">6)</span></code> states on
+their links, <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> positions each, the horizontal velocities of
+covariance <code class="docutils literal notranslate"><span class="pre">velocity_cov</span></code> <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">2,</span> <span class="pre">2)</span></code>: <code class="docutils literal notranslate"><span class="pre">(zhat</span> <span class="pre">(n,</span> <span class="pre">m),</span> <span class="pre">H</span> <span class="pre">(n,</span> <span class="pre">m,</span> <span class="pre">6))</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>states</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>tx</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rx</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>use_range_rate</strong> (<em>bool</em>)</p></li>
+<li><p><strong>half_length</strong> (<em>float</em>)</p></li>
+<li><p><strong>half_width</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<em>ndarray</em>, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.predicted_measurements">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">predicted_measurements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">windows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">without</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#predicted_measurements"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.predicted_measurements" title="Link to this definition">#</a></dt>
+<dd><p>The measurement each solved window predicts at its time on its link
+<code class="docutils literal notranslate"><span class="pre">(m,</span> <span class="pre">3)</span></code>, and its covariance, measurement noise excluded: <code class="docutils literal notranslate"><span class="pre">(zhat</span> <span class="pre">(m,</span>
+<span class="pre">d),</span> <span class="pre">cov</span> <span class="pre">(m,</span> <span class="pre">d,</span> <span class="pre">d))</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">without</span></code> takes one of a window’s measurements out, at its time on its
+link: the prediction is the one the window would make had it never had it
+(leave one out), so that a measurement is not judged by a state it has
+itself pulled. With <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">J</span> <span class="pre">C</span> <span class="pre">J^T</span></code> the measurement’s share of the state
+covariance and <code class="docutils literal notranslate"><span class="pre">S</span></code> its noise, its residual <code class="docutils literal notranslate"><span class="pre">r</span></code> becomes <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">(S</span> <span class="pre">-</span>
+<span class="pre">A)^-1</span> <span class="pre">r</span></code> and the prediction’s covariance <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">(S</span> <span class="pre">-</span> <span class="pre">A)^-1</span> <span class="pre">S</span> <span class="pre">-</span> <span class="pre">S</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>windows</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><em>TrajectoryWindow</em></a><em>]</em>)</p></li>
+<li><p><strong>times</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em>)</p></li>
+<li><p><strong>tx</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>rx</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>without</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.Measurement" title="aerial_isac.pipeline.window_tracking.Measurement"><em>Measurement</em></a><em> | </em><em>None</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<em>ndarray</em>, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="aerial_isac.pipeline.window_tracking.solve_windows">
+<span class="sig-prename descclassname"><span class="pre">aerial_isac.pipeline.window_tracking.</span></span><span class="sig-name descname"><span class="pre">solve_windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">windows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/aerial_isac/pipeline/window_tracking.html#solve_windows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#aerial_isac.pipeline.window_tracking.solve_windows" title="Link to this definition">#</a></dt>
+<dd><p>Solve every window with factors added since it was last solved, all
+together, by Levenberg-Marquardt from the current estimates; then the
+covariance blocks at the solution. Each window’s result is the one it
+would have alone.</p>
+<p>Each window carries its damping <code class="docutils literal notranslate"><span class="pre">lambda</span></code> between solves: its step
+solves the normal equations with every state’s curvature, the diagonal
+of <code class="docutils literal notranslate"><span class="pre">H</span></code>, raised by <code class="docutils literal notranslate"><span class="pre">lambda</span></code> times itself (Marquardt’s scaling, which
+leaves the step independent of the states’ units, metres and metres per
+second). A step that lowers the cost is taken, and <code class="docutils literal notranslate"><span class="pre">lambda</span></code> follows
+how well the linearisation predicted the decrease, the ratio <code class="docutils literal notranslate"><span class="pre">rho</span></code> of
+the actual to the predicted: it is multiplied by <code class="docutils literal notranslate"><span class="pre">max(1/3,</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">(2</span> <span class="pre">rho</span> <span class="pre">-</span>
+<span class="pre">1)^3)</span></code> (Nielsen), a third when the prediction held, up to twice when
+the step gained little of it. A step that does not lower the cost
+raises <code class="docutils literal notranslate"><span class="pre">lambda</span></code> tenfold and is tried again, at most
+<code class="xref py py-data docutils literal notranslate"><span class="pre">_MAX_BACKTRACK</span></code> times, after which the window has stalled. A
+window settles once a step’s predicted decrease, taken or not, or a
+taken step’s actual decrease is at most <code class="docutils literal notranslate"><span class="pre">window_tolerance</span></code>: the step
+then moves the estimate by about the square root of it in standard
+deviations, and the cost no longer resolves it. <code class="docutils literal notranslate"><span class="pre">iterations</span></code>
+(<code class="docutils literal notranslate"><span class="pre">window_iterations</span></code>) caps the iterations of a window that neither
+settles nor stalls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>windows</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow" title="aerial_isac.pipeline.window_tracking.TrajectoryWindow"><em>TrajectoryWindow</em></a><em>]</em>)</p></li>
+<li><p><strong>iterations</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aerial_isac.pipeline.tracking.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">aerial_isac.pipeline.tracking</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../CHANGELOG.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Changelog</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.Measurement"><code class="docutils literal notranslate"><span class="pre">Measurement</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.Measurement.carrier"><code class="docutils literal notranslate"><span class="pre">carrier</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.Measurement.key"><code class="docutils literal notranslate"><span class="pre">key</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.Prior"><code class="docutils literal notranslate"><span class="pre">Prior</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow"><code class="docutils literal notranslate"><span class="pre">TrajectoryWindow</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.add_knot"><code class="docutils literal notranslate"><span class="pre">add_knot()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.cost"><code class="docutils literal notranslate"><span class="pre">cost</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.cov_diag"><code class="docutils literal notranslate"><span class="pre">cov_diag</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.cov_next"><code class="docutils literal notranslate"><span class="pre">cov_next</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.damping"><code class="docutils literal notranslate"><span class="pre">damping</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.iterations"><code class="docutils literal notranslate"><span class="pre">iterations</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.manoeuvres"><code class="docutils literal notranslate"><span class="pre">manoeuvres</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.marginalise_before"><code class="docutils literal notranslate"><span class="pre">marginalise_before()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.mean_at"><code class="docutils literal notranslate"><span class="pre">mean_at()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.measurement_fit"><code class="docutils literal notranslate"><span class="pre">measurement_fit()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.next_knot_time"><code class="docutils literal notranslate"><span class="pre">next_knot_time()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.origin"><code class="docutils literal notranslate"><span class="pre">origin</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.predicted_measurement"><code class="docutils literal notranslate"><span class="pre">predicted_measurement()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.snapshot"><code class="docutils literal notranslate"><span class="pre">snapshot()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.solve"><code class="docutils literal notranslate"><span class="pre">solve()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.state_at"><code class="docutils literal notranslate"><span class="pre">state_at()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.velocity_cov"><code class="docutils literal notranslate"><span class="pre">velocity_cov</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.TrajectoryWindow.x"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.WindowTracker"><code class="docutils literal notranslate"><span class="pre">WindowTracker</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.joined_window"><code class="docutils literal notranslate"><span class="pre">joined_window()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.marginalise_windows"><code class="docutils literal notranslate"><span class="pre">marginalise_windows()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.measurement_model_batch"><code class="docutils literal notranslate"><span class="pre">measurement_model_batch()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.predicted_measurements"><code class="docutils literal notranslate"><span class="pre">predicted_measurements()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aerial_isac.pipeline.window_tracking.solve_windows"><code class="docutils literal notranslate"><span class="pre">solve_windows()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

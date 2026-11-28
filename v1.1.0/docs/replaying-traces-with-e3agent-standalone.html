@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Replaying Traces with E3 Agent Standalone &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/replaying-traces-with-e3agent-standalone';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface" href="running-ota-with-oai.html" />
+    <link rel="prev" title="Generating Traces from a Simulated Channel" href="generating-traces.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Replaying Traces with E3 Agent Standalone</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="replaying-traces-with-e3-agent-standalone">
+<h1>Replaying Traces with E3 Agent Standalone<a class="headerlink" href="#replaying-traces-with-e3-agent-standalone" title="Link to this heading">#</a></h1>
+<p>This guide runs the ISAC sensing dApps on a recorded or simulated trace instead
+of a live radio. The
+<a class="reference external" href="https://github.com/NVIDIA/aerial-cuda-accelerated-ran/tree/main/cuPHY-CP/e3agent-standalone">E3 Agent Standalone</a>
+plays a <code class="docutils literal notranslate"><span class="pre">.trace</span></code> file back into the same shared memory buffers a live Aerial L1
+would fill, so a dApp subscribes and processes the SRS exactly as it does over
+the air. No gNB, no UE and no L1.</p>
+<p>Two dApps run on the same traces:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../dapps/isac-dapp-001/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">isac-dapp-001</span></code></span></a>: the Range-Doppler map of
+one UE.</p></li>
+<li><p><a class="reference internal" href="../dapps/isac-dapp-002/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">isac-dapp-002</span></code></span></a>: a map and detections per
+UE, and multistatic tracking across all of them.</p></li>
+</ul>
+<p>Use this flow to develop and debug sensing algorithms, to reproduce a recorded
+capture, or to validate a simulated scenario end-to-end. It is the offline
+counterpart of <a class="reference internal" href="running-ota-with-oai.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">running-ota-with-oai.md</span></code></span></a>: same dApps,
+same configs, different data source.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>E3 Agent Standalone</strong>, built and runnable, following its own
+<a class="reference external" href="https://github.com/NVIDIA/aerial-cuda-accelerated-ran/tree/main/cuPHY-CP/e3agent-standalone">README</a>.
+All of its commands below run from <code class="docutils literal notranslate"><span class="pre">cuPHY-CP/e3agent-standalone/</span></code> in your
+<code class="docutils literal notranslate"><span class="pre">aerial-cuda-accelerated-ran</span></code> checkout. The dataset traces are format 1.2
+(<code class="docutils literal notranslate"><span class="pre">trace.format_version</span></code> in each run’s <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code>), so use an agent that
+reads it (e.g., Aerial CUDA-Accelerated RAN 26-2.1).</p></li>
+<li><p><strong>This SDK</strong>, with the dApp you want to run built. See its README,
+<a class="reference internal" href="../dapps/isac-dapp-001/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">isac-dapp-001</span></code></span></a> or
+<a class="reference internal" href="../dapps/isac-dapp-002/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">isac-dapp-002</span></code></span></a>.</p></li>
+</ol>
+</section>
+<section id="get-a-trace">
+<span id="1-get-a-trace"></span><h2>1. Get a trace<a class="headerlink" href="#get-a-trace" title="Link to this heading">#</a></h2>
+<p>A trace is a single self-describing binary carrying SRS I/Q and its timing. Each
+source pairs with a dApp and a config that match how the trace was made:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Trace source</p></th>
+<th class="head"><p>Produced by</p></th>
+<th class="head"><p>UEs</p></th>
+<th class="head"><p>dApp and config</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Simulated channel</p></td>
+<td><p><a class="reference internal" href="generating-traces.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">generating-traces.md</span></code></span></a></p></td>
+<td><p>1</p></td>
+<td><p>001, <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/simulation/dapp-001-trace-replay.json"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">simulation/dapp-001-trace-replay.json</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulated trajectory</p></td>
+<td><p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/src/aerial_isac/pipeline/rt/run_trajectory_sim.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">aerial_isac.pipeline.rt.run_trajectory_sim</span></code></span></a></p></td>
+<td><p>1</p></td>
+<td><p>001, <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/simulation/dapp-001-trace-replay.json"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">simulation/dapp-001-trace-replay.json</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Dataset run 001 (Scene A)</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/datasets/nvidia/aerial-isac-srs-iq">Hugging Face dataset</a></p></td>
+<td><p>1</p></td>
+<td><p>001, <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/ota/dapp-001-trace-replay.json"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ota/dapp-001-trace-replay.json</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dataset runs 002 to 009 (Scene B)</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/datasets/nvidia/aerial-isac-srs-iq">Hugging Face dataset</a></p></td>
+<td><p>4</p></td>
+<td><p>002, <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/ota/dapp-002-trace-replay.json"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ota/dapp-002-trace-replay.json</span></code></span></a> with the run’s directory</p></td>
+</tr>
+<tr class="row-even"><td><p>Your own capture</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clickhouse_to_trace.py</span></code>, below</p></td>
+<td><p>any</p></td>
+<td><p>001 with <code class="docutils literal notranslate"><span class="pre">ota/dapp-001-trace-replay.json</span></code>, or 002</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To generate a simulated trace, from the SDK root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>aerial-isac<span class="w"> </span>generate-trace<span class="w"> </span>-o<span class="w"> </span>sim_srs.trace<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num-slots<span class="w"> </span><span class="m">400</span><span class="w"> </span>--target-range<span class="w"> </span><span class="m">6</span><span class="w"> </span>--target-velocity<span class="w"> </span><span class="m">1</span>.0
+</pre></div>
+</div>
+<p>The dataset is large, so download only the runs you need. Run 001 is one UE with
+people and a car:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/.venvs/hf<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/.venvs/hf/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s1">'huggingface_hub[cli]'</span><span class="w">    </span><span class="c1"># provides the hf command</span>
+hf<span class="w"> </span>download<span class="w"> </span>nvidia/aerial-isac-srs-iq<span class="w"> </span>--repo-type<span class="w"> </span>dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include<span class="w"> </span><span class="s1">'data/aerial-isac-srs-iq-001/*'</span><span class="w"> </span>--local-dir<span class="w"> </span>~/aerial-isac-srs-iq
+</pre></div>
+</div>
+<p>Runs 002 to 009 are four UEs and one O-RU around a marked area, with people, a
+car and a robot; the dataset card lists what each run holds. Here run 004, one
+person walking a zig-zag path:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hf<span class="w"> </span>download<span class="w"> </span>nvidia/aerial-isac-srs-iq<span class="w"> </span>--repo-type<span class="w"> </span>dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include<span class="w"> </span><span class="s1">'data/aerial-isac-srs-iq-004/*'</span><span class="w"> </span>--local-dir<span class="w"> </span>~/aerial-isac-srs-iq
+</pre></div>
+</div>
+<p>To record your own, export an Aerial Data Lake capture with the agent’s
+<code class="docutils literal notranslate"><span class="pre">scripts/clickhouse_to_trace.py</span></code>, run from <code class="docutils literal notranslate"><span class="pre">cuPHY-CP/e3agent-standalone/</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/clickhouse_to_trace.py<span class="w"> </span>-o<span class="w"> </span>data/my_capture.trace<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--since<span class="w"> </span><span class="s1">'2026-06-23 14:00:00'</span><span class="w"> </span>--until<span class="w"> </span><span class="s1">'2026-06-23 14:05:00'</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--limit</span> <span class="pre">N</span></code> caps the export to the first N slots instead of a time window, and
+<code class="docutils literal notranslate"><span class="pre">--cells</span></code> selects a single cell from a multi-cell capture. For dApp 001, start
+from <code class="docutils literal notranslate"><span class="pre">examples/ota/dapp-001-trace-replay.json</span></code> with <code class="docutils literal notranslate"><span class="pre">slot_rate_hz</span></code> and
+<code class="docutils literal notranslate"><span class="pre">carrier_freq_hz</span></code> set to match the deployment that recorded it. For dApp 002,
+write the site and UE map of Step 3 by hand, since an export carries no IMSIs.</p>
+</section>
+<section id="configure-e3-agent-standalone">
+<span id="2-configure-e3-agent-standalone"></span><h2>2. Configure E3 Agent Standalone<a class="headerlink" href="#configure-e3-agent-standalone" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">restart_e3agent_standalone.sh</span> <span class="pre">-t</span> <span class="pre">PATH</span></code> replays the trace at <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, which can be
+any file on the host; the agent mounts it read only. Two more flags are useful
+here:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--loops</span> <span class="pre">N</span></code>: passes over the trace, 0 (the default) to repeat it forever.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--wait-subscriber</span></code>: start each pass when the dApp subscribes, and from the
+first slot again once it unsubscribes, so the dApp sees the trace from its
+start.</p></li>
+</ul>
+<p>The flags override <code class="docutils literal notranslate"><span class="pre">config/e3agent-standalone.example.yaml</span></code>, which holds the
+same settings under <code class="docutils literal notranslate"><span class="pre">replay</span></code>; see the agent’s README for every key.</p>
+<p>Pacing follows the timestamps recorded in the trace, so the dApp sees the same
+slot cadence as the capture or simulation. The agent serves E3AP on ports 5555,
+5556 and 5557, which are the ports the dApps expect.</p>
+</section>
+<section id="configure-the-isac-dapp">
+<span id="3-configure-the-isac-dapp"></span><h2>3. Configure the ISAC dApp<a class="headerlink" href="#configure-the-isac-dapp" title="Link to this heading">#</a></h2>
+<p>Both dApps ship a <code class="docutils literal notranslate"><span class="pre">config/e3_config.json</span></code> that already points at the agent
+(<code class="docutils literal notranslate"><span class="pre">deployment.ipc_mode:</span> <span class="pre">container:e3agent-standalone</span></code>), so nothing needs changing
+there. The app config is selected with <code class="docutils literal notranslate"><span class="pre">-a</span></code>.</p>
+<section id="isac-dapp-001">
+<h3>isac-dapp-001<a class="headerlink" href="#isac-dapp-001" title="Link to this heading">#</a></h3>
+<p>Select the profile that matches your trace. The dApp regenerates the SRS pilot
+and despreads it, so these keys under <code class="docutils literal notranslate"><span class="pre">application.isac_rd</span></code> <strong>must match</strong> how
+the trace was produced, or the range/velocity axes will not line up:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">slot_rate_hz</span></code>: the trace’s SRS cadence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">carrier_freq_hz</span></code>, <code class="docutils literal notranslate"><span class="pre">subcarrier_spacing_hz</span></code>: its carrier and SCS.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">srs.seq</span></code>: the SRS pilot parameters.</p></li>
+</ul>
+<p>Both shipped profiles are already consistent with their trace source, so in
+practice you only edit these when generating a trace with non-default pilot or
+timing settings. See
+<a class="reference internal" href="../dapps/isac-dapp-001/README.html#config-profiles"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">dapps/isac-dapp-001/README.md</span></code></span></a>.</p>
+</section>
+<section id="isac-dapp-002">
+<h3>isac-dapp-002<a class="headerlink" href="#isac-dapp-002" title="Link to this heading">#</a></h3>
+<p>The dApp reads each UE’s SRS pilot from the telemetry, so no pilot keys are
+needed. The shipped <code class="docutils literal notranslate"><span class="pre">slot_rate_hz</span></code> (400), <code class="docutils literal notranslate"><span class="pre">carrier_hz</span></code> and <code class="docutils literal notranslate"><span class="pre">scs_hz</span></code> match the
+Scene B runs.</p>
+<p>To track, the dApp needs where each UE stands and which RNTI is which UE (see
+<a class="reference internal" href="../dapps/isac-dapp-002/README.html#site-and-ue-map"><span class="std std-ref">Site and UE map</span></a>). A dataset
+run carries both, with <code class="docutils literal notranslate"><span class="pre">network.json</span></code> as the site file and <code class="docutils literal notranslate"><span class="pre">ue_map.csv</span></code> naming
+the IMSI each RNTI held over the run. <code class="docutils literal notranslate"><span class="pre">restart_script.sh</span> <span class="pre">-r</span> <span class="pre">RUN_DIR</span></code> mounts the
+run’s directory read only and uses the two in place of the app config’s
+<code class="docutils literal notranslate"><span class="pre">site_file</span></code> and <code class="docutils literal notranslate"><span class="pre">ue_map_file</span></code>, so nothing needs copying.</p>
+<p><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/examples/ota/dapp-002-trace-replay.json"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">examples/ota/dapp-002-trace-replay.json</span></code></span></a>
+is the app config for the Scene B runs, with the settings of the offline
+<a class="reference internal" href="../examples/ota/README.html#results"><span class="std std-ref">Scene B results</span></a> for
+people. The dApp tracks with the EKF only, so it matches their EKF column. The
+car runs 005 and 006 were measured with <code class="docutils literal notranslate"><span class="pre">car-ekf.json</span></code> and a clutter map
+instead, so the profile does not reproduce their results.</p>
+</section>
+</section>
+<section id="run-end-to-end">
+<span id="4-run-end-to-end"></span><h2>4. Run end-to-end<a class="headerlink" href="#run-end-to-end" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Start the agent on the trace, from <code class="docutils literal notranslate"><span class="pre">cuPHY-CP/e3agent-standalone/</span></code>. Here run
+004:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">RUN</span><span class="o">=</span>~/aerial-isac-srs-iq/data/aerial-isac-srs-iq-004
+./restart_e3agent_standalone.sh<span class="w"> </span>--wait-subscriber<span class="w"> </span>-t<span class="w"> </span><span class="nv">$RUN</span>/srs_iq.trace
+</pre></div>
+</div>
+<p>For run 001, a simulated trace or your own capture, pass its path instead,
+such as <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">data/my_capture.trace</span></code>.</p>
+</li>
+<li><p>Start the dApp that matches the trace, from the SDK root.
+dApp 001 on run 001:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>dapps/isac-dapp-001
+./restart_script.sh<span class="w"> </span>-a<span class="w"> </span>../../examples/ota/dapp-001-trace-replay.json
+</pre></div>
+</div>
+<p>On a simulated trace, pass <code class="docutils literal notranslate"><span class="pre">../../examples/simulation/dapp-001-trace-replay.json</span></code> instead.
+dApp 002 on run 004, in a shell with the same <code class="docutils literal notranslate"><span class="pre">RUN</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>dapps/isac-dapp-002
+./restart_script.sh<span class="w"> </span>-a<span class="w"> </span>../../examples/ota/dapp-002-trace-replay.json<span class="w"> </span>-r<span class="w"> </span><span class="nv">$RUN</span>
+</pre></div>
+</div>
+</li>
+<li><p>Open the ISAC dApp visualizer at <code class="docutils literal notranslate"><span class="pre">http://localhost:5001</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">http://&lt;server-ip&gt;:5001</span></code> from another machine.</p></li>
+<li><p>Watch the maps. dApp 001 shows a static line-of-sight ridge, plus a moving
+peak at each target’s range and velocity. dApp 002 shows one tile per UE, and
+the tracks on the site plan once each target is confirmed.</p></li>
+</ol>
+</section>
+<section id="verify">
+<h2>Verify<a class="headerlink" href="#verify" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">--wait-subscriber</span></code>, the agent waits for the dApp, then logs each pass
+over the trace as it ends. On run 004:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[E3][INF][tag 0] replay: waiting for an E3 subscription
+[E3][INF][tag 0] replay: pass 0 emitted 52352 slots
+</pre></div>
+</div>
+</li>
+<li><p>dApp 001 fills its slow-time window, then emits one map per stride:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[ISAC-RD][V] WARMUP   SFN/Slot: 741/4 fill: 12/40 stride: 12/20 n_rx=4
+[ISAC-RD][V] CRUISING SFN/Slot: 742/9 fill: 40/40 stride: 10/20 n_rx=4
+</pre></div>
+</div>
+</li>
+<li><p>dApp 002 maps the RNTIs and builds one tracker link per UE, then logs each
+UE’s SRS seat as it first appears, and an <code class="docutils literal notranslate"><span class="pre">EMIT</span></code> line per map with its
+detections (<code class="docutils literal notranslate"><span class="pre">obs</span></code>) and latency:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[ISAC-SRS INIT] 4 RNTIs mapped to IMSIs; tracking 4 links
+[ISAC-SRS] cell 51 rnti 4926: symbol row 0, comb 2/0, cs 0, sequence 40, 1632 tones
+</pre></div>
+</div>
+</li>
+<li><p>If nothing shows, confirm the dApp connected to the agent (its log reports the
+subscription, and <code class="docutils literal notranslate"><span class="pre">deployment.ipc_mode</span></code> plus the agent ports in <code class="docutils literal notranslate"><span class="pre">e3_config.json</span></code>
+must match the running agent) and that the trace carries SRS I/Q. For dApp 001,
+check that the profile’s <code class="docutils literal notranslate"><span class="pre">slot_rate_hz</span></code> and <code class="docutils literal notranslate"><span class="pre">srs.seq</span></code> match the trace. For
+dApp 002, <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">RNTIs</span> <span class="pre">mapped</span></code> or <code class="docutils literal notranslate"><span class="pre">tracking</span> <span class="pre">off</span></code> means no UE map or no site file:
+pass the run’s directory with <code class="docutils literal notranslate"><span class="pre">-r</span></code>.</p></li>
+</ul>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>One cell.</strong> Both dApps process a single cell, so export one cell with
+<code class="docutils literal notranslate"><span class="pre">--cells</span></code> if your capture has more. dApp 001 senses one UE of it (see
+<a class="reference internal" href="../dapps/isac-dapp-001/README.html#ue-selection"><span class="std std-ref">UE selection</span></a>); dApp 002 senses
+every UE.</p></li>
+<li><p><strong>Loops restart the window.</strong> By default the trace repeats. dApp 001 sees a
+slot gap at the seam, resets its buffer and briefly returns to <code class="docutils literal notranslate"><span class="pre">WARMUP</span></code>.
+dApp 002 sees the slot time step back and starts its UEs and tracks afresh.</p></li>
+<li><p><strong>Config and trace edits need no rebuild.</strong> The agent mounts its <code class="docutils literal notranslate"><span class="pre">config/</span></code> and
+the trace’s directory, and the dApp mounts its <code class="docutils literal notranslate"><span class="pre">config/</span></code> and the run’s
+directory, so only source changes require <code class="docutils literal notranslate"><span class="pre">-b</span></code>.</p></li>
+<li><p><strong>Same dApps over the air.</strong> The identical dApps and config structure run
+against a live gNB, see <a class="reference internal" href="running-ota-with-oai.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">running-ota-with-oai.md</span></code></span></a>.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/NVIDIA/aerial-cuda-accelerated-ran/tree/main/cuPHY-CP/e3agent-standalone">E3 Agent Standalone</a>
+and its
+<a class="reference external" href="https://github.com/NVIDIA/aerial-cuda-accelerated-ran/blob/main/cuPHY-CP/e3agent-standalone/docs/trace_format.md">trace format</a></p></li>
+<li><p><a class="reference internal" href="generating-traces.html"><span class="std std-doc">Generating traces</span></a></p></li>
+<li><p><a class="reference external" href="https://huggingface.co/datasets/nvidia/aerial-isac-srs-iq">SRS I/Q dataset</a></p></li>
+<li><p><a class="reference internal" href="../dapps/isac-dapp-001/README.html"><span class="std std-doc">ISAC dApp 001</span></a> and
+<a class="reference internal" href="../dapps/isac-dapp-002/README.html"><span class="std std-doc">ISAC dApp 002</span></a></p></li>
+<li><p><a class="reference internal" href="running-ota-with-oai.html"><span class="std std-doc">Running over the air with OAI</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="generating-traces.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Generating Traces from a Simulated Channel</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="running-ota-with-oai.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-a-trace">1. Get a trace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-e3-agent-standalone">2. Configure E3 Agent Standalone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-the-isac-dapp">3. Configure the ISAC dApp</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#isac-dapp-001">isac-dapp-001</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#isac-dapp-002">isac-dapp-002</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-end-to-end">4. Run end-to-end</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify">Verify</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

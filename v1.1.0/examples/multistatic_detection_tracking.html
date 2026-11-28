@@ -1,0 +1,1495 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="../_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/multistatic_detection_tracking';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="../_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)" href="bistatic_rd_monte_carlo.html" />
+    <link rel="prev" title="The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations" href="detection_intro.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../README.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="multistatic-detection-and-tracking-four-ues-one-base-station-targets-in-3-d">
+<h1>Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D<a class="headerlink" href="#multistatic-detection-and-tracking-four-ues-one-base-station-targets-in-3-d" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="bistatic_rd_monte_carlo.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">bistatic_rd_monte_carlo.ipynb</span></code></span></a> measures a target’s path length and range rate on one link, one UE illuminating one base station. One link places the target only on an ellipsoid around the two radios. This notebook adds links: four UEs sounding one base station, each a different bistatic geometry, whose ellipsoids cross at the target, and whose range rates together give its velocity. It runs the whole sensing pipeline of <code class="docutils literal notranslate"><span class="pre">docs/overview.md</span></code> on a simulated outdoor deployment, a person walking a loop around a 36 m x 10 m area: Sionna RT traces each link’s channel as the person moves, the <strong>detection stage</strong> turns each link’s channel estimate into observations – path lengths and range rates – and the <strong>tracking stage</strong> fuses the four links’ observations into the person’s position and velocity over time.</p>
+<p>On the way it shows:</p>
+<ul class="simple">
+<li><p>what four links can and cannot pin down, from the geometry alone, before any signal – height is the weak coordinate;</p></li>
+<li><p>what the four range-Doppler maps say together when they are fused with no detection and no memory, back-projected onto the ground, and why the pipeline detects first and tracks instead;</p></li>
+<li><p>the tracker at work, one snapshot at a time: which detection each track takes, which tracks are born, confirmed or ended, and why;</p></li>
+<li><p>how redundancy – a fourth link – keeps multipath from becoming targets, and why a link loses the person now and then;</p></li>
+<li><p>the same deployment on a site brought in from OpenStreetMap: the site of the dataset’s Scene B, on an NVIDIA campus;</p></li>
+<li><p>and, at the end, the same pipeline in a macro cell: a car driving through a city block, sensed by a base station on a rooftop.</p></li>
+</ul>
+<p>Every step is a call into the SDK, the same calls the command-line applications make; the notebook only sets up, calls and draws. The scenarios are the files in <code class="docutils literal notranslate"><span class="pre">examples/simulation</span></code>, one folder each. It needs a CUDA GPU for the ray tracing, and runs in a few minutes.</p>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogNorm</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.sensing.localization</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_fusion_grid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_tracks</span><span class="p">,</span> <span class="n">tracking</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.detection_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectionConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.plot_channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">backproject_maps</span><span class="p">,</span> <span class="n">fuse_maps</span><span class="p">,</span> <span class="n">snapshot_maps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.rt.run_rt_detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_run_summary</span><span class="p">,</span> <span class="n">run_from_config</span><span class="p">,</span> <span class="n">track_run</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.scenario_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">NetworkConfig</span><span class="p">,</span> <span class="n">RayTracingConfig</span><span class="p">,</span> <span class="n">SimulationConfig</span><span class="p">,</span> <span class="n">WorldConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.plot_tracks</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">draw_dop_map</span><span class="p">,</span>
+    <span class="n">draw_error_cdf</span><span class="p">,</span>
+    <span class="n">draw_error_distribution</span><span class="p">,</span>
+    <span class="n">draw_measurements_in_time</span><span class="p">,</span>
+    <span class="n">draw_nodes</span><span class="p">,</span>
+    <span class="n">draw_regions</span><span class="p">,</span>
+    <span class="n">draw_tracks</span><span class="p">,</span>
+    <span class="n">draw_tracks_in_time</span><span class="p">,</span>
+    <span class="n">draw_truth_paths</span><span class="p">,</span>
+    <span class="n">format_geometry</span><span class="p">,</span>
+    <span class="n">plot_localization_volume</span><span class="p">,</span>
+    <span class="n">shade_unsensed</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aerial_isac.pipeline.plot_channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_scenario_plan</span><span class="p">,</span> <span class="n">plot_tracking_snapshot</span>
+
+<span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+
+<span class="n">SCENARIOS</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"simulation"</span><span class="p">)</span>
+<span class="n">OUT</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"rt_detection_tracking_"</span><span class="p">))</span>
+<span class="n">DEVICE</span> <span class="o">=</span> <span class="s2">"cuda"</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-scenario">
+<h2>The scenario<a class="headerlink" href="#the-scenario" title="Link to this heading">#</a></h2>
+<p>Four configs describe it, as <code class="docutils literal notranslate"><span class="pre">examples/simulation/README.md</span></code> explains. Two are files in <code class="docutils literal notranslate"><span class="pre">examples/simulation/parking-lot</span></code>: the <strong>network</strong>, <code class="docutils literal notranslate"><span class="pre">network.json</span></code> – the radios, their links and numerology – and the <strong>world</strong>, <code class="docutils literal notranslate"><span class="pre">walk-world.json</span></code> – the scene and the person’s trajectory. The <strong>detection</strong> config, <code class="docutils literal notranslate"><span class="pre">examples/simulation/detection.json</span></code>, is shared by every scenario. The <strong>simulation</strong> config – which snapshots, how the rays are traced – is short enough to set here, with only what differs from its defaults. The scene is empty but for boxes: a ground plane, four cars parked nose to the north, and a facade.</p>
+<p>The four UEs are time-division multiplexed: each sounds its own SRS symbol of the uplink slot, some 36 us apart, which is nothing against a CPI, so the four links see the same target state. Each link is ray-traced and sensed on its own.</p>
+<p>The run here is the first 12 s of the person’s 52 s loop: CPIs of 256 slots, 0.64 s, one every 0.32 s, so each overlaps the next by half.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">network</span> <span class="o">=</span> <span class="n">NetworkConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"parking-lot"</span> <span class="o">/</span> <span class="s2">"network.json"</span><span class="p">)</span>
+<span class="n">world</span> <span class="o">=</span> <span class="n">WorldConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"parking-lot"</span> <span class="o">/</span> <span class="s2">"walk-world.json"</span><span class="p">)</span>
+<span class="c1"># A snapshot every 0.32 s over the first 12 s, rays traced to two bounces.</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">SimulationConfig</span><span class="p">(</span><span class="n">snapshot_interval_s</span><span class="o">=</span><span class="mf">0.32</span><span class="p">,</span> <span class="n">end_s</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">ray_tracing</span><span class="o">=</span><span class="n">RayTracingConfig</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">processing</span> <span class="o">=</span> <span class="n">DetectionConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"detection.json"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">draw_scenario_plan</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">network</span><span class="p">,</span> <span class="n">world</span><span class="p">,</span> <span class="n">until_s</span><span class="o">=</span><span class="n">sim</span><span class="o">.</span><span class="n">end_s</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The parking-lot scenario, the person's path to t = </span><span class="si">{</span><span class="n">sim</span><span class="o">.</span><span class="n">end_s</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> s in full colour"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/5fc9feb130d70c7e8bcedebe015f52c6c85e3423e29a26298b46154d7c5e03b6.png" src="../_images/5fc9feb130d70c7e8bcedebe015f52c6c85e3423e29a26298b46154d7c5e03b6.png" />
+</div>
+</div>
+</section>
+<section id="geometry-what-four-links-can-and-cannot-resolve">
+<h2>Geometry: what four links can and cannot resolve<a class="headerlink" href="#geometry-what-four-links-can-and-cannot-resolve" title="Link to this heading">#</a></h2>
+<p>Before any signal, the geometry alone says how a path-length error turns into a position error. <code class="docutils literal notranslate"><span class="pre">position_gdop</span></code> inverts the Fisher information of the four path lengths at a point: for a path-length error of 1 m, the <strong>dilution of precision</strong> (DOP) is the position error, per axis. <code class="docutils literal notranslate"><span class="pre">format_geometry</span></code> prints it with each link’s baseline, path length and bistatic angle, here where the person starts. The two maps share one logarithmic colour scale.</p>
+<p>The horizontal DOP is about 1 over the area – a metre of path-length error is a metre of position error – and worse only right by the base station. The vertical DOP is five to twenty times worse, better only right by a radio. All five radios stand within half a metre of one height, so every link’s path length changes alike as a target rises or falls; nothing in the geometry tells up from down. Lifting a radio – a base station on a mast – is what would fix it, and the DOP is how to check such a change before running anything.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ue_positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">node</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">nodes</span> <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"ue"</span><span class="p">)])</span>
+<span class="n">bs_position</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">nodes</span> <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"bs"</span><span class="p">)</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">pos_at</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">format_geometry</span><span class="p">(</span><span class="n">ue_positions</span><span class="p">,</span> <span class="n">bs_position</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:</span><span class="mi">4</span><span class="p">]]))</span>
+
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">norm</span> <span class="o">=</span> <span class="n">LogNorm</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">50.0</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">(</span><span class="s2">"horizontal"</span><span class="p">,</span> <span class="s2">"vertical"</span><span class="p">)):</span>
+    <span class="n">image</span> <span class="o">=</span> <span class="n">draw_dop_map</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ue_positions</span><span class="p">,</span> <span class="n">bs_position</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">start</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">ue_positions</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"^"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">bs_position</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x [m]"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y [m]"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">axis</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s2"> DOP at </span><span class="si">{</span><span class="n">start</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"m per m of path length"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    ue_0: baseline  31.29 m, path length  42.26 m, bistatic angle   78.2 deg
+    ue_1: baseline  11.01 m, path length  56.98 m, bistatic angle   18.2 deg
+    ue_2: baseline  31.29 m, path length  35.37 m, bistatic angle   80.4 deg
+    ue_3: baseline  11.01 m, path length  54.97 m, bistatic angle   15.0 deg
+  DOP: horizontal 0.94, vertical 9.42 (x 0.50, y 0.79, z 9.42)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x7faf26607860&gt;
+</pre></div>
+</div>
+<img alt="../_images/14ec7d25af715e6041d9fad03b01788a44ff82fdb950d55ab39aa54df78dd320.png" src="../_images/14ec7d25af715e6041d9fad03b01788a44ff82fdb950d55ab39aa54df78dd320.png" />
+</div>
+</div>
+</section>
+<section id="detection">
+<h2>Detection<a class="headerlink" href="#detection" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">run_from_config</span></code> traces every link at the middle of each CPI, keeps the paths, forms each CPI’s channel estimate from them at the link budget – the UEs’ transmit power and the base station’s noise figure – and detects on its range-Doppler map. It writes the observations in the schema the measured application writes, which is what the tracker reads either way.</p>
+<p>The summary scores each link against the ray-traced truth: the <strong>direct</strong> returns – off the person and nothing else – are what detection is scored on; <strong>multipath</strong> returns, via the ground, a car or the facade, are listed to explain observations rather than as misses.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="o">=</span> <span class="n">run_from_config</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">world</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">processing</span><span class="p">,</span> <span class="n">OUT</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">format_run_summary</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">links</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                    link   CPIs  observations  direct detected  multipath observed  unexplained
+              ue_0 -&gt; bs     36            82            36/36               46/68            0
+              ue_1 -&gt; bs     36            68            36/36               34/40            1
+              ue_2 -&gt; bs     36            75            33/36               42/63            0
+              ue_3 -&gt; bs     36            74            35/36               39/71            0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="four-maps-fused-with-no-detection">
+<h2>Four maps fused, with no detection<a class="headerlink" href="#four-maps-fused-with-no-detection" title="Link to this heading">#</a></h2>
+<p>Each link’s range-Doppler map holds the person’s return at that link’s path length. <strong>Back-projection</strong> fuses the four without detecting anything: every point of a grid is given the path length it would have on each link, the magnitude there is read off that link’s map – the strongest over the range rates – and the four values are summed in dB. Summing logs multiplies magnitudes, so a point lights up only where all the links agree; one map alone paints a thin ellipsoidal shell. Dropping the weakest link at each point (<code class="docutils literal notranslate"><span class="pre">trim_worst</span> <span class="pre">=</span> <span class="pre">1</span></code>) keeps a single map whose strongest return is multipath from vetoing the true position.</p>
+<p><code class="docutils literal notranslate"><span class="pre">backproject_maps</span></code> does this for one snapshot’s maps, and <code class="docutils literal notranslate"><span class="pre">plot_localization_volume</span></code> draws three slices through the volume at its peak, all at one scale: the plan view, where the four shells cross in one spot at the person, and two vertical slices below it, where the spot stretches up and down over the whole height of the grid while it spans a metre or two across – the vertical DOP above, seen in the data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">k</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># a snapshot, about 3 s in</span>
+<span class="n">paths_k</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">l</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">tx</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">l</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">rx</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">l</span><span class="o">.</span><span class="n">paths</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">links</span><span class="p">}</span>
+<span class="n">maps_k</span> <span class="o">=</span> <span class="n">snapshot_maps</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">paths_k</span><span class="p">,</span> <span class="p">{},</span> <span class="n">processing</span><span class="o">.</span><span class="n">preprocessing</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">,</span> <span class="n">oversampled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">make_fusion_grid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]),</span> <span class="p">[</span><span class="mf">44.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">],</span> <span class="n">z_bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">))</span>
+<span class="n">volume</span> <span class="o">=</span> <span class="n">backproject_maps</span><span class="p">(</span><span class="n">maps_k</span><span class="p">,</span> <span class="n">network</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">trim_worst</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">truth_k</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">pos_at</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">links</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">paths</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">time_s</span><span class="p">)</span>
+<span class="n">fused</span> <span class="o">=</span> <span class="n">fuse_maps</span><span class="p">(</span><span class="n">maps_k</span><span class="p">,</span> <span class="n">network</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">trim_worst</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">associate_gate_m</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">max_outliers</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">plot_localization_volume</span><span class="p">(</span>
+    <span class="n">volume</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">est_pos</span><span class="o">=</span><span class="n">fused</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">gt_pos</span><span class="o">=</span><span class="n">truth_k</span><span class="p">,</span> <span class="n">ue_positions</span><span class="o">=</span><span class="n">ue_positions</span><span class="p">,</span> <span class="n">rx_position</span><span class="o">=</span><span class="n">bs_position</span><span class="p">,</span>
+    <span class="n">db_floor</span><span class="o">=-</span><span class="mf">20.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fused position </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">fused</span><span class="o">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">, truth </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">truth_k</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/75a51add25b0c4273bef315a81c0c17cc43210fcc165c6af25dc8ddf76046fb0.png" src="../_images/75a51add25b0c4273bef315a81c0c17cc43210fcc165c6af25dc8ddf76046fb0.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fused position [11.69  1.27  1.38], truth [11.75  1.33  0.88]
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">fuse_maps</span></code> turns the volume into a position: its peak, each map’s peak re-picked near the path length the peak predicts – which recovers a link whose strongest return is a reflection – and a least-squares fit of the four path lengths, dropping one that the others contradict. That is a position from one snapshot with no memory, and run over every snapshot it is a baseline for the tracker: below, its fixes are drawn beside the tracks.</p>
+<section id="why-the-pipeline-detects-first">
+<h3>Why the pipeline detects first<a class="headerlink" href="#why-the-pipeline-detects-first" title="Link to this heading">#</a></h3>
+<p>The pipeline does not fuse maps. The detection stage reduces each map to a few <strong>observations</strong> – a path length, a range rate and an SNR per peak – and the <strong>tracker</strong> fuses those over time. Detecting first gives up some information, but buys four things:</p>
+<ul class="simple">
+<li><p><strong>A cost set by the targets, not by the space watched.</strong> Back-projection reads every link’s map at every point of a grid, every snapshot: 3.7e5 points for the 44 m x 20 m x 4 m box above. Watching for UAVs over 1 km x 0.9 km up to 120 m would take 1.1e10 points at the same spacing. The tracker handles a few observations per link, however large the area.</p></li>
+<li><p><strong>Velocity.</strong> Each link measures its range rate as well as its path length; four range rates give the target’s velocity, as four path lengths give its position. Back-projection over position discards them, taking the strongest range rate at each path length; keeping them would take a grid over position and velocity, six-dimensional. Each observation carries its range rate, and the tracker uses it as a measurement of the velocity in its state.</p></li>
+<li><p><strong>Memory.</strong> Carrying a target from one snapshot to the next, so that one bad snapshot does not throw the position off, means predicting where it will be and weighing the new data against the prediction. On observations, that is a prediction and a gate per track. On maps, it means summing the maps along every trajectory the target could have taken – track-before-detect – whose cost grows with the number of trajectories, and so again with the space watched.</p></li>
+<li><p><strong>Several targets.</strong> Fusing maps does not avoid deciding where the targets are; it moves the decision to the fused volume. With several targets, one target’s shell on one link crosses another target’s shells on the others, and the volume lights up at ghost points as well as at the targets. Deciding on each link first, the tracker associates observations with tracks and keeps those that stay consistent over time.</p></li>
+</ul>
+<p>What detection gives up: the observations are not a sufficient statistic of the maps. For a return well above the threshold and alone in its resolution cell, the loss is small: the map’s peak, interpolated between cells, is close to the maximum-likelihood estimate of a lone point target’s path length and range rate, and its SNR tells the tracker how far to trust it. Most of the loss is in the returns the threshold rejects. Fusing the maps before deciding adds up the links’ evidence, so a target too weak to clear the threshold on any one link can still show in the fused volume – the case for track-before-detect methods, for faint targets such as a distant UAV. Two returns close together come out as one: the detection stage here keeps only the largest peak within its grouping neighbourhood, the CFAR config’s <code class="docutils literal notranslate"><span class="pre">grouping_extent</span></code>, 4.8 m of path length and 0.39 m/s of range rate either side, wider than the 4.98 m by 0.24 m/s resolution cell. That is a limit of this peak detector, not of the map: at high enough SNR, a detector that fits several targets to the map can separate returns closer than a cell. Whatever the detector, the observations keep only what it resolved. Here all four links end at one base station, so the size of what is forwarded is not the argument; it becomes one when links end at different base stations.</p>
+<p>The rest of the notebook follows the detect-then-track path.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fixes</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">link_paths</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">links</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">paths</span><span class="p">):</span>
+    <span class="n">maps</span> <span class="o">=</span> <span class="n">snapshot_maps</span><span class="p">(</span>
+        <span class="n">network</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">l</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">tx</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">l</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">rx</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">l</span><span class="o">.</span><span class="n">paths</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">links</span><span class="p">},</span> <span class="p">{},</span> <span class="n">processing</span><span class="o">.</span><span class="n">preprocessing</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">,</span> <span class="n">oversampled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">fix</span> <span class="o">=</span> <span class="n">fuse_maps</span><span class="p">(</span><span class="n">maps</span><span class="p">,</span> <span class="n">network</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">trim_worst</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">associate_gate_m</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">max_outliers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">return_volume</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">fixes</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">link_paths</span><span class="o">.</span><span class="n">time_s</span><span class="p">,</span> <span class="n">fix</span><span class="o">.</span><span class="n">position</span><span class="p">))</span>
+<span class="n">fix_times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">fixes</span><span class="p">])</span>
+<span class="n">fix_positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">p</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">fixes</span><span class="p">])</span>
+<span class="n">truth_positions</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">pos_at</span><span class="p">(</span><span class="n">fix_times</span><span class="p">)</span>
+<span class="n">fix_errors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">fix_positions</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">truth_positions</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">height_errors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">fix_positions</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">truth_positions</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fixes</span><span class="p">)</span><span class="si">}</span><span class="s2"> fixes: horizontal error median </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">fix_errors</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m, RMS </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">fix_errors</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m, "</span>
+      <span class="sa">f</span><span class="s2">"worst </span><span class="si">{</span><span class="n">fix_errors</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"          height error median </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">height_errors</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m, RMS </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">height_errors</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m, "</span>
+      <span class="sa">f</span><span class="s2">"worst </span><span class="si">{</span><span class="n">height_errors</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>36 fixes: horizontal error median 0.07 m, RMS 1.80 m, worst 6.2 m
+          height error median 1.00 m, RMS 2.39 m, worst 8.2 m
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="tracking-one-snapshot-at-a-time">
+<h2>Tracking, one snapshot at a time<a class="headerlink" href="#tracking-one-snapshot-at-a-time" title="Link to this heading">#</a></h2>
+<p>The tracker takes each link’s snapshot as a <strong>scan</strong>: its detections, as bistatic path lengths and range rates with their standard deviations. A <code class="docutils literal notranslate"><span class="pre">SnapshotStepper</span></code> pushes the scans into a tracker a snapshot at a time, when asked, and returns what the tracker decided and where its tracks stand after each.</p>
+<p>What happens at each step:</p>
+<ul class="simple">
+<li><p><strong>Association.</strong> Each live track predicts the path length and range rate each link should see, and takes the detection closest to it in the normalised innovation squared (NIS), if one falls inside its gate. A NIS around 2, the number of measured quantities, is a typical fit.</p></li>
+<li><p><strong>Birth.</strong> At the end of each frame, the detections no track took are searched for a point that enough links agree on; a track is born there, <strong>tentative</strong>.</p></li>
+<li><p><strong>Lifecycle.</strong> A tentative track is <strong>confirmed</strong> once it has been hit enough times by enough links; a confirmed track <strong>coasts</strong> while no link hits it, and is <strong>terminated</strong> after too long without a hit, when its position becomes too uncertain, or when it leaves the region tracks are kept in.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tracking_config</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_tracking_config</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"parking-lot"</span> <span class="o">/</span> <span class="s2">"tracking.json"</span><span class="p">)</span>
+<span class="n">nodes</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_network</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"network.json"</span><span class="p">)</span>
+<span class="n">links</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_links</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">results_path</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
+<span class="n">scans</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">make_scans</span><span class="p">(</span><span class="n">links</span><span class="p">,</span> <span class="n">tracking_config</span><span class="p">)</span>
+<span class="n">stepper</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">SnapshotStepper</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">tracking</span><span class="o">.</span><span class="n">make_tracker</span><span class="p">(</span><span class="n">tracking_config</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">links</span><span class="p">),</span> <span class="n">scans</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">scans</span><span class="p">)</span><span class="si">}</span><span class="s2"> scans"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>144 scans
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">show(step,</span> <span class="pre">k)</span></code> draws snapshot <code class="docutils literal notranslate"><span class="pre">k</span></code>, the <code class="docutils literal notranslate"><span class="pre">step</span></code> the stepper returned for it, the four maps’ back-projection shaded under the plan view, with <code class="docutils literal notranslate"><span class="pre">plot_tracking_snapshot</span></code>, on the maps <code class="docutils literal notranslate"><span class="pre">snapshot_maps</span></code> rebuilds from the run’s paths, and lists what the tracker decided with <code class="docutils literal notranslate"><span class="pre">describe_step</span></code>: on the left, the plan view – the person’s path so far and where the person is now, each detection’s <strong>bistatic ellipse</strong> – the points in plan whose path length on that link is the one detected – and the tracks with their 2-sigma ellipses and trails; on the right, each link’s range-Doppler map with its observations circled and the person’s ray-traced return marked. Below, what the tracker decided.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">link_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">link</span><span class="o">.</span><span class="n">link_id</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">links</span><span class="p">]</span>
+<span class="n">link_runs</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">link_run</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">tx</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">link_run</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">rx</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">link_run</span> <span class="k">for</span> <span class="n">link_run</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">links</span><span class="p">}</span>
+
+
+<span class="n">plan_grid</span> <span class="o">=</span> <span class="n">make_fusion_grid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">tracking_config</span><span class="o">.</span><span class="n">height_m</span><span class="p">]),</span> <span class="p">[</span><span class="mf">44.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Snapshot k: each link's map, the plan view over the maps' back-projection,</span>
+<span class="sd">    and what the tracker decided."""</span>
+    <span class="n">paths_k</span> <span class="o">=</span> <span class="p">{</span><span class="n">link_id</span><span class="p">:</span> <span class="n">link_run</span><span class="o">.</span><span class="n">paths</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">link_run</span> <span class="ow">in</span> <span class="n">link_runs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">maps</span> <span class="o">=</span> <span class="n">snapshot_maps</span><span class="p">(</span>
+        <span class="n">network</span><span class="p">,</span>
+        <span class="n">sim</span><span class="p">,</span>
+        <span class="n">paths_k</span><span class="p">,</span>
+        <span class="p">{</span><span class="n">link_id</span><span class="p">:</span> <span class="n">link_run</span><span class="o">.</span><span class="n">snapshots</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">observations</span><span class="o">.</span><span class="n">observations</span> <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">link_run</span> <span class="ow">in</span> <span class="n">link_runs</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+        <span class="n">processing</span><span class="o">.</span><span class="n">preprocessing</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">detector_maps</span> <span class="o">=</span> <span class="n">snapshot_maps</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">paths_k</span><span class="p">,</span> <span class="p">{},</span> <span class="n">processing</span><span class="o">.</span><span class="n">preprocessing</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">,</span> <span class="n">oversampled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">volume</span> <span class="o">=</span> <span class="n">backproject_maps</span><span class="p">(</span><span class="n">detector_maps</span><span class="p">,</span> <span class="n">network</span><span class="p">,</span> <span class="n">plan_grid</span><span class="p">,</span> <span class="n">trim_worst</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">plot_tracking_snapshot</span><span class="p">(</span>
+        <span class="n">step</span><span class="p">,</span>
+        <span class="n">network</span><span class="p">,</span>
+        <span class="n">world</span><span class="p">,</span>
+        <span class="n">maps</span><span class="p">,</span>
+        <span class="n">height_m</span><span class="o">=</span><span class="n">tracking_config</span><span class="o">.</span><span class="n">height_m</span><span class="p">,</span>
+        <span class="n">max_velocity_plot</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span>
+        <span class="n">min_range_plot</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">max_range_plot</span><span class="o">=</span><span class="mf">120.0</span><span class="p">,</span>
+        <span class="n">backprojection</span><span class="o">=</span><span class="p">(</span><span class="n">plan_grid</span><span class="p">,</span> <span class="n">volume</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tracking</span><span class="o">.</span><span class="n">describe_step</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">link_ids</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The stepper, live: each run of the next cell pushes the next snapshot’s scans into the tracker and draws the result, so the tracking happens as the cell is run. Run it again to step on – Ctrl+Enter runs a cell and stays on it – and run the cell after it to start again from a fresh tracker. It needs a live kernel; the snapshots drawn further down are the same view at three moments, for a rendered copy of the notebook.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">stepper</span><span class="o">.</span><span class="n">done</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"the run is over: run the next cell to start again"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">step</span> <span class="o">=</span> <span class="n">stepper</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+    <span class="n">show</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">stepper</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/04d0a041ed7ad1b7abfa571018f130cd95d149c89c29fe2f2150fd0886cdf415.png" src="../_images/04d0a041ed7ad1b7abfa571018f130cd95d149c89c29fe2f2150fd0886cdf415.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stepper</span><span class="o">.</span><span class="n">restart</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"restarted: the next snapshot is the first"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>restarted: the next snapshot is the first
+</pre></div>
+</div>
+</div>
+</div>
+<p>For the views below, the same run recorded snapshot by snapshot with <code class="docutils literal notranslate"><span class="pre">step_snapshots</span></code>, a stepper run to its end.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">steps</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">step_snapshots</span><span class="p">(</span><span class="n">tracking</span><span class="o">.</span><span class="n">make_tracker</span><span class="p">(</span><span class="n">tracking_config</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">links</span><span class="p">),</span> <span class="n">scans</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>The track is born.</strong> The four links’ ellipses cross where the person is, and the birth search places a tentative track there.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">confirmed_ids</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">track_id</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">steps</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">step</span><span class="o">.</span><span class="n">steps</span> <span class="k">for</span> <span class="n">track_id</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">changes</span> <span class="k">if</span> <span class="n">after</span> <span class="o">==</span> <span class="s2">"confirmed"</span>
+<span class="p">}</span>
+<span class="n">first_birth</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">births</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">confirmed_ids</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">step</span><span class="o">.</span><span class="n">steps</span><span class="p">))</span>
+<span class="n">show</span><span class="p">(</span><span class="n">steps</span><span class="p">[</span><span class="n">first_birth</span><span class="p">],</span> <span class="n">first_birth</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/3539c99c8f914574ec786d615e292285f5dac94f2f5193fa46945867df232aa4.png" src="../_images/3539c99c8f914574ec786d615e292285f5dac94f2f5193fa46945867df232aa4.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>frame reporting at 0.32 s closed
+track 0 born
+track 0: born -&gt; tentative
+ue_0-&gt;bs: track 0 took detection 0 (NIS 0.0)
+ue_1-&gt;bs: track 0 took detection 0 (NIS 0.0)
+ue_2-&gt;bs: track 0 took detection 0 (NIS 0.0)
+ue_3-&gt;bs: track 0 took detection 0 (NIS 0.0)
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Confirmed.</strong> Enough hits from enough links: the track is confirmed, and its ellipse has shrunk to a fraction of a metre.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">confirmed</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+    <span class="n">k</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">after</span> <span class="o">==</span> <span class="s2">"confirmed"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">step</span><span class="o">.</span><span class="n">steps</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">changes</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">steps</span><span class="p">[</span><span class="n">confirmed</span><span class="p">],</span> <span class="n">confirmed</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/eacfaaab5cac93eab6816972ae7ad1e3717a957b0ee61feb699838cc35906750.png" src="../_images/eacfaaab5cac93eab6816972ae7ad1e3717a957b0ee61feb699838cc35906750.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>frame reporting at 0.64 s closed
+track 0: tentative -&gt; confirmed
+ue_0-&gt;bs: track 0 took detection 0 (NIS 0.0)
+ue_1-&gt;bs: track 0 took detection 0 (NIS 0.0)
+ue_2-&gt;bs: track 0 took detection 0 (NIS 0.0)
+ue_3-&gt;bs: track 0 took detection 0 (NIS 0.0)
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Later.</strong> Each link’s detection updates the track, and the trail follows the person’s path.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show</span><span class="p">(</span><span class="n">steps</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/3888dc8c711b070b2ce397fd8cddee6de6edeaa4391ea5e02f8aa47e2b5a8fbf.png" src="../_images/3888dc8c711b070b2ce397fd8cddee6de6edeaa4391ea5e02f8aa47e2b5a8fbf.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>frame reporting at 10.88 s closed
+ue_0-&gt;bs: track 0 took detection 0 (NIS 0.0)
+ue_1-&gt;bs: track 0 took detection 0 (NIS 0.0)
+ue_2-&gt;bs: track 0 took detection 1 (NIS 0.8)
+ue_3-&gt;bs: track 0 took detection 0 (NIS 0.0)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-whole-run">
+<h2>The whole run<a class="headerlink" href="#the-whole-run" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">track_run</span></code> runs the same tracker over the whole run as the command line does (<code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">track</span></code>), writes the tracks, and scores them against the person’s trajectory. The figures below are drawn from the tracks file with the functions <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">plot-tracks</span></code> draws its own with: <code class="docutils literal notranslate"><span class="pre">load_tracks</span></code> reads the tracks, <code class="docutils literal notranslate"><span class="pre">drawn_tracks</span></code> and <code class="docutils literal notranslate"><span class="pre">truth_paths</span></code> turn the reported states and the trajectory into what the <code class="docutils literal notranslate"><span class="pre">draw_*</span></code> functions take.</p>
+<p>The run sensed only the first 12 s of the person’s 52 s loop, so only that part is tracked; the plan view draws the trajectory outside it dotted. The grey crosses are the memoryless fixes of the back-projection above: most within decimetres, but now and then metres off – up to 6 m here – where a reflection won the snapshot. The track, carried from snapshot to snapshot, stays within decimetres throughout.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">metrics</span> <span class="o">=</span> <span class="n">track_run</span><span class="p">(</span><span class="n">run</span><span class="p">,</span> <span class="n">tracking_config</span><span class="p">)</span>
+<span class="n">document</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"observations.tracks.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">tracks</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">load_tracks</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">scans</span><span class="p">)</span>
+<span class="n">drawn</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">drawn_tracks</span><span class="p">(</span><span class="n">tracks</span><span class="p">,</span> <span class="n">tracking</span><span class="o">.</span><span class="n">REPORT_SCORE</span><span class="p">)</span>
+<span class="n">truth</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">truth_paths</span><span class="p">([</span><span class="n">target</span><span class="o">.</span><span class="n">trajectory</span> <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">world</span><span class="o">.</span><span class="n">targets</span><span class="p">])</span>
+<span class="n">sensed</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">sensed_span</span><span class="p">(</span><span class="n">scans</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">draw_truth_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">sensed_s</span><span class="o">=</span><span class="n">sensed</span><span class="p">)</span>
+<span class="n">draw_nodes</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fix_positions</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">fix_positions</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"+"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.5"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"memoryless fixes"</span><span class="p">)</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="n">draw_tracks</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">drawn</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">14</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x [m]"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y [m]"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Tracks in plan view"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tracking:
+  frames: 36
+  reported_per_frame: 0.972
+  target_tracked: 0.972
+  false_track_share: 0.000
+  false_per_frame: 0.000
+  frames_with_false_track: 0.000
+  horizontal_rmse_m: 0.039
+  horizontal_median_m: 0.028
+  within_1m: 1.000
+  vertical_rmse_m: 0.002
+  gospa_m: 0.092
+  baseline_horizontal_rmse_m: 10.100
+</pre></div>
+</div>
+<img alt="../_images/d2d90811c1a23d58468fbcc9da60c398987574ea130faea306753fc5d3207fa6.png" src="../_images/d2d90811c1a23d58468fbcc9da60c398987574ea130faea306753fc5d3207fa6.png" />
+</div>
+</div>
+<p>The same against time: x and y on the left, over the person’s true values in black, with the time the run did not sense shaded. On the right, the velocity, which no single link measures – each gives one range rate – and four together pin down.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x [m]"</span><span class="p">,</span> <span class="s2">"y [m]"</span><span class="p">,</span> <span class="s2">"vx [m/s]"</span><span class="p">,</span> <span class="s2">"vy [m/s]"</span><span class="p">)):</span>
+    <span class="n">draw_truth_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fix_times</span><span class="p">,</span> <span class="n">fix_positions</span><span class="p">[:,</span> <span class="n">k</span><span class="p">],</span> <span class="s2">"+"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.5"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="n">draw_tracks_in_time</span><span class="p">([</span><span class="n">ax</span><span class="p">],</span> <span class="n">drawn</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">(</span><span class="n">k</span><span class="p">,))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">shade_unsensed</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">sensed</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time [s]"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/38cae1ef92ce6406614c0a82b0592d048614cf382f74a76c0f83ed2df042034b.png" src="../_images/38cae1ef92ce6406614c0a82b0592d048614cf382f74a76c0f83ed2df042034b.png" />
+</div>
+</div>
+<p>Every link’s measurements against time: the detections’ path length and range rate, coloured by the track each fed, over the person’s true values. Grey dots are detections no reported track took – multipath, mostly.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">measurement_rows</span><span class="p">(</span><span class="n">scans</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">tracks</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">trajectory</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">world</span><span class="o">.</span><span class="n">targets</span><span class="p">],</span> <span class="n">tracking_config</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mf">2.6</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">curves</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">owners</span><span class="p">),</span> <span class="n">link</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">axes</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+        <span class="n">draw_measurements_in_time</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">curves</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">owners</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
+        <span class="n">shade_unsensed</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">sensed</span><span class="p">)</span>
+    <span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">link_id</span><span class="si">}</span><span class="se">\n</span><span class="s2">path length [m]"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">))</span>
+    <span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="s2">"range rate [m/s]"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time [s]"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time [s]"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/7ac2b1b27ddc5c594f86c870242eec1fcd567dc3f7d286f284995b9a3c21b0ba.png" src="../_images/7ac2b1b27ddc5c594f86c870242eec1fcd567dc3f7d286f284995b9a3c21b0ba.png" />
+</div>
+</div>
+<p><strong>The grey traces are multipath.</strong> The person is the only thing moving, so every trace that moves is the person, seen along a path that also reflects off something else: a parked car or the facade, on the way from the UE or on to the base station. Such a return runs alongside the direct one, 5 to 45 m longer, with a range rate of its own. A reflection on the UE’s side of the person lengthens one link only. One on the base station’s side lengthens every link alike, as all four end at the base station: the trace 25 to 31 m above the direct one on all four links, from 3 s on, is the person seen via the facade north of the area, on the way to the base station; for a second around 7 s, the end of the parked car south of the area adds another, 6 m above, on three of them. The ray tracer lists these returns among its truth, as multipath, which is why the detection summary counts them as observed rather than as false alarms.</p>
+<p>The tracker makes no track of them, for two reasons:</p>
+<ul class="simple">
+<li><p><strong>Birth.</strong> A track is born only at a point where the path lengths of enough links agree – all four, in this scenario’s tracking config – under the model the tracker measures with: one reflection off the target, in open space. A multipath detection puts the target on an ellipse its extra length too far out. Where the extra length differs from link to link, the links’ ellipses do not meet. Where it is the same, as via the facade, they do not meet either: the path runs as if to the base station’s mirror image in the facade, not to the base station the tracker measures from. At the birth height, no point comes within 3.2 m of all four links’ facade returns, outside the birth gate of some 2.6 m; a point within 1.7 to 3.4 m of three of them there always is, and in 11 of the 27 snapshots it lies inside the gate.</p></li>
+<li><p><strong>Association.</strong> Once the person is tracked, a link’s detection is taken only from within the gate around the path length and range rate the track predicts for that link, a few metres wide. The multipath, ten metres and more longer, falls outside it.</p></li>
+</ul>
+<p>A reflector that moved the apparent base station only a little – one right behind it – would defeat the first; this scene has none.</p>
+<p><strong>The gaps.</strong> ue_2 loses the person from 7.7 to 8.3 s, and ue_3 at 8.0 s. There the end of the parked car south of the area reflects the person’s return on to the base station, some 5 to 6 m longer than the direct one and stronger in the map – by 9 dB on ue_3, and by some 20 dB on ue_2, where the person’s range rate is close to zero (below) – and the detection stage reports the reflection and not the person: it keeps only the strongest peak within its grouping neighbourhood, the CFAR config’s <code class="docutils literal notranslate"><span class="pre">grouping_extent</span></code>, +-0.39 m/s and +-4.8 m here. Without the car, no link loses the person in these 12 s, nor does any with the car but without grouping. With the measured config’s wider neighbourhood, +-0.77 m/s and +-6.1 m, ue_1 loses the person at 7.7 s as well, and over the whole loop that is the only snapshot it costs.</p>
+<p>ue_2’s gap falls where the person walks along its ellipse: the path length stays at 31.4 m and the range rate within 0.07 m/s of zero, where the person’s return comes close to looking like the static background, which the detection config removes by its zero-Doppler bin. Here that is not what removes it: ue_2 detects the person at the same range rates from 8.6 s on. A return slower still, inside the notch, would be removed with the background; keeping it would take a model of the background to subtract – a recording of the empty scene, say – rather than a notch.</p>
+<p>The tracker rides out such gaps: the other links still see the person, and the track is kept and updated from them.</p>
+<p>Why all four links, where the tracker’s default is three: a position has three unknowns, so three path lengths are met exactly wherever their ellipsoids happen to cross, and a birth at a fixed height leaves only one of them to check the point by – which combinations of multipath detections satisfy often. The fourth link is the independent check, the redundancy that makes multipath survivable. With births on three links, the person is tracked as often over the whole loop, but with 0.17 false tracks a frame, where four links give none.</p>
+</section>
+<section id="what-the-numbers-say">
+<h2>What the numbers say<a class="headerlink" href="#what-the-numbers-say" title="Link to this heading">#</a></h2>
+<p><strong>Four links buy a position, not just a range.</strong> One link leaves the target anywhere on an ellipsoid; four crossing ellipsoids pin all three coordinates, and four range rates the velocity. Nothing beyond the radios’ positions, which the network knows, is needed.</p>
+<p><strong>The geometry, not the waveform, sets the floor.</strong> A path length is measured to a fraction of a resolution cell, yet a position is only as good as the DOP makes it. With the radios at one height, the vertical DOP is five to twenty times the horizontal, and the data show it: in half the snapshots the memoryless fixes put the person within 0.07 m horizontally, but their height is off by 1.00 m at the median, and in the back-projected volume the spot a metre or two across stretches over the whole height of the grid. The tracker’s height is right only because the pedestrian config assumes it, holding a track within some 0.2 m of 0.875 m rather than measuring it; a target of unknown height, such as a UAV, allows no such assumption. More bandwidth does not fix it; lifting a radio does.</p>
+<p><strong>Redundancy is what makes multipath survivable.</strong> With three links a reflection fits as well as the target; the fourth link is what tells them apart, in the back-projection’s trimmed sum as in the tracker’s births.</p>
+<p><strong>Memory is what makes a position steady.</strong> A fix from one snapshot is as good as that snapshot’s four maps, and now and then a reflection wins. The tracker carries the state from snapshot to snapshot, takes only detections that fit it, and keeps the person within decimetres.</p>
+</section>
+<section id="a-site-from-openstreetmap-scene-b">
+<h2>A site from OpenStreetMap: Scene B<a class="headerlink" href="#a-site-from-openstreetmap-scene-b" title="Link to this heading">#</a></h2>
+<p>The scene so far was built from boxes. A more detailed scene with building footprints can be used to get more realistic propagation and multipath off real buildings. <code class="docutils literal notranslate"><span class="pre">examples/simulation/scene-b/scene</span></code> is such a scene: some 400 m x 400 m of an NVIDIA campus around the site of the dataset’s Scene B. It shows that a custom scene can be brought in from OpenStreetMap. The scene is coarse: the buildings are prisms with flat roofs on flat ground, with no roads, cars or trees, and the building heights are made up: none of these buildings has a height in the map, so a random height has been assigned to each building.</p>
+<p>The deployment is the parking lot’s, moved onto the site: the base station on a tripod at the east end of the 36 m x 10 m area, 1.2 m up and facing along it, the four UEs on its long sides, and the person walking the same 52 s loop, with the parking lot’s four parked cars. Three files differ from the parking lot’s, in <code class="docutils literal notranslate"><span class="pre">examples/simulation/scene-b</span></code>: the network, <code class="docutils literal notranslate"><span class="pre">network.json</span></code>, whose radios are moved; the world, <code class="docutils literal notranslate"><span class="pre">walk-world.json</span></code>, which names the scene by its path relative to itself, moves the person’s loop and the parked cars, and leaves out the parking lot’s ground plane and facade, since the scene has ground and buildings of its own; and the tracking config, <code class="docutils literal notranslate"><span class="pre">tracking.json</span></code>, whose regions move with the deployment. The simulation and detection configs are the parking lot’s. A scene of another site goes in the same way: a world file naming it, with the person’s loop and the parked cars on the new site, and the radios in the network file and the regions in the tracking config moved with them. The office building’s north wall runs 14 m south of the area, where the parking lot had a facade 14 m north of it; where the deployment stands on the site is provisional.</p>
+<p>The map shades the buildings’ heights, read off the scene with rays cast straight down. The office building is the one south of the radios.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mitsuba</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mi</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.rt</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_scene</span>
+
+<span class="n">k_network</span> <span class="o">=</span> <span class="n">NetworkConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"scene-b"</span> <span class="o">/</span> <span class="s2">"network.json"</span><span class="p">)</span>
+<span class="n">k_world</span> <span class="o">=</span> <span class="n">WorldConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"scene-b"</span> <span class="o">/</span> <span class="s2">"walk-world.json"</span><span class="p">)</span>
+<span class="n">k_sim</span> <span class="o">=</span> <span class="n">SimulationConfig</span><span class="p">(</span><span class="n">snapshot_interval_s</span><span class="o">=</span><span class="mf">0.32</span><span class="p">,</span> <span class="n">ray_tracing</span><span class="o">=</span><span class="n">RayTracingConfig</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="n">scene</span> <span class="o">=</span> <span class="n">load_scene</span><span class="p">(</span><span class="n">k_world</span><span class="o">.</span><span class="n">scene</span><span class="p">)</span>
+<span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">120.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">40.0</span><span class="p">,</span> <span class="mf">140.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="n">gx</span><span class="p">,</span> <span class="n">gy</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">))</span>
+<span class="n">down</span> <span class="o">=</span> <span class="n">mi</span><span class="o">.</span><span class="n">Ray3f</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Point3f</span><span class="p">(</span><span class="n">gx</span><span class="p">,</span> <span class="n">gy</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">gx</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)),</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="n">surface</span> <span class="o">=</span> <span class="mf">500.0</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">scene</span><span class="o">.</span><span class="n">mi_scene</span><span class="o">.</span><span class="n">ray_intersect</span><span class="p">(</span><span class="n">down</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ys</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">))</span>
+<span class="k">del</span> <span class="n">scene</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">surface</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Greys"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">25.0</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"building height [m]"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="n">draw_scenario_plan</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">k_network</span><span class="p">,</span> <span class="n">k_world</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">xs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="n">ys</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ys</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>  <span class="c1"># the blocks around, not only the walk</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Scene B: the person's loop on the site"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/94108e53fcf67dd6027cd81e9a1acb65565ae8dd5b3246e7cdd13f941b37354b.png" src="../_images/94108e53fcf67dd6027cd81e9a1acb65565ae8dd5b3246e7cdd13f941b37354b.png" />
+</div>
+</div>
+<p>Detection and tracking, as in the parking lot: <code class="docutils literal notranslate"><span class="pre">run_from_config</span></code> over the whole loop, then <code class="docutils literal notranslate"><span class="pre">track_run</span></code> with the pedestrian config, its regions moved with the deployment: <code class="docutils literal notranslate"><span class="pre">scene-b/tracking.json</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">k_out</span> <span class="o">=</span> <span class="n">OUT</span> <span class="o">/</span> <span class="s2">"scene_b"</span>
+<span class="n">k_out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+<span class="n">k_run</span> <span class="o">=</span> <span class="n">run_from_config</span><span class="p">(</span><span class="n">k_network</span><span class="p">,</span> <span class="n">k_world</span><span class="p">,</span> <span class="n">k_sim</span><span class="p">,</span> <span class="n">processing</span><span class="p">,</span> <span class="n">k_out</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">format_run_summary</span><span class="p">(</span><span class="n">k_run</span><span class="o">.</span><span class="n">links</span><span class="p">))</span>
+<span class="n">k_config</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_tracking_config</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"scene-b"</span> <span class="o">/</span> <span class="s2">"tracking.json"</span><span class="p">)</span>
+<span class="n">k_metrics</span> <span class="o">=</span> <span class="n">track_run</span><span class="p">(</span><span class="n">k_run</span><span class="p">,</span> <span class="n">k_config</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                    link   CPIs  observations  direct detected  multipath observed  unexplained
+              ue_0 -&gt; bs    163           663          157/163             509/593            0
+              ue_1 -&gt; bs    163           603          163/163             452/583            0
+              ue_2 -&gt; bs    163           647          152/163             498/572            0
+              ue_3 -&gt; bs    163           543          162/163             394/491            0
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tracking:
+  frames: 163
+  reported_per_frame: 1.000
+  target_tracked: 1.000
+  false_track_share: 0.000
+  false_per_frame: 0.000
+  frames_with_false_track: 0.000
+  horizontal_rmse_m: 0.049
+  horizontal_median_m: 0.037
+  within_1m: 1.000
+  vertical_rmse_m: 0.002
+  gospa_m: 0.041
+  baseline_horizontal_rmse_m: 10.100
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>The track.</strong> The plan view: the person’s loop in black, the tracks’ reported positions in colour, the radios, and the tracking config’s regions – tracks start inside the dashed one and end when they leave the dotted one.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">k_nodes</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_network</span><span class="p">(</span><span class="n">k_out</span> <span class="o">/</span> <span class="s2">"network.json"</span><span class="p">)</span>
+<span class="n">k_links</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_links</span><span class="p">(</span><span class="n">k_run</span><span class="o">.</span><span class="n">results_path</span><span class="p">,</span> <span class="n">k_nodes</span><span class="p">)</span>
+<span class="n">k_scans</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">make_scans</span><span class="p">(</span><span class="n">k_links</span><span class="p">,</span> <span class="n">k_config</span><span class="p">)</span>
+<span class="n">k_document</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">k_out</span> <span class="o">/</span> <span class="s2">"observations.tracks.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">k_tracks</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">load_tracks</span><span class="p">(</span><span class="n">k_document</span><span class="p">,</span> <span class="n">k_links</span><span class="p">,</span> <span class="n">k_scans</span><span class="p">)</span>
+<span class="n">person</span> <span class="o">=</span> <span class="p">[</span><span class="n">target</span><span class="o">.</span><span class="n">trajectory</span> <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">k_world</span><span class="o">.</span><span class="n">targets</span><span class="p">]</span>
+<span class="n">k_sensed</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">sensed_span</span><span class="p">(</span><span class="n">k_scans</span><span class="p">)</span>
+<span class="n">k_drawn</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">drawn_tracks</span><span class="p">(</span><span class="n">k_tracks</span><span class="p">,</span> <span class="n">tracking</span><span class="o">.</span><span class="n">REPORT_SCORE</span><span class="p">)</span>
+<span class="n">k_truth</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">truth_paths</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
+<span class="n">k_errors</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">track_errors</span><span class="p">(</span><span class="n">k_tracks</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">tracking</span><span class="o">.</span><span class="n">REPORT_SCORE</span><span class="p">,</span> <span class="n">k_document</span><span class="p">[</span><span class="s2">"frame_times_s"</span><span class="p">])</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">draw_truth_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">k_truth</span><span class="p">,</span> <span class="n">sensed_s</span><span class="o">=</span><span class="n">k_sensed</span><span class="p">)</span>
+<span class="n">draw_nodes</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">k_nodes</span><span class="p">)</span>
+<span class="n">draw_regions</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">drawn_regions</span><span class="p">(</span><span class="n">tracking</span><span class="o">.</span><span class="n">tracking_regions</span><span class="p">(</span><span class="n">k_nodes</span><span class="p">,</span> <span class="n">k_config</span><span class="p">)))</span>
+<span class="n">k_colors</span> <span class="o">=</span> <span class="n">draw_tracks</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">k_drawn</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x [m]"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y [m]"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Tracks in plan view"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/a28095f74e11845ed876a29b5bf0a6995b87d11a518d6ee9132037b220ce9256.png" src="../_images/a28095f74e11845ed876a29b5bf0a6995b87d11a518d6ee9132037b220ce9256.png" />
+</div>
+</div>
+<p><strong>Against time.</strong> x and y on the left, their velocities on the right, over the truth in black, with the time the run did not sense shaded. One track follows the person around the whole loop, from the first frame to the last.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x [m]"</span><span class="p">,</span> <span class="s2">"y [m]"</span><span class="p">,</span> <span class="s2">"vx [m/s]"</span><span class="p">,</span> <span class="s2">"vy [m/s]"</span><span class="p">)):</span>
+    <span class="n">draw_truth_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">k_truth</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">draw_tracks_in_time</span><span class="p">([</span><span class="n">ax</span><span class="p">],</span> <span class="n">k_drawn</span><span class="p">,</span> <span class="n">k_colors</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">(</span><span class="n">k</span><span class="p">,))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">shade_unsensed</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">k_sensed</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time [s]"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/d930102eef6bb9036efcc18b66a899d6ffce96ac8ed7b8b3d6a0ec8f769bac17.png" src="../_images/d930102eef6bb9036efcc18b66a899d6ffce96ac8ed7b8b3d6a0ec8f769bac17.png" />
+</div>
+</div>
+<p><strong>How far off.</strong> The share of frames the track is within a given horizontal distance of the person, from <code class="docutils literal notranslate"><span class="pre">track_errors</span></code>. It climbs to 100 %: a track is reported in every frame. Half of them are within 0.04 m, nine in ten within 0.08 m, and the worst is 0.12 m.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">((</span><span class="n">k_error</span><span class="p">,</span> <span class="n">k_frames</span><span class="p">),)</span> <span class="o">=</span> <span class="n">k_errors</span>
+<span class="n">k_horizontal</span> <span class="o">=</span> <span class="n">k_error</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">draw_error_cdf</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">k_horizontal</span><span class="p">,</span> <span class="n">k_frames</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"person"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"horizontal error [m]"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"share of frames within"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/7450ee2be8cfa7fd82fab97ccb8640f86169f7501c331befc917ec3c5467bb4e.png" src="../_images/7450ee2be8cfa7fd82fab97ccb8640f86169f7501c331befc917ec3c5467bb4e.png" />
+</div>
+</div>
+<p><strong>The error, split by axis.</strong> x and y each on its own, over the frames a track was reported, as a share of all the frames: x and y each centred within a centimetre of zero, with a spread of some 3 to 4 cm.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">draw_error_distribution</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">k_horizontal</span><span class="p">,</span> <span class="n">k_frames</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">41</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"person"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"error [m]"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"The track's error per axis"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/302b37e5193c6ee630300a7e5b267b53890bf998139b00a3354002d328176f63.png" src="../_images/302b37e5193c6ee630300a7e5b267b53890bf998139b00a3354002d328176f63.png" />
+</div>
+</div>
+<p><strong>Every link’s measurements.</strong> One row per link: its detections’ path length and range rate against time, over the person’s true values in black. The detections a track took are coloured as the track is; the grey ones no track took – the person seen via a building, a parked car or the ground, mostly, and there are more of them than in the parking lot. From 6.7 to 7.4 s, ue_2 reports the person 6 m too long, and then loses it until 8.3 s: the end of the parked car south of the area reflects the person’s return on to the base station 6 m longer, as in the parking lot; ue_1 and ue_3 report the person some 5 to 6 m too long in single CPIs around 7 s. ue_2 from 11.5 to 13.4 s and from 26.9 to 27.5 s, and ue_0 from 30.7 to 32.3 s, lose it where the person walks along the link’s ellipse: the range rate stays within 0.02 m/s of zero, and the person’s return goes with the static background. And from 38.7 to 43.8 s, near the same parked car, ue_3 mostly reports the person 1 to 2.3 m too short, and the track’s error stays below half a metre throughout.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">measurements_figure</span><span class="p">(</span>
+    <span class="n">k_scans</span><span class="p">,</span> <span class="n">k_links</span><span class="p">,</span> <span class="n">k_tracks</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">k_config</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Scene B"</span><span class="p">,</span> <span class="n">sensed_s</span><span class="o">=</span><span class="n">k_sensed</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/c3160b8965ffba007645ea021f3cb6ff0564ef6dcbbeca1bc0de9b77fb8304d3.png" src="../_images/c3160b8965ffba007645ea021f3cb6ff0564ef6dcbbeca1bc0de9b77fb8304d3.png" />
+</div>
+</div>
+<p><strong>What the site changes.</strong> Little, for this deployment: the person is tracked in every frame, with no false tracks and a horizontal RMS error of 0.05 m, close to the parking lot’s 0.04 m. The buildings add multipath – 2456 observations over the four links, against 1432 in the parking lot – but none of it starts a track or takes the person’s place: the radios are close to each other and to the person, so the direct returns dominate.</p>
+<p><strong>What the map leaves out.</strong> OpenStreetMap has no parked cars, trees, lamp posts or glass, and no heights for these buildings; the parked cars here are the parking lot’s boxes. A deployment’s own clutter adds multipath and, as the parked car above shows, can take the person’s place on a link for a while.</p>
+</section>
+<section id="a-macro-cell-a-car-on-columbus-avenue">
+<h2>A macro cell: a car on Columbus Avenue<a class="headerlink" href="#a-macro-cell-a-car-on-columbus-avenue" title="Link to this heading">#</a></h2>
+<p>The parking lot, in boxes or on the site of Scene B, is a small site: radios a few metres apart, path lengths of tens of metres. The same pipeline runs unchanged on a macro cell. Sionna RT’s built-in San Francisco scene is a few blocks of North Beach, with buildings and terrain: Washington Square, Saints Peter and Paul Church north of it, and Columbus Avenue running diagonally past its south-west side. The base station stands on a rooftop at the corner of Columbus Avenue and Union Street, across the avenue from the square: 1 m above the roof’s edge, 14 m above the street, at the tip of the corner so that the building blocks neither street. The four UEs are at street level 55 to 112 m from it, one in the square, and a car (<code class="docutils literal notranslate"><span class="pre">tr38901.vehicle-single-sp</span></code>) drives 138 m south-east down Columbus in the right lane, at 7 m/s, 25 km/h, climbing 4 m as it goes.</p>
+<p>Two files change, in <code class="docutils literal notranslate"><span class="pre">examples/simulation/sf-street-car</span></code>: the network, <code class="docutils literal notranslate"><span class="pre">network.json</span></code>, and the world, <code class="docutils literal notranslate"><span class="pre">car-world.json</span></code>, whose scene is <code class="docutils literal notranslate"><span class="pre">san_francisco</span></code> rather than <code class="docutils literal notranslate"><span class="pre">empty</span></code>. The simulation and detection configs are the parking lot’s. The tracker gets a config for cars, <code class="docutils literal notranslate"><span class="pre">tracking.json</span></code>, described below.</p>
+<p>The map shades the scene’s surface height, read off the scene with rays cast straight down: the buildings stand out of the terrain, and the square and the street are the open ground between them.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sionna.rt</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene</span> <span class="k">as</span> <span class="n">sionna_scenes</span>
+
+<span class="n">macro_network</span> <span class="o">=</span> <span class="n">NetworkConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"sf-street-car"</span> <span class="o">/</span> <span class="s2">"network.json"</span><span class="p">)</span>
+<span class="n">macro_world</span> <span class="o">=</span> <span class="n">WorldConfig</span><span class="o">.</span><span class="n">from_json_file</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"sf-street-car"</span> <span class="o">/</span> <span class="s2">"car-world.json"</span><span class="p">)</span>
+<span class="n">macro_sim</span> <span class="o">=</span> <span class="n">SimulationConfig</span><span class="p">(</span><span class="n">snapshot_interval_s</span><span class="o">=</span><span class="mf">0.32</span><span class="p">,</span> <span class="n">ray_tracing</span><span class="o">=</span><span class="n">RayTracingConfig</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="n">scene</span> <span class="o">=</span> <span class="n">load_scene</span><span class="p">(</span><span class="n">sionna_scenes</span><span class="o">.</span><span class="n">san_francisco</span><span class="p">)</span>
+<span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">120.0</span><span class="p">,</span> <span class="mf">340.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">250.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">30.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="n">gx</span><span class="p">,</span> <span class="n">gy</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">))</span>
+<span class="n">down</span> <span class="o">=</span> <span class="n">mi</span><span class="o">.</span><span class="n">Ray3f</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Point3f</span><span class="p">(</span><span class="n">gx</span><span class="p">,</span> <span class="n">gy</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">gx</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)),</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="n">surface</span> <span class="o">=</span> <span class="mf">500.0</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">scene</span><span class="o">.</span><span class="n">mi_scene</span><span class="o">.</span><span class="n">ray_intersect</span><span class="p">(</span><span class="n">down</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ys</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">))</span>
+<span class="k">del</span> <span class="n">scene</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">surface</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Greys"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"surface height [m]"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="n">draw_scenario_plan</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">macro_network</span><span class="p">,</span> <span class="n">macro_world</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Washington Square, San Francisco: the car's route down Columbus Avenue"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/d037d9a48eae1764abc1bef19c60fd1abd5d29b9275ff89fe0502bbf713e4485.png" src="../_images/d037d9a48eae1764abc1bef19c60fd1abd5d29b9275ff89fe0502bbf713e4485.png" />
+</div>
+</div>
+<p>Detection and tracking, as for the person: <code class="docutils literal notranslate"><span class="pre">run_from_config</span></code> over the car’s 20 s, then <code class="docutils literal notranslate"><span class="pre">track_run</span></code> with the car config.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">macro_out</span> <span class="o">=</span> <span class="n">OUT</span> <span class="o">/</span> <span class="s2">"macro"</span>
+<span class="n">macro_out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+<span class="n">macro_run</span> <span class="o">=</span> <span class="n">run_from_config</span><span class="p">(</span><span class="n">macro_network</span><span class="p">,</span> <span class="n">macro_world</span><span class="p">,</span> <span class="n">macro_sim</span><span class="p">,</span> <span class="n">processing</span><span class="p">,</span> <span class="n">macro_out</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">format_run_summary</span><span class="p">(</span><span class="n">macro_run</span><span class="o">.</span><span class="n">links</span><span class="p">))</span>
+<span class="n">car_config</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_tracking_config</span><span class="p">(</span><span class="n">SCENARIOS</span> <span class="o">/</span> <span class="s2">"sf-street-car"</span> <span class="o">/</span> <span class="s2">"tracking.json"</span><span class="p">)</span>
+<span class="n">macro_metrics</span> <span class="o">=</span> <span class="n">track_run</span><span class="p">(</span><span class="n">macro_run</span><span class="p">,</span> <span class="n">car_config</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                    link   CPIs  observations  direct detected  multipath observed  unexplained
+              ue_0 -&gt; bs     60           220            60/60             147/219           13
+              ue_1 -&gt; bs     60           134            46/46              84/156            4
+              ue_2 -&gt; bs     60           165            50/50             110/195            5
+              ue_3 -&gt; bs     60            88            58/60              28/116            2
+
+tracking:
+  frames: 60
+  reported_per_frame: 0.950
+  target_tracked: 0.950
+  false_track_share: 0.000
+  false_per_frame: 0.000
+  frames_with_false_track: 0.000
+  horizontal_rmse_m: 0.577
+  horizontal_median_m: 0.186
+  within_1m: 0.877
+  vertical_rmse_m: 0.686
+  gospa_m: 0.438
+  baseline_horizontal_rmse_m: 39.909
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>The track.</strong> The plan view: the car’s route in black, the track’s reported positions in colour, the radios, and the car config’s two regions – tracks start inside the dashed one, along the road, and end when they leave the dotted one. <code class="docutils literal notranslate"><span class="pre">tracking_regions</span></code> gives the regions, and <code class="docutils literal notranslate"><span class="pre">drawn_regions</span></code> labels them for <code class="docutils literal notranslate"><span class="pre">draw_regions</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">macro_nodes</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_network</span><span class="p">(</span><span class="n">macro_out</span> <span class="o">/</span> <span class="s2">"network.json"</span><span class="p">)</span>
+<span class="n">macro_links</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">load_links</span><span class="p">(</span><span class="n">macro_run</span><span class="o">.</span><span class="n">results_path</span><span class="p">,</span> <span class="n">macro_nodes</span><span class="p">)</span>
+<span class="n">macro_scans</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">make_scans</span><span class="p">(</span><span class="n">macro_links</span><span class="p">,</span> <span class="n">car_config</span><span class="p">)</span>
+<span class="n">macro_document</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">macro_out</span> <span class="o">/</span> <span class="s2">"observations.tracks.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">macro_tracks</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">load_tracks</span><span class="p">(</span><span class="n">macro_document</span><span class="p">,</span> <span class="n">macro_links</span><span class="p">,</span> <span class="n">macro_scans</span><span class="p">)</span>
+<span class="n">car</span> <span class="o">=</span> <span class="p">[</span><span class="n">target</span><span class="o">.</span><span class="n">trajectory</span> <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">macro_world</span><span class="o">.</span><span class="n">targets</span><span class="p">]</span>
+<span class="n">macro_sensed</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">sensed_span</span><span class="p">(</span><span class="n">macro_scans</span><span class="p">)</span>
+<span class="n">car_drawn</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">drawn_tracks</span><span class="p">(</span><span class="n">macro_tracks</span><span class="p">,</span> <span class="n">tracking</span><span class="o">.</span><span class="n">REPORT_SCORE</span><span class="p">)</span>
+<span class="n">car_truth</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">truth_paths</span><span class="p">(</span><span class="n">car</span><span class="p">)</span>
+<span class="n">car_errors</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">track_errors</span><span class="p">(</span><span class="n">macro_tracks</span><span class="p">,</span> <span class="n">car</span><span class="p">,</span> <span class="n">tracking</span><span class="o">.</span><span class="n">REPORT_SCORE</span><span class="p">,</span> <span class="n">macro_document</span><span class="p">[</span><span class="s2">"frame_times_s"</span><span class="p">])</span>
+<span class="n">car_regions</span> <span class="o">=</span> <span class="n">tracking</span><span class="o">.</span><span class="n">tracking_regions</span><span class="p">(</span><span class="n">macro_nodes</span><span class="p">,</span> <span class="n">car_config</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">draw_truth_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">car_truth</span><span class="p">,</span> <span class="n">sensed_s</span><span class="o">=</span><span class="n">macro_sensed</span><span class="p">)</span>
+<span class="n">draw_nodes</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">macro_nodes</span><span class="p">)</span>
+<span class="n">draw_regions</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">drawn_regions</span><span class="p">(</span><span class="n">car_regions</span><span class="p">))</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="n">draw_tracks</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">car_drawn</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x [m]"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"y [m]"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Track in plan view"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/1809b83adc86db252faa4b6947f24fc2e68cfb149e9144bf92caf0c05a67b384.png" src="../_images/1809b83adc86db252faa4b6947f24fc2e68cfb149e9144bf92caf0c05a67b384.png" />
+</div>
+</div>
+<p><strong>Against time.</strong> x and y on the left, their velocities on the right, over the truth in black, with the time the run did not sense shaded: the snapshots are the CPIs’ middles, so the first comes 0.32 s in. x and y follow the car throughout. The height is left out, here and below: the tracker does not track it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x [m]"</span><span class="p">,</span> <span class="s2">"y [m]"</span><span class="p">,</span> <span class="s2">"vx [m/s]"</span><span class="p">,</span> <span class="s2">"vy [m/s]"</span><span class="p">)):</span>
+    <span class="n">draw_truth_paths</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">car_truth</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">draw_tracks_in_time</span><span class="p">([</span><span class="n">ax</span><span class="p">],</span> <span class="n">car_drawn</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">(</span><span class="n">k</span><span class="p">,))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">shade_unsensed</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">macro_sensed</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time [s]"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/25b289ba09ef2f023f0f7ced357c7b9478f0448ee8d925f0a1704f896c276625.png" src="../_images/25b289ba09ef2f023f0f7ced357c7b9478f0448ee8d925f0a1704f896c276625.png" />
+</div>
+</div>
+<p><strong>How far off.</strong> The share of frames the track is within a given horizontal distance of the car, from <code class="docutils literal notranslate"><span class="pre">track_errors</span></code>, which matches the reported states to the car frame by frame. It climbs to 95 %, the share of frames a track is reported in; the rest are the frames before the track is born. 83 % are within 1 m: the rest are the track’s last three seconds, when two links carry it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">((</span><span class="n">errors</span><span class="p">,</span> <span class="n">n_frames</span><span class="p">),)</span> <span class="o">=</span> <span class="n">car_errors</span>
+<span class="n">horizontal_errors</span> <span class="o">=</span> <span class="n">errors</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">draw_error_cdf</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">horizontal_errors</span><span class="p">,</span> <span class="n">n_frames</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"car"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"horizontal error [m]"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"share of frames within"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/a62723d843d746898c163f6257110e6ea78f9e2db4b0cb61bd40cf4f175b3c68.png" src="../_images/a62723d843d746898c163f6257110e6ea78f9e2db4b0cb61bd40cf4f175b3c68.png" />
+</div>
+</div>
+<p><strong>The error, split by axis.</strong> x and y each on its own: the track’s reported position minus the car’s true one, over the frames the car was tracked, as a share of all the frames it was sensed in. The 5 % noted as unassigned are the first frames of the run: a track is born only where four links’ detections agree – ue_3 has none for its first two CPIs, the car being beyond the 300 m it reports – and is reported only once a few more frames have confirmed it, at 1.3 s here. Every tracker needs such a start-up; from then on, the car is tracked to the end of the run.</p>
+<p>The horizontal error is a few decimetres, but not centred on zero: x comes out low and y close to zero, which on a road heading south-east is the track some 0.1 m behind the car along the road and 0.1 m to its right, at the median. Over the last three seconds, with ue_1 and ue_2 cut off, it drifts up to 1.9 m.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">draw_error_distribution</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">horizontal_errors</span><span class="p">,</span> <span class="n">n_frames</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"car"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"error [m]"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"The track's error per axis"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/1c5421a7e8b877e7485370f487e74e62b7760b3a04f84e57e487bf70120107ce.png" src="../_images/1c5421a7e8b877e7485370f487e74e62b7760b3a04f84e57e487bf70120107ce.png" />
+</div>
+</div>
+<p><strong>Every link’s measurements.</strong> One row per link: its detections’ path length and range rate against time, over the car’s true values in black. The detections the track took are coloured as the track is; the grey ones no track took – the car seen via a building, mostly. Where a link’s black line runs on with no detection on it, the link has no direct path to the car: ue_1 from 15 s, ue_2 from 16 s, as the car drives into the street between the buildings. ue_3’s line starts with no detection too, for its path length is beyond the 300 m the observations are reported to. The range rates cross zero quickly – the car is fast – and stay inside the +-16.5 m/s a link measures unambiguously. The grey row at zero range rate on ue_0, from 8 to 17 s, is no reflection: it lies at the car’s own path length, far below the car’s return; no ray-traced return explains it, and the detection summary counts it as unexplained.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plot_tracks</span><span class="o">.</span><span class="n">measurements_figure</span><span class="p">(</span>
+    <span class="n">macro_scans</span><span class="p">,</span> <span class="n">macro_links</span><span class="p">,</span> <span class="n">macro_tracks</span><span class="p">,</span> <span class="n">car</span><span class="p">,</span> <span class="n">car_config</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"A car on Columbus Avenue"</span><span class="p">,</span> <span class="n">sensed_s</span><span class="o">=</span><span class="n">macro_sensed</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/4ec9ef621e81070652a1192e52eedea7180f091ee651f23eedf63ed8a2d0e4b0.png" src="../_images/4ec9ef621e81070652a1192e52eedea7180f091ee651f23eedf63ed8a2d0e4b0.png" />
+</div>
+</div>
+<p><strong>What the city changes.</strong></p>
+<ul class="simple">
+<li><p><strong>Distances.</strong> Path lengths run from 67 to 311 m, against 20 to 60 m in the parking lot, and the car’s return is still detected on every link wherever the link has a direct path to it, in every such CPI but ue_3’s first two, whose path lengths lie beyond the 300 m the observations are reported to. Where a link has no direct path, the building in between is the gap: ue_1 loses the car from 15 s, ue_2 from 16 s. The track is born at 1.6 s, a couple of metres off the car until its velocity and height settle, and is carried on whichever links still see the car to the end of the run: within 0.37 m horizontally at the median, and 1 to 2 m off in the last two seconds, on two links.</p></li>
+<li><p><strong>Speed.</strong> A link sounds every 2.5 ms, so the range rate it measures unambiguously is at most half a wavelength per slot: +-16.5 m/s at 3.625 GHz. A bistatic path length changes at up to twice the target’s speed, so a car at 25 km/h reaches +-12 m/s; at 36 km/h, the start and the end of the route, driving straight at the radios and away, alias, and the links lose the car there. A faster target needs a shorter SRS period, which the network, not the sensing, sets. Speed also helps: the car crosses zero range rate on each link in well under a second, so the zero-Doppler notch never holds it for long, and no link loses it there as the person was lost.</p></li>
+<li><p><strong>Multipath.</strong> The buildings give the grey traces, tens to over a hundred metres longer than the direct return. With tracks free to start anywhere in the block, four links’ multipath agreed at a point among the buildings some 40 m south-west of the street, and a track born there was held for 3 s: 0.17 false tracks a frame. A car drives on a road, and a deployment knows its roads. The car config starts tracks only in a 12 m wide corridor along Columbus Avenue and keeps them within 10 m of its centre line, and no false track is left: the car’s own track in its first frame, 2.4 m off it, is within the 3 m tracks are scored at.</p></li>
+<li><p><strong>Bias.</strong> The direct return is not always one ray. On ue_3, the car’s return arrives along rays up to 3 m apart in path length, which one 5 m range cell cannot separate: the peak lands between them, and the path length comes out 0.5 m off, root mean square, against 0.13 m or less on the other links. Such an error is no noise the detector can know of, so the car config gives every path length a standard deviation of at least 1.5 m, where the default is 1 m: a margin for a return spread wider than this one. This one does not need it: with 1 m, in each of five noise realisations, the car is tracked in one frame fewer and then held closer, 0.19 m off at the median against 0.37 m.</p></li>
+</ul>
+</section>
+<section id="from-the-command-line">
+<h2>From the command line<a class="headerlink" href="#from-the-command-line" title="Link to this heading">#</a></h2>
+<p>The same runs, as the applications make them:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>S=examples/simulation
+aerial-isac detect-simulated -n $S/parking-lot/network.json \
+    -w $S/parking-lot/walk-world.json --snapshot-interval-s 0.32 --max-depth 2 \
+    -c $S/detection.json --end-s 12 -o run
+aerial-isac track run/observations.json --network run/network.json \
+    --world run/world.json --config $S/parking-lot/tracking.json
+aerial-isac plot-channel --paths run/observations.paths.npz \
+    --observations run/observations.json -c $S/detection.json -o run
+aerial-isac plot-tracks run/observations.tracks.json \
+    --network run/network.json --world run/world.json --animation
+</pre></div>
+</div>
+<p>The first detects, with the simulation config set by flags: it writes the observations, the path archive and the configs it ran with. The second tracks: it reads the observations and the network, and writes the tracks beside them, scored against the world’s trajectories. Passing <code class="docutils literal notranslate"><span class="pre">--track</span> <span class="pre">$S/parking-lot/tracking.json</span></code> to the first does both in one command. The third draws each link’s range-Doppler maps as an animated GIF and its Doppler spectrogram, from the path archive; the fourth draws the tracks and the measurements. A measured capture goes through the same steps: <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">detect-measured</span></code> with <code class="docutils literal notranslate"><span class="pre">-n</span></code> naming its network, <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">track</span></code> on its observations, then <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">plot-channel</span> <span class="pre">--capture</span></code> and <code class="docutils literal notranslate"><span class="pre">aerial-isac</span> <span class="pre">plot-tracks</span></code>.</p>
+<p>The Scene B scenario, detected and tracked in one command, then drawn:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>aerial-isac detect-simulated -n $S/scene-b/network.json \
+    -w $S/scene-b/walk-world.json --snapshot-interval-s 0.32 --max-depth 2 \
+    -c $S/detection.json --track $S/scene-b/tracking.json -o scene_b
+aerial-isac plot-tracks scene_b/observations.tracks.json \
+    --network scene_b/network.json --world scene_b/world.json
+</pre></div>
+</div>
+<p>The macro cell, the same way:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>aerial-isac detect-simulated -n $S/sf-street-car/network.json \
+    -w $S/sf-street-car/car-world.json --snapshot-interval-s 0.32 --max-depth 2 \
+    -c $S/detection.json --track $S/sf-street-car/tracking.json -o macro
+aerial-isac plot-tracks macro/observations.tracks.json \
+    --network macro/network.json --world macro/world.json
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="detection_intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="bistatic_rd_monte_carlo.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-scenario">The scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-what-four-links-can-and-cannot-resolve">Geometry: what four links can and cannot resolve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detection">Detection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-maps-fused-with-no-detection">Four maps fused, with no detection</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-pipeline-detects-first">Why the pipeline detects first</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tracking-one-snapshot-at-a-time">Tracking, one snapshot at a time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-whole-run">The whole run</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-numbers-say">What the numbers say</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-site-from-openstreetmap-scene-b">A site from OpenStreetMap: Scene B</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-macro-cell-a-car-on-columbus-avenue">A macro cell: a car on Columbus Avenue</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-the-command-line">From the command line</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

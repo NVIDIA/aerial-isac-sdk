@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>NVIDIA Aerial™ ISAC SDK &#8212; Aerial ISAC SDK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e82fa4c0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+
+
+    <script src="_static/documentation_options.js?v=b3e8092d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'README';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+
+    <link rel="icon" href="_static/favicon.png"/>
+
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="ISAC Pipeline Overview" href="docs/overview.html" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+
+
+  </head>
+
+  <body data-default-mode="">
+
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Aerial ISAC SDK - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Aerial ISAC SDK - Home"/>
+  
+  
+    <p class="title logo__title">Aerial ISAC SDK</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVIDIA/aerial-isac-sdk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="docs/overview.html">ISAC Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/ota/README.html">Running on the Public Dataset (Scene B)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docs/generating-traces.html">Generating Traces from a Simulated Channel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docs/replaying-traces-with-e3agent-standalone.html">Replaying Traces with E3 Agent Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docs/running-ota-with-oai.html">Running the ISAC dApps End-to-End Over-the-Air with OpenAirInterface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">dApps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="dapps/README.html">ISAC dApps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dapps/isac-dapp-001/README.html">ISAC dApp 001: Range-Doppler Sensing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dapps/isac-dapp-002/README.html">ISAC dApp 002: Multi-UE Sensing and Tracking</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/simulation/README.html">Ray-Traced Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/simulation/scene-b/scene/README.html">Scene B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/simulation/neural-mti-training/scene/README.html">San Francisco, Eight Sites</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/README.html">Aerial ISAC SDK Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/detection_intro.html">The Detection Stage, Step by Step: From a Ray-Traced Channel to Observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/multistatic_detection_tracking.html">Multistatic Detection and Tracking: Four UEs, One Base Station, Targets in 3-D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/bistatic_rd_monte_carlo.html">Bistatic Range-Doppler Monte Carlo (TX + WNC O-RU RX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/bistatic_doa_music.html">Bistatic Moving Target with DOA &amp; MUSIC (2x2 URA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/rd_video_sync.html">Range-Doppler Video Sync</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/neural_mti_model_walkthrough.html">NeuralMTI: De-cluttering Range-Doppler Maps with a Learned Moving Target Indication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="src/aerial_isac/sensing/README.html">Aerial ISAC SDK Sensing Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="src/aerial_isac/pipeline/README.html">Aerial ISAC SDK Sensing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="src/aerial_isac/pipeline/neural_mti/README.html">NeuralMTI</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="docs/api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="docs/generated/aerial_isac.sensing.html">aerial_isac.sensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs/generated/aerial_isac.pipeline.html">aerial_isac.pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="nvidia-aerial-isac-sdk">
+<h1>NVIDIA Aerial™ ISAC SDK<a class="headerlink" href="#nvidia-aerial-isac-sdk" title="Link to this heading">#</a></h1>
+<p>The NVIDIA Aerial™ Integrated Sensing and Communication (ISAC) SDK is part of
+NVIDIA Aerial Sense, the sensing platform of
+<a class="reference external" href="https://developer.nvidia.com/industries/telecommunications/ai-aerial">NVIDIA AI Aerial</a>.
+The SDK provides a GPU development environment for sensing algorithms alongside
+real-time sensing dApps.</p>
+<p>The official documentation is at
+<a class="reference external" href="https://nvidia.github.io/aerial-isac-sdk/">nvidia.github.io/aerial-isac-sdk</a>.</p>
+<div align="center">
+  <img src="docs/scene_b_tracking.webp" alt="A pedestrian tracked from the SRS of four UEs, on camera and in plan view" width="60%">
+  <p><em>A pedestrian in Scene B tracked from the SRS of four UEs (dataset run 004).
+  Above, the camera view; below, the plan view with the radio position (red)
+  and the video position (white ring).</em></p>
+</div>
+<p>The Aerial ISAC SDK includes:</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/dapps"><span class="xref myst">ISAC dApps</span></a></strong>: 5G-compliant dApps that turn raw SRS I/Q into
+real-time Range-Doppler maps, for one UE or for every UE in the cell with live
+multistatic tracking.</p></li>
+<li><p><strong><a class="reference internal" href="#packages">Sensing library and pipeline</a></strong>: the sensing algorithms,
+and the detection and tracking pipeline built on them, run from the
+<code class="docutils literal notranslate"><span class="pre">aerial-isac</span></code> command on measured captures and on ray-traced scenes.</p></li>
+<li><p><strong><a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/examples"><span class="xref myst">Simulation environment</span></a></strong>: Jupyter notebooks that run the sensing
+algorithms on a <a class="reference external" href="https://nvlabs.github.io/sionna/index.html">Sionna RT</a>
+ray-traced scene and on captures from the NVIDIA ISAC lab.</p></li>
+<li><p><strong>Real-time benchmarking</strong>: a standalone test where the
+<a class="reference external" href="https://github.com/NVIDIA/aerial-cuda-accelerated-ran/tree/main/cuPHY-CP/e3agent-standalone">E3 Agent Standalone</a>
+replays a dataset and the ISAC dApp processes it in real time.</p></li>
+<li><p><strong>Datasets</strong>: <a class="reference external" href="https://huggingface.co/datasets/nvidia/aerial-isac-srs-iq">SRS I/Q captures</a>
+from the NVIDIA ISAC lab, with synchronized video and ground truth, for
+experimenting with new sensing algorithms.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>┌────────────────────────┐     ┌────────────────────┐     ┌────────────────────┐
+│ Simulation             │ ──► │ Offline validation │ ──► │ dApp deployment    │
+│ (dataset / Sionna RT)  │     │                    │     │ (real-time)        │
+└────────────────────────┘     └────────────────────┘     └────────────────────┘
+</pre></div>
+</div>
+<p><em>Figure 1. Aerial ISAC SDK development flow, from simulation to dApp deployment.</em></p>
+<p>Validated on NVIDIA GH200 and NVIDIA DGX Spark (GB10), with Python 3.12 and CUDA 13.0.</p>
+<section id="repository-structure">
+<h2>Repository structure<a class="headerlink" href="#repository-structure" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerial-isac-sdk
+├── src/aerial_isac
+│   ├── sensing          # The sensing algorithms, on plain arrays
+│   └── pipeline         # Detection and tracking stages, their data types,
+│                        #   synthetic input (Sionna RT), applications
+├── dapps            # Real-time sensing dApp(s) for the NVIDIA dApp framework
+├── examples         # End-to-end sensing notebooks
+├── tests            # Focused unit tests
+├── docs             # SDK documentation
+├── pyproject.toml   # aerial-isac-sdk distribution configuration
+├── requirements.txt # Pipeline and notebook dependencies
+├── ATTRIBUTION.rst
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE
+└── README.md
+</pre></div>
+</div>
+</section>
+<section id="packages">
+<h2>Packages<a class="headerlink" href="#packages" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">aerial-isac-sdk</span></code> distribution holds two Python packages, split between
+what is general and what is our own choice:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">aerial_isac.sensing</span></code></strong>: the sensing algorithms. They work on plain arrays
+and make no assumptions about the caller’s data model, so an application of
+one’s own can build on them.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">aerial_isac.pipeline</span></code></strong>: our application, built on the library.
+It defines the stage interfaces and their input and output data types,
+chains the detection and tracking stages, generates synthetic input in that
+format, and runs as the <code class="docutils literal notranslate"><span class="pre">aerial-isac</span></code> command.</p></li>
+</ul>
+<p>The pipeline depends on the library, never the reverse. Without an extra, the
+install pulls only the library’s dependencies (numpy, scipy, tqdm); the extras
+add the pipeline’s. To install both, editable, with everything the notebooks
+need:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[rt]"</span>
+</pre></div>
+</div>
+<p>Detection and tracking on measured captures need neither Sionna RT nor the
+notebooks; the <code class="docutils literal notranslate"><span class="pre">measured</span></code> extra installs only those, on its own:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[measured]"</span>
+</pre></div>
+</div>
+</section>
+<section id="isac-in-3gpp-standards">
+<h2>ISAC in 3GPP standards<a class="headerlink" href="#isac-in-3gpp-standards" title="Link to this heading">#</a></h2>
+<p>ISAC reuses a 5G or 6G carrier to detect and locate objects, giving cellular
+infrastructure a dual communication-and-sensing role. It is being standardized
+for 5G and 6G, with use cases such as UAV detection, ground-target detection,
+and communication assistance. For the current status see the
+<a class="reference external" href="https://www.3gpp.org/">3GPP website</a>.</p>
+</section>
+<section id="sensing-functionality">
+<h2>Sensing functionality<a class="headerlink" href="#sensing-functionality" title="Link to this heading">#</a></h2>
+<p>The SDK uses a collaborative (multi-static) sensing topology, where the base station
+senses using a signal transmitted by the UE, so transmitter and receiver are not
+co-located. Sensing runs on the SRS reference signal, which can be scheduled at
+regular intervals. At the sensing DU, the NVIDIA Aerial DU handles communication
+while SRS I/Q samples are captured by NVIDIA Aerial Data Lake and exposed to the
+NVIDIA dApp framework through the E3 agent.</p>
+<p>The ISAC dApps then:</p>
+<ul class="simple">
+<li><p>detect the SRS signal and form a Least-Squares channel estimate,</p></li>
+<li><p>mitigate RF effects (frequency offset and timing drift),</p></li>
+<li><p>remove static clutter,</p></li>
+<li><p>apply windowing to suppress sidelobes,</p></li>
+<li><p>compute the Range-Doppler maps (and, in isac-dapp-001, the power-delay profile).</p></li>
+</ul>
+<p>isac-dapp-002 also detects targets on these maps and tracks them live across
+every UE in the cell. The <code class="docutils literal notranslate"><span class="pre">aerial-isac</span></code> command runs the same chain offline, on
+measured captures and Sionna RT scenes; there, NeuralMTI, a learned clutter
+suppressor (early access), can run on the combined Range-Doppler map.</p>
+</section>
+<section id="simulation-environment-sionna-rt">
+<h2>Simulation environment (Sionna RT)<a class="headerlink" href="#simulation-environment-sionna-rt" title="Link to this heading">#</a></h2>
+<p>Outdoor scenarios built on Sionna RT ray tracing let you test and tune the
+sensing algorithms in simulation. Notebooks under <a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/tree/main/examples"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/</span></code></span></a> cover:</p>
+<ul class="simple">
+<li><p>The detection stage, step by step, on one bistatic link.</p></li>
+<li><p>Multistatic detection and tracking: four UEs and one base station tracking a
+person, on a scene of boxes and on a site built from OpenStreetMap, and a car
+in a macro cell.</p></li>
+<li><p>Range and radial-velocity estimation with trajectory tracking on one
+bistatic link.</p></li>
+<li><p>Angle-of-arrival estimation (beamforming and MUSIC).</p></li>
+<li><p>NeuralMTI (early access): its data, inputs and outputs on the San Francisco
+scene it was trained on.</p></li>
+</ul>
+<p>See <a class="reference internal" href="examples/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">examples/README.md</span></code></span></a> for setup and the end-to-end
+workflow, and <a class="reference internal" href="src/aerial_isac/pipeline/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">src/aerial_isac/pipeline/README.md</span></code></span></a> for the
+commands and modules behind them.</p>
+</section>
+<section id="dataset-availability">
+<h2>Dataset availability<a class="headerlink" href="#dataset-availability" title="Link to this heading">#</a></h2>
+<p>SRS I/Q captures recorded in the NVIDIA ISAC lab with Aerial Testbed are hosted on
+<a class="reference external" href="https://huggingface.co/datasets/nvidia/aerial-isac-srs-iq">Hugging Face</a>,
+each paired with synchronized video and, for the labelled runs, ground truth, for
+experimenting with new sensing algorithms. <a class="reference internal" href="examples/ota/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">examples/ota/README.md</span></code></span></a> tracks the
+Scene B runs, including the one in the figure above, and gives the results.</p>
+</section>
+<section id="read-more">
+<h2>Read more<a class="headerlink" href="#read-more" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="docs/overview.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/overview.md</span></code></span></a>: conceptual overview of the ISAC pipeline,
+with links and nodes, the detection, tracking and consolidation levels, and the
+interfaces between them.</p></li>
+<li><p><a class="reference internal" href="src/aerial_isac/sensing/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">src/aerial_isac/sensing/README.md</span></code></span></a>: the sensing library, processing chain and modules.</p></li>
+<li><p><a class="reference internal" href="src/aerial_isac/pipeline/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">src/aerial_isac/pipeline/README.md</span></code></span></a>: the pipeline, its commands and
+modules.</p></li>
+<li><p><a class="reference internal" href="docs/generating-traces.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/generating-traces.md</span></code></span></a>: turning a
+simulated channel into an E3 replay trace.</p></li>
+<li><p><a class="reference internal" href="src/aerial_isac/pipeline/neural_mti/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">src/aerial_isac/pipeline/neural_mti/README.md</span></code></span></a>:
+NeuralMTI and its training tools.</p></li>
+<li><p><a class="reference internal" href="examples/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">examples/README.md</span></code></span></a>: notebooks and the measured-data workflow.</p></li>
+<li><p><a class="reference internal" href="examples/ota/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">examples/ota/README.md</span></code></span></a>: tracking the Scene B runs of
+the dataset, with the results.</p></li>
+<li><p><a class="reference internal" href="examples/simulation/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">examples/simulation/README.md</span></code></span></a>: the Sionna RT
+scenarios, with the results.</p></li>
+<li><p><a class="reference internal" href="dapps/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">dapps/README.md</span></code></span></a>: dApp registry, with
+<a class="reference internal" href="dapps/isac-dapp-001/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">dapps/isac-dapp-001/README.md</span></code></span></a> and
+<a class="reference internal" href="dapps/isac-dapp-002/README.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">dapps/isac-dapp-002/README.md</span></code></span></a> for build and deployment.</p></li>
+<li><p><a class="reference internal" href="docs/running-ota-with-oai.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/running-ota-with-oai.md</span></code></span></a>: running the dApp
+end-to-end over-the-air with OpenAirInterface.</p></li>
+<li><p><a class="reference internal" href="docs/replaying-traces-with-e3agent-standalone.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/replaying-traces-with-e3agent-standalone.md</span></code></span></a>:
+running the dApp on a recorded or simulated trace, with no radio.</p></li>
+<li><p><a class="reference internal" href="CHANGELOG.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code></span></a>: per-release features, known limitations, and the
+platform versions each release was validated with.</p></li>
+</ul>
+</section>
+<section id="nvidia-ai-aerial">
+<h2>NVIDIA AI Aerial™<a class="headerlink" href="#nvidia-ai-aerial" title="Link to this heading">#</a></h2>
+<p>NVIDIA Aerial™ ISAC SDK is a part of <a class="reference external" href="https://developer.nvidia.com/industries/telecommunications/ai-aerial">NVIDIA AI Aerial™</a>, a portfolio of accelerated computing platforms, software and tools to build, train, simulate, and deploy AI-native wireless networks. Learn more in <a class="reference external" href="https://docs.nvidia.com/aerial/index.html">AI Aerial™ Documentation</a>.</p>
+<p>The following AI Aerial™ software is available as open source:</p>
+<ul class="simple">
+<li><p>NVIDIA Aerial™ ISAC SDK (this repository)</p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA/aerial-cuda-accelerated-ran">NVIDIA Aerial™ CUDA-Accelerated RAN</a></p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA/aerial-omniverse-digital-twin">NVIDIA Aerial™ Omniverse Digital Twin</a></p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA/aerial-framework">NVIDIA Aerial™ Framework</a></p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA/aerial-sample-apps">NVIDIA AI Aerial™ Sample Applications</a></p></li>
+</ul>
+<p>Visit the <a class="reference external" href="https://developer.nvidia.com/6g-program">NVIDIA 6G Developer Program</a> for software releases, 6G events and technical training for AI Aerial™.</p>
+</section>
+<section id="contributing">
+<h2>Contributing<a class="headerlink" href="#contributing" title="Link to this heading">#</a></h2>
+<p>This project is currently not accepting contributions. See
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/CONTRIBUTING.md"><span class="xref myst">CONTRIBUTING.md</span></a>.</p>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
+<p>This project is licensed under the Apache License 2.0. See the
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/LICENSE"><span class="xref download myst">LICENSE</span></a> file for details.</p>
+<p><strong>Note</strong>: Some dependencies may have different licenses. See
+<a class="reference external" href="https://github.com/NVIDIA/aerial-isac-sdk/blob/main/ATTRIBUTION.rst"><span class="xref myst">ATTRIBUTION.rst</span></a> for third-party attributions in the source
+repository.</p>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="docs/overview.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ISAC Pipeline Overview</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repository-structure">Repository structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages">Packages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#isac-in-3gpp-standards">ISAC in 3GPP standards</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sensing-functionality">Sensing functionality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-environment-sionna-rt">Simulation environment (Sionna RT)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataset-availability">Dataset availability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-more">Read more</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nvidia-ai-aerial">NVIDIA AI Aerial™</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributing">Contributing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">License</a><ul class="nav section-nav flex-column">
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2026, NVIDIA CORPORATION &amp; AFFILIATES.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
