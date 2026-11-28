@@ -1,0 +1,71 @@
+{
+  "_copyright": "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. SPDX-License-Identifier: Apache-2.0",
+  "_comment": [
+    "Complete app config for an over-the-air gNB SRS .trace capture. Used by the",
+    "offline tooling (process_rd_video_sync.py --config) and runnable live with",
+    "restart_script.sh -a examples/ota/dapp-001-trace-replay.json. Monostatic range",
+    "cropped at 40 m, stride 20."
+  ],
+  "application": {
+    "name": "isac-dapp-001",
+    "version": "1.0.0",
+    "vendor": "NVIDIA",
+    "results_pub_port": 5559,
+    "enable_results_publishing": true,
+    "isac_rd": {
+      "n_ant": 4,
+      "window_size": 40,
+      "window_stride": 20,
+      "fft_size_delay": 8192,
+      "fft_size_doppler": 512,
+      "clutter": "gram",
+      "svd_num_clutter": 2,
+      "slow_time_window": "blackman",
+      "range_window": "hann",
+      "velocity_notch_bins": -1,
+      "range_max_m": 40.0,
+      "range_mode": "monostatic",
+      "carrier_freq_hz": 3624990000.0,
+      "subcarrier_spacing_hz": 30000,
+      "bistatic_angle_deg": 0.0,
+      "slot_rate_hz": 400.0,
+      "max_slot_gap": 5,
+      "verbose": true,
+      "srs": {
+        "n_sym_buf": 6,
+        "seq": {
+          "sequence_id": 40,
+          "config_idx": 61,
+          "comb_size": 2,
+          "comb_offset": 0,
+          "cyclic_shift": 0,
+          "band_start_sc": 0
+        }
+      },
+      "corrections": {
+        "timing_advance": {
+          "mode": "window_median",
+          "max_abs_us": 10.0
+        },
+        "phase": {
+          "mode": "band_xcorr_common",
+          "zero_doppler_anchor": true,
+          "gamma_gate": false,
+          "coherence_threshold": 0.8
+        }
+      },
+      "capture": {"enabled": false, "root": "/logs/captures", "suffix": "ota", "include_rd": true},
+      "visualizer": {
+        "enabled": true,
+        "web_port": 5001,
+        "rsrp_ema_alpha": 0.01,
+        "norm_mode": "peak",
+        "rd_db_floor": -30.0,
+        "rd_db_ceil": 0.0,
+        "pdp_db_floor": -60.0,
+        "pdp_db_ceil": 5.0,
+        "rd_smooth": true
+      }
+    }
+  }
+}

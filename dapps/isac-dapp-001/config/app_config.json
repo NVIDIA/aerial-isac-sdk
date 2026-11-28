@@ -1,0 +1,80 @@
+{
+  "_copyright": "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. SPDX-License-Identifier: Apache-2.0",
+  "application": {
+    "name": "isac-dapp-001",
+    "version": "1.0.0",
+    "vendor": "NVIDIA",
+    "results_pub_port": 5559,
+    "enable_results_publishing": true,
+    "isac_rd": {
+      "n_ant": 4,
+      "window_size": 40,
+      "window_stride": 20,
+      "fft_size_delay": 8192,
+      "fft_size_doppler": 512,
+      "clutter": "gram",
+      "gram_fp64": false,
+      "cuda_graph": true,
+      "svd_num_clutter": 1,
+      "slow_time_window": "blackman",
+      "range_window": "hann",
+      "velocity_notch_bins": -1,
+      "range_max_m": 40.0,
+      "range_mode": "monostatic",
+      "carrier_freq_hz": 3624990000.0,
+      "subcarrier_spacing_hz": 30000,
+      "bistatic_angle_deg": 0.0,
+      "slot_rate_hz": 400.0,
+      "max_slot_gap": 5,
+      "verbose": false,
+      "srs": {
+        "n_sym_buf": 6,
+        "select_start_sym": -1,
+        "seq": {
+          "sequence_id": 40,
+          "config_idx": 61,
+          "comb_size": 2,
+          "comb_offset": 0,
+          "cyclic_shift": 0,
+          "band_start_sc": 0
+        }
+      },
+      "corrections": {
+        "timing_advance": {
+          "mode": "window_median",
+          "max_abs_us": 10.0
+        },
+        "phase": {
+          "mode": "band_xcorr_common",
+          "zero_doppler_anchor": true,
+          "gamma_gate": false,
+          "coherence_threshold": 0.8
+        }
+      },
+      "capture": {"enabled": false, "root": "/logs/captures", "suffix": "", "include_rd": true},
+      "visualizer": {
+        "enabled": true,
+        "web_port": 5001,
+        "rsrp_ema_alpha": 0.01,
+        "norm_mode": "rsrp",
+        "rd_db_floor": -60.0,
+        "rd_db_ceil": 0.0,
+        "color_range_db": 40.0,
+        "pdp_db_floor": -60.0,
+        "pdp_db_ceil": 5.0,
+        "rd_smooth": true,
+        "det_threshold_db": 15.0,
+        "min_velocity_mps": 0.2,
+        "history_range_db_floor": 5.0,
+        "history_range_db_ceil": 25.0,
+        "history_velocity_db_floor": 15.0,
+        "history_velocity_db_ceil": 45.0,
+        "range_from_m": 3.0,
+        "range_to_m": 40.0,
+        "track_acquire_db": 20.0,
+        "track_gate_range_m": 2.0,
+        "track_gate_velocity_mps": 1.5
+      }
+    }
+  }
+}

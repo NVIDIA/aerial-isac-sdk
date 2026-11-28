@@ -1,0 +1,89 @@
+{
+  "_copyright": "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. SPDX-License-Identifier: Apache-2.0",
+  "_comment": [
+    "Complete isac-dapp-002 app config for replaying a Scene B run (dataset runs 002",
+    "to 009) with restart_script.sh -a examples/ota/dapp-002-trace-replay.json -r RUN_DIR,",
+    "which takes the run's network.json as the site and its ue_map.csv as the UE map.",
+    "Detection is detection.json's; the tracker is people.json's with the EKF."
+  ],
+  "application": {
+    "name": "isac-dapp-002",
+    "version": "0.1.0",
+    "vendor": "NVIDIA",
+    "results_pub_port": 5559,
+    "enable_results_publishing": true,
+    "isac_srs": {
+      "n_ant": 4,
+      "srs_n_sym_buf": 6,
+      "cpi_slots": 128,
+      "snapshot_interval_s": 0.32,
+      "slot_rate_hz": 400.0,
+      "carrier_hz": 3624990000.0,
+      "scs_hz": 30000.0,
+      "corrections": {
+        "timing_advance": {
+          "mode": "per_slot",
+          "max_abs_us": 10.0
+        },
+        "phase": {
+          "mode": "band_xcorr_common",
+          "zero_doppler_anchor": true,
+          "gamma_gate": false,
+          "coherence_threshold": 0.8
+        }
+      },
+      "timing_margin_m": 100.0,
+      "evict_after_s": 1.0,
+      "max_pending_cpis": 16,
+      "max_batch_cpis": 16,
+      "max_maps_per_response": 4,
+      "cpi_worker_cpus": [],
+      "tracker_cpus": [],
+      "warm_up": {"config_idx": 61, "comb_size": 2},
+      "detection": {
+        "preprocessing": {"clutter_band_hz": 0.78, "static_spatial_null_rank": 1},
+        "cfar": {
+          "guard_extent": [0.77, 0.0],
+          "training_extent": [3.1, 48.9],
+          "grouping_extent": [0.77, 6.1],
+          "pfa": 1e-10
+        }
+      },
+      "site_file": null,
+      "ue_map_file": null,
+      "tracking": {
+        "enabled": true,
+        "link_stale_s": 1.0,
+        "report_score": 8.0,
+        "memory_s": 60.0,
+        "tracker": {
+          "offset_window": 1000,
+          "surveillance_region_xy_m": [[-0.5, -0.5], [36.16, -0.5], [36.16, 10.66], [-0.5, 10.66]],
+          "surveillance_region_z_m": [0.0, 2.5],
+          "maintenance_region_xy_m": [[-1.5, -1.5], [37.16, -1.5], [37.16, 11.66], [-1.5, 11.66]],
+          "max_range_rate_mps": 10.0,
+          "max_speed_mps": 6.0,
+          "birth_min_links": 4,
+          "stitch_max_gap_s": 5.0,
+          "stitch_max_distance_m": 8.0,
+          "stitch_max_speed_change_mps": 1.5
+        }
+      },
+      "verbose": false,
+      "visualizer": {
+        "enabled": true,
+        "web_port": 5001,
+        "history_s": 10.0,
+        "color_range_db": 25.0,
+        "range_mode": "monostatic",
+        "range_from_m": -5.0,
+        "range_to_m": 60.0,
+        "min_velocity_mps": 0.15,
+        "stale_after_s": 1.0,
+        "forget_after_s": 5.0,
+        "hide_non_site_ues": true,
+        "trail_s": 30.0
+      }
+    }
+  }
+}

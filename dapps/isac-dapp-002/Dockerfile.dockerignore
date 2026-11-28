@@ -1,0 +1,42 @@
+#
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# Build context is the ISAC SDK repo root (compose.yml: context ../..).
+# The aerial_isac library, this dApp and the legal files are the build inputs;
+# the E3 Manager core is fetched by CMake. Ignore everything, then re-include them.
+*
+
+!pyproject.toml
+!README.md
+!LICENSE
+!ATTRIBUTION.rst
+!src/aerial_isac
+!dapps
+
+dapps/*
+!dapps/isac-dapp-002
+
+dapps/isac-dapp-002/build
+dapps/isac-dapp-002/logs
+dapps/isac-dapp-002/tools
+dapps/isac-dapp-002/config/*.csv
+
+# VCS, virtualenvs and caches anywhere in the kept tree.
+**/.git
+**/.venv
+**/__pycache__
+**/*.pyc

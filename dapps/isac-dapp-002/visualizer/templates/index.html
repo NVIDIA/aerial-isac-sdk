@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  SPDX-License-Identifier: Apache-2.0
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Real-Time 5G Uplink Sensing with Aerial ISAC dApp</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    /* ---- theme tokens ---------------------------------------------------- */
+    :root {
+      --bg:        #f4f5f7;
+      --panel:     #ffffff;
+      --panel-alt: #fafbfc;
+      --border:    #e3e6ea;
+      --border-2:  #eef0f3;
+      --text:      #10161c;
+      --muted:     #5e6a76;
+      --faint:     #93a0ac;
+      --accent:    #76b900;
+      --accent-dim:#5f9600;
+      --plot-bg:   #ffffff;
+      --grid:      #eceff2;
+      --axis:      #c9d0d7;
+      --shadow:    0 1px 2px rgba(16,24,32,.05), 0 6px 16px rgba(16,24,32,.05);
+      --seg-bg:    #eef0f3;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:        #0a0d0f;
+      --panel:     #14181c;
+      --panel-alt: #101417;
+      --border:    #242b31;
+      --border-2:  #1c2227;
+      --text:      #e9eef2;
+      --muted:     #8d99a5;
+      --faint:     #66727e;
+      --accent:    #8ed01a;
+      --accent-dim:#76b900;
+      --plot-bg:   #0f1417;
+      --grid:      #1f262c;
+      --axis:      #333d45;
+      --shadow:    0 1px 2px rgba(0,0,0,.45);
+      --seg-bg:    #0d1114;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter,
+                   Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background .18s ease, color .18s ease;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+                         Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    /* ---- top bar --------------------------------------------------------- */
+    .topbar {
+      display: flex; align-items: center; gap: 16px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .brand h1 {
+      margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.015em;
+      white-space: nowrap;
+    }
+    .brand .sub {
+      color: var(--muted); font-size: 15px; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar .spacer { flex: 1; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      font-size: 11.5px; color: var(--muted); white-space: nowrap;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); flex: none; }
+    .pill.live .dot { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .pill.live { color: var(--text); }
+
+    .icon-btn {
+      width: 30px; height: 30px; display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: 8px;
+      background: var(--panel-alt); color: var(--muted);
+      cursor: pointer; padding: 0;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--axis); }
+    .icon-btn svg { width: 15px; height: 15px; }
+    html[data-theme="dark"] .icon-sun { display: block; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+    html:not([data-theme="dark"]) .icon-sun { display: none; }
+    html:not([data-theme="dark"]) .icon-moon { display: block; }
+
+    .logo { height: 26px; display: block; }
+
+    /* ---- stat / control rail --------------------------------------------- */
+    .rail {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-alt);
+    }
+    .stat {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 6px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel);
+      min-width: 84px;
+    }
+    .stat .k {
+      font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--faint);
+    }
+    .stat .v { font-size: 13px; font-weight: 600; color: var(--text); }
+    .stat .v .u { font-weight: 400; color: var(--muted); font-size: 11px; }
+    @media (max-width: 1400px) { .stat.opt { display: none; } }
+
+    .seg {
+      display: inline-flex; padding: 3px; gap: 3px;
+      background: var(--seg-bg); border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .seg button, .seg select {
+      border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 11px; font-weight: 600;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    }
+    .seg select { padding-right: 6px; }
+    .seg select option { background: var(--panel); color: var(--text); text-transform: none; }
+    .seg button:hover, .seg select:hover { color: var(--text); }
+    .seg [aria-pressed="true"] {
+      background: var(--panel); color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .key {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel);
+    }
+    .key .k, .hkey .k {
+      font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--faint);
+    }
+    .key .bar, .hkey .bar { width: 100px; height: 8px; border-radius: 3px; border: 1px solid var(--border); }
+    .key .lim, .hkey .lim { font-size: 11px; color: var(--muted); }
+    .key .kpart { display: flex; align-items: center; gap: 6px; }
+    .key input[type=range] {
+      -webkit-appearance: none; appearance: none; width: 90px; height: 16px; margin: 0;
+      background: transparent; cursor: pointer; --p: 0%;
+    }
+    .key input[type=range]::-webkit-slider-runnable-track {
+      height: 4px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent) var(--p), var(--border) var(--p));
+    }
+    .key input[type=range]::-moz-range-track {
+      height: 4px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent) var(--p), var(--border) var(--p));
+    }
+    .key input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; box-sizing: border-box; width: 14px; height: 14px; margin-top: -5px;
+      border-radius: 50%; background: var(--accent); border: 3px solid var(--panel);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .key input[type=range]::-moz-range-thumb {
+      box-sizing: border-box; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--accent); border: 3px solid var(--panel);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .dual { position: relative; width: 170px; height: 16px; --lo: 0; --hi: 1; }
+    .dual::before, .dual .fill {
+      content: ""; position: absolute; top: 6px; height: 4px; border-radius: 2px;
+    }
+    .dual::before { left: 0; right: 0; background: var(--border); }
+    /* The thumbs are 14 px wide, so their centres span the width less 14 px. */
+    .dual .fill {
+      background: var(--accent);
+      left: calc(7px + (100% - 14px) * var(--lo)); right: calc(7px + (100% - 14px) * (1 - var(--hi)));
+    }
+    .dual input[type=range] { position: absolute; inset: 0; width: 100%; pointer-events: none; }
+    .dual input[type=range]::-webkit-slider-runnable-track { background: transparent; }
+    .dual input[type=range]::-moz-range-track { background: transparent; }
+    .dual input[type=range]::-webkit-slider-thumb { pointer-events: auto; }
+    .dual input[type=range]::-moz-range-thumb { pointer-events: auto; }
+    .key .lim.wide { min-width: 76px; }
+    .icon-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+    #freezeBtn .icon-play, #freezeBtn[aria-pressed="true"] .icon-pause { display: none; }
+    #freezeBtn[aria-pressed="true"] .icon-play { display: block; }
+    .icon-btn.flash { color: var(--accent); border-color: var(--accent); }
+    .hkey { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+
+    /* ---- plot grid -------------------------------------------------------- */
+    .stage { flex: 1; min-height: 0; padding: 12px 20px; }
+    .grid { height: 100%; display: grid; gap: 10px; }
+    .grid.overview { grid-template-columns: minmax(0, 1fr); }
+    .grid.overview.with-plan { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr); }
+    .tiles { display: grid; gap: 10px; min-width: 0; min-height: 0; }
+    .grid.plan { grid-template-columns: minmax(0, 1fr) 420px; }
+    .grid.ue { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 280px; }
+    .panel {
+      display: flex; flex-direction: column; min-width: 0; min-height: 0;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .panel.tile { cursor: pointer; border-width: 1.5px; }
+    .panel.tile.stale .plot { opacity: .4; }
+    .panel-hd {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px 6px;
+      border-bottom: 1px solid var(--border-2);
+    }
+    .panel-hd .name {
+      font-size: 10.5px; font-weight: 700; letter-spacing: .09em;
+      text-transform: uppercase; color: var(--text);
+    }
+    .panel-hd .tag {
+      font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 2px 7px;
+    }
+    .panel-hd .tag.accent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .panel-hd .age { margin-left: auto; font-size: 10.5px; color: var(--faint); }
+    .panel-hd .rot {
+      margin-left: auto; font-size: 10px; color: var(--muted); cursor: pointer;
+      background: none; border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px;
+    }
+    .panel-hd .rot:hover { color: var(--text); }
+    .plot { flex: 1; min-height: 0; }
+    .empty { display: grid; place-items: center; color: var(--faint); font-size: 13px; }
+
+    .dcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+    .dcol > .grow { flex: 1; }
+    .dcol > .lat { height: 172px; flex: none; }
+    .dcol.side { overflow-y: auto; }
+    .pbody { flex: 1; min-height: 0; padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 5px; }
+    .pbody.scroll { flex: none; height: 176px; overflow-y: auto; }
+    .toggles { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .tg {
+      display: flex; align-items: center; gap: 6px; cursor: pointer;
+      font-size: 11.5px; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+    }
+    .tg input { margin: 0; accent-color: var(--accent); }
+    .tg select {
+      border: 0; background: transparent; color: var(--text); cursor: pointer;
+      font: inherit; font-weight: 600; padding: 0 2px; margin: -2px 0;
+    }
+    .tg select option { background: var(--panel); color: var(--text); }
+    .hint { font-size: 10.5px; color: var(--faint); }
+    .kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 3px 8px; font-size: 12px; color: var(--muted); }
+    .kv .mono { color: var(--text); }
+    .uehd { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 650; margin-bottom: 4px; }
+    .uehd .dot { width: 10px; height: 10px; }
+    table.tbl { border-collapse: collapse; width: 100%; font-size: 12px; }
+    table.tbl th { text-align: left; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+                   color: var(--faint); font-weight: 600; padding: 3px 6px 5px 0;
+                   position: sticky; top: 0; background: var(--panel); }
+    table.tbl td { padding: 3px 6px 3px 0; color: var(--text); white-space: nowrap; }
+    table.tbl tr.click { cursor: pointer; }
+    table.tbl tr.click:hover td { color: var(--accent); }
+    table.tbl td.st-stale { color: var(--faint); }
+    .sysrow {
+      display: grid; grid-template-columns: 104px minmax(0, 1fr) 108px; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .sysrow .bar { height: 7px; border-radius: 3px; background: var(--border); overflow: hidden; }
+    .sysrow .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+    .sysrow .v { text-align: right; color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+    /* ---- footer ----------------------------------------------------------- */
+    .footer {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 9px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--faint); font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="title">Real-Time 5G Uplink Sensing with Aerial ISAC dApp</h1>
+      <span class="sub">GPU-accelerated multi-UE sensing and tracking from standard 5G SRS</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill" id="status"><span class="dot"></span><span id="statusText">connecting</span></div>
+    <button class="icon-btn" id="freezeBtn" aria-pressed="false" title="Freeze (data keeps arriving)" aria-label="Freeze">
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+    <button class="icon-btn" id="snapBtn" title="Snapshot: save the plots as one PNG" aria-label="Snapshot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark / light" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <img class="logo nv-logo" src="/nvidia-logo?theme=dark" alt="NVIDIA"/>
+  </header>
+
+  <div class="rail">
+    <div class="stat"><span class="k">UEs</span><span class="v mono" id="nUes">--</span></div>
+    <div class="stat"><span class="k">Map rate</span><span class="v mono" id="fps">-- <span class="u">Hz</span></span></div>
+    <div class="stat" id="latStat">
+      <span class="k">Map latency p50 / p99</span><span class="v mono" id="latency">-- <span class="u">ms</span></span></div>
+    <div class="stat opt" id="cpiStat">
+      <span class="k">CPI</span><span class="v mono" id="cpi">--</span></div>
+    <div class="stat opt" title="Time between two maps of one UE">
+      <span class="k">Map every</span><span class="v mono" id="window">--</span></div>
+    <div class="seg" id="tabSeg" role="group" aria-label="View">
+      <button id="tabOverview" aria-pressed="true">Overview</button>
+      <select id="ueSel" aria-pressed="false" title="UE page"></select>
+      <button id="tabPlan" aria-pressed="false">Plan view</button>
+    </div>
+    <div class="spacer" style="flex:1"></div>
+    <div class="key" title="Shown range, overview and UE page. Double-click to reset.">
+      <span class="k">Range</span>
+      <span class="kpart">
+        <span class="dual" id="kRange"><i class="fill"></i>
+          <input type="range" id="kRlo" step="1" aria-label="Range from">
+          <input type="range" id="kRhi" step="1" aria-label="Range to">
+        </span>
+        <span class="lim mono wide" id="kRangeV">--</span>
+      </span>
+    </div>
+    <div class="key" id="kColorKey" title="Color span below each map's peak, every map. Double-click to reset.">
+      <span class="k">Color range</span>
+      <span class="kpart">
+        <input type="range" id="kColor" min="10" max="60" step="1">
+        <span class="lim mono" id="kColorV">--</span>
+      </span>
+    </div>
+  </div>
+
+  <main class="stage"><div class="grid" id="grid"></div></main>
+
+  <div class="footer">
+    <span>&copy; 2026 NVIDIA Corporation</span>
+  </div>
+
+<script>
+let CFG = null;
+let rxBuf = new Uint8Array(0);
+const RX_DEC = new TextDecoder();
+
+const UES = new Map();       // key -> live state of one UE, see ueState()
+let UELIST = [];             // /ues, ordered by color
+let TAB = "overview", SEL = null, pendingLabel = null;
+let tileKeys = "";
+
+let arrivals = [], lastNewFrameAt = 0;
+let serverUp = false, frozen = false;
+let colorDb = 25, rLo = null, rHi = null, rangeExtent = null;
+// Maps arrive in bursts (several per stream chunk), so the rate is a count over a window.
+const RATE_WINDOW_MS = 5000;
+const STALE_MS = 2500;
+const RETRY_MS = 1000;
+const UES_POLL_MS = 1000, DASH_POLL_MS = 500, SYS_POLL_MS = 1000, HIST_GAP_S = 2;
+// Draw times of the plan view's tracks, [time_s of the newest frame, Date.now()], for timing a
+// frame from its close to the screen.
+const FRAME_DRAWS_MAX = 4096;
+window.__frameDraws = [];
+const TRAIL_CHOICES_S = [2, 5, 10, 30];
+const TRAIL_FADE_STEPS = 8;
+// The color top follows each map's peak through a per-frame EMA, so the scale
+// does not pump when a strong bin appears for one frame.
+const PEAK_SMOOTH = 0.2;
+
+const UE_COLORS = ["#3fb950", "#4c9be8", "#f0883e", "#b083f0",
+                    "#39c5cf", "#e3b341", "#f778ba", "#a5d6ff"];
+const ueColor = i => UE_COLORS[i % UE_COLORS.length];
+const TRACK_COLORS = ["#ff6b6b", "#ffd43b", "#20c997", "#74c0fc", "#e599f7", "#ffa94d", "#a9e34b", "#f783ac"];
+const trackColor = id => TRACK_COLORS[id % TRACK_COLORS.length];
+let TRACKS = { time_s: null, n_live: 0, tracks: [], trails: {} };
+
+const PLOT_OPTS = { responsive: true, displaylogo: false,
+                    modeBarButtonsToRemove: ["select2d", "lasso2d"] };
+const TILE_OPTS = { ...PLOT_OPTS, displayModeBar: false };
+
+const PREFS_KEY = "isac002-view";
+const PREFS = { showDets: true, area: true, tracks: true, trails: true, trailS: 5, rot: 0 };
+
+function readStore(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function writeStore(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) { /* not persisted */ }
+}
+
+function loadPrefs() {
+  try { return JSON.parse(readStore(PREFS_KEY)) || {}; } catch (e) { return {}; }
+}
+
+function savePrefs() {
+  writeStore(PREFS_KEY, JSON.stringify({ ...PREFS, colorDb, rLo, rHi }));
+}
+
+/* ---- theme ---------------------------------------------------------------- */
+
+function themeColors() {
+  const s = getComputedStyle(document.documentElement);
+  const v = n => s.getPropertyValue(n).trim();
+  return { text: v("--text"), muted: v("--muted"), faint: v("--faint"),
+           grid: v("--grid"), axis: v("--axis"), accent: v("--accent"),
+           plotBg: v("--plot-bg"), panel: v("--panel"), border: v("--border") };
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  writeStore("isac-theme", theme);
+  document.querySelectorAll(".nv-logo").forEach(img => { img.src = "/nvidia-logo?theme=" + theme; });
+  if (CFG) buildTab();
+}
+
+function withAlpha(css, a) {
+  const el = document.createElement("span");
+  el.style.color = css; document.body.appendChild(el);
+  const rgb = getComputedStyle(el).color; el.remove();
+  const m = rgb.match(/\d+/g) || [118, 185, 0];
+  return "rgba(" + m[0] + "," + m[1] + "," + m[2] + "," + a + ")";
+}
+
+/* ---- color scale ---------------------------------------------------------- */
+
+const VIRIDIS = ["#440154", "#482878", "#3e4a89", "#31688e", "#26828e",
+                 "#1f9e89", "#35b779", "#6ece58", "#b5de2b", "#fde725"];
+
+function viridis() {
+  return VIRIDIS.map((col, i) => [i / (VIRIDIS.length - 1), col]);
+}
+
+function cssGradient(stops) {
+  return "linear-gradient(90deg, " +
+         stops.map(([p, col]) => col + " " + (100 * p).toFixed(1) + "%").join(", ") + ")";
+}
+
+function updateKeys() {
+  document.getElementById("kColorV").innerText = colorDb.toFixed(0) + " dB";
+  const knob = document.getElementById("kColor");
+  knob.style.setProperty("--p", (100 * (colorDb - knob.min) / (knob.max - knob.min)) + "%");
+  const bar = document.getElementById("rdKeyBar");
+  if (bar) {
+    bar.style.background = cssGradient(viridis());
+    document.getElementById("rdKeyLo").innerText = (-colorDb).toFixed(0);
+  }
+}
+
+/* ---- per-UE state and wire format ------------------------------------------ */
+
+function ueState(key) {
+  let ue = UES.get(key);
+  if (!ue) {
+    ue = { key, label: key, color: 0, hdr: null, axes: null, axesKey: "",
+           bufs: null, turn: 0, rows: null, top: null, lastAt: 0, lastFrame: 0 };
+    UES.set(key, ue);
+  }
+  return ue;
+}
+
+function ueAxes(ue, f) {
+  const k = [f.n_doppler, f.n_range, ...f.range_m, ...f.velocity_mps].join("|");
+  if (k !== ue.axesKey) {
+    ue.axesKey = k;
+    ue.axes = {
+      x: Array.from({ length: f.n_range }, (_, i) => f.range_m[0] + i * f.range_m[1]),
+      y: Array.from({ length: f.n_doppler }, (_, i) => f.velocity_mps[0] + i * f.velocity_mps[1]),
+    };
+    ue.bufs = null;
+    if (ue.key === SEL) PAGE.frames = [];
+    setRangeExtent(ue.axes.x[0], ue.axes.x[ue.axes.x.length - 1]);
+  }
+  return ue.axes;
+}
+
+// Two decode targets per UE used in turn: never write what Plotly may still be
+// reading, and never allocate a map per frame.
+function ueBuffer(ue, nD, nR) {
+  if (!ue.bufs) {
+    ue.bufs = [0, 1].map(() => {
+      const flat = new Float32Array(nD * nR), rows = new Array(nD);
+      for (let d = 0; d < nD; d++) rows[d] = flat.subarray(d * nR, (d + 1) * nR);
+      return { flat, rows };
+    });
+  }
+  return ue.bufs[ue.turn++ & 1];
+}
+
+// Wire format: [uint32 header length][JSON header][map uint8], the map in dB
+// above its background quantised over [0, hi]; a frame of tracks has a header
+// {type: "tracks", reset, frames} and no map. Null until rxBuf holds a frame.
+function takeFrame() {
+  if (rxBuf.length < 4) return null;
+  const hLen = new DataView(rxBuf.buffer, rxBuf.byteOffset).getUint32(0, true);
+  if (rxBuf.length < 4 + hLen) return null;
+  const f = JSON.parse(RX_DEC.decode(rxBuf.subarray(4, 4 + hLen)));
+  const body = f.frame_id ? f.n_doppler * f.n_range : 0;
+  if (rxBuf.length < 4 + hLen + body) return null;
+  f.q = rxBuf.subarray(4 + hLen, 4 + hLen + body);
+  rxBuf = rxBuf.subarray(4 + hLen + body);
+  return f;
+}
+
+function onFrame(f) {
+  if (!f.frame_id || frozen) return;
+  const ue = ueState(f.ue);
+  if (f.frame_id <= ue.lastFrame) return;
+  ue.lastFrame = f.frame_id;
+  ue.label = f.label; ue.color = f.color;
+  ueAxes(ue, f);
+  const buf = ueBuffer(ue, f.n_doppler, f.n_range);
+  const step = f.hi / 255;
+  for (let i = 0; i < f.q.length; i++) buf.flat[i] = f.q[i] * step;
+  delete f.q;
+  ue.rows = buf.rows; ue.hdr = f;
+  ue.top = ue.top == null ? f.hi : ue.top + PEAK_SMOOTH * (f.hi - ue.top);
+
+  const now = Date.now();
+  ue.lastAt = now;
+  arrivals.push(now);
+  while (arrivals[0] < now - RATE_WINDOW_MS) arrivals.shift();
+  const span = Math.max(1000, Math.min(RATE_WINDOW_MS, now - arrivals[0]));
+  document.getElementById("fps").innerHTML =
+    (1000 * (arrivals.length - 1) / span).toFixed(1) + ' <span class="u">Hz</span>';
+  lastNewFrameAt = now;
+  setStatus(true, "live");
+
+  if (TAB === "overview") drawTile(ue);
+  else if (TAB === "ue" && ue.key === SEL) ueFrame(ue);
+}
+
+/* ---- layouts ---------------------------------------------------------------- */
+
+function rangeTitle() { return CFG.range_mode === "bistatic" ? "Bistatic range [m]" : "Range [m]"; }
+function velocityTitle() { return CFG.range_mode === "bistatic" ? "Range rate [m/s]" : "Velocity [m/s]"; }
+
+function plotLayout(xTitle, yTitle, extra) {
+  const c = themeColors();
+  return Object.assign({
+    paper_bgcolor: c.panel, plot_bgcolor: c.plotBg,
+    font: { color: c.muted, size: 10.5 },
+    margin: { l: 50, r: 12, t: 10, b: 36 },
+    showlegend: false,
+    hoverlabel: { bgcolor: c.panel, bordercolor: c.border, font: { color: c.text, size: 11 } },
+    xaxis: { title: xTitle ? { text: xTitle, standoff: 6 } : undefined,
+             showgrid: false, zeroline: false,
+             linecolor: c.axis, tickcolor: c.axis, ticklen: 3 },
+    yaxis: { title: yTitle ? { text: yTitle, standoff: 6 } : undefined,
+             showgrid: false, zeroline: false,
+             linecolor: c.axis, tickcolor: c.axis, ticklen: 3 },
+  }, extra || {});
+}
+
+function rdTraces(ue, rows, top) {
+  const c = themeColors(), a = ue.axes;
+  const dets = PREFS.showDets && ue.hdr ? ue.hdr.detections || [] : [];
+  return [
+    { type: "heatmap", x: a.x, y: a.y, z: rows,
+      colorscale: viridis(), zmin: top - colorDb, zmax: top,
+      zsmooth: CFG.rd_smooth ? "fast" : false, showscale: false,
+      hovertemplate: "range %{x:.1f} m<br>velocity %{y:.2f} m/s"
+                   + "<br><b>%{z:.1f} dB</b> over background<extra></extra>" },
+    { type: "scatter", mode: "markers",
+      x: dets.map(d => d[0]), y: dets.map(d => d[1]), customdata: dets.map(d => d[2]),
+      marker: { symbol: "cross-thin-open", size: 14, line: { width: 1.8, color: c.text } },
+      hovertemplate: "%{x:.1f} m, %{y:.2f} m/s<br><b>%{customdata:.0f} dB</b><extra></extra>" },
+  ];
+}
+
+function rdLayout(compact, ue) {
+  const l = plotLayout(rangeTitle(), velocityTitle(),
+                       { margin: compact ? { l: 46, r: 8, t: 4, b: 34 } : { l: 50, r: 14, t: 6, b: 36 },
+                         uirevision: "rd" });
+  if (compact) {
+    l.font.size = 9.5;
+    l.xaxis.title.standoff = l.yaxis.title.standoff = 2;
+  }
+  l.xaxis.range = [rLo, rHi];
+  if (ue && ue.axes) {
+    const y = ue.axes.y, half = Math.abs(y[1] - y[0]) / 2;
+    l.yaxis.range = [Math.min(y[0], y[y.length - 1]) - half, Math.max(y[0], y[y.length - 1]) + half];
+  }
+  l.yaxis.zeroline = true; l.yaxis.zerolinecolor = themeColors().axis;
+  return l;
+}
+
+/* ---- tabs ------------------------------------------------------------------- */
+
+function setTab(tab, key) {
+  TAB = tab;
+  if (key !== undefined) SEL = key;
+  const label = SEL && UES.has(SEL) ? UES.get(SEL).label : null;
+  const q = new URLSearchParams();
+  if (tab !== "overview") q.set("tab", tab);
+  if (tab === "ue" && label) q.set("ue", label);
+  if (!pendingLabel) history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
+  document.getElementById("tabOverview").setAttribute("aria-pressed", tab === "overview");
+  document.getElementById("tabPlan").setAttribute("aria-pressed", tab === "plan");
+  document.getElementById("ueSel").setAttribute("aria-pressed", tab === "ue");
+  syncUeSelect();
+  buildTab();
+}
+
+function openUe(key) {
+  if (key && UES.has(key)) setTab("ue", key);
+}
+
+function buildTab() {
+  stopUePage();
+  tileKeys = "";
+  if (pendingLabel) {
+    const grid = document.getElementById("grid");
+    grid.className = "grid overview";
+    const empty = document.createElement("div");
+    empty.className = "panel empty";
+    empty.textContent = "waiting for " + pendingLabel;
+    grid.replaceChildren(empty);
+    return;
+  }
+  if (TAB === "ue" && !UES.has(SEL)) TAB = "overview";
+  if (TAB === "ue") buildUePage();
+  else if (TAB === "plan") buildPlanPage();
+  else buildOverview();
+}
+
+function syncUeSelect() {
+  const sel = document.getElementById("ueSel");
+  const opts = ['<option value="">UE</option>'].concat(UELIST.map(u =>
+    '<option value="' + u.key + '">' + u.label + (u.state === "stale" ? " (stale)" : "") + "</option>"));
+  const html = opts.join("");
+  if (sel.dataset.html !== html) { sel.innerHTML = html; sel.dataset.html = html; }
+  sel.value = TAB === "ue" && SEL ? SEL : "";
+}
+
+/* ---- overview ---------------------------------------------------------------- */
+
+function liveKeys() {
+  return UELIST.map(u => u.key).filter(k => UES.has(k) && UES.get(k).hdr);
+}
+
+function tileId(ue) { return "tile" + ue.color; }
+
+function buildOverview() {
+  const grid = document.getElementById("grid");
+  const keys = liveKeys();
+  tileKeys = keys.join(",");
+  grid.className = "grid overview" + (CFG.site ? " with-plan" : "");
+  const n = keys.length, cols = n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4;
+  const tiles = keys.map(k => {
+    const ue = UES.get(k), col = ueColor(ue.color);
+    return '<div class="panel tile" id="' + tileId(ue) + 'P" data-key="' + k +
+      '" style="border-color:' + col + '"><div class="panel-hd">' +
+      '<span class="dot" style="background:' + col + '"></span>' +
+      '<span class="name">' + ue.label + '</span><span class="tag">RNTI ' + ue.hdr.rnti + '</span>' +
+      '<span class="age mono" id="' + tileId(ue) + 'A"></span></div>' +
+      '<div class="plot" id="' + tileId(ue) + '"></div></div>';
+  });
+  grid.innerHTML =
+    '<div class="tiles" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' +
+    (tiles.length ? tiles.join("") : '<div class="panel empty">waiting for maps</div>') + '</div>' +
+    (CFG.site ? '<div class="panel"><div class="panel-hd"><span class="name">Plan view</span>' +
+                '<span class="tag accent">site</span>' + rotButton() + '</div>' +
+                '<div class="plot" id="ovPlan"></div></div>' : "");
+  grid.querySelectorAll(".tile").forEach(el => el.addEventListener("click", () => openUe(el.dataset.key)));
+  bindRotButton();
+  keys.forEach(k => drawTile(UES.get(k)));
+  if (CFG.site) drawPlan("ovPlan", true);
+  updateAges();
+}
+
+function drawTile(ue) {
+  const id = tileId(ue);
+  if (!document.getElementById(id) || !ue.rows) {
+    maybeRebuildOverview();
+    return;
+  }
+  const traces = rdTraces(ue, ue.rows, ue.top);
+  traces[0].hovertemplate = traces[1].hovertemplate = undefined;
+  traces[0].hoverinfo = traces[1].hoverinfo = "skip";
+  Plotly.react(id, traces, rdLayout(true, ue), TILE_OPTS);
+}
+
+function maybeRebuildOverview() {
+  if (TAB === "overview" && !pendingLabel && liveKeys().join(",") !== tileKeys) buildOverview();
+}
+
+function updateAges() {
+  const now = Date.now();
+  UELIST.forEach(u => {
+    const ue = UES.get(u.key);
+    if (!ue) return;
+    const a = document.getElementById(tileId(ue) + "A");
+    if (a) a.innerText = u.state === "stale" ? "stale, " + ((now - ue.lastAt) / 1000).toFixed(0) + " s"
+                                             : "updated " + ((now - ue.lastAt) / 1000).toFixed(2) + " s ago";
+    const p = document.getElementById(tileId(ue) + "P");
+    if (p) p.classList.toggle("stale", u.state === "stale");
+  });
+}
+
+/* ---- plan view ---------------------------------------------------------------- */
+
+function siteUes() {
+  if (!CFG.site) return [];
+  return CFG.site.ues.map((s, i) => {
+    const u = UELIST.find(x => x.imsi === s.imsi);
+    return { ...s, color: u ? u.color : i, live: u || null };
+  });
+}
+
+function drawPlan(id, compact) {
+  if (!document.getElementById(id) || !CFG.site) return;
+  const c = themeColors(), site = CFG.site, ru = site.ru, traces = [];
+  const ues = siteUes(), v = planView();
+  if (PREFS.area && site.area) {
+    const p = site.area.concat([site.area[0]]);
+    traces.push({ type: "scatter", mode: "lines", x: p.map(q => q[0]), y: p.map(q => q[1]),
+                  line: { color: c.faint, width: 1, dash: "dash" }, hoverinfo: "skip" });
+  }
+  if (ru)
+    traces.push({ type: "scatter", mode: "markers+text", x: [ru[0]], y: [ru[1]], text: ["RU"],
+                  textposition: ruLabelPosition(v), textfont: { color: c.text, size: 11 },
+                  marker: { symbol: "square", size: 13, color: c.text }, hoverinfo: "skip" });
+  ues.forEach(u => {
+    const active = u.live && u.live.state === "active";
+    traces.push({ type: "scatter", mode: "markers+text", x: [u.xy[0]], y: [u.xy[1]], text: [u.label],
+                  customdata: [u.live ? u.live.key : ""],
+                  textposition: v.screen(u.xy)[0] < v.screen(ru || [0, 0])[0] ? "middle left" : "middle right",
+                  textfont: { color: ueColor(u.color), size: 11 },
+                  marker: { symbol: "triangle-up", size: compact ? 12 : 15, color: ueColor(u.color),
+                            opacity: active ? 1 : 0.35 },
+                  hovertemplate: u.label + (u.live ? "<br>RNTI " + u.live.rnti + ", " + u.live.state
+                                                   : "<br>no maps") + "<extra></extra>" });
+  });
+  if (PREFS.trails && TRACKS.time_s != null) {
+    const since = TRACKS.time_s - PREFS.trailS, step = PREFS.trailS / TRAIL_FADE_STEPS;
+    Object.entries(TRACKS.trails).forEach(([id, pts]) => {
+      const p = pts.filter(q => q[0] >= since);
+      // A line has one opacity, so the trail is drawn in age steps that share their end points.
+      for (let i = 1, start = 0; i <= TRAIL_FADE_STEPS && start < p.length - 1; i++) {
+        let end = start;
+        while (end + 1 < p.length && p[end + 1][0] <= since + i * step) end++;
+        if (end === start) continue;
+        const seg = p.slice(start, end + 1);
+        traces.push({ type: "scatter", mode: "lines", x: seg.map(q => q[1]), y: seg.map(q => q[2]),
+                      line: { color: trackColor(+id), width: compact ? 1.5 : 2 },
+                      opacity: 0.9 * i / TRAIL_FADE_STEPS, hoverinfo: "skip" });
+        start = end;
+      }
+    });
+  }
+  if (PREFS.tracks && TRACKS.tracks.length)
+    traces.push({ type: "scatter", mode: compact ? "markers" : "markers+text",
+                  x: TRACKS.tracks.map(t => t.position_m[0]), y: TRACKS.tracks.map(t => t.position_m[1]),
+                  text: TRACKS.tracks.map(t => "T" + t.id), textposition: "top center",
+                  textfont: { color: c.text, size: 10 },
+                  marker: { symbol: "circle", size: compact ? 9 : 12,
+                            color: TRACKS.tracks.map(t => trackColor(t.id)),
+                            line: { color: c.text, width: 1 } },
+                  customdata: TRACKS.tracks.map(t => [t.id, t.status, t.score, trackSpeed(t), t.position_std_m]),
+                  hovertemplate: "T%{customdata[0]}, %{customdata[1]}<br>score %{customdata[2]:.1f}" +
+                                 "<br>%{customdata[3]:.1f} m/s, ±%{customdata[4]:.2f} m<extra></extra>" });
+  if (v.swap) traces.forEach(t => { [t.x, t.y] = [t.y, t.x]; });
+  const l = plotLayout(v.swap ? "y [m]" : "x [m]", v.swap ? "x [m]" : "y [m]",
+                       { margin: compact ? { l: 44, r: 10, t: 8, b: 34 } : { l: 50, r: 14, t: 10, b: 40 },
+                         uirevision: "plan" + PREFS.rot });
+  if (compact) {
+    l.font.size = 9.5;
+    l.xaxis.title.standoff = l.yaxis.title.standoff = 2;
+  }
+  l.xaxis.gridcolor = l.yaxis.gridcolor = c.grid;
+  l.xaxis.showgrid = l.yaxis.showgrid = true;
+  l.yaxis.scaleanchor = "x"; l.yaxis.scaleratio = 1;
+  const [xr, yr] = planExtent(), [hr, vr] = v.swap ? [yr, xr] : [xr, yr];
+  l.xaxis.range = v.flipH ? [hr[1], hr[0]] : hr;
+  l.yaxis.range = v.flipV ? [vr[1], vr[0]] : vr;
+  const el = document.getElementById(id);
+  Plotly.react(id, traces, l, { ...(compact ? TILE_OPTS : PLOT_OPTS), scrollZoom: true });
+  if (!el.dataset.bound) {
+    el.dataset.bound = "1";
+    el.on("plotly_click", ev => {
+      const p = ev.points && ev.points[0];
+      if (p && typeof p.customdata === "string" && p.customdata) openUe(p.customdata);
+    });
+  }
+}
+
+// The nodes, the sensing area and the region tracks are born in, with a margin, so a
+// track moving does not rescale the view.
+function planExtent() {
+  const s = CFG.site, pts = s.ues.map(u => u.xy).concat(s.ru ? [s.ru] : [], s.area || [],
+                                                       CFG.surveillance_xy_m || []);
+  const span = i => [Math.min(...pts.map(p => p[i])) - 2, Math.max(...pts.map(p => p[i])) + 2];
+  return [span(0), span(1)];
+}
+
+// The plan turns counterclockwise by swapping and reversing axes, so ticks and hover values
+// stay site coordinates. screen() orders site points as they appear: right and up grow.
+function planView() {
+  const r = PREFS.rot, swap = r === 90 || r === 270;
+  const flipH = r === 90 || r === 180, flipV = r === 180 || r === 270;
+  const screen = p => { const h = swap ? p[1] : p[0], u = swap ? p[0] : p[1];
+                        return [flipH ? -h : h, flipV ? -u : u]; };
+  return { swap, flipH, flipV, screen };
+}
+
+// The RU label goes on the side facing the UEs, inside the plan whatever the layout.
+function ruLabelPosition(v) {
+  const s = CFG.site, n = s.ues.length;
+  if (!s.ru || !n) return "top center";
+  const ru = v.screen(s.ru), mid = v.screen([s.ues.reduce((a, u) => a + u.xy[0], 0) / n,
+                                             s.ues.reduce((a, u) => a + u.xy[1], 0) / n]);
+  const dh = mid[0] - ru[0], dv = mid[1] - ru[1];
+  if (Math.abs(dh) > Math.abs(dv)) return dh > 0 ? "middle right" : "middle left";
+  return dv > 0 ? "top center" : "bottom center";
+}
+
+function rotButton() {
+  return '<button class="rot mono" title="Rotate the plan by 90°">↻ ' + PREFS.rot + '°</button>';
+}
+
+function bindRotButton() {
+  document.querySelectorAll(".panel-hd .rot").forEach(b => b.addEventListener("click", () => {
+    PREFS.rot = (PREFS.rot + 90) % 360;
+    savePrefs();
+    document.querySelectorAll(".panel-hd .rot").forEach(e => { e.textContent = "↻ " + PREFS.rot + "°"; });
+    drawPlan(TAB === "plan" ? "plan" : "ovPlan", TAB !== "plan");
+  }));
+}
+
+function trackSpeed(t) { return Math.hypot(t.velocity_mps[0], t.velocity_mps[1]); }
+
+// The tracks and trails so far, once per stream connection; frames then come on the stream.
+async function loadTracks() {
+  const res = await fetch("/tracks").then(r => r.json()).catch(() => null);
+  if (res) { TRACKS = res; drawTracksSoon(); }
+}
+
+// Frozen, the plan keeps what it shows; unfreezing takes the tracks afresh.
+function onTracks(rec) {
+  if (frozen) return;
+  if (rec.reset) TRACKS = { time_s: null, n_live: 0, tracks: [], trails: {} };
+  for (const f of rec.frames) {
+    if (TRACKS.time_s != null && f.time_s <= TRACKS.time_s) continue;
+    for (const t of f.tracks)
+      (TRACKS.trails[t.id] = TRACKS.trails[t.id] || []).push([f.time_s, t.position_m[0], t.position_m[1]]);
+    TRACKS.time_s = f.time_s; TRACKS.n_live = f.n_live; TRACKS.tracks = f.tracks;
+  }
+  if (TRACKS.time_s == null) return;
+  const since = TRACKS.time_s - CFG.trail_s;
+  for (const id of Object.keys(TRACKS.trails)) {
+    const p = TRACKS.trails[id].filter(q => q[0] >= since);
+    if (p.length) TRACKS.trails[id] = p; else delete TRACKS.trails[id];
+  }
+  drawTracksSoon();
+}
+
+// Frames can close faster than the screen refreshes; draw the newest once per refresh.
+let tracksDrawPending = false;
+function drawTracksSoon() {
+  if (tracksDrawPending) return;
+  tracksDrawPending = true;
+  requestAnimationFrame(() => {
+    tracksDrawPending = false;
+    if (frozen || !CFG.site || TRACKS.time_s == null) return;
+    if (TAB === "overview") drawPlan("ovPlan", true);
+    else if (TAB === "plan") { drawPlan("plan", false); drawTrackTable(); }
+    else return;
+    if (window.__frameDraws.push([TRACKS.time_s, Date.now()]) > FRAME_DRAWS_MAX) window.__frameDraws.shift();
+  });
+}
+
+function drawTrackTable() {
+  const t = document.getElementById("trackTable"), tag = document.getElementById("trackTag");
+  if (!t) return;
+  tag.innerText = TRACKS.tracks.length + " reported / " + TRACKS.n_live + " live";
+  t.innerHTML = '<tr><th>Track</th><th>Status</th><th>Score</th><th>Speed</th><th>±</th></tr>' +
+    (TRACKS.tracks.length
+      ? TRACKS.tracks.map(r => '<tr><td style="color:' + trackColor(r.id) + '">T' + r.id + '</td><td>' +
+          r.status + '</td><td class="mono">' + r.score.toFixed(1) + '</td><td class="mono">' +
+          trackSpeed(r).toFixed(1) + ' m/s</td><td class="mono">' + r.position_std_m.toFixed(2) +
+          ' m</td></tr>').join("")
+      : '<tr><td class="hint" colspan="5">no tracks</td></tr>');
+}
+
+function buildPlanPage() {
+  const grid = document.getElementById("grid");
+  grid.className = "grid plan";
+  grid.innerHTML =
+    '<div class="panel"><div class="panel-hd"><span class="name">Plan view</span>' +
+      '<span class="tag accent">site</span>' + (CFG.site ? rotButton() : "") + '</div>' +
+      (CFG.site ? '<div class="plot" id="plan"></div>'
+                : '<div class="plot empty">no site file (isac_srs.site_file)</div>') + '</div>' +
+    '<div class="dcol side">' +
+      sidePanel("UEs", "", '<table class="tbl" id="ueTable"></table>') +
+      sidePanel("Layers", "", '<div class="toggles">' +
+        '<label class="tg"><input type="checkbox" id="lArea">Sensing area</label>' +
+        '<label class="tg"><input type="checkbox" id="lTracks">Tracks</label>' +
+        '<label class="tg"><input type="checkbox" id="lTrails">Trails</label>' +
+        '<label class="tg">Trail<select id="lTrailS">' +
+          TRAIL_CHOICES_S.map(s => '<option value="' + s + '">' + s + ' s</option>').join("") +
+        '</select></label></div>') +
+      '<div class="panel"><div class="panel-hd"><span class="name">Tracks</span>' +
+        '<span class="tag" id="trackTag"></span></div>' +
+        '<div class="pbody scroll"><table class="tbl" id="trackTable"></table></div></div></div>';
+  [["lArea", "area"], ["lTracks", "tracks"], ["lTrails", "trails"]].forEach(([id, key]) => {
+    const box = document.getElementById(id);
+    box.checked = PREFS[key];
+    box.addEventListener("change", () => { PREFS[key] = box.checked; savePrefs(); drawPlan("plan", false); });
+  });
+  const trail = document.getElementById("lTrailS");
+  trail.value = PREFS.trailS;
+  trail.addEventListener("change", () => { PREFS.trailS = +trail.value; savePrefs(); drawPlan("plan", false); });
+  bindRotButton();
+  drawPlan("plan", false);
+  drawUeTable();
+  drawTrackTable();
+}
+
+function drawUeTable() {
+  const t = document.getElementById("ueTable");
+  if (!t) return;
+  t.innerHTML = '<tr><th>UE</th><th>RNTI</th><th>Last map</th><th>Maps</th><th>State</th></tr>' +
+    UELIST.map(u => '<tr class="click" data-key="' + u.key + '"><td style="color:' + ueColor(u.color) +
+      '">' + u.label + '</td><td class="mono">' + u.rnti + '</td><td class="mono">' + u.age_s.toFixed(2) +
+      ' s</td><td class="mono">' + u.n_maps + '</td><td class="st-' + u.state + '">' + u.state + '</td></tr>').join("");
+  t.querySelectorAll("tr.click").forEach(r => r.addEventListener("click", () => openUe(r.dataset.key)));
+}
+
+/* ---- UE page ------------------------------------------------------------------ */
+
+const PAGE = { timers: [], frames: [], since: 0, span: 60, polling: false };
+
+function sidePanel(name, tag, body, panelCls) {
+  return '<div class="panel ' + (panelCls || "") + '"><div class="panel-hd"><span class="name">' +
+         name + '</span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') +
+         '</div><div class="pbody">' + body + '</div></div>';
+}
+
+function sysRow(id, label) {
+  return '<div class="sysrow"><span>' + label + '</span><span class="bar"><i id="' + id +
+         'B"></i></span><span class="v mono" id="' + id + '">n/a</span></div>';
+}
+
+function plotCard(id, name, tag, extra, cls = "grow") {
+  return '<div class="panel ' + cls + '"><div class="panel-hd">' +
+         '<span class="name">' + name + '</span><span class="tag accent">' + tag + '</span>' +
+         (extra || "") + '</div><div class="plot" id="' + id + '"></div></div>';
+}
+
+const RD_KEY =
+  '<span class="hkey"><span class="k">dB re peak</span><span class="lim mono" id="rdKeyLo">--</span>' +
+  '<span class="bar" id="rdKeyBar"></span><span class="lim mono">0</span></span>';
+
+function buildUePage() {
+  const ue = UES.get(SEL);
+  const grid = document.getElementById("grid");
+  grid.className = "grid ue";
+  const dot = '<span class="dot" style="background:' + ueColor(ue.color) + '"></span>';
+  grid.innerHTML =
+    '<div class="dcol">' + plotCard("dRd", ue.label, "Range-Doppler", RD_KEY).replace(
+      '<span class="name">', dot + '<span class="name">') +
+      sidePanel("Map latency", '<span id="latPct">p50 --, p99 --</span>', '<div class="plot" id="dLat"></div>', "lat") +
+    '</div>' +
+    '<div class="dcol">' + plotCard("dVt", "Velocity vs time", "History") +
+      plotCard("dRt", "Range vs time", '<span title="Only returns with |v| of at least ' + CFG.min_velocity_mps +
+                                         ' m/s, so static clutter does not hide them">History, moving</span>') + '</div>' +
+    '<div class="dcol side">' +
+      sidePanel("UE", "", '<div class="uehd">' + dot + '<span>' + ue.label + '</span></div>' +
+                          '<div class="kv" id="ueInfo"></div>') +
+      sidePanel("Display", "",
+        '<div class="toggles"><label class="tg"><input type="checkbox" id="kDets">Detections</label></div>') +
+      sidePanel("System", "", sysRow("sGpu", "GPU busy") + sysRow("sMem", "GPU memory") +
+                sysRow("sModel", "Model CPU") + sysRow("sDapp", "dApp CPU") + sysRow("sViz", "Visualizer CPU")) +
+      '<div class="panel"><div class="panel-hd"><span class="name">Observations</span>' +
+        '<span class="tag" id="obsTag">last map</span></div>' +
+        '<div class="pbody scroll"><table class="tbl" id="obs"></table></div></div></div>';
+  updateKeys();
+
+  const el = id => document.getElementById(id);
+  el("kDets").checked = PREFS.showDets;
+  el("kDets").addEventListener("change", () => {
+    PREFS.showDets = el("kDets").checked;
+    savePrefs();
+    renderRd();
+    drawHistory();
+  });
+
+  Object.assign(PAGE, { frames: [], since: 0 });
+  Plotly.newPlot("dVt", [], plotLayout("", velocityTitle()), PLOT_OPTS);
+  Plotly.newPlot("dRt", [], plotLayout("Time [s]", rangeTitle()), PLOT_OPTS);
+  Plotly.newPlot("dLat", [], plotLayout("", "", { margin: { l: 50, r: 12, t: 10, b: 8 } }),
+                 { ...PLOT_OPTS, displayModeBar: false });
+  if (ue.hdr) ueFrame(ue);
+  else Plotly.newPlot("dRd", [], rdLayout(false), PLOT_OPTS);
+  ueInfo();
+  pollHistory();
+  PAGE.timers.push(setInterval(pollHistory, DASH_POLL_MS), setInterval(pollSystem, SYS_POLL_MS));
+  pollSystem();
+}
+
+function stopUePage() {
+  PAGE.timers.forEach(clearInterval);
+  PAGE.timers = [];
+}
+
+function ueFrame(ue) {
+  renderRd();
+  drawObservations(ue.hdr.detections || []);
+  ueInfo();
+}
+
+function renderRd() {
+  const ue = UES.get(SEL);
+  if (!ue || !ue.rows || !document.getElementById("dRd")) return;
+  Plotly.react("dRd", rdTraces(ue, ue.rows, ue.top), rdLayout(false, ue), PLOT_OPTS);
+}
+
+function drawObservations(dets) {
+  const t = document.getElementById("obs");
+  if (!t) return;
+  document.getElementById("obsTag").innerText = "last map, " + dets.length;
+  t.innerHTML = '<tr><th>Range m</th><th>Velocity m/s</th><th>SNR dB</th></tr>' +
+    (dets.length
+      ? dets.map(d => '<tr><td class="mono">' + d[0].toFixed(1) + '</td><td class="mono">' + d[1].toFixed(2) +
+                      '</td><td class="mono">' + d[2].toFixed(0) + '</td></tr>').join("")
+      : '<tr><td class="hint" colspan="3">none</td></tr>');
+}
+
+function ueInfo() {
+  const box = document.getElementById("ueInfo"), ue = UES.get(SEL);
+  if (!box || !ue || !ue.hdr) return;
+  const f = ue.hdr, u = UELIST.find(x => x.key === SEL) || {};
+  const row = (k, v) => '<span>' + k + '</span><span class="mono">' + v + '</span>';
+  box.innerHTML =
+    row("IMSI", u.imsi || "unknown") +
+    row("RNTI", "0x" + f.rnti.toString(16) + " (" + f.rnti + ")") +
+    row("Cell", f.cell_id) +
+    row("SRS ports", f.n_ports) +
+    row("Maps", u.n_maps ?? "--") +
+    row("State", u.state || "--") +
+    row("Map latency", f.latency_ms.toFixed(1) + " ms");
+}
+
+function takeHistory(h) {
+  h.frames = h.frames.filter(f => f.frame_id > PAGE.since);
+  if (!h.frames.length) return false;
+  // A time that steps back or jumps (a trace looping, a re-attach) starts the
+  // history over, so the time axis stays monotonic.
+  for (const f of h.frames) {
+    const prev = PAGE.frames[PAGE.frames.length - 1];
+    if (prev && (f.time_s < prev.time_s || f.time_s - prev.time_s > HIST_GAP_S)) PAGE.frames = [];
+    PAGE.frames.push(f);
+  }
+  const last = h.frames[h.frames.length - 1];
+  PAGE.since = last.frame_id;
+  PAGE.span = h.db_span;
+  const old = PAGE.frames.findIndex(f => f.time_s >= last.time_s - CFG.history_s);
+  if (old > 0) PAGE.frames.splice(0, old);
+  return true;
+}
+
+async function pollHistory() {
+  if (frozen || PAGE.polling || TAB !== "ue") return;
+  PAGE.polling = true;
+  const key = SEL;
+  const h = await fetch("/dashboard?ue=" + encodeURIComponent(key) + "&since=" + PAGE.since)
+    .then(r => r.json()).catch(() => null);
+  PAGE.polling = false;
+  if (h && TAB === "ue" && SEL === key && takeHistory(h)) drawHistory();
+}
+
+function drawHistory() {
+  const F = PAGE.frames, ue = UES.get(SEL);
+  if (!F.length || !ue || !ue.axes || !document.getElementById("dVt")) return;
+  const c = themeColors(), last = F[F.length - 1];
+  const t = F.map(f => f.time_s - last.time_s), q = PAGE.span / 255;
+  const heat = (y, key, [lo, top]) => ({
+    type: "heatmap", x: t, y, z: y.map((_, j) => F.map(f => f[key][j] * q)),
+    zmin: lo, zmax: top, colorscale: viridis(), showscale: false, zsmooth: "fast",
+    hovertemplate: "%{x:.1f} s, %{y:.2f}<br><b>%{z:.1f} dB</b> over background<extra></extra>",
+  });
+  const xr = { range: [Math.min(t[0], -CFG.interval_s), 0] };
+  const dt = [], dr = [], dv = [];
+  if (PREFS.showDets) F.forEach((f, i) => f.detections.forEach(d => { dt.push(t[i]); dr.push(d[0]); dv.push(d[1]); }));
+  const dots = y => ({ type: "scatter", mode: "markers", x: dt, y, hoverinfo: "skip",
+                       marker: { size: 4, color: withAlpha(c.text, 0.6) } });
+  Plotly.react("dVt", [heat(ue.axes.y, "doppler_u8", CFG.history_velocity_db), dots(dv)],
+               plotLayout("", velocityTitle(), { xaxis: { ...plotLayout().xaxis, ...xr } }), PLOT_OPTS);
+
+  Plotly.react("dRt", [heat(ue.axes.x, "range_u8", CFG.history_range_db), dots(dr)],
+               plotLayout("Time [s]", rangeTitle(), {
+                 xaxis: { ...plotLayout().xaxis, ...xr, title: { text: "Time [s]", standoff: 6 } },
+                 yaxis: { ...plotLayout().yaxis, range: [rLo, rHi], title: { text: rangeTitle(), standoff: 6 } } }),
+               PLOT_OPTS);
+
+  const lat = F.map(f => f.latency_ms), sorted = lat.slice().sort((a, b) => a - b);
+  const pct = p => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))].toFixed(1);
+  document.getElementById("latPct").innerText = "p50 " + pct(0.5) + " ms, p99 " + pct(0.99) + " ms, this UE";
+  Plotly.react("dLat", [
+    { type: "scatter", mode: "lines", x: t, y: lat, line: { color: c.accent, width: 1.3 },
+      fill: "tozeroy", fillcolor: withAlpha(c.accent, 0.12), hovertemplate: "%{y:.1f} ms<extra></extra>" },
+  ], plotLayout("", "", {
+    margin: { l: 50, r: 12, t: 10, b: 8 }, font: { color: c.muted, size: 9.5 },
+    xaxis: { ...plotLayout().xaxis, ...xr, showticklabels: false },
+    yaxis: { ...plotLayout().yaxis, title: { text: "Latency [ms]", standoff: 6 },
+             range: [0, Math.ceil(Math.max(10, sorted[sorted.length - 1] * 1.2))],
+             gridcolor: c.grid, showgrid: true },
+  }), { ...PLOT_OPTS, displayModeBar: false });
+}
+
+async function pollSystem() {
+  if (frozen || !document.getElementById("sGpu")) return;
+  const s = await fetch("/system").then(r => r.json()).catch(() => null);
+  if (!s || !document.getElementById("sGpu")) return;
+  const row = (id, txt, frac) => {
+    document.getElementById(id).innerText = txt === null ? "n/a" : txt;
+    document.getElementById(id + "B").style.width =
+      (frac === null ? 0 : Math.min(1, Math.max(0, frac)) * 100) + "%";
+  };
+  const has = k => typeof s[k] === "number";
+  row("sGpu", has("gpu_busy_pct") ? s.gpu_busy_pct.toFixed(0) + " %" : null,
+      has("gpu_busy_pct") ? s.gpu_busy_pct / 100 : null);
+  row("sMem", has("gpu_mem_used_gb")
+        ? s.gpu_mem_used_gb.toFixed(1) + (has("gpu_mem_total_gb") ? " / " + s.gpu_mem_total_gb.toFixed(0) : "") + " GB"
+        : null,
+      has("gpu_mem_used_gb") && has("gpu_mem_total_gb") ? s.gpu_mem_used_gb / s.gpu_mem_total_gb : null);
+  [["sModel", "cpu_model_cores"], ["sDapp", "cpu_dapp_cores"], ["sViz", "cpu_visualizer_cores"]]
+    .forEach(([id, key]) => row(id, has(key) ? s[key].toFixed(2) + " core" : null,
+                                has(key) ? s[key] : null));
+}
+
+/* ---- UE list ------------------------------------------------------------------- */
+
+async function pollUes() {
+  if (frozen) return;
+  const res = await fetch("/ues").then(r => r.json()).catch(() => null);
+  if (!res) return;
+  const list = UELIST = res.ues;
+  const now = Date.now();
+  for (const [k, ue] of UES)
+    if (!list.some(u => u.key === k) && now - ue.lastAt > 1000 * CFG.forget_after_s) UES.delete(k);
+  list.forEach(u => { const ue = ueState(u.key); ue.label = u.label; ue.color = u.color; });
+  const active = list.filter(u => u.state === "active").length;
+  document.getElementById("nUes").innerText = active + (active < list.length ? " / " + list.length : "");
+  document.getElementById("latency").innerHTML =
+    (res.latency_ms ? res.latency_ms.map(v => v.toFixed(1)).join(" / ") : "--") + ' <span class="u">ms</span>';
+  if (pendingLabel) {
+    const u = list.find(x => x.label === pendingLabel);
+    pendingLabel = null;
+    setTab(u ? "ue" : "overview", u ? u.key : undefined);
+    return;
+  }
+  syncUeSelect();
+  if (TAB === "overview") { maybeRebuildOverview(); updateAges(); if (CFG.site) drawPlan("ovPlan", true); }
+  else if (TAB === "plan") { drawPlan("plan", false); drawUeTable(); }
+  else if (TAB === "ue") ueInfo();
+}
+
+/* ---- rail controls --------------------------------------------------------------- */
+
+function setRangeExtent(lo, hi) {
+  lo = Math.floor(lo); hi = Math.ceil(hi);
+  if (rangeExtent && rangeExtent[0] <= lo && hi <= rangeExtent[1]) return;
+  rangeExtent = rangeExtent ? [Math.min(rangeExtent[0], lo), Math.max(rangeExtent[1], hi)] : [lo, hi];
+  ["kRlo", "kRhi"].forEach(id => {
+    const el = document.getElementById(id);
+    el.min = rangeExtent[0]; el.max = rangeExtent[1];
+  });
+  if (rLo == null) rLo = CFG.range_from_m ?? rangeExtent[0];
+  if (rHi == null) rHi = CFG.range_to_m ?? rangeExtent[1];
+  syncRange();
+}
+
+function resetRange() {
+  if (!rangeExtent) return;
+  rLo = CFG.range_from_m ?? rangeExtent[0];
+  rHi = CFG.range_to_m ?? rangeExtent[1];
+  syncRange(); savePrefs(); applyRange();
+}
+
+// Two inputs share one track. Where the thumbs meet, the one that can still move
+// away from the other must be on top: the low thumb near the top end of the track.
+function syncRange() {
+  const lo = document.getElementById("kRlo"), hi = document.getElementById("kRhi");
+  lo.value = rLo; hi.value = rHi;
+  const [a, b] = rangeExtent || [rLo, rHi], frac = v => (v - a) / Math.max(1, b - a);
+  const dual = document.getElementById("kRange");
+  dual.style.setProperty("--lo", frac(rLo));
+  dual.style.setProperty("--hi", frac(rHi));
+  lo.style.zIndex = frac(rLo) > 0.5 ? 2 : 1;
+  document.getElementById("kRangeV").innerText = rLo.toFixed(0) + " to " + rHi.toFixed(0) + " m";
+}
+
+function applyRange() {
+  const xr = { "xaxis.range": [rLo, rHi] };
+  if (TAB === "overview") liveKeys().forEach(k => {
+    const id = tileId(UES.get(k));
+    if (document.getElementById(id) && document.getElementById(id).data) Plotly.relayout(id, xr);
+  });
+  if (TAB === "ue") { renderRd(); drawHistory(); }
+}
+
+function setFrozen(on) {
+  frozen = on;
+  const b = document.getElementById("freezeBtn");
+  b.setAttribute("aria-pressed", on);
+  b.title = on ? "Resume" : "Freeze (data keeps arriving)";
+  setStatus(true, on ? "frozen" : "live");
+  if (!on && CFG.site) loadTracks();
+}
+
+function setStatus(live, text) {
+  const el = document.getElementById("status");
+  el.classList.toggle("live", live);
+  document.getElementById("statusText").innerText = text;
+}
+
+// Plots, panel titles and color keys composited onto one canvas; the control
+// panels are drawn as their text.
+async function snapshot() {
+  const grid = document.getElementById("grid"), g = grid.getBoundingClientRect();
+  const c = themeColors(), scale = 2, top = 30;
+  const cv = document.createElement("canvas");
+  cv.width = g.width * scale; cv.height = (g.height + top) * scale;
+  const ctx = cv.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.fillStyle = getComputedStyle(document.body).backgroundColor;
+  ctx.fillRect(0, 0, g.width, g.height + top);
+  const stamp = new Date().toISOString().replace("T", " ").slice(0, 19);
+  ctx.fillStyle = c.text;
+  ctx.font = "600 13px sans-serif";
+  ctx.fillText(document.getElementById("title").innerText + "  " + stamp, 4, 19);
+  const at = el => { const r = el.getBoundingClientRect();
+                     return [r.left - g.left, r.top - g.top + top, r.width, r.height]; };
+
+  for (const p of grid.querySelectorAll(".panel")) {
+    const [x, y, w, h] = at(p);
+    ctx.fillStyle = c.panel; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = p.style.borderColor || c.border; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    const hd = p.querySelector(".panel-hd");
+    if (hd) {
+      ctx.fillStyle = c.text; ctx.font = "700 10.5px sans-serif";
+      ctx.fillText([...hd.querySelectorAll(".name, .tag, .age")].map(e => e.innerText.toUpperCase())
+                     .join("   "), x + 12, y + 19);
+    }
+    const body = p.querySelector(".pbody");
+    if (body && !body.querySelector(".plot")) {
+      ctx.save();
+      const [bx, by, bw, bh] = at(body);
+      ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+      ctx.fillStyle = c.muted; ctx.font = "12px sans-serif";
+      body.querySelectorAll(".sysrow, .kv > span:nth-child(odd), .uehd, tr, .tg, .hint").forEach(r => {
+        const [rx, ry] = at(r);
+        const txt = r.matches(".kv > span") ? r.innerText + "  " + r.nextElementSibling.innerText : r.innerText;
+        ctx.fillText(txt.replace(/\s*\n\s*/g, "  "), rx, ry + 12);
+      });
+      ctx.restore();
+    }
+  }
+  for (const k of grid.querySelectorAll(".hkey")) {
+    const bar = k.querySelector(".bar"), [bx, by, bw, bh] = at(bar);
+    const lg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+    viridis().forEach(([s, col]) => lg.addColorStop(s, col));
+    ctx.fillStyle = lg; ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = c.muted; ctx.font = "10px sans-serif";
+    k.querySelectorAll(".k, .lim").forEach(e => { const [ex, ey] = at(e); ctx.fillText(e.innerText, ex, ey + 10); });
+  }
+  for (const d of grid.querySelectorAll(".js-plotly-plot")) {
+    const [x, y, w, h] = at(d);
+    if (!w || !h) continue;
+    const img = new Image();
+    img.src = await Plotly.toImage(d, { format: "png", width: w, height: h, scale });
+    await img.decode();
+    ctx.drawImage(img, x, y, w, h);
+  }
+  const a = document.createElement("a");
+  a.download = "isac002-" + TAB + "-" + stamp.replace(/[-: ]/g, "").slice(0, 14) + ".png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+  const b = document.getElementById("snapBtn");
+  b.classList.add("flash");
+  setTimeout(() => b.classList.remove("flash"), 450);
+}
+
+/* ---- init & stream ---------------------------------------------------------------- */
+
+async function fetchConfig() {
+  for (;;) {
+    try {
+      const cfg = await fetch("/config").then(r => r.json());
+      serverUp = true;
+      return cfg;
+    } catch (e) {
+      serverUp = false;
+      setStatus(false, "disconnected");
+      await new Promise(r => setTimeout(r, 1000));
+    }
+  }
+}
+
+async function init() {
+  applyTheme(readStore("isac-theme") || "dark");
+  document.getElementById("themeBtn").addEventListener("click", () =>
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+  CFG = await fetchConfig();
+  document.getElementById("window").innerHTML = CFG.interval_s.toFixed(2) + ' <span class="u">s</span>';
+  document.getElementById("cpi").innerHTML = (CFG.cpi_slots / CFG.slot_rate_hz).toFixed(2) +
+    ' <span class="u">s, ' + CFG.cpi_slots + " SRS</span>";
+  document.getElementById("latStat").title = "From the slot that completes a CPI to its map and detections, " +
+    "every UE over the last " + CFG.history_s + " s";
+  document.getElementById("cpiStat").title = "Coherent processing interval: each map integrates the last " +
+    CFG.cpi_slots + " SRS of its UE, at " + CFG.slot_rate_hz.toFixed(0) + " Hz";
+  const prefs = loadPrefs();
+  colorDb = prefs.colorDb ?? CFG.color_range_db;
+  ["showDets", "area", "tracks", "trails"].forEach(k => { if (k in prefs) PREFS[k] = !!prefs[k]; });
+  if (TRAIL_CHOICES_S.includes(prefs.trailS)) PREFS.trailS = prefs.trailS;
+  if ([0, 90, 180, 270].includes(prefs.rot)) PREFS.rot = prefs.rot;
+  rLo = prefs.rLo ?? null; rHi = prefs.rHi ?? null;
+  document.getElementById("kColor").value = colorDb;
+  updateKeys();
+
+  const q = new URLSearchParams(location.search);
+  if (q.get("tab") === "plan") TAB = "plan";
+  else if (q.get("tab") === "ue" && q.get("ue")) pendingLabel = q.get("ue");
+  setTab(TAB);
+
+  const setColor = db => {
+    colorDb = db;
+    document.getElementById("kColor").value = db;
+    savePrefs();
+    updateKeys();
+    if (TAB === "overview") liveKeys().forEach(k => drawTile(UES.get(k)));
+    else if (TAB === "ue") { renderRd(); }
+  };
+  document.getElementById("kColor").addEventListener("input", e => setColor(+e.target.value));
+  document.getElementById("kColorKey").addEventListener("dblclick", () => setColor(CFG.color_range_db));
+  document.getElementById("kRlo").addEventListener("input", e => { rLo = Math.min(+e.target.value, rHi - 1); syncRange(); });
+  document.getElementById("kRhi").addEventListener("input", e => { rHi = Math.max(+e.target.value, rLo + 1); syncRange(); });
+  ["kRlo", "kRhi"].forEach(id =>
+    document.getElementById(id).addEventListener("change", () => { savePrefs(); applyRange(); }));
+  document.getElementById("kRange").addEventListener("dblclick", resetRange);
+  document.getElementById("tabOverview").addEventListener("click", () => setTab("overview"));
+  document.getElementById("tabPlan").addEventListener("click", () => setTab("plan"));
+  document.getElementById("ueSel").addEventListener("change", e => {
+    if (e.target.value) openUe(e.target.value);
+    else syncUeSelect();
+  });
+  document.getElementById("freezeBtn").addEventListener("click", () => setFrozen(!frozen));
+  document.getElementById("snapBtn").addEventListener("click", snapshot);
+
+  window.addEventListener("resize", () =>
+    document.querySelectorAll("#grid .js-plotly-plot").forEach(el => Plotly.Plots.resize(el)));
+
+  setInterval(() => {
+    if (serverUp && !frozen && Date.now() - lastNewFrameAt > STALE_MS)
+      setStatus(false, "waiting for data");
+  }, 1000);
+  setInterval(pollUes, UES_POLL_MS);
+  pollUes();
+  stream();
+}
+
+// One connection for the session, so no frame pays for a request of its own.
+async function stream() {
+  for (;;) {
+    try {
+      const reader = (await fetch("/stream")).body.getReader();
+      serverUp = true;
+      rxBuf = new Uint8Array(0);
+      // A restarted server numbers its frames from 1 again.
+      UES.forEach(ue => { ue.lastFrame = 0; });
+      Object.assign(PAGE, { frames: [], since: 0 });
+      if (CFG.site) await loadTracks();
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (rxBuf.length) {
+          const merged = new Uint8Array(rxBuf.length + value.length);
+          merged.set(rxBuf);
+          merged.set(value, rxBuf.length);
+          rxBuf = merged;
+        } else {
+          rxBuf = value;
+        }
+        for (let f; (f = takeFrame()); ) f.type === "tracks" ? onTracks(f) : onFrame(f);
+      }
+    } catch (e) { /* fall through to reconnect */ }
+    serverUp = false;
+    setStatus(false, "disconnected");
+    await new Promise(r => setTimeout(r, RETRY_MS));
+  }
+}
+
+init();
+</script>
+</body>
+</html>

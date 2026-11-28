@@ -1,0 +1,72 @@
+{
+  "_copyright": "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. SPDX-License-Identifier: Apache-2.0",
+  "_comment": [
+    "Complete app config for a simulated trace (aerial-isac trajectory",
+    "or gen_srs_trace.py). Used by the offline tooling and runnable",
+    "live with restart_script.sh -a examples/simulation/dapp-001-trace-replay.json.",
+    "stride = window (one ray-trace solve per window); corrections off (the trace",
+    "has no toa_us or UL/DL switch)."
+  ],
+  "application": {
+    "name": "isac-dapp-001",
+    "version": "1.0.0",
+    "vendor": "NVIDIA",
+    "results_pub_port": 5559,
+    "enable_results_publishing": true,
+    "isac_rd": {
+      "n_ant": 4,
+      "window_size": 40,
+      "window_stride": 40,
+      "fft_size_delay": 8192,
+      "fft_size_doppler": 512,
+      "clutter": "gram",
+      "svd_num_clutter": 1,
+      "slow_time_window": "blackman",
+      "range_window": "hann",
+      "velocity_notch_bins": -1,
+      "range_max_m": 150.0,
+      "range_mode": "monostatic",
+      "carrier_freq_hz": 3750000000.0,
+      "subcarrier_spacing_hz": 30000,
+      "bistatic_angle_deg": 0.0,
+      "slot_rate_hz": 2000.0,
+      "max_slot_gap": 5,
+      "verbose": true,
+      "srs": {
+        "n_sym_buf": 6,
+        "seq": {
+          "sequence_id": 40,
+          "config_idx": 61,
+          "comb_size": 2,
+          "comb_offset": 0,
+          "cyclic_shift": 0,
+          "band_start_sc": 0
+        }
+      },
+      "corrections": {
+        "timing_advance": {
+          "mode": "none",
+          "max_abs_us": 10.0
+        },
+        "phase": {
+          "mode": "none",
+          "zero_doppler_anchor": true,
+          "gamma_gate": false,
+          "coherence_threshold": 0.8
+        }
+      },
+      "capture": {"enabled": false, "root": "/logs/captures", "suffix": "sim", "include_rd": true},
+      "visualizer": {
+        "enabled": true,
+        "web_port": 5001,
+        "rsrp_ema_alpha": 0.01,
+        "norm_mode": "peak",
+        "rd_db_floor": -40.0,
+        "rd_db_ceil": 0.0,
+        "pdp_db_floor": -60.0,
+        "pdp_db_ceil": 5.0,
+        "rd_smooth": true
+      }
+    }
+  }
+}

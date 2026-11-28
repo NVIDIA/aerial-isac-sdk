@@ -1,0 +1,51 @@
+{
+  "_copyright": "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. SPDX-License-Identifier: Apache-2.0",
+  "app_config_file": "app_config_live.json",
+  "deployment": {
+    "ipc_mode": "container:nv-cubb",
+    "shared_memory": {"key": "/e3_ran_buffers", "required": true}
+  },
+  "e3_manager": {
+    "dapp_client_endpoint": "tcp://*:5558",
+    "e3_agents": [
+      {
+        "name": "NVIDIA_L1",
+        "enabled": true,
+        "host": "127.0.0.1",
+        "agent_rep_port": 5555,
+        "agent_pub_port": 5556,
+        "agent_sub_port": 5557,
+        "auto_setup": true,
+        "subscription_options": {
+          "auto_subscribe": true,
+          "model": "isac_srs",
+          "telemetry_ids": [4, 5, 6, 7, 9, 33, 44, 52, 58, 62, 65, 66, 67, 68, 70, 78, 81, 82, 83, 84],
+          "ran_function_id": 2,
+          "periodicity_us": 0,
+          "subscription_time_s": 0
+        },
+        "comment": "NVIDIA L1 E3 Agent"
+      },
+      {
+        "name": "OAI_L2",
+        "host": "127.0.0.1",
+        "agent_rep_port": 9990,
+        "agent_pub_port": 9991,
+        "agent_sub_port": 9999,
+        "enabled": false,
+        "comment": "OAI L2 E3 Agent"
+      }
+    ],
+    "default_model": "isac_srs",
+    "auto_setup": true,
+    "subscription_response_timeout_s": 10,
+    "debug_enabled": false
+  },
+  "triton": {"model_repository": "/models"},
+  "logging": {
+    "directory": "/logs",
+    "triton_log": "triton.log",
+    "e3_manager_log": "e3_manager.log",
+    "visualizer_log": "visualizer.log"
+  }
+}

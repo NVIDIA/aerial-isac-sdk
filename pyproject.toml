@@ -1,0 +1,159 @@
+#
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aerial-isac-sdk"
+version = "1.1.0"
+description = "NVIDIA Aerial ISAC SDK: the sensing algorithm library and the detection and tracking pipeline built on it"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "ATTRIBUTION.rst"]
+dependencies = [
+    "array-api-compat>=1.15",
+    "numpy>=2.0",
+    "scipy>=1.10",
+    "tqdm>=4.65",
+]
+
+[project.urls]
+Documentation = "https://nvidia.github.io/aerial-isac-sdk/"
+Repository = "https://github.com/NVIDIA/aerial-isac-sdk"
+Issues = "https://github.com/NVIDIA/aerial-isac-sdk/issues"
+Changelog = "https://github.com/NVIDIA/aerial-isac-sdk/blob/main/CHANGELOG.md"
+
+# The core dependencies are those of ``aerial_isac.sensing``, which is all
+# the live dApp installs. ``torch`` adds what ``aerial_isac.sensing.torch_ops``
+# needs, ``measured`` the detection stage, its applications and the
+# measured-data tooling, and ``rt`` on top of that ray tracing, which the Monte
+# Carlo runs and the notebooks build on. An extra naming ``aerial-isac-sdk[...]`` is not circular: it pulls
+# in the other extra's dependencies. The extras hold what the code imports to
+# work; the pinned, validated environment, notebook tooling included, is
+# requirements.txt.
+[project.optional-dependencies]
+torch = [
+    "torch>=2.4",
+]
+measured = [
+    "aerial-isac-sdk[torch]",
+    "matplotlib>=3.7",
+    "msgpack>=1.2.3",
+]
+rt = [
+    "aerial-isac-sdk[measured]",
+    "sionna>=2.0",
+    "sionna-rt>=2.0",
+    "mitsuba>=3.8",
+    "drjit>=1.3",
+]
+
+# One command for every application: ``aerial-isac --help`` lists them, and
+# ``aerial-isac <command>`` runs one. The commands are in
+# ``aerial_isac.pipeline.cli``.
+[project.scripts]
+aerial-isac = "aerial_isac.pipeline.cli:main"
+
+[dependency-groups]
+dev = ["ruff==0.16.10", "ty==0.0.94"]
+# The site's build, ``sphinx-build -W -c docs -d build/doctrees . public``.
+# It imports the package, so it runs where the ``measured`` extra is installed.
+docs = [
+    "myst-nb==1.4.0",
+    "myst-parser==5.2.0",
+    "nvidia-sphinx-theme==0.0.9.post1",
+    "sphinx==9.1.1",
+    "sphinx-copybutton==0.5.2",
+    "sphinxcontrib-mermaid==2.1.1",
+]
+
+# ``aerial_isac`` is a namespace package with no __init__.py, so the library
+# and the pipeline could later ship as distributions of their own without any
+# import changing.
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aerial_isac.sensing*", "aerial_isac.pipeline*"]
+
+[tool.ruff]
+line-length = 105
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B"]
+ignore = ["E402"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+# ty is pre-1.0 and its diagnostics change between releases, hence the pin in
+# the dev group. It resolves imports from the active environment, so run it
+# where the ``rt`` extra is installed: ``ty check``.
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.src]
+# What is checked, listed as pytest's ``testpaths`` are, so a directory the
+# release does not ship is left out without being named. Notebooks are left
+# out too, as for ruff.
+include = ["dapps", "src", "tests"]
+
+[tool.ty.analysis]
+# Installed only in the Triton container and the visualizer's own environment.
+allowed-unresolved-imports = ["triton_python_backend_utils", "flask", "flask_cors"]
+
+[[tool.ty.overrides]]
+# Tests pass ``**kwargs`` and unannotated helper arguments, which ty types as
+# unions such as ``Unknown | int`` or ``float | str``.
+include = ["tests/**"]
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+unresolved-attribute = "ignore"
+no-matching-overload = "ignore"
+
+[[tool.ty.overrides]]
+# Sionna's private ``_pusch_transmitter`` and ``_channel_estimator`` attributes
+# are typed ``Module`` and ``None`` in its stubs.
+include = ["src/aerial_isac/pipeline/rt/nr_models.py"]
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+call-non-callable = "ignore"
+
+[[tool.ty.overrides]]
+# Mitsuba's stubs type positions as ``Point3f``; the scene code passes lists
+# and arrays, which Mitsuba converts implicitly.
+include = [
+    "src/aerial_isac/pipeline/rt/channel_sionna.py",
+    "src/aerial_isac/pipeline/rt/monte_carlo.py",
+    "src/aerial_isac/pipeline/rt/run_rt_detection.py",
+    "src/aerial_isac/pipeline/rt/scene.py",
+]
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "gpu: needs a CUDA device",
+    "rt: runs Sionna RT ray tracing; needs OptiX",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

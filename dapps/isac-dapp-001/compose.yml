@@ -1,0 +1,43 @@
+#
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+name: isac-dapp-001
+
+services:
+  isac-dapp-001:
+    build:
+      context: ../..
+      dockerfile: dapps/isac-dapp-001/Dockerfile
+      # E3 Manager core overrides; unset keeps the pin in CMakeLists.txt.
+      args:
+        AERIAL_DAPP_CORE_REPO: ${AERIAL_DAPP_CORE_REPO:-}
+        AERIAL_DAPP_CORE_TAG: ${AERIAL_DAPP_CORE_TAG:-}
+        AERIAL_DAPP_CORE_DIR: ${AERIAL_DAPP_CORE_DIR:-}
+    image: isac-dapp-001:latest
+    container_name: isac-dapp-001
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all    # MIG Partition ID if enabled (e.g., MIG-xyz)
+      - CUDA_VISIBLE_DEVICES=0        # MIG Partition ID if enabled (e.g., MIG-xyz)
+      - E3_CONFIG=${E3_CONFIG:-/opt/src/applications/isac-dapp-001/config/e3_config.json}
+      - APP_CONFIG=${APP_CONFIG:-}
+    network_mode: "host"
+    volumes:
+      - ./logs:/logs
+      - ./config:/opt/src/applications/isac-dapp-001/config:ro
+    privileged: true
+    ipc: ${IPC_MODE:-container:nv-cubb}

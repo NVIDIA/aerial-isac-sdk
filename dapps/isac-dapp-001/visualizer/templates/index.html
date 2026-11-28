@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  SPDX-License-Identifier: Apache-2.0
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Real-Time 5G Uplink Sensing with Aerial ISAC dApp</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    /* ---- theme tokens ---------------------------------------------------- */
+    :root {
+      --bg:        #f4f5f7;
+      --panel:     #ffffff;
+      --panel-alt: #fafbfc;
+      --border:    #e3e6ea;
+      --border-2:  #eef0f3;
+      --text:      #10161c;
+      --muted:     #5e6a76;
+      --faint:     #93a0ac;
+      --accent:    #76b900;
+      --accent-dim:#5f9600;
+      --plot-bg:   #ffffff;
+      --grid:      #eceff2;
+      --axis:      #c9d0d7;
+      --shadow:    0 1px 2px rgba(16,24,32,.05), 0 6px 16px rgba(16,24,32,.05);
+      --seg-bg:    #eef0f3;
+      --track:     #e8870c;
+    }
+    html[data-theme="dark"] {
+      --bg:        #0a0d0f;
+      --panel:     #14181c;
+      --panel-alt: #101417;
+      --border:    #242b31;
+      --border-2:  #1c2227;
+      --text:      #e9eef2;
+      --muted:     #8d99a5;
+      --faint:     #66727e;
+      --accent:    #8ed01a;
+      --accent-dim:#76b900;
+      --plot-bg:   #0f1417;
+      --grid:      #1f262c;
+      --axis:      #333d45;
+      --shadow:    0 1px 2px rgba(0,0,0,.45);
+      --seg-bg:    #0d1114;
+      --track:     #ff9f1a;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter,
+                   Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background .18s ease, color .18s ease;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+                         Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    /* ---- top bar --------------------------------------------------------- */
+    .topbar {
+      display: flex; align-items: center; gap: 16px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .brand h1 {
+      margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.015em;
+      white-space: nowrap;
+    }
+    .brand .sub {
+      color: var(--muted); font-size: 15px; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar .spacer { flex: 1; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      font-size: 11.5px; color: var(--muted); white-space: nowrap;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+    .pill.live .dot { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .pill.live { color: var(--text); }
+
+    .icon-btn {
+      width: 30px; height: 30px; display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: 8px;
+      background: var(--panel-alt); color: var(--muted);
+      cursor: pointer; padding: 0;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--axis); }
+    .icon-btn svg { width: 15px; height: 15px; }
+    html[data-theme="dark"] .icon-sun { display: block; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+    html:not([data-theme="dark"]) .icon-sun { display: none; }
+    html:not([data-theme="dark"]) .icon-moon { display: block; }
+
+    .logo { height: 26px; display: block; }
+
+    /* ---- stat / control rail --------------------------------------------- */
+    .rail {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-alt);
+    }
+    .stat {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 6px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel);
+      min-width: 84px;
+    }
+    .stat .k {
+      font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--faint);
+    }
+    .stat .v { font-size: 13px; font-weight: 600; color: var(--text); }
+    .stat .v .u { font-weight: 400; color: var(--muted); font-size: 11px; }
+    @media (max-width: 1400px) { .stat.opt { display: none; } }
+
+    .seg {
+      display: inline-flex; padding: 3px; gap: 3px;
+      background: var(--seg-bg); border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 11px; font-weight: 600;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    }
+    .seg button:hover { color: var(--text); }
+    .seg button[aria-pressed="true"] {
+      background: var(--panel); color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      border: 1px solid var(--border); background: var(--panel);
+      color: var(--muted); font: inherit; font-size: 11px; font-weight: 600;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .btn:hover { color: var(--text); border-color: var(--axis); }
+    .btn:active { transform: translateY(.5px); }
+    .btn.flash { border-color: var(--accent); color: var(--accent); }
+
+    /* Shared colour key, replaces the four per-panel colourbars. */
+    .key {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel);
+    }
+    .key .k {
+      font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--faint);
+    }
+    .key .bar, .hkey .bar { width: 100px; height: 8px; border-radius: 3px; border: 1px solid var(--border); }
+    .key .lim, .hkey .lim { font-size: 11px; color: var(--muted); }
+    .key .kpart { display: flex; align-items: center; gap: 6px; }
+    .key input[type=range] { width: 80px; margin: 0; accent-color: var(--accent); }
+    .icon-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+    #freezeBtn .icon-play, #freezeBtn[aria-pressed="true"] .icon-pause { display: none; }
+    #freezeBtn[aria-pressed="true"] .icon-play { display: block; }
+    .icon-btn.flash { color: var(--accent); border-color: var(--accent); }
+    .hkey { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+    .hkey .k { font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+    .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+    /* ---- plot grid -------------------------------------------------------- */
+    .stage { flex: 1; min-height: 0; padding: 12px 20px; }
+    .grid {
+      height: 100%; display: grid; gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: 1fr 1fr;
+    }
+    .panel {
+      display: flex; flex-direction: column; min-width: 0; min-height: 0;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .panel-hd {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px 6px;
+      border-bottom: 1px solid var(--border-2);
+    }
+    .panel-hd .name {
+      font-size: 10.5px; font-weight: 700; letter-spacing: .09em;
+      text-transform: uppercase; color: var(--text);
+    }
+    .panel-hd .tag {
+      font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 2px 7px;
+    }
+    .panel-hd .tag.accent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .plot { flex: 1; min-height: 0; }
+
+    /* ---- power sum dashboard ---------------------------------------------- */
+    .grid.dash {
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1.5fr) minmax(0, 1fr);
+      grid-template-areas: "dock dock" "rd vt" "pdp rt";
+    }
+    .dock {
+      grid-area: dock; display: grid; gap: 10px;
+      grid-template-columns: 1.1fr 1.1fr 1fr 1.3fr 1.05fr;
+    }
+    .dock .panel { height: 182px; }
+    .grid.dash.side {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 280px;
+      grid-template-rows: minmax(0, 1fr); grid-template-areas: none;
+    }
+    .dcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+    .dcol > .grow { flex: 1; }
+    .dcol > .pdpc { flex: 0 0 34%; }
+    .dcol > .lat { height: 172px; flex: none; }
+    .dcol.side { overflow-y: auto; }
+    .dcol.side .pbody.two { display: flex; }
+    .dcol.side .sysrow { grid-template-columns: 104px minmax(0, 1fr) 108px; }
+    .pbody { flex: 1; min-height: 0; padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 5px; }
+    .pbody.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; align-content: start; }
+    .knob .kh {
+      display: flex; justify-content: space-between; gap: 6px; white-space: nowrap;
+      font-size: 11px; color: var(--muted);
+    }
+    .knob .kh .mono { color: var(--text); }
+    .knob input[type=range] { width: 100%; margin: 3px 0 0; accent-color: var(--accent); }
+    .toggles { display: flex; gap: 8px; margin-top: 6px; }
+    .tg {
+      display: flex; align-items: center; gap: 6px; cursor: pointer;
+      font-size: 11.5px; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+    }
+    .tg input { margin: 0; accent-color: var(--accent); }
+    .thead { display: flex; align-items: center; gap: 8px; }
+    .state {
+      font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; color: var(--bg); background: var(--faint);
+    }
+    .state.track { background: var(--track); }
+    .state.coast { background: transparent; color: var(--track); border: 1px dashed var(--track); }
+    .hint { font-size: 10.5px; color: var(--faint); }
+    .tvals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; }
+    .tvals .k { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+    .tvals .v { font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .sysrow {
+      display: grid; grid-template-columns: 108px minmax(0, 1fr) 108px; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .sysrow .bar { height: 7px; border-radius: 3px; background: var(--border); overflow: hidden; }
+    .sysrow .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+    .sysrow .v { text-align: right; color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+    /* ---- footer ----------------------------------------------------------- */
+    .footer {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 9px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--faint); font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Real-Time 5G Uplink Sensing with Aerial ISAC dApp</h1>
+      <span class="sub">GPU-accelerated single-UE sensing from standard 5G SRS</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill" id="status"><span class="dot"></span><span id="statusText">connecting</span></div>
+    <button class="icon-btn" id="freezeBtn" aria-pressed="false" title="Freeze (data keeps arriving)" aria-label="Freeze">
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+    <button class="icon-btn" id="snapBtn" title="Snapshot: save the plots as one PNG" aria-label="Snapshot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark / light" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <img class="logo nv-logo" src="/nvidia-logo?theme=dark" alt="NVIDIA"/>
+  </header>
+
+  <div class="rail">
+    <div class="stat"><span class="k">SFN / Slot</span><span class="v mono" id="sfnslot">--</span></div>
+    <div class="stat"><span class="k">Sensing UE</span><span class="v mono" id="rnti">--</span></div>
+    <div class="stat"><span class="k">RSRP</span><span class="v mono" id="rsrp">-- <span class="u">dB</span></span></div>
+    <div class="stat"><span class="k">SINR pre</span><span class="v mono" id="sinr">-- <span class="u">dB</span></span></div>
+    <div class="stat"><span class="k">Inference</span><span class="v mono" id="latency">-- <span class="u">&micro;s</span></span></div>
+    <div class="stat"><span class="k">Frame rate</span><span class="v mono" id="fps">-- <span class="u">Hz</span></span></div>
+    <div class="stat opt"><span class="k">Window</span><span class="v mono" id="window">--</span></div>
+    <div class="spacer" style="flex:1"></div>
+
+    <div class="seg" id="viewSeg" role="group" aria-label="View">
+      <button id="viewComb" aria-pressed="true">Power sum</button>
+      <button id="viewAnt" aria-pressed="false">Per antenna</button>
+    </div>
+    <button class="btn" id="resetAnchor" title="Re-anchor the colour scale on the next valid frame">Reset scale</button>
+    <div class="key">
+      <span class="k" id="keyUnit">dB</span>
+      <span class="kpart" id="antKey">
+        <span class="lim mono" id="keyLo">--</span>
+        <span class="bar" id="keyBar"></span>
+        <span class="lim mono" id="keyHi">--</span>
+      </span>
+      <span class="kpart" id="colorKnob" title="Colour span above the background, both views">
+        <input type="range" id="kColor" min="10" max="60" step="1">
+        <span class="lim mono" id="kColorV">--</span>
+      </span>
+    </div>
+  </div>
+
+  <main class="stage"><div class="grid" id="grid"></div></main>
+
+  <div class="footer">
+    <span>&copy; 2026 NVIDIA Corporation</span>
+  </div>
+
+<script>
+let CFG = null;
+let lastFrame = -1;
+let viewMode = "comb";       // "ant" = one column per antenna, "comb" = combined pair
+let RD_IDS = [], PDP_IDS = [], PANEL_LABELS = [];
+let lastPacket = null;       // most recent frame, replayed on view switch
+let rxBuf = new Uint8Array(0);
+const RX_DEC = new TextDecoder();
+// Two decode targets used in turn: never write what Plotly may still be
+// reading, and never allocate a megabyte per frame.
+let mapPool = null, mapTurn = 0;
+
+// Frame-rate estimate and liveness, both driven by frame arrival times.
+let fpsEma = null, lastArrival = null, lastNewFrameAt = 0;
+// False once the UI server stops answering; suppresses the staleness badge.
+let serverUp = false;
+let frozen = false;
+const FPS_EMA = 0.2;
+const STALE_MS = 2500;
+const RETRY_MS = 1000;
+
+const PLOT_OPTS = { responsive: true, displaylogo: false,
+                    modeBarButtonsToRemove: ["select2d", "lasso2d"] };
+
+// Page-side state kept across reloads; the detection knobs live in the server.
+const PREFS_KEY = "isac-view";
+
+// Storage can be blocked or full; the page then works without saved state.
+function readStore(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function writeStore(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) { /* not persisted */ }
+}
+
+function loadPrefs() {
+  try { return JSON.parse(readStore(PREFS_KEY)) || {}; } catch (e) { return {}; }
+}
+
+function savePrefs() {
+  writeStore(PREFS_KEY, JSON.stringify({
+    view: viewMode, colorDb, persist: DASH.persist, showDets: DASH.showDets }));
+}
+
+/* ---- theme ---------------------------------------------------------------- */
+
+function themeColors() {
+  const s = getComputedStyle(document.documentElement);
+  const v = n => s.getPropertyValue(n).trim();
+  return { text: v("--text"), muted: v("--muted"), faint: v("--faint"),
+           grid: v("--grid"), axis: v("--axis"), accent: v("--accent"),
+           plotBg: v("--plot-bg"), panel: v("--panel"), border: v("--border") };
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  writeStore("isac-theme", theme);
+  document.querySelectorAll(".nv-logo").forEach(img => { img.src = "/nvidia-logo?theme=" + theme; });
+  if (!CFG) return;
+  updateKeys();
+  if (dashActive()) dashPlots();
+  else restyleAllPlots();
+}
+
+// Push the current token values into every live plot. Plotly holds its own copy
+// of the colours, so a CSS variable change alone is not enough.
+function restyleAllPlots() {
+  if (!RD_IDS.length) return;
+  const c = themeColors();
+  const common = {
+    paper_bgcolor: c.panel, plot_bgcolor: c.plotBg,
+    "font.color": c.muted,
+    "xaxis.gridcolor": c.grid, "yaxis.gridcolor": c.grid,
+    "xaxis.linecolor": c.axis, "yaxis.linecolor": c.axis,
+    "xaxis.tickcolor": c.axis, "yaxis.tickcolor": c.axis,
+    "xaxis.zerolinecolor": c.axis, "yaxis.zerolinecolor": c.axis,
+    "hoverlabel.bgcolor": c.panel, "hoverlabel.bordercolor": c.border,
+    "hoverlabel.font.color": c.text,
+  };
+  RD_IDS.forEach(id => Plotly.relayout(id, common));
+  restyleAntennaScale();
+  PDP_IDS.forEach(id => {
+    Plotly.relayout(id, common);
+    Plotly.restyle(id, { "line.color": c.accent,
+                         fillcolor: withAlpha(c.accent, 0.12) }, [1]);
+  });
+}
+
+// Plotly wants an explicit rgba string for the PDP area fill.
+function withAlpha(css, a) {
+  const el = document.createElement("span");
+  el.style.color = css; document.body.appendChild(el);
+  const rgb = getComputedStyle(el).color; el.remove();
+  const m = rgb.match(/\d+/g) || [118, 185, 0];
+  return "rgba(" + m[0] + "," + m[1] + "," + m[2] + "," + a + ")";
+}
+
+/* ---- panel construction --------------------------------------------------- */
+
+// Which published map feeds each column. The server sends the n_ant antenna
+// maps followed by their power sum.
+function viewPanels() {
+  if (viewMode === "comb") {
+    return [{ src: CFG.n_maps - 1, tag: { text: "Power sum", accent: true } }];
+  }
+  return Array.from({ length: CFG.n_ant },
+                    (_, i) => ({ src: i, tag: { text: "ANT " + i, accent: false } }));
+}
+
+function buildGrid() {
+  const panels = viewPanels();
+  const grid = document.getElementById("grid");
+  grid.className = "grid";
+  const single = panels.length === 1;
+  // Combined view puts RD and PDP side by side so the heatmap keeps a sane
+  // aspect ratio instead of stretching to the full window width.
+  grid.style.gridTemplateColumns = single
+    ? "minmax(0, 1.35fr) minmax(0, 1fr)"
+    : "repeat(" + panels.length + ", minmax(0, 1fr))";
+  grid.style.gridTemplateRows = single ? "1fr" : "1fr 1fr";
+
+  RD_IDS = panels.map((_, i) => "rd" + i);
+  PDP_IDS = panels.map((_, i) => "pdp" + i);
+  PANEL_LABELS = panels;
+
+  const card = (id, name, tag) =>
+    '<div class="panel"><div class="panel-hd">' +
+      '<span class="name">' + name + '</span>' +
+      '<span class="tag' + (tag.accent ? " accent" : "") + '">' + tag.text + '</span>' +
+    '</div><div class="plot" id="' + id + '"></div></div>';
+
+  grid.innerHTML =
+    panels.map((p, i) => card(RD_IDS[i], "Range-Doppler", p.tag)).join("") +
+    panels.map((p, i) => card(PDP_IDS[i], "Power-delay profile", p.tag)).join("");
+}
+
+/* ---- traces & layouts ------------------------------------------------------ */
+
+function rangeAxisTitle() {
+  return CFG && CFG.range_mode === "bistatic"
+    ? "Bistatic range R_TX + R_RX [m]" : "Range [m]";
+}
+
+/* ---- colour scale ---------------------------------------------------------- */
+
+const VIRIDIS = ["#440154", "#482878", "#3e4a89", "#31688e", "#26828e",
+                 "#1f9e89", "#35b779", "#6ece58", "#b5de2b", "#fde725"];
+let colorDb = 35;
+
+// Viridis over the span; visualizer.color_fade_db > 0 blends the bottom of the
+// scale into the plot background so the noise floor does not paint the map.
+function viridis(span) {
+  const f = Math.min((CFG.color_fade_db || 0) / span, 0.5);
+  const s = f > 0 ? [[0, themeColors().plotBg]] : [];
+  VIRIDIS.forEach((col, i) => s.push([f + (1 - f) * i / (VIRIDIS.length - 1), col]));
+  return s;
+}
+
+function cssGradient(stops) {
+  return "linear-gradient(90deg, " +
+         stops.map(([p, col]) => col + " " + (100 * p).toFixed(1) + "%").join(", ") + ")";
+}
+
+// The colour span ends at rd_db_ceil; 'background' mode starts it at the
+// antenna's own median instead.
+function antennaScale() {
+  return CFG.norm_mode === "background" ? [0, colorDb] : [CFG.rd_db_ceil - colorDb, CFG.rd_db_ceil];
+}
+
+function updateKeys() {
+  const [lo, hi] = antennaScale();
+  document.getElementById("keyLo").innerText = lo.toFixed(0);
+  document.getElementById("keyHi").innerText = hi.toFixed(0);
+  document.getElementById("keyBar").style.background = cssGradient(viridis(hi - lo));
+  document.getElementById("kColorV").innerText = colorDb.toFixed(0) + " dB";
+  const bar = document.getElementById("rdKeyBar");
+  if (bar) {
+    bar.style.background = cssGradient(viridis(colorDb));
+    document.getElementById("rdKeyLo").innerText = (-colorDb).toFixed(0);
+  }
+}
+
+function restyleAntennaScale() {
+  const [lo, hi] = antennaScale();
+  RD_IDS.forEach(id => Plotly.restyle(id, { colorscale: [viridis(hi - lo)], zmin: lo, zmax: hi }));
+}
+
+function rdTrace(z) {
+  const [lo, hi] = antennaScale();
+  return {
+    type: "heatmap",
+    x: CFG.range_axis_m, y: CFG.velocity_axis_mps, z: z,
+    colorscale: viridis(hi - lo), zmin: lo, zmax: hi,
+    showscale: false,            // one shared colour key lives in the rail
+    zsmooth: CFG.rd_smooth ? "fast" : false,
+    hovertemplate: "range %{x:.2f} m<br>velocity %{y:.2f} m/s"
+                 + "<br><b>%{z:.1f} dB</b><extra></extra>",
+  };
+}
+
+// Two traces: a flat baseline pinned to the dB floor, then the profile filling
+// down onto it. Plotly's "tozeroy" would fill up to 0 dB instead, shading the
+// empty region above the curve.
+function pdpTraces(y) {
+  const c = themeColors();
+  return [
+    {
+      type: "scatter", mode: "lines",
+      x: CFG.range_axis_m,
+      y: new Array(CFG.n_range).fill(CFG.pdp_db_floor),
+      line: { width: 0 }, hoverinfo: "skip", showlegend: false,
+    },
+    {
+      type: "scatter", mode: "lines",
+      x: CFG.range_axis_m, y: y,
+      line: { color: c.accent, width: 1.6, shape: "spline", smoothing: 0.4 },
+      fill: "tonexty", fillcolor: withAlpha(c.accent, 0.12),
+      hovertemplate: "range %{x:.2f} m<br><b>%{y:.1f} dB</b><extra></extra>",
+    },
+  ];
+}
+
+// Axis titles only on the outer edge of the grid: y on the first column, x on
+// the bottom row. Tick labels stay everywhere so every panel is still readable.
+function baseLayout(col, showX, yTitle, extra) {
+  const c = themeColors();
+  return Object.assign({
+    paper_bgcolor: c.panel, plot_bgcolor: c.plotBg,
+    font: { color: c.muted, size: 10.5 },
+    margin: { l: col === 0 ? 48 : 34, r: 10, t: 6, b: showX ? 38 : 22 },
+    showlegend: false,
+    hoverlabel: { bgcolor: c.panel, bordercolor: c.border,
+                  font: { color: c.text, size: 11 } },
+    xaxis: {
+      title: showX ? { text: rangeAxisTitle(), standoff: 8 } : undefined,
+      showgrid: false, zeroline: false,
+      linecolor: c.axis, tickcolor: c.axis, ticklen: 3, automargin: false,
+    },
+    yaxis: {
+      title: col === 0 ? { text: yTitle, standoff: 6 } : undefined,
+      gridcolor: c.grid, zeroline: false,
+      linecolor: c.axis, tickcolor: c.axis, ticklen: 3,
+    },
+  }, extra || {});
+}
+
+// The RD row normally borrows the x-axis label from the PDP row beneath it; in
+// the combined view the two sit side by side, so it needs its own.
+function rdLayout(col) {
+  const l = baseLayout(col, viewMode === "comb", "Radial velocity [m/s]");
+  l.yaxis.showgrid = false;
+  l.yaxis.zeroline = true;
+  l.yaxis.zerolinecolor = themeColors().axis;
+  l.yaxis.zerolinewidth = 1;
+  return l;
+}
+
+function pdpLayout(col) {
+  const l = baseLayout(col, true, "Power [dB]");
+  l.yaxis.range = [CFG.pdp_db_floor, CFG.pdp_db_ceil];
+  return l;
+}
+
+/* ---- rendering ------------------------------------------------------------- */
+
+function drawPanels() {
+  const panels = PANEL_LABELS;
+  const zEmpty = Array.from({ length: CFG.n_doppler },
+                            () => new Array(CFG.n_range).fill(CFG.rd_db_floor));
+  const yEmpty = new Array(CFG.n_range).fill(CFG.pdp_db_floor);
+  panels.forEach((p, i) => {
+    Plotly.newPlot(RD_IDS[i], [rdTrace(zEmpty)], rdLayout(i), PLOT_OPTS);
+    Plotly.newPlot(PDP_IDS[i], pdpTraces(yEmpty), pdpLayout(i), PLOT_OPTS);
+  });
+  if (lastPacket) pushFrame(lastPacket);
+}
+
+function pushFrame(f) {
+  if (!f || !f.rd_db) return;
+  if (dashActive()) { dashFrame(f); return; }
+  PANEL_LABELS.forEach((p, i) => {
+    const rd = f.rd_db[p.src], pdp = f.pdp_db[p.src];
+    if (rd) Plotly.restyle(RD_IDS[i], { z: [rd] });
+    if (pdp) Plotly.restyle(PDP_IDS[i], { y: [pdp] }, [1]);
+  });
+}
+
+function setView(mode) {
+  if (mode === viewMode) return;
+  viewMode = mode;
+  savePrefs();
+  document.getElementById("viewAnt").setAttribute("aria-pressed", mode === "ant");
+  document.getElementById("viewComb").setAttribute("aria-pressed", mode === "comb");
+  showRailControls();
+  if (dashActive()) { buildDashboard(); return; }
+  stopDashboard();
+  buildGrid();
+  drawPanels();
+}
+
+// Per antenna: the key and the span slider. Dashboard: the slider only, as the
+// map header carries the key.
+function showRailControls() {
+  const dash = dashActive();
+  document.getElementById("antKey").style.display = dash ? "none" : "";
+  document.getElementById("kColorV").style.display = dash ? "" : "none";
+  // The server clips antenna maps at rd_db_floor; a wider span would show nothing new.
+  const slider = document.getElementById("kColor");
+  slider.max = dash || CFG.norm_mode === "background" ? 60 : CFG.rd_db_ceil - CFG.rd_db_floor;
+  colorDb = +slider.value;
+  updateKeys();
+  document.getElementById("keyUnit").innerText =
+    dash ? "Colour" : CFG.norm_mode === "background" ? "dB above bg" : "dB";
+}
+
+function setFrozen(on) {
+  frozen = on;
+  const b = document.getElementById("freezeBtn");
+  b.setAttribute("aria-pressed", on);
+  b.title = on ? "Resume" : "Freeze (data keeps arriving)";
+  setStatus(true, on ? "frozen" : "live");
+  if (!on && dashActive()) dashPoll();
+}
+
+// Plots, panel titles and colour keys composited onto one canvas; the control
+// panels are drawn as their text.
+async function snapshot() {
+  const grid = document.getElementById("grid"), g = grid.getBoundingClientRect();
+  const c = themeColors(), scale = 2, top = 30;
+  const cv = document.createElement("canvas");
+  cv.width = g.width * scale; cv.height = (g.height + top) * scale;
+  const ctx = cv.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.fillStyle = getComputedStyle(document.body).backgroundColor;
+  ctx.fillRect(0, 0, g.width, g.height + top);
+  const m = lastPacket && lastPacket.meta;
+  const stamp = new Date().toISOString().replace("T", " ").slice(0, 19);
+  ctx.fillStyle = c.text;
+  ctx.font = "600 13px sans-serif";
+  ctx.fillText("Real-Time 5G Uplink Sensing with Aerial ISAC dApp  " + stamp + (m ? "  SFN " + m.sfn + " / " + m.slot +
+               (m.rnti ? "  RNTI " + m.rnti : "") : ""), 4, 19);
+  const at = el => { const r = el.getBoundingClientRect();
+                     return [r.left - g.left, r.top - g.top + top, r.width, r.height]; };
+
+  for (const p of grid.querySelectorAll(".panel")) {
+    const [x, y, w, h] = at(p);
+    ctx.fillStyle = c.panel; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = c.border; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    const hd = p.querySelector(".panel-hd");
+    if (hd) {
+      ctx.fillStyle = c.text; ctx.font = "700 10.5px sans-serif";
+      ctx.fillText([...hd.querySelectorAll(".name, .tag")].map(e => e.innerText.toUpperCase())
+                     .join("   "), x + 12, y + 19);
+    }
+    const body = p.querySelector(".pbody");
+    if (body && !body.querySelector(".plot")) {
+      ctx.fillStyle = c.muted; ctx.font = "12px sans-serif";
+      const rows = [...body.querySelectorAll(".kh, .sysrow, .thead, .tvals > div, .tg")];
+      rows.forEach(r => {
+        const [rx, ry] = at(r);
+        ctx.fillText(r.innerText.replace(/\s*\n\s*/g, "  "), rx, ry + 12);
+      });
+    }
+  }
+  for (const k of grid.querySelectorAll(".hkey")) {
+    const bar = k.querySelector(".bar"), [bx, by, bw, bh] = at(bar);
+    const lg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+    viridis(colorDb).forEach(([s, col]) => lg.addColorStop(s, col));
+    ctx.fillStyle = lg; ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = c.muted; ctx.font = "10px sans-serif";
+    k.querySelectorAll(".k, .lim").forEach(e => { const [ex, ey] = at(e); ctx.fillText(e.innerText, ex, ey + 10); });
+  }
+  for (const d of grid.querySelectorAll(".js-plotly-plot")) {
+    const [x, y, w, h] = at(d);
+    if (!w || !h) continue;
+    const img = new Image();
+    img.src = await Plotly.toImage(d, { format: "png", width: w, height: h, scale });
+    await img.decode();
+    ctx.drawImage(img, x, y, w, h);
+  }
+  const a = document.createElement("a");
+  a.download = "isac-" + (dashActive() ? "dashboard" : "antennas") + "-" +
+               stamp.replace(/[-: ]/g, "").slice(0, 14) + ".png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+  const b = document.getElementById("snapBtn");
+  b.classList.add("flash");
+  setTimeout(() => b.classList.remove("flash"), 450);
+}
+
+/* ---- power sum dashboard --------------------------------------------------- */
+
+const DASH_POLL_MS = 500, SYS_POLL_MS = 1000, HIST_GAP_MS = 2000;
+const TRACK_BOX_PX = 18;
+// The map's colour top follows its peak through a per-frame EMA, so the
+// scale does not pump when a strong bin appears for one frame.
+const PEAK_SMOOTH = 0.2;
+const DASH = { timers: [], frames: [], since: 0, span: 60, knobs: null,
+               persist: 0.5, showDets: true, top: null,
+               ema: null, out: null, outTurn: 0, lastMeta: null };
+
+function dashActive() { return !!CFG && viewMode === "comb" && CFG.dashboard; }
+
+function dashLayoutName() {
+  const q = new URLSearchParams(location.search).get("layout");
+  return (q || CFG.layout) === "dock" ? "dock" : "side";
+}
+
+function dashLayout(xTitle, yTitle, extra) {
+  const c = themeColors();
+  return Object.assign({
+    paper_bgcolor: c.panel, plot_bgcolor: c.plotBg,
+    font: { color: c.muted, size: 10.5 },
+    margin: { l: 50, r: 12, t: 10, b: 36 },
+    showlegend: false,
+    hoverlabel: { bgcolor: c.panel, bordercolor: c.border, font: { color: c.text, size: 11 } },
+    xaxis: { title: xTitle ? { text: xTitle, standoff: 6 } : undefined,
+             showgrid: false, zeroline: false,
+             linecolor: c.axis, tickcolor: c.axis, ticklen: 3 },
+    yaxis: { title: yTitle ? { text: yTitle, standoff: 6 } : undefined,
+             showgrid: false, zeroline: false,
+             linecolor: c.axis, tickcolor: c.axis, ticklen: 3 },
+  }, extra || {});
+}
+
+function knobRow(id, label, min, max, step) {
+  return '<div class="knob"><div class="kh"><span>' + label + '</span>' +
+         '<span class="mono" id="' + id + 'V"></span></div>' +
+         '<input type="range" id="' + id + '" min="' + min + '" max="' + max +
+         '" step="' + step + '"></div>';
+}
+
+function dockPanel(name, tag, body, cls, panelCls) {
+  return '<div class="panel ' + (panelCls || "") + '"><div class="panel-hd"><span class="name">' +
+         name + '</span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') +
+         '</div><div class="pbody ' + (cls || "") + '">' + body + '</div></div>';
+}
+
+function sysRow(id, label) {
+  return '<div class="sysrow"><span>' + label + '</span><span class="bar"><i id="' + id +
+         'B"></i></span><span class="v mono" id="' + id + '">n/a</span></div>';
+}
+
+function plotCard(id, name, tag, area, extra, cls = "grow") {
+  return '<div class="panel ' + cls + '" style="grid-area:' + area + '"><div class="panel-hd">' +
+         '<span class="name">' + name + '</span><span class="tag accent">' + tag + '</span>' +
+         (extra || "") + '</div><div class="plot" id="' + id + '"></div></div>';
+}
+
+const RD_KEY =
+  '<span class="hkey"><span class="k">dB re peak</span><span class="lim mono" id="rdKeyLo">--</span>' +
+  '<span class="bar" id="rdKeyBar"></span><span class="lim mono">0</span></span>';
+
+async function buildDashboard() {
+  stopDashboard();
+  const grid = document.getElementById("grid");
+  const layout = dashLayoutName();
+  grid.className = "grid dash " + layout;
+  grid.style.gridTemplateColumns = grid.style.gridTemplateRows = "";
+  RD_IDS = []; PDP_IDS = []; PANEL_LABELS = [];
+  const rMax = Math.ceil(CFG.range_max_m);
+  const p = {
+    display: dockPanel("Display", "client",
+        knobRow("kPersist", "Persistence", 0, 0.9, 0.05) +
+        knobRow("kRlo", "Range from", 0, rMax, 0.5) +
+        knobRow("kRhi", "Range to", 0, rMax, 0.5), "two"),
+    detection: dockPanel("Detection", "server",
+        knobRow("kThr", "Threshold", 3, 40, 0.5) +
+        knobRow("kVmin", "Min |velocity|", 0, 3, 0.05) +
+        '<div class="toggles">' +
+          '<label class="tg"><input type="checkbox" id="kDets" checked>Detections</label>' +
+          '<label class="tg"><input type="checkbox" id="kTrack">Track</label>' +
+        '</div>'),
+    target: dockPanel("Target", "",
+        '<div class="thead"><span class="state" id="tState">search</span>' +
+        '<span class="hint" id="tHint">click a + to lock</span><span class="spacer" style="flex:1"></span>' +
+        '<button class="btn" id="tRelease">Release</button></div>' +
+        '<div class="tvals">' +
+          '<div><div class="k">Range</div><div class="v mono" id="tRange">--</div></div>' +
+          '<div><div class="k">Velocity</div><div class="v mono" id="tVel">--</div></div>' +
+          '<div><div class="k">Margin</div><div class="v mono" id="tLvl">--</div></div>' +
+        '</div>'),
+    latency: dockPanel("Map latency", '<span id="latP50">p50 --</span>',
+        '<div class="plot" id="dLat"></div>', "", "lat"),
+    system: dockPanel("System", "",
+        sysRow("sGpu", "GPU busy") + sysRow("sMem", "GPU memory") +
+        sysRow("sModel", "Model CPU") + sysRow("sDapp", "dApp CPU") +
+        sysRow("sViz", "Visualizer CPU")),
+    rd: plotCard("dRd", "Range-Doppler", "Power sum", "rd", RD_KEY),
+    pdp: plotCard("dPdp", "Power delay profile", "Power sum", "pdp", "", "pdpc"),
+    vt: plotCard("dVt", "Velocity vs time", "History", "vt"),
+    rt: plotCard("dRt", "Range vs time", "History", "rt"),
+  };
+  grid.innerHTML = layout === "dock"
+    ? '<div class="dock">' + p.display + p.detection + p.target + p.latency + p.system + '</div>' +
+      p.rd + p.pdp + p.vt + p.rt
+    : '<div class="dcol">' + p.rd + p.pdp + '</div>' +
+      '<div class="dcol">' + p.vt + p.rt + p.latency + '</div>' +
+      '<div class="dcol side">' + p.target + p.detection + p.display + p.system + '</div>';
+  updateKeys();
+
+  DASH.frames = []; DASH.since = 0; DASH.ema = null; DASH.top = null; DASH.ready = false;
+  const h = await fetch("/dashboard?since=0").then(r => r.json()).catch(() => null);
+  if (!dashActive()) return;
+  DASH.knobs = (h && h.knobs) || CFG.knobs;
+  if (h) dashTakeHistory(h);
+  dashBindKnobs();
+  dashPlots();
+  DASH.timers.push(setInterval(dashPoll, DASH_POLL_MS), setInterval(dashSystem, SYS_POLL_MS));
+  dashSystem();
+}
+
+function stopDashboard() {
+  DASH.timers.forEach(clearInterval);
+  DASH.timers = [];
+}
+
+function postJson(url, body) {
+  return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify(body) }).then(r => r.json()).catch(() => null);
+}
+
+async function dashSetKnobs(values) {
+  const r = await postJson("/knobs", values);
+  if (!r || !r.knobs) return;
+  DASH.knobs = r.knobs;
+  dashSyncKnobs();
+  dashRenderRd();
+  Plotly.relayout("dPdp", { "xaxis.range": [r.knobs.r_lo, r.knobs.r_hi] });
+  dashDrawHistory();
+}
+
+function dashSyncKnobs() {
+  const k = DASH.knobs, set = (id, v, txt) => {
+    document.getElementById(id).value = v;
+    document.getElementById(id + "V").innerText = txt;
+  };
+  set("kPersist", DASH.persist, DASH.persist.toFixed(2));
+  set("kRlo", k.r_lo, k.r_lo.toFixed(1) + " m");
+  set("kRhi", k.r_hi, k.r_hi.toFixed(1) + " m");
+  set("kThr", k.thr_db, k.thr_db.toFixed(1) + " dB");
+  set("kVmin", k.v_min, k.v_min.toFixed(2) + " m/s");
+  document.getElementById("kTrack").checked = !!k.track;
+  document.getElementById("kDets").checked = DASH.showDets;
+}
+
+function dashBindKnobs() {
+  dashSyncKnobs();
+  const el = id => document.getElementById(id);
+  const label = (id, fmt) => el(id).addEventListener("input", () => {
+    el(id + "V").innerText = fmt(parseFloat(el(id).value));
+  });
+  label("kRlo", v => v.toFixed(1) + " m");
+  label("kRhi", v => v.toFixed(1) + " m");
+  label("kThr", v => v.toFixed(1) + " dB");
+  label("kVmin", v => v.toFixed(2) + " m/s");
+  ["kRlo", "kRhi", "kThr", "kVmin"].forEach(id => el(id).addEventListener("change", () =>
+    dashSetKnobs({ r_lo: +el("kRlo").value, r_hi: +el("kRhi").value,
+                   thr_db: +el("kThr").value, v_min: +el("kVmin").value })));
+  el("kTrack").addEventListener("change", () => dashSetKnobs({ track: el("kTrack").checked }));
+
+  el("kPersist").addEventListener("input", () => {
+    DASH.persist = +el("kPersist").value;
+    el("kPersistV").innerText = DASH.persist.toFixed(2);
+    savePrefs();
+  });
+  el("kDets").addEventListener("change", () => {
+    DASH.showDets = el("kDets").checked;
+    savePrefs();
+    dashRenderRd();
+    dashDrawHistory();
+  });
+  el("tRelease").addEventListener("click", () => postJson("/track", { action: "release" }));
+}
+
+function dashRdTraces() {
+  const c = DASH.colors, dets = DASH.showDets && DASH.lastMeta ? DASH.lastMeta.detections || [] : [];
+  const top = DASH.top ?? colorDb;
+  return [
+    { type: "heatmap", x: CFG.range_axis_m, y: CFG.velocity_axis_mps, z: DASH.rdZ,
+      colorscale: viridis(colorDb), zmin: top - colorDb, zmax: top,
+      zsmooth: CFG.rd_smooth ? "fast" : false, showscale: false,
+      hovertemplate: "range %{x:.2f} m<br>velocity %{y:.2f} m/s"
+                   + "<br><b>%{z:.1f} dB</b> over background<extra></extra>" },
+    { type: "scatter", mode: "markers",
+      x: dets.map(d => d[0]), y: dets.map(d => d[1]), customdata: dets.map(d => d[2]),
+      marker: { symbol: "cross-thin-open", size: 14, line: { width: 1.8, color: c.text } },
+      hovertemplate: "%{x:.1f} m, %{y:.2f} m/s<br><b>%{customdata:.0f} dB</b>"
+                   + "<extra>click to lock</extra>" },
+  ];
+}
+
+function dashRdLayout() {
+  const k = DASH.knobs, c = DASH.colors, t = DASH.lastMeta && DASH.lastMeta.track;
+  const shapes = [];
+  if (k.v_min > 0)
+    shapes.push({ type: "rect", xref: "paper", x0: 0, x1: 1, y0: -k.v_min, y1: k.v_min,
+                  fillcolor: c.band, line: { width: 0 }, layer: "above" });
+  if (t && (t.state === "track" || t.state === "coast"))
+    shapes.push({ type: "rect", xsizemode: "pixel", ysizemode: "pixel",
+                  xanchor: t.range_m, yanchor: t.velocity_mps, x0: -TRACK_BOX_PX, x1: TRACK_BOX_PX,
+                  y0: -TRACK_BOX_PX, y1: TRACK_BOX_PX,
+                  line: { color: c.track, width: 1.6, dash: t.state === "coast" ? "dot" : "solid" } });
+  const base = dashLayout(rangeAxisTitle(), "Radial velocity [m/s]");
+  base.xaxis.range = [k.r_lo, k.r_hi];
+  return Object.assign(base, { margin: { l: 50, r: 14, t: 6, b: 36 }, shapes, uirevision: "rd" });
+}
+
+function dashRenderRd() {
+  if (DASH.ready) Plotly.react("dRd", dashRdTraces(), dashRdLayout(), PLOT_OPTS);
+}
+
+function dashPlots() {
+  if (!DASH.knobs || !document.getElementById("dRd")) return;
+  const c = themeColors();
+  DASH.colors = { ...c, band: withAlpha(c.plotBg, 0.35),
+                  track: getComputedStyle(document.documentElement).getPropertyValue("--track").trim() };
+  if (!DASH.rdZ)
+    DASH.rdZ = Array.from({ length: CFG.n_doppler }, () => new Array(CFG.n_range).fill(0));
+  Plotly.newPlot("dRd", dashRdTraces(), dashRdLayout(), PLOT_OPTS);
+  DASH.ready = true;
+  document.getElementById("dRd").on("plotly_click", ev => {
+    const p = ev.points && ev.points[0];
+    if (p) postJson("/track", { action: "lock", range_m: p.x, velocity_mps: p.y });
+  });
+
+  const pdp = dashLayout(rangeAxisTitle(), "Power [dB]", { margin: { l: 50, r: 14, t: 6, b: 36 } });
+  pdp.xaxis.range = [DASH.knobs.r_lo, DASH.knobs.r_hi];
+  pdp.yaxis.range = [CFG.pdp_db_floor, CFG.pdp_db_ceil];
+  pdp.yaxis.gridcolor = c.grid; pdp.yaxis.showgrid = true;
+  Plotly.newPlot("dPdp", pdpTraces(new Array(CFG.n_range).fill(CFG.pdp_db_floor)), pdp, PLOT_OPTS);
+
+  Plotly.newPlot("dVt", [], dashLayout("", "Velocity [m/s]"), PLOT_OPTS);
+  Plotly.newPlot("dRt", [], dashLayout("Time [s]", "Range [m]"), PLOT_OPTS);
+  Plotly.newPlot("dLat", [], dashLayout("", "", {
+    margin: { l: 30, r: 8, t: 4, b: 18 }, font: { color: c.muted, size: 9.5 } }),
+    { ...PLOT_OPTS, displayModeBar: false });
+  dashDrawHistory();
+  if (lastPacket) dashFrame(lastPacket);
+}
+
+function dashEmaBuffers(n) {
+  if (!DASH.out || DASH.out.n !== n) {
+    const nR = CFG.n_range, nD = CFG.n_doppler;
+    const pair = [0, 1].map(() => {
+      const flat = new Float32Array(n), rows = new Array(nD);
+      for (let d = 0; d < nD; d++) rows[d] = flat.subarray(d * nR, (d + 1) * nR);
+      return { flat, rows };
+    });
+    DASH.out = { n, pair };
+    DASH.ema = null;
+  }
+  return DASH.out.pair[DASH.outTurn++ & 1];
+}
+
+// Persistence is an EMA in linear power so a fading target decays smoothly
+// instead of flickering at the noise floor.
+function dashFrame(f) {
+  const nD = f.n_doppler, nR = f.n_range, n = nD * nR;
+  const src = f.rd_db[f.n_maps - 1];
+  const out = dashEmaBuffers(n);
+  const p = DASH.persist;
+  const fresh = p === 0 || !DASH.ema || DASH.ema.length !== n;
+  if (!DASH.ema || DASH.ema.length !== n) DASH.ema = new Float32Array(n);
+  const ema = DASH.ema;
+  let i = 0, top = -Infinity;
+  for (let d = 0; d < nD; d++) {
+    const row = src[d];
+    for (let r = 0; r < nR; r++, i++) {
+      const lin = Math.exp(row[r] * 0.23025851);
+      ema[i] = fresh ? lin : p * ema[i] + (1 - p) * lin;
+      const v = out.flat[i] = 4.3429448 * Math.log(ema[i]);
+      if (v > top) top = v;
+    }
+  }
+  DASH.top = DASH.top == null ? top : DASH.top + PEAK_SMOOTH * (top - DASH.top);
+  DASH.rdZ = out.rows;
+  DASH.lastMeta = f.meta;
+  dashRenderRd();
+  if (DASH.ready) Plotly.restyle("dPdp", { y: [f.pdp_db[f.n_maps - 1]] }, [1]);
+  dashTarget(f.meta.track);
+}
+
+function dashTarget(t) {
+  const st = (t && t.state) || "off";
+  const pill = document.getElementById("tState");
+  if (!pill) return;
+  pill.innerText = st === "coast" ? "hold" : st;
+  pill.className = "state " + st;
+  const on = st === "track" || st === "coast";
+  document.getElementById("tHint").innerText =
+    st === "off" ? "tracker off" : on ? "" : "click a + to lock";
+  document.getElementById("tRange").innerText = on ? t.range_m.toFixed(1) + " m" : "--";
+  document.getElementById("tVel").innerText = on ? t.velocity_mps.toFixed(2) + " m/s" : "--";
+  document.getElementById("tLvl").innerText = on ? t.level_db.toFixed(0) + " dB" : "--";
+}
+
+function dashTakeHistory(h) {
+  DASH.span = h.db_span;
+  if (h.knobs) DASH.knobs = h.knobs;
+  h.frames = h.frames.filter(f => f.frame_id > DASH.since);
+  if (!h.frames.length) return;
+  // A timestamp that steps back or jumps (a trace looping, a capture gap)
+  // starts the history over, so the time axis stays monotonic.
+  for (const f of h.frames) {
+    const prev = DASH.frames[DASH.frames.length - 1];
+    if (prev && f.timestamp_ms &&
+        (f.timestamp_ms < prev.timestamp_ms || f.timestamp_ms - prev.timestamp_ms > HIST_GAP_MS))
+      DASH.frames = [];
+    DASH.frames.push(f);
+  }
+  const last = h.frames[h.frames.length - 1];
+  DASH.since = last.frame_id;
+  const keep = Math.round(CFG.history_s * CFG.config.slot_rate_hz
+                          / Math.max(1, CFG.config.window_stride));
+  if (DASH.frames.length > keep) DASH.frames.splice(0, DASH.frames.length - keep);
+  if (last.timestamp_ms) {
+    const t0 = last.timestamp_ms - CFG.history_s * 1000;
+    const old = DASH.frames.findIndex(f => f.timestamp_ms >= t0);
+    if (old > 0) DASH.frames.splice(0, old);
+  }
+}
+
+async function dashPoll() {
+  if (frozen || DASH.polling) return;
+  DASH.polling = true;
+  const h = await fetch("/dashboard?since=" + DASH.since).then(r => r.json()).catch(() => null);
+  DASH.polling = false;
+  if (!h || !dashActive()) return;
+  dashTakeHistory(h);
+  if (h.frames.length) dashDrawHistory();
+}
+
+function trackLines(t, F, key) {
+  const color = getComputedStyle(document.documentElement).getPropertyValue("--track").trim();
+  const pick = st => F.map(f => f.track.state === st ? f.track[key] : null);
+  return [
+    { type: "scatter", mode: "lines", x: t, y: pick("track"), connectgaps: false,
+      line: { color, width: 1.5 }, hoverinfo: "skip" },
+    { type: "scatter", mode: "lines", x: t, y: pick("coast"), connectgaps: false,
+      line: { color, width: 1.2, dash: "dot" }, hoverinfo: "skip" },
+  ];
+}
+
+function dashDrawHistory() {
+  const F = DASH.frames;
+  if (!F.length || !DASH.ready) return;
+  const c = DASH.colors, k = DASH.knobs;
+  const last = F[F.length - 1];
+  const rate = CFG.config.slot_rate_hz / Math.max(1, CFG.config.window_stride);
+  const t = last.timestamp_ms
+    ? F.map(f => (f.timestamp_ms - last.timestamp_ms) / 1000)
+    : F.map(f => (f.frame_id - last.frame_id) / rate);
+  const q = DASH.span / 255;
+  const heat = (y, key, [lo, top]) => {
+    const z = y.map((_, j) => F.map(f => f[key][j] * q));
+    return {
+      type: "heatmap", x: t, y, z, zmin: lo, zmax: top, colorscale: viridis(top - lo),
+      showscale: false, zsmooth: false,
+      hovertemplate: "%{x:.1f} s, %{y:.2f}<br><b>%{z:.1f} dB</b> over background<extra></extra>",
+    };
+  };
+  const xr = { range: [t[0], 0] };
+
+  Plotly.react("dVt", [heat(CFG.velocity_axis_mps, "doppler_u8", CFG.history_velocity_db),
+                       ...trackLines(t, F, "velocity_mps")],
+               dashLayout("", "Velocity [m/s]",
+                          { xaxis: { ...dashLayout().xaxis, ...xr },
+                            yaxis: { ...dashLayout().yaxis, dtick: 2,
+                                     title: { text: "Velocity [m/s]", standoff: 6 } } }), PLOT_OPTS);
+
+  const dx = [], dy = [];
+  if (DASH.showDets) F.forEach((f, i) => f.detections.forEach(d => { dx.push(t[i]); dy.push(d[0]); }));
+  Plotly.react("dRt", [heat(CFG.range_axis_m, "range_u8", CFG.history_range_db),
+                       { type: "scatter", mode: "markers", x: dx, y: dy, hoverinfo: "skip",
+                         marker: { size: 2.5, color: withAlpha(c.text, 0.35) } },
+                       ...trackLines(t, F, "range_m")],
+               dashLayout("Time [s]", "Range [m]",
+                          { xaxis: { ...dashLayout().xaxis, ...xr,
+                                     title: { text: "Time [s]", standoff: 6 } },
+                            yaxis: { ...dashLayout().yaxis, range: [k.r_lo, k.r_hi],
+                                     title: { text: "Range [m]", standoff: 6 } } }),
+               PLOT_OPTS);
+
+  const lat = F.map(f => f.inference_us / 1000);
+  const budget = 1000 / CFG.config.slot_rate_hz;
+  const sorted = lat.slice().sort((a, b) => a - b);
+  document.getElementById("latP50").innerText =
+    "p50 " + sorted[Math.floor(sorted.length / 2)].toFixed(2) + " ms";
+  Plotly.react("dLat", [
+    { type: "scatter", mode: "lines", x: t, y: lat, line: { color: c.accent, width: 1.3 },
+      fill: "tozeroy", fillcolor: withAlpha(c.accent, 0.12),
+      hovertemplate: "%{y:.2f} ms<extra></extra>" },
+  ], dashLayout("", "", {
+    margin: { l: 50, r: 12, t: 10, b: 8 }, font: { color: c.muted, size: 9.5 },
+    xaxis: { ...dashLayout().xaxis, ...xr, showticklabels: false },
+    yaxis: { ...dashLayout().yaxis, title: { text: "Latency [ms]", standoff: 6 }, dtick: 1,
+             range: [0, Math.ceil(Math.max(5, budget * 1.2, sorted[sorted.length - 1] * 1.1))],
+             gridcolor: c.grid, showgrid: true },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: budget, y1: budget,
+               line: { color: c.faint, width: 1, dash: "dash" } }],
+    annotations: [{ xref: "paper", x: 0.01, y: budget, yanchor: "bottom", xanchor: "left",
+                    showarrow: false, text: "SRS period " + budget.toFixed(1) + " ms",
+                    font: { size: 9, color: c.faint } }],
+  }), { ...PLOT_OPTS, displayModeBar: false });
+}
+
+async function dashSystem() {
+  if (frozen) return;
+  const s = await fetch("/system").then(r => r.json()).catch(() => null);
+  if (!s || !document.getElementById("sGpu")) return;
+  const row = (id, txt, frac) => {
+    document.getElementById(id).innerText = txt === null ? "n/a" : txt;
+    document.getElementById(id + "B").style.width =
+      (frac === null ? 0 : Math.min(1, Math.max(0, frac)) * 100) + "%";
+  };
+  const has = k => typeof s[k] === "number";
+  row("sGpu", has("gpu_busy_pct") ? s.gpu_busy_pct.toFixed(0) + " %" : null,
+      has("gpu_busy_pct") ? s.gpu_busy_pct / 100 : null);
+  row("sMem", has("gpu_mem_used_gb")
+        ? s.gpu_mem_used_gb.toFixed(1) + (has("gpu_mem_total_gb") ? " / " + s.gpu_mem_total_gb.toFixed(0) : "") + " GB"
+        : null,
+      has("gpu_mem_used_gb") && has("gpu_mem_total_gb") ? s.gpu_mem_used_gb / s.gpu_mem_total_gb : null);
+  [["sModel", "cpu_model_cores"], ["sDapp", "cpu_dapp_cores"], ["sViz", "cpu_visualizer_cores"]]
+    .forEach(([id, key]) => row(id, has(key) ? s[key].toFixed(2) + " core" : null,
+                                has(key) ? s[key] : null));
+}
+
+function setStatus(live, text) {
+  const el = document.getElementById("status");
+  el.classList.toggle("live", live);
+  document.getElementById("statusText").innerText = text;
+}
+
+/* ---- init & poll ----------------------------------------------------------- */
+
+// A reloaded page can be served from cache while the server is down; keep
+// retrying so the UI comes back on its own once it is up again.
+async function fetchConfig() {
+  for (;;) {
+    try {
+      const cfg = await fetch("/config").then(r => r.json());
+      serverUp = true;
+      return cfg;
+    } catch (e) {
+      serverUp = false;
+      setStatus(false, "disconnected");
+      await new Promise(r => setTimeout(r, 1000));
+    }
+  }
+}
+
+async function init() {
+  applyTheme(readStore("isac-theme") || "dark");
+  document.getElementById("themeBtn").addEventListener("click", () =>
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+  CFG = await fetchConfig();
+
+  document.getElementById("window").innerText =
+    "W " + CFG.config.window_size + " / S " + CFG.config.window_stride;
+  const prefs = loadPrefs();
+  colorDb = prefs.colorDb ?? CFG.color_range_db;
+  DASH.persist = prefs.persist ?? CFG.persistence;
+  DASH.showDets = prefs.showDets ?? true;
+  document.getElementById("kColor").value = colorDb;
+  if (prefs.view === "ant") viewMode = "ant";
+  document.getElementById("viewAnt").setAttribute("aria-pressed", viewMode === "ant");
+  document.getElementById("viewComb").setAttribute("aria-pressed", viewMode === "comb");
+  showRailControls();
+
+  // Re-anchoring only affects the RSRP-anchored scale.
+  if (CFG.norm_mode !== "rsrp")
+    document.getElementById("resetAnchor").style.display = "none";
+
+  if (dashActive()) buildDashboard();
+  else { buildGrid(); drawPanels(); }
+
+  document.getElementById("kColor").addEventListener("input", (e) => {
+    colorDb = +e.target.value;
+    savePrefs();
+    updateKeys();
+    if (dashActive()) { dashRenderRd(); dashDrawHistory(); }
+    else restyleAntennaScale();
+  });
+  document.getElementById("freezeBtn").addEventListener("click", () => setFrozen(!frozen));
+  document.getElementById("snapBtn").addEventListener("click", snapshot);
+
+  document.getElementById("viewAnt").addEventListener("click", () => setView("ant"));
+  document.getElementById("viewComb").addEventListener("click", () => setView("comb"));
+  document.getElementById("resetAnchor").addEventListener("click", (e) => {
+    fetch("/reset_anchor", { method: "POST" });
+    e.target.classList.add("flash");
+    setTimeout(() => e.target.classList.remove("flash"), 450);
+  });
+
+  window.addEventListener("resize", () => {
+    const ids = dashActive() ? ["dRd", "dPdp", "dVt", "dRt", "dLat"] : RD_IDS.concat(PDP_IDS);
+    ids.forEach(id => Plotly.Plots.resize(id));
+  });
+
+  setInterval(() => {
+    if (serverUp && !frozen && Date.now() - lastNewFrameAt > STALE_MS)
+      setStatus(false, "waiting for data");
+  }, 1000);
+
+  stream();
+}
+
+function mapBuffers(nMaps, nD, nR) {
+  const key = nMaps + "x" + nD + "x" + nR;
+  if (!mapPool || mapPool.key !== key) {
+    const set = () => {
+      const rd = new Float32Array(nMaps * nD * nR), rows = [], pdp = [];
+      for (let a = 0; a < nMaps; a++) {
+        const map = new Array(nD);
+        for (let d = 0; d < nD; d++) {
+          const at = (a * nD + d) * nR;
+          map[d] = rd.subarray(at, at + nR);
+        }
+        rows.push(map);
+        pdp.push(new Float32Array(nR));
+      }
+      return { rd, rd_db: rows, pdp_db: pdp };
+    };
+    mapPool = { key, sets: [set(), set()] };
+  }
+  return mapPool.sets[mapTurn++ & 1];
+}
+
+// Wire format: [uint32 header length][JSON header][rd uint8][pdp uint8], quantised
+// over the header's dB span. Null until rxBuf holds a frame, which it consumes.
+function takeFrame() {
+  if (rxBuf.length < 4) return null;
+  const hLen = new DataView(rxBuf.buffer, rxBuf.byteOffset).getUint32(0, true);
+  if (rxBuf.length < 4 + hLen) return null;
+  const f = JSON.parse(RX_DEC.decode(rxBuf.subarray(4, 4 + hLen)));
+
+  const nD = f.n_doppler, nR = f.n_range;
+  const body = f.frame_id ? f.n_maps * (nD * nR + nR) : 0;
+  if (rxBuf.length < 4 + hLen + body) return null;
+
+  const payload = rxBuf.subarray(4 + hLen, 4 + hLen + body);
+  rxBuf = rxBuf.subarray(4 + hLen + body);
+  // While frozen nothing is decoded, so the buffers Plotly still shows are not overwritten.
+  if (!f.frame_id || frozen) return { frame_id: 0 };
+
+  const rdQ = payload.subarray(0, f.n_maps * nD * nR);
+  const pdpQ = payload.subarray(rdQ.length);
+
+  const rdStep = (f.rd_hi - f.rd_lo) / 255, pdpStep = (f.pdp_hi - f.pdp_lo) / 255;
+  const bufs = mapBuffers(f.n_maps, nD, nR);
+  const rd = bufs.rd;
+  for (let i = 0; i < rdQ.length; i++) rd[i] = f.rd_lo + rdQ[i] * rdStep;
+  for (let a = 0; a < f.n_maps; a++) {
+    const pdp = bufs.pdp_db[a];
+    for (let i = 0; i < nR; i++) pdp[i] = f.pdp_lo + pdpQ[a * nR + i] * pdpStep;
+  }
+  f.rd_db = bufs.rd_db;
+  f.pdp_db = bufs.pdp_db;
+  return f;
+}
+
+function onFrame(f) {
+  if (!f.frame_id || f.frame_id === lastFrame) return;
+  lastFrame = f.frame_id;
+  lastPacket = f;
+
+  const now = Date.now();
+  if (lastArrival) {
+    const hz = 1000 / Math.max(1, now - lastArrival);
+    fpsEma = fpsEma === null ? hz : (1 - FPS_EMA) * fpsEma + FPS_EMA * hz;
+    document.getElementById("fps").innerHTML =
+      fpsEma.toFixed(1) + ' <span class="u">Hz</span>';
+  }
+  lastArrival = now;
+  lastNewFrameAt = now;
+  setStatus(true, "live");
+
+  const m = f.meta;
+  document.getElementById("sfnslot").innerText = m.sfn + " / " + m.slot;
+  document.getElementById("rnti").innerText = m.rnti ? "RNTI " + m.rnti : "--";
+  document.getElementById("rsrp").innerHTML =
+    m.rsrp_db.toFixed(1) + ' <span class="u">dB</span>';
+  document.getElementById("sinr").innerHTML =
+    m.sinr_pre_db.toFixed(1) + ' <span class="u">dB</span>';
+  document.getElementById("latency").innerHTML =
+    m.inference_us + ' <span class="u">&micro;s</span>';
+
+  pushFrame(f);
+}
+
+// One connection for the session, so no frame pays for a request of its own.
+async function stream() {
+  for (;;) {
+    try {
+      const reader = (await fetch("/stream")).body.getReader();
+      serverUp = true;
+      rxBuf = new Uint8Array(0);
+      // A restarted server numbers its frames from 1 again.
+      lastFrame = -1;
+      Object.assign(DASH, { frames: [], since: 0 });
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (rxBuf.length) {
+          const merged = new Uint8Array(rxBuf.length + value.length);
+          merged.set(rxBuf);
+          merged.set(value, rxBuf.length);
+          rxBuf = merged;
+        } else {
+          rxBuf = value;
+        }
+        for (let f; (f = takeFrame()); ) onFrame(f);
+      }
+    } catch (e) { /* fall through to reconnect */ }
+    serverUp = false;
+    setStatus(false, "disconnected");
+    await new Promise(r => setTimeout(r, RETRY_MS));
+  }
+}
+
+init();
+</script>
+</body>
+</html>
