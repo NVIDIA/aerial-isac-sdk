@@ -40,12 +40,13 @@ import numpy as np
 
 from aerial_isac.pipeline.tracking import (
     REPORT_SCORE,
+    RFS_ESTIMATORS,
     CausalRangeOffset,
     Link,
-    MultistaticTracker,
     Scan,
     TrackingConfig,
     in_scan_window,
+    make_tracker,
     reported_at,
     snapshot_scan,
     snapshot_time,
@@ -70,7 +71,7 @@ class LiveTracker:
     KeyError
         If a link names a node not in ``nodes``.
     ValueError
-        If ``config`` is not the ``"ekf"`` estimator's, or ``memory_s`` is under :meth:`min_memory_s`.
+        If the estimator is noncausal or ``memory_s`` is under :meth:`min_memory_s`.
     """
 
     def __init__(
@@ -84,8 +85,8 @@ class LiveTracker:
         report_score: float = REPORT_SCORE,
         memory_s: float | None = None,
     ):
-        if config.estimator != "ekf":
-            raise ValueError(f"live tracking runs the 'ekf' estimator, not {config.estimator!r}")
+        if config.estimator not in ("ekf", *RFS_ESTIMATORS):
+            raise ValueError("live tracking requires 'ekf' or a causal point-target estimator")
         if memory_s is not None and memory_s < self.min_memory_s(config):
             raise ValueError(f"memory_s must be at least {self.min_memory_s(config)}, not {memory_s}")
         self.config = dataclasses.replace(config, offset_mode="segments_so_far")
@@ -98,7 +99,7 @@ class LiveTracker:
             for link_id, (tx, rx) in links.items()
         ]
         self.index = {link.link_id: k for k, link in enumerate(self.links)}
-        self.tracker = MultistaticTracker(self.config, dict(nodes), self.links)
+        self.tracker = make_tracker(self.config, dict(nodes), self.links)
         c = self.config
         self._offsets = [
             CausalRangeOffset(c.offset_jump_m, c.offset_jump_count, c.offset_window) for _ in self.links

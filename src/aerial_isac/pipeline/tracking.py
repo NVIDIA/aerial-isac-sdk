@@ -20,9 +20,9 @@
 
 Reads the observations a detection run wrote (``aerial-isac-detection-results``)
 for several bistatic links that share one network, and fuses them into tracks
-with a Cartesian state ``[x y z vx vy vz]`` in the network's global frame. This
-is the first, deliberately compact cut: one module, the textbook pieces
-only.
+with a Cartesian state ``[x y z vx vy vz]`` in the network's global frame.
+The default estimator is the GNN/EKF below. See :mod:`aerial_isac.pipeline.rfs_tracking`
+for the additional point-target filters and optional receiver bearings.
 
 - **Range offset.** Measured path lengths are on the scale the UE's
   synchronisation gives them. Each snapshot reports where its direct path sits
@@ -93,6 +93,7 @@ from aerial_isac.pipeline.track_results import (
 from aerial_isac.sensing.association import gated_assignment, gated_innovation_costs
 from aerial_isac.sensing.geometry import compute_bistatic_range, compute_bistatic_range_and_rate
 from aerial_isac.sensing.multilateration import consensus_scores, nearest_range_residuals
+from aerial_isac.sensing.rfs.filters import FILTERS as RFS_ESTIMATORS
 from aerial_isac.sensing.tracking import constant_velocity_interpolation, constant_velocity_transition
 
 OFFSET_MODES = ("segments", "global", "snapshot", "segments_so_far")
@@ -111,10 +112,11 @@ CONFIRM_MODES = ("hits", "score")
 ``confirm_links`` links within ``confirm_window_s``; or by its existence
 score reaching ``confirm_score``, dropped if it falls to ``drop_score``."""
 
-ESTIMATORS = ("ekf", "window")
+ESTIMATORS = ("ekf", "window", *RFS_ESTIMATORS)
 """How a track's state is estimated: an extended Kalman filter, or a sliding
 window of the trajectory solved as a factor graph
-(:class:`aerial_isac.pipeline.window_tracking.WindowTracker`)."""
+(:class:`aerial_isac.pipeline.window_tracking.WindowTracker`), or an optional
+point-target tracker (:mod:`aerial_isac.pipeline.rfs_tracking`)."""
 
 _MAD_TO_STD = 1.4826
 """Median absolute deviation to standard deviation, for Gaussian data."""
@@ -346,6 +348,31 @@ class TrackingConfig:
     but a re-assignment is one greedy step against the current trajectories,
     and the further back it reaches the more a wrong one can undo."""
 
+    use_bearing: bool = False
+    """Include measured RX azimuth and elevation. The standard detector supplies neither angle."""
+    rfs_max_hypotheses: int = 12
+    """Maximum number of global histories in PMBM. GNN-PMB always keeps one."""
+    rfs_max_components: int = 64
+    """Maximum number of Gaussian components in a Poisson or PHD intensity."""
+    rfs_max_targets: int = 16
+    """Highest target count in the CPHD cardinality distribution."""
+    rfs_max_events: int = 1000
+    """Maximum joint events per group in JPDA and the PMB fallback."""
+    rfs_birth_rate: float = 0.1
+    """Poisson mean per proposal supported by the preceding frame."""
+    rfs_threshold: float = 1e-4
+    """Prune smaller Bernoulli existences and intensity weights."""
+
+    def to_dict(self) -> dict:
+        """Keep the original EKF and window files readable by earlier SDKs."""
+        values = dataclasses.asdict(self)
+        if self.estimator not in RFS_ESTIMATORS:
+            for field in dataclasses.fields(self):
+                if field.name == "use_bearing" or field.name.startswith("rfs_"):
+                    if values[field.name] == field.default:
+                        del values[field.name]
+        return values
+
 
 # --------------------------------------------------------------------------- #
 # Network and observations
@@ -562,7 +589,7 @@ class Scan:
     tx: np.ndarray
     rx: np.ndarray
     z: np.ndarray
-    """Measurements, ``(n, m)``: bistatic range, then range rate if used."""
+    """Bistatic range, optional range rate, then optional azimuth and elevation (rad)."""
     std: np.ndarray
     """Their standard deviations, ``(n, m)``."""
     snapshot: int = -1
@@ -639,6 +666,10 @@ def snapshot_scan(
         m = 2 if config.use_range_rate else 1
         z, std = np.empty((0, m)), np.empty((0, m))
     indices = np.array(kept, dtype=int)
+    if config.use_bearing:
+        from aerial_isac.pipeline.rfs_measurements import append_bearings
+
+        z, std = append_bearings(z, std, obs)
     return Scan(t, k, link.tx, link.rx, z, std, snapshot, indices)
 
 
@@ -652,6 +683,8 @@ def existence_step(score: float, log_lr: float, config: TrackingConfig) -> float
     """The existence score after a frame of log-likelihood ratio ``log_lr``,
     from ``score`` before it (see :meth:`MultistaticTracker._score_frame`)."""
     death = existence_death(config)
+    if death == 0:
+        return float(score + log_lr)
     return float(score + np.log1p(-death) + log_lr - np.logaddexp(np.log(death) + score, 0.0))
 
 
@@ -1109,6 +1142,8 @@ class Track:
     """Hits :meth:`forget_before` dropped from :attr:`hits`."""
     was_confirmed: bool = False
     """Whether an entry :meth:`forget_before` dropped from :attr:`history` was confirmed."""
+    posterior_weights: list[float] = dataclasses.field(default_factory=list)
+    """Bernoulli existence or intensity weight at each reported RFS state."""
 
     def __post_init__(self) -> None:
         self.identity = self.track_id
@@ -1120,13 +1155,19 @@ class Track:
     def forget_before(self, t: float) -> None:
         """Drop the track's entries from before ``t`` but its last hit, so that a
         long-lived track's memory stays bounded; :attr:`initial_score` becomes the
-        score before the first entry kept. Only the ``"ekf"`` estimator can run on:
-        the ``"window"`` one reads its tracks back over the window."""
+        score before the first entry kept. Causal filters can run on. The
+        ``"window"`` estimator reads its tracks back over the window."""
         n = bisect.bisect_left(self.history, t, key=lambda entry: entry[0])
         if n:
             self.was_confirmed = self.was_confirmed or any(e[3] == CONFIRMED for e in self.history[:n])
             self.initial_score = self.scores[n - 1]
-            for entries in (self.history, self.windows, self.scores, self.log_lrs):
+            for entries in (
+                self.history,
+                self.windows,
+                self.scores,
+                self.log_lrs,
+                self.posterior_weights,
+            ):
                 del entries[:n]
         n = min(bisect.bisect_left(self.hits, t, key=lambda hit: hit[0]), len(self.hits) - 1)
         if 0 < n:
@@ -1147,11 +1188,8 @@ class Region:
     def contains(self, points: np.ndarray) -> np.ndarray:
         """Whether each point ``(m, 3)`` lies inside."""
         z_min, z_max = self.z_range
-        return (
-            inside_polygon(points[:, :2], self.polygon)
-            & (z_min <= points[:, 2])
-            & (points[:, 2] <= z_max)
-        )
+        inside = inside_polygon(points[:, :2], self.polygon) if self.polygon.size else True
+        return inside & (z_min <= points[:, 2]) & (points[:, 2] <= z_max)
 
 
 def tracking_regions(nodes: dict[str, np.ndarray], config: TrackingConfig) -> tuple[Region, Region]:
@@ -1177,11 +1215,17 @@ def tracking_regions(nodes: dict[str, np.ndarray], config: TrackingConfig) -> tu
 
     def z_range(bounds, name):
         z = (-np.inf, np.inf) if bounds is None else tuple(float(b) for b in bounds)
-        if not z[0] <= config.height_m <= z[1]:
+        if len(z) != 2 or not z[0] <= z[1]:
+            raise ValueError(f"{name} must be an ordered pair of bounds")
+        if not config.use_bearing and not z[0] <= config.height_m <= z[1]:
             raise ValueError(f"height_m {config.height_m} lies outside {name} {z}")
         return z
 
-    if config.surveillance_region_xy_m is None:
+    if config.use_bearing and config.surveillance_region_xy_m is None:
+        # A single bistatic link with a measured bearing can localize outside
+        # the baseline, including when the node bounding box has zero area.
+        birth_polygon = np.empty((0, 2))
+    elif config.surveillance_region_xy_m is None:
         xy = np.array([p[:2] for p in nodes.values()])
         (x0, y0), (x1, y1) = xy.min(0), xy.max(0)
         birth_polygon = np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
@@ -1313,6 +1357,8 @@ class MultistaticTracker:
     """Global-nearest-neighbour multi-target EKF tracker over bistatic links."""
 
     def __init__(self, config: TrackingConfig, nodes: dict[str, np.ndarray], links: Sequence[Link]):
+        if type(self) is MultistaticTracker and config.estimator in RFS_ESTIMATORS:
+            raise ValueError("Use make_tracker to select a point-target estimator")
         self.config = config
         self.links = links
         self.tracks: list[Track] = []
@@ -1347,6 +1393,11 @@ class MultistaticTracker:
         """The frame's scans so far, each with the mask of its detections no
         track took, which the frame's birth search uses."""
         surveillance, self._maintenance = tracking_regions(nodes, config)
+        if config.use_bearing:
+            if config.estimator not in RFS_ESTIMATORS:
+                raise ValueError("Receiver bearings require an RFS, PDA or JPDA estimator")
+            self._surveillance = surveillance
+            return  # The angular initializer intersects a ray and an ellipsoid directly.
         lo, hi = surveillance.polygon.min(0), surveillance.polygon.max(0)
         gx = np.arange(lo[0], hi[0] + config.birth_grid_m / 2, config.birth_grid_m)
         gy = np.arange(lo[1], hi[1] + config.birth_grid_m / 2, config.birth_grid_m)
@@ -1722,6 +1773,7 @@ class MultistaticTracker:
         c = self.config
         self.frame_times.append(report_s)
         keep = []
+        dim = 3 if c.use_bearing else 2
         for track in self.tracks:
             log_lr = self._score_frame(track)
             if c.confirm_mode == "hits":
@@ -1744,12 +1796,12 @@ class MultistaticTracker:
                     track.end_reason = "not confirmed within tentative_max_age_s"
             elif track.status in (CONFIRMED, COASTING):
                 track.status = CONFIRMED if hit_now else COASTING
-            horizontal_std = np.sqrt(max(track.p[0, 0], track.p[1, 1]))
+            position_std = np.sqrt(max(track.p.diagonal()[:dim]))
             inside = self._maintenance.contains(track.x[None, :3])[0]
             for ended, reason in (
                 (c.max_coast_s < t - track.last_hit, "no hit for max_coast_s"),
-                (c.max_position_std_m < horizontal_std, "position uncertainty over max_position_std_m"),
-                (c.max_speed_mps < np.linalg.norm(track.x[3:5]), "faster than max_speed_mps"),
+                (c.max_position_std_m < position_std, "position uncertainty over max_position_std_m"),
+                (c.max_speed_mps < np.linalg.norm(track.x[3 : 3 + dim]), "faster than max_speed_mps"),
                 (not inside, "left the maintenance region"),
             ):
                 if ended:
@@ -1767,7 +1819,7 @@ class MultistaticTracker:
         keep.sort(key=lambda tr: (tr.status == TENTATIVE, -(tr.forgotten_hits + len(tr.hits))))
         merged = []
         for track in keep:
-            near = [o for o in merged if np.linalg.norm(track.x[:2] - o.x[:2]) < c.merge_distance_m]
+            near = [o for o in merged if np.linalg.norm(track.x[:dim] - o.x[:dim]) < c.merge_distance_m]
             if near:
                 track.status = TERMINATED
                 track.end_reason = f"merged into track {near[0].track_id}"
@@ -1821,6 +1873,11 @@ class MultistaticTracker:
             self._close_frame(self._frame_end, step)
             self._frames_closed += 1
             self._frame_end = self._nth_frame_end(self._first_end, self._frames_closed)
+        self._process_scan(scan, step)
+        return step
+
+    def _process_scan(self, scan: Scan, step: TrackerStep) -> None:
+        """Associate and update on one link after closing earlier frames."""
         for track in self.tracks:
             self._predict(track, scan.time)
         self._solve(self.tracks, scan.time)
@@ -1846,7 +1903,6 @@ class MultistaticTracker:
         mask = np.ones(len(scan.z), dtype=bool)
         mask[assigned[0 <= assigned]] = False
         self._pending.append((scan, mask))
-        return step
 
     def finish(self) -> TrackerStep:
         """Close the frame the last scans fall in, which no later scan
@@ -2372,8 +2428,9 @@ def tracks_to_json(
             windows = piece.windows or [None] * len(piece.history)
             scores = piece.scores or [None] * len(piece.history)
             log_lrs = piece.log_lrs or [None] * len(piece.history)
-            for (t, x, p, status), window, score, log_lr in zip(
-                piece.history, windows, scores, log_lrs, strict=True
+            weights = piece.posterior_weights or [None] * len(piece.history)
+            for (t, x, p, status), window, score, log_lr, weight in zip(
+                piece.history, windows, scores, log_lrs, weights, strict=True
             ):
                 if until <= t:
                     continue
@@ -2384,6 +2441,9 @@ def tracks_to_json(
                     state["log_lr"] = log_lr
                 if window is not None:
                     state["window"] = window.to_json()
+                if weight is not None:
+                    intensity = config.estimator in ("gm-phd", "gm-cphd")
+                    state["intensity_weight" if intensity else "existence_probability"] = float(weight)
                 states.append(state)
         entry = {"track_id": identity, **(labels or {}).get(identity, {})}
         entry["observations"] = [
@@ -2396,7 +2456,7 @@ def tracks_to_json(
     return tracks_document(
         entries,
         observations,
-        tracking_config=dataclasses.asdict(config),
+        tracking_config=config.to_dict(),
         range_offsets_m=offsets,
         clutter_map=clutter_map_header(config),
         **({} if frame_times is None else {"frame_times_s": [float(t) for t in frame_times]}),
@@ -2407,6 +2467,12 @@ def make_tracker(
     config: TrackingConfig, nodes: dict[str, np.ndarray], links: Sequence[Link]
 ) -> MultistaticTracker:
     """The tracker ``config.estimator`` names."""
+    if config.estimator in RFS_ESTIMATORS:
+        from aerial_isac.pipeline.rfs_tracking import RfsTracker
+
+        return RfsTracker(config, nodes, links)
+    if config.use_bearing:
+        raise ValueError("Receiver bearings require an RFS, PDA or JPDA estimator")
     if config.estimator == "ekf":
         return MultistaticTracker(config, nodes, links)
     if config.estimator == "window":
@@ -2427,6 +2493,7 @@ def run(
     match_distance_m: float = MATCH_DISTANCE_M,
     associations_path=None,
     lag_s: float = 0.0,
+    bearings_path=None,
 ) -> dict:
     """Track one run's observations, write the tracks, and return metrics.
 
@@ -2442,6 +2509,17 @@ def run(
     nodes = load_network(network_path)
     links = load_links(observations_path, nodes)
     document = json.loads(pathlib.Path(observations_path).read_text())
+    if config.estimator in RFS_ESTIMATORS:
+        if associations_path is not None:
+            raise ValueError("Fixed --associations bypass the multi-object update. Use ekf or window.")
+        if lag_s != 0:
+            raise ValueError("Causal point-target estimators require a zero reporting lag")
+    bearings_header = None
+    if bearings_path is not None:
+        from aerial_isac.pipeline.rfs_measurements import attach_bearings
+
+        config = dataclasses.replace(config, use_bearing=True)
+        bearings_header = attach_bearings(bearings_path, document, links)
     if config.clutter_map_path is not None:
         for difference in clutter_map_mismatch(config.clutter_map_path, document):
             print(f"warning: {observations_path}: clutter map {config.clutter_map_path}: {difference}",
@@ -2465,18 +2543,18 @@ def run(
     out_dir = pathlib.Path(out_dir) if out_dir else observations_path.parent
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = observations_path.name.removesuffix(".json").removesuffix(".observations")
+    result = tracks_to_json(
+        tracks,
+        config,
+        links,
+        observations_header(observations_path, document),
+        labels,
+        frame_times=tracker.frame_times,
+    )
+    if bearings_header is not None:
+        result["bearings"] = bearings_header
     with open(out_dir / f"{stem}.tracks.json", "w") as f:
-        json.dump(
-            tracks_to_json(
-                tracks,
-                config,
-                links,
-                observations_header(observations_path, document),
-                labels,
-                frame_times=tracker.frame_times,
-            ),
-            f,
-        )
+        json.dump(result, f)
     targets = WorldConfig.from_json_file(world_path).targets if world_path else []
     truths = [target.trajectory for target in targets]
     scored = tracks if lag_s == 0 else lagged_tracks(tracks, lag_s, config, tracker.frame_times)
@@ -2527,6 +2605,13 @@ def main(argv=None) -> None:
     parser.add_argument(
         "--estimator", choices=ESTIMATORS, help="the state estimator, overriding the config's"
     )
+    parser.add_argument("--bearings", help="receiver azimuth and elevation file for one detection run")
+    parser.add_argument(
+        "--range-rate",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="include Doppler in the update (use --no-range-rate for range and bearing)",
+    )
     parser.add_argument(
         "--report-score",
         type=float,
@@ -2549,7 +2634,7 @@ def main(argv=None) -> None:
         type=float,
         default=0.0,
         help="score the states as read this long behind the newest data, from 0 to the "
-        "estimator's window (window_s for estimator 'window', 0 for 'ekf')",
+        "estimator's window (window_s for estimator 'window', 0 for causal filters)",
     )
     parser.add_argument(
         "--clutter-map",
@@ -2572,13 +2657,23 @@ def main(argv=None) -> None:
         config = dataclasses.replace(config, clutter_map_path=args.clutter_map)
     if args.estimator is not None:
         config = dataclasses.replace(config, estimator=args.estimator)
+    if args.bearings:
+        config = dataclasses.replace(config, use_bearing=True)
+    if args.range_rate is not None:
+        config = dataclasses.replace(config, use_range_rate=args.range_rate)
+    if config.use_bearing and config.estimator not in RFS_ESTIMATORS:
+        parser.error("receiver bearings require an RFS, PDA or JPDA estimator")
+    if args.associations and config.estimator in RFS_ESTIMATORS:
+        parser.error("--associations can only replay hard assignments with ekf or window")
+    if args.bearings and len(args.observations) > 1:
+        parser.error("--bearings points into one observations file")
     if config.estimator not in ESTIMATORS:
         parser.error(f"estimator must be one of {ESTIMATORS}, not {config.estimator!r}")
     longest_lag = config.window_s if config.estimator == "window" else 0.0
     if not 0 <= args.lag_s <= longest_lag:
         parser.error(f"--lag-s must lie in [0, {longest_lag}] for estimator {config.estimator!r}")
     if args.print_config:
-        print(json.dumps(dataclasses.asdict(config), indent=2))
+        print(json.dumps(config.to_dict(), indent=2))
         return
     if not args.observations or not args.network:
         parser.error("the observations files and --network are required unless --print-config")
@@ -2597,6 +2692,7 @@ def main(argv=None) -> None:
             min_score=args.report_score,
             match_distance_m=args.match_distance_m,
             associations_path=args.associations,
+            bearings_path=args.bearings,
             lag_s=args.lag_s,
         )
         print(obs)
