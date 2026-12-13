@@ -185,6 +185,8 @@ Scene B runs, including the one in the figure above, and gives the results.
 - [`examples/README.md`](examples/README.md): notebooks and the measured-data workflow.
 - [`examples/ota/README.md`](examples/ota/README.md): tracking the Scene B runs of
   the dataset, with the results.
+- [3D RFS tracking](examples/rfs/README.md) compares point-target filters on
+  the same detections and demonstrates nonlinear range and receiver bearings.
 - [`examples/simulation/README.md`](examples/simulation/README.md): the Sionna RT
   scenarios, with the results.
 - [`dapps/README.md`](dapps/README.md): dApp registry, with

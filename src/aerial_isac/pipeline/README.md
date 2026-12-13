@@ -59,6 +59,8 @@ describes one. Each command also runs as its module, such as
 The walkthroughs run them end to end, on the ray-traced scenarios in
 [`examples/simulation`](../../../examples/simulation/README.md) and on the
 dataset's Scene B runs in [`examples/ota`](../../../examples/ota/README.md).
+The [3D tracking example](../../../examples/rfs/README.md) uses the same detector
+with optional receiver bearings and compares the causal filters.
 
 ## Modules
 
@@ -79,6 +81,8 @@ Each module's docstring gives its functions and their signatures.
 |---|---|
 | [`tracking.py`](tracking.py) | The multistatic tracker, an extended Kalman filter that can be stepped one scan or one snapshot at a time |
 | [`window_tracking.py`](window_tracking.py) | The tracker's sliding-window estimator, each track's trajectory solved as a factor graph |
+| [`rfs_tracking.py`](rfs_tracking.py) | Scan scheduling, birth proposals and reporting for the five RFS filters, PDA and JPDA |
+| [`rfs_measurements.py`](rfs_measurements.py) | Gated nonlinear updates and the optional receiver bearing file |
 | [`live_tracking.py`](live_tracking.py) | `LiveTracker`, the tracker fed each link's snapshots as detection finishes them, as in a live dApp |
 | [`association.py`](association.py) | Track stitching, and the offline matcher of one target's observations |
 | [`track_results.py`](track_results.py) | The tracks document, readable back as the tracker's input |
