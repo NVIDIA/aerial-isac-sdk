@@ -117,6 +117,8 @@ Each module's docstring gives its functions, their signatures and formulas.
 | Module | Purpose |
 |---|---|
 | [`tracking.py`](tracking.py) | `KalmanPeak1D` for one peak across frames, and the constant-velocity model and block-tridiagonal solves of a trajectory estimator |
+| [`rfs/`](rfs/) | Point-target filters, ranked assignments, marginal association, Gaussian mixtures, cardinality and receiver bearing geometry |
+| [`bp/`](bp/) | Point-target belief propagation, Gaussian and particle updates, and NumPy inference for the 3D neural association model |
 | [`association.py`](association.py) | Gated pairing costs, global-nearest-neighbour assignment, and `dynamic_programming_path`, one target's path through a whole run |
 | [`evaluation.py`](evaluation.py) | GOSPA, which scores estimated targets against the true ones in one distance |
 | [`trajectory.py`](trajectory.py) | Waypoint paths and sampled trajectories, with their velocities, splines and travel-frame orientations |

@@ -1064,7 +1064,11 @@ def track_errors(
 
 
 def plot_extent(
-    nodes, truths: Sequence[SplineTrajectory], regions: Sequence[Region]
+    nodes,
+    truths: Sequence[SplineTrajectory],
+    regions: Sequence[Region],
+    tracks: Sequence[Track] = (),
+    min_score: float = REPORT_SCORE,
 ) -> tuple[np.ndarray, np.ndarray]:
     """The box every panel of a tracks figure shows.
 
@@ -1080,6 +1084,8 @@ def plot_extent(
         The targets' true trajectories.
     regions : sequence of Region
         The regions, in plan view.
+    tracks, min_score
+        For unbounded bearing regions, include the reported positions.
 
     Returns
     -------
@@ -1090,7 +1096,13 @@ def plot_extent(
         [*nodes.values()] + [p for gt in truths for p in sample_trajectory(gt, np.asarray(gt.time_s))]
     )[:, :3]
     lo, hi = world.min(0), world.max(0)
+    if any(not region.polygon.size for region in regions):
+        for states in reported_states(tracks, min_score).values():
+            for _, x, _ in states:
+                lo, hi = np.minimum(lo, x[:3]), np.maximum(hi, x[:3])
     for region in regions:
+        if not region.polygon.size:
+            continue
         lo[:2] = np.minimum(lo[:2], region.polygon.min(0))
         hi[:2] = np.maximum(hi[:2], region.polygon.max(0))
     return lo - TRACK_PLOT_MARGIN_M, hi + TRACK_PLOT_MARGIN_M
@@ -1115,7 +1127,7 @@ def drawn_regions(regions: Sequence[Region]) -> list[tuple[str, np.ndarray]]:
     drawn = [("surveillance region", surveillance.polygon)]
     if not np.array_equal(maintenance.polygon, surveillance.polygon):
         drawn.append(("maintenance region", maintenance.polygon))
-    return drawn
+    return [(label, polygon) for label, polygon in drawn if polygon.size]
 
 
 def tracks_figure(
@@ -1170,7 +1182,7 @@ def tracks_figure(
         truth_paths(truths),
         track_errors(tracks, truths, min_score, frame_times),
         title=title,
-        extent=plot_extent(nodes, truths, regions),
+        extent=plot_extent(nodes, truths, regions, tracks, min_score),
         regions=drawn_regions(regions),
         target_names=target_names,
         sensed_s=sensed_s,
@@ -1233,7 +1245,7 @@ def tracks_animation(
         nodes,
         truth_paths(truths),
         title=title,
-        extent=plot_extent(nodes, truths, regions),
+        extent=plot_extent(nodes, truths, regions, tracks, min_score),
         regions=drawn_regions(regions),
         fps=fps,
     )
@@ -1393,7 +1405,9 @@ def draw(
             f"(observations_sha256 {digest!r}); a rerun of detection renumbers them"
         )
     links = load_links(observations, nodes)
-    scans = make_scans(links, config)
+    # This figure draws the detector's path length and optional Doppler.
+    # Bearing-aided positions are already in the saved tracks.
+    scans = make_scans(links, dataclasses.replace(config, use_bearing=False))
     tracks = load_tracks(document, links, scans)
     if lag_s:
         tracks = lagged_tracks(tracks, lag_s, config, document.get("frame_times_s"))

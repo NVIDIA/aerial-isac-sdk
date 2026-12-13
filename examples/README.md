@@ -24,6 +24,10 @@ Detection and tracking use the path length `R_TX + R_RX`. Each notebook sets
 `RANGE_MODE`, which draws its range axes as the path length (`"bistatic"`) or
 its half (`"monostatic"`), as the dApps' `app_config` knob of the same name does.
 
+For an example using the command line, [compare 3D RFS and BP trackers](rfs/README.md)
+on saved detections. The BP example covers BP-EKF, BP-PF and NE_BP with
+measured range and Doppler or simulated receiver azimuth and elevation.
+
 ## Setup
 
 The notebooks are stored with [Git LFS](https://git-lfs.com). Install it

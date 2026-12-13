@@ -185,6 +185,9 @@ Scene B runs, including the one in the figure above, and gives the results.
 - [`examples/README.md`](examples/README.md): notebooks and the measured-data workflow.
 - [`examples/ota/README.md`](examples/ota/README.md): tracking the Scene B runs of
   the dataset, with the results.
+- [3D RFS and BP tracking](examples/rfs/README.md) compares point-target
+  estimators including BP-EKF, BP-PF and NE_BP on the same detections,
+  with optional receiver azimuth and elevation.
 - [`examples/simulation/README.md`](examples/simulation/README.md): the Sionna RT
   scenarios, with the results.
 - [`dapps/README.md`](dapps/README.md): dApp registry, with

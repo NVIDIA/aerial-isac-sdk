@@ -40,6 +40,11 @@ target's together with the states estimated from them, so the tracks file
    beside the associations, to report its output and to evaluate the
    tracking performance. It reads none of them back.
 
+BP point trackers include a top-level ``bp`` object. Its ``scans`` counts
+link updates and ``capped_scans`` counts updates where any BP pass reached
+the iteration limit without converging. States carry ``existence_probability``
+separately from the SDK reporting ``score``.
+
 .. code-block:: json
 
     {
