@@ -13,6 +13,7 @@ import pytest
 from scipy.stats import multivariate_normal
 
 from aerial_isac.pipeline import tracking as t
+from aerial_isac.pipeline.bp_tracking import BpTracker
 from aerial_isac.pipeline.detection_results import SCHEMA, observations_sha256
 from aerial_isac.pipeline.live_tracking import LiveTracker
 from aerial_isac.pipeline.rfs_measurements import (
@@ -24,7 +25,7 @@ from aerial_isac.pipeline.rfs_measurements import (
 )
 from aerial_isac.pipeline.rfs_tracking import RfsTracker
 from aerial_isac.pipeline.track_results import load_associations
-from aerial_isac.sensing.rfs.filters import CLASSICAL, FILTERS, INTENSITY, Component
+from aerial_isac.sensing.rfs.filters import CLASSICAL, INTENSITY, Component
 from aerial_isac.sensing.rfs.geometry import bearing, bearing_position
 
 TX = np.array([3.0, -8.0, 1.5])
@@ -149,7 +150,7 @@ def test_wrapped_innovation_and_per_observation_noise():
     assert opt.hits[0].p.trace() < opt.hits[1].p.trace()
 
 
-@pytest.mark.parametrize("method", FILTERS)
+@pytest.mark.parametrize("method", t.POINT_ESTIMATORS)
 @pytest.mark.parametrize("with_rate", [False, True])
 def test_two_targets_in_3d_through_azimuth_wrap(method, with_rate):
     cfg = replace(
@@ -157,7 +158,7 @@ def test_two_targets_in_3d_through_azimuth_wrap(method, with_rate):
     )
     links = [synthetic_link()]
     tracker = t.make_tracker(cfg, NODES, links)
-    assert isinstance(tracker, RfsTracker)
+    assert isinstance(tracker, BpTracker if method in t.BP_ESTIMATORS else RfsTracker)
     tracks = tracker.run(t.make_scans(links, cfg))
     assert len(tracks) == 2
     assert np.allclose(tracker.frame_times, TIMES)
@@ -178,7 +179,7 @@ def test_two_targets_in_3d_through_azimuth_wrap(method, with_rate):
             assert all(0 < w <= (np.inf if method in INTENSITY else 1) for w in track.posterior_weights)
 
 
-@pytest.mark.parametrize("method", FILTERS)
+@pytest.mark.parametrize("method", t.POINT_ESTIMATORS)
 def test_live_matches_batch_after_memory_trim(method):
     cfg = replace(
         CONFIG,
@@ -205,11 +206,14 @@ def test_live_matches_batch_after_memory_trim(method):
     assert len(reports) == len(TIMES) - 1
     for frame in reports:
         expected = t.reported_at(batch, frame["time_s"], 0)
-        expected_by_id = {tr.identity: tr.history[k][1] for tr, k in expected}
+        expected_by_id = {tr.identity: (tr, k) for tr, k in expected}
         assert len(frame["tracks"]) == len(expected_by_id)
         for entry in frame["tracks"]:
             x = np.r_[entry["position_m"], entry["velocity_mps"]]
-            assert np.allclose(x, expected_by_id[entry["id"]])
+            track, k = expected_by_id[entry["id"]]
+            assert np.allclose(x, track.history[k][1])
+            if method in t.BP_ESTIMATORS:
+                assert entry["existence_probability"] == pytest.approx(track.posterior_weights[k])
     for tr in live.tracker.tracks:
         assert len(tr.history) < len(TIMES) - 2
         if tr.posterior_weights:
@@ -257,7 +261,7 @@ def detection_files(root):
     return paths
 
 
-@pytest.mark.parametrize("method", FILTERS)
+@pytest.mark.parametrize("method", t.POINT_ESTIMATORS)
 def test_cli_round_trip_no_world_or_detector_edits(tmp_path, method):
     obs, network, angles = detection_files(tmp_path)
     original = obs.read_bytes()
@@ -332,7 +336,7 @@ def test_invalid_bearings(field, value):
         append_bearings(np.ones((1, 1)), np.ones((1, 1)), [angle_fields(START[0]) | {field: value}])
 
 
-@pytest.mark.parametrize("method", FILTERS)
+@pytest.mark.parametrize("method", t.POINT_ESTIMATORS)
 @pytest.mark.parametrize("with_rate", [True, False])
 def test_standard_sdk_detections_on_four_links(method, with_rate):
     """An offset per link, no angles, no truth input. The first CPI seeds the searches."""
@@ -389,7 +393,7 @@ def test_same_time_links_update_once_each_with_one_survival_step():
         tracker.push(t.Scan(0.05, 0, TX, RX, empty, empty))
 
 
-@pytest.mark.parametrize("method", FILTERS)
+@pytest.mark.parametrize("method", t.POINT_ESTIMATORS)
 def test_silence_empty_scans_and_retirement(method):
     cfg = replace(CONFIG, estimator=method, max_coast_s=1.0)
     link = synthetic_link()
@@ -439,6 +443,9 @@ def test_no_accidental_fallback():
 
 
 def test_original_config_serialization_and_factory_selection():
+    for method in ("ekf", "window", *t.RFS_ESTIMATORS):
+        config = t.TrackingConfig(estimator=method)
+        assert not any(k.startswith("bp_") for k in config.to_dict())
     for method in ("ekf", "window"):
         config = t.TrackingConfig(estimator=method)
         document = t.tracks_to_json([], config, [])
@@ -486,10 +493,13 @@ def test_invalid_scan_does_not_close_a_frame_or_create_a_birth(bad):
     assert len(tracker.filter.poisson) == 2
 
 
-def test_birth_sources_are_used_only_once():
+@pytest.mark.parametrize("method", ("pmb", *t.BP_ESTIMATORS))
+def test_birth_sources_are_used_only_once(method):
+    cfg = replace(CONFIG, estimator=method)
     link = synthetic_link()
-    first, second = t.make_scans([link], CONFIG)[:2]
-    tracker = RfsTracker(CONFIG, NODES, [link])
+    first, second = t.make_scans([link], cfg)[:2]
+    tracker = t.make_tracker(cfg, NODES, [link])
+    assert isinstance(tracker, RfsTracker | BpTracker)
     tracker.push(first)
     tracker.push(second)
     # First frame formed two proposals. Their initial measurement cannot
@@ -519,8 +529,9 @@ def test_receiver_bearing_does_not_constrain_track_to_ground_plane():
     assert all(tr.x[2] > 4 and abs(tr.x[5]) > 0.5 for tr in tracks)
 
 
-def test_pure_range_bearing_cannot_use_retained_doppler_values():
-    cfg = CONFIG
+@pytest.mark.parametrize("method", ("pmb", *t.BP_ESTIMATORS))
+def test_pure_range_bearing_cannot_use_retained_doppler_values(method):
+    cfg = replace(CONFIG, estimator=method)
     link = synthetic_link()
     first = t.make_tracker(cfg, NODES, [link]).run(t.make_scans([link], cfg))
     for snapshot in link.observations:

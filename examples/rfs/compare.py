@@ -79,7 +79,7 @@ def compare(root, case):
     detections = json.loads(original)
     links = tracking.load_links(start, tracking.load_network(network))
     truths = tracking.load_ground_truth(world)
-    methods = list(tracking.RFS_ESTIMATORS)
+    methods = list(tracking.POINT_ESTIMATORS)
     if not bearings:
         methods = ["ekf", *methods, "window"]
     results = {}

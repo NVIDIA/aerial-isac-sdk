@@ -23,11 +23,18 @@ and report score 8.
 | Synthetic CSI with additive noise | 64 | 62 / 64 | 0 | 0.177 m | 0.240 m |
 | Sionna RT with the SDK link budget | 63 | 61 / 64 | 0 | 0.025 m | 0.017 m |
 
-All seven added estimators had the same match and false-report counts in
+All ten added estimators had the same match and false-report counts in
 these two cases. Both targets need an initialization frame. The ray-traced
 case also has one missed target-frame. Its detection records match an
 independent invocation of `aerial-isac detect-simulated` on the same inputs.
 Removing truth from the tracking inputs leaves the estimates unchanged.
+
+BP-EKF reproduced the PMB position errors above to the displayed precision.
+BP-PF and NE_BP each had horizontal / vertical RMSE of 0.186 / 0.257 m
+on the noisy panel and 0.056 / 0.041 m on the ray-traced data. Each used
+1,024 particles per target and seed 0. The BP and RFS estimators received
+the same angles. The detector supplied no confidence or appearance features
+for NE_BP. Its graph still used the motion, covariance and BP messages.
 
 These simple geometries check a moving vertical state. They do not measure
 the accuracy of a real array in multipath.
@@ -62,6 +69,9 @@ with order 2, cutoff 3 m and α = 2. Lower GOSPA is better.
 | GM-CPHD | 66.4% | 0.164 | 1.829 | 63.5% | 0.672 | 2.556 |
 | PDA | 72.9% | 0.258 | 1.938 | 40.1% | 0.914 | 2.934 |
 | JPDA | 78.6% | 0.272 | 1.865 | 70.2% | 0.679 | 2.459 |
+| BP-EKF | 79.7% | 0.235 | 1.775 | 65.2% | 0.659 | 2.547 |
+| BP-PF | 79.5% | 0.244 | 1.815 | 65.9% | 0.699 | 2.548 |
+| NE_BP | 79.7% | 0.218 | 1.776 | 69.5% | 0.642 | 2.495 |
 | Window (3 s) | 87.8% | 0.224 | 1.614 | 99.5% | 0.722 | 2.210 |
 
 On 003, PMB matched 40 more target-frames than GNN/EKF and produced 23
@@ -70,9 +80,35 @@ produced 17 more false reports. The classical JPDA comparison had the
 highest zero-lag coverage on 006. The stock window tracker had the best
 coverage in both recordings with its three-second lag.
 
+On 003, BP-EKF and NE_BP each matched 424 target-frames. NE_BP produced
+77 false reports and BP-EKF produced 83. On 006, NE_BP matched 291
+target-frames, compared with 281 for GNN/EKF. These figures describe a
+single seed. The two particle trackers can give substantially different
+results with another sample of the same size.
+
+### Particle variability
+
+The main table uses `bp_seed=0`. Repeating tracking on the same detections
+with seeds 0 through 4 gave these means and sample standard deviations.
+The number of particles per target remained 1,024. To replay a seed, set
+`--bp-seed` on `aerial-isac track` or change `TrackingConfig.bp_seed`.
+
+| Recording | Method | Matched | False/frame | GOSPA (m) |
+| --- | --- | ---: | ---: | ---: |
+| 003 | BP-PF | 74.1% ± 4.0 pp | 0.267 ± 0.021 | 1.902 ± 0.075 |
+| 003 | NE_BP | 76.1% ± 2.9 pp | 0.246 ± 0.019 | 1.845 ± 0.058 |
+| 006 | BP-PF | 64.5% ± 5.3 pp | 0.698 ± 0.070 | 2.584 ± 0.080 |
+| 006 | NE_BP | 66.8% ± 4.8 pp | 0.647 ± 0.043 | 2.541 ± 0.063 |
+
+Coverage spreads are in percentage points (pp). On both bearing experiments
+the match and false counts stayed the same across all five seeds.
+
+### Parking lot
+
 On the SDK's two-person parking-lot simulation, GNN/EKF matched 249 of 254
 target-frames, PMB matched 247 and the window estimator matched 250.
-All three produced zero false reports.
+BP-EKF matched 247, BP-PF matched 244 and NE_BP matched 246. All six
+produced zero false reports.
 
 ## Checks and limitations
 
@@ -82,10 +118,20 @@ All three produced zero false reports.
   `(link 1, snapshot 180, index 0)` in tracks 308 and 1. This also happens
   in the original release. Its saved scores are included above. The
   SDK's strict association replay rejects that window file.
-- The seven new estimators passed the exclusive-key check in all five
+- The ten added estimators passed the exclusive-key check in all five
   experiments. Covariances were finite, symmetric and positive semidefinite
   within numerical tolerance. The saved states reproduced the reported
   coverage and false counts.
+- All 9,924 BP link updates in the five comparisons converged. The 41
+  previously saved outputs for the other estimators matched after accounting
+  for relocated input paths. The BP addition preserves the SDK default.
+- For each BP method, 500 randomized local scans used equivalent 3D Cartesian
+  priors, detections and particles in the SDK core and
+  [BP Filters at b2ac04c](https://github.com/BaiLiping/BP_Filters/tree/b2ac04c9e85f0511e16f58bac3d918cd6a4910de).
+  Association probabilities, existence, posterior means and covariances
+  agreed within 1e-12. The resampled particle arrays and neural outputs
+  were identical. This checks the shared update separately from the SDK's
+  bistatic geometry, birth initialization and reporting.
 - Small association and cardinality problems are tested against exhaustive
   enumeration. Another 500 randomized local checks compared the numerical
   routines with [RFS Filters at d338512](https://github.com/BaiLiping/RFS_Filters/tree/d3385123b78e9f7b09f10db572a28b0ef04fa35b),

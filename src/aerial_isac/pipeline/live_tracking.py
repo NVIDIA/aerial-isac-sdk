@@ -39,8 +39,9 @@ from typing import Any
 import numpy as np
 
 from aerial_isac.pipeline.tracking import (
+    BP_ESTIMATORS,
+    POINT_ESTIMATORS,
     REPORT_SCORE,
-    RFS_ESTIMATORS,
     CausalRangeOffset,
     Link,
     Scan,
@@ -85,7 +86,7 @@ class LiveTracker:
         report_score: float = REPORT_SCORE,
         memory_s: float | None = None,
     ):
-        if config.estimator not in ("ekf", *RFS_ESTIMATORS):
+        if config.estimator not in ("ekf", *POINT_ESTIMATORS):
             raise ValueError("live tracking requires 'ekf' or a causal point-target estimator")
         if memory_s is not None and memory_s < self.min_memory_s(config):
             raise ValueError(f"memory_s must be at least {self.min_memory_s(config)}, not {memory_s}")
@@ -174,7 +175,8 @@ class LiveTracker:
         """The frame ending at ``frame_end``, one the last :meth:`add` closed:
         the states whose existence score reaches ``report_score``, as
         :func:`~aerial_isac.pipeline.tracking.reported_states` gives them, by identity.
-        A track merged away at the frame keeps its state there."""
+        A track merged away at the frame keeps its state there. BP tracks also
+        carry the posterior probability of existence for the reported frame."""
         tracks = []
         for track, entry in reported_at(
             [*self.tracker.finished, *self.tracker.tracks], frame_end, self.report_score
@@ -190,4 +192,6 @@ class LiveTracker:
                     "position_std_m": float(np.sqrt(max(p[0, 0], p[1, 1]))),
                 }
             )
+            if self.config.estimator in BP_ESTIMATORS:
+                tracks[-1]["existence_probability"] = float(track.posterior_weights[entry])
         return {"time_s": frame_end, "n_live": len(self.tracker.tracks), "tracks": tracks}

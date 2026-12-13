@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Mapping, Sequence
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -114,6 +114,47 @@ def _gate(probability: float, dimension: int) -> float:
     return float(chi2.ppf(probability, dimension))
 
 
+@dataclass(frozen=True)
+class Gate:
+    """Linearized innovation statistics shared by EKF and bootstrap particle updates."""
+
+    active: np.ndarray
+    nis: np.ndarray
+    delta: np.ndarray
+    h: np.ndarray
+    noise: np.ndarray
+    innovation: np.ndarray
+
+
+def gate(
+    state: Component, scan: Scan, config: TrackingConfig, scan_index: int
+) -> tuple[float, Component, Gate | None]:
+    """Return miss probability, missed state and any admissible observation edges."""
+    count, dim = scan.z.shape
+    # No missed-detection penalty for targets outside this link's field of view.
+    if any(np.linalg.norm(state.x[:3] - node) < 1e-8 for node in (scan.tx, scan.rx)) or (
+        config.use_bearing and np.linalg.norm(state.x[:2] - scan.rx[:2]) < 1e-8
+    ):
+        return 1.0, state, None
+    pd = config.score_detection_probability
+    miss = 1 - pd * config.gate_probability
+    missed = replace(state, events=(*state.events, Event(scan_index, -1, float(np.log(miss)))))
+    if not count:
+        return miss, missed, None
+
+    predicted, h = observe(state.x, state.p, scan, config)
+    delta = scan.z - predicted
+    if config.use_bearing:
+        delta[:, -2] = (delta[:, -2] + np.pi) % (2 * np.pi) - np.pi
+    noise = np.eye(dim) * (scan.std**2)[:, None, :]
+    innovation = h @ state.p @ h.T + noise
+    nis = np.einsum("ni,ni->n", delta, np.linalg.solve(innovation, delta[..., None])[..., 0])
+    active = np.flatnonzero(nis <= _gate(config.gate_probability, dim))
+    if not active.size:
+        return miss, missed, None
+    return miss, missed, Gate(active, nis, delta, h, noise, innovation)
+
+
 def project(
     state: Component, scan: Scan, config: TrackingConfig, clutter: np.ndarray, scan_index: int
 ) -> Options:
@@ -125,27 +166,12 @@ def project(
     """
     count, dim = scan.z.shape
     ratios = np.zeros(count)
-    # No missed-detection penalty for targets outside this link's field of view.
-    if any(np.linalg.norm(state.x[:3] - node) < 1e-8 for node in (scan.tx, scan.rx)) or (
-        config.use_bearing and np.linalg.norm(state.x[:2] - scan.rx[:2]) < 1e-8
-    ):
-        return Options(1.0, state, ratios, {})
-    pd = config.score_detection_probability
-    miss = 1 - pd * config.gate_probability
-    missed = replace(state, events=(*state.events, Event(scan_index, -1, float(np.log(miss)))))
-    if not count:
-        return Options(miss, missed, ratios, {})
-
-    predicted, h = observe(state.x, state.p, scan, config)
-    delta = scan.z - predicted
-    if config.use_bearing:
-        delta[:, -2] = (delta[:, -2] + np.pi) % (2 * np.pi) - np.pi
-    noise = np.eye(dim) * (scan.std**2)[:, None, :]
-    innovation = h @ state.p @ h.T + noise
-    nis = np.einsum("ni,ni->n", delta, np.linalg.solve(innovation, delta[..., None])[..., 0])
-    active = np.flatnonzero(nis <= _gate(config.gate_probability, dim))
+    miss, missed, gated = gate(state, scan, config, scan_index)
     hits = {}
-    if active.size:
+    if gated is not None:
+        pd = config.score_detection_probability
+        active, nis, innovation = gated.active, gated.nis, gated.innovation
+        delta, h, noise = gated.delta, gated.h, gated.noise
         log_lr = (
             np.log(pd)
             - np.log(clutter[active])

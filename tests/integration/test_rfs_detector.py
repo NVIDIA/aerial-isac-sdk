@@ -5,6 +5,7 @@
 
 import importlib.util
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -54,17 +55,6 @@ def check_run(demo, root, *, ray_traced):
     assert all("azimuth_rad" not in o for s in snapshots for o in s["observations"])
     cfg = tracking.load_tracking_config(root / "tracking.json")
     assert not cfg.use_range_rate
-    out = root / "pmb"
-    metrics = tracking.run(obs, network, cfg, world, out, min_score=8, bearings_path=angles)
-    assert metrics["target_tracked"] >= 0.75
-    assert metrics["false_per_frame"] == 0
-    assert metrics["horizontal_rmse_m"] < 0.8
-    assert metrics["vertical_rmse_m"] < 0.8
-    assert obs.read_bytes() == original
-    tracks_path = out / "observations.tracks.json"
-    by_id, _ = load_associations(tracks_path, detections)
-    assert len(by_id) == 2
-
     # Ground truth is optional scoring data. Stripping every truth field
     # (including the ray tracer's per-snapshot annotations) must not affect
     # any association, state, score, or covariance.
@@ -75,13 +65,26 @@ def check_run(demo, root, *, ray_traced):
                 del snapshot[key]
     minimal = root / "minimal.json"
     minimal.write_text(json.dumps(stripped))
-    assert tracking.run(minimal, network, cfg, out_dir=out, bearings_path=angles) == {}
-    full = json.loads(tracks_path.read_text())
-    replay = json.loads((out / "minimal.tracks.json").read_text())
-    assert full["tracks"] == replay["tracks"]
-    if not ray_traced:
-        figures = plot_tracks.draw(tracks_path, network, observations_path=obs)
-        assert len(figures) == 2 and all(path.stat().st_size > 1000 for path in figures)
+    for method in ("pmb", *tracking.BP_ESTIMATORS):
+        config = replace(cfg, estimator=method)
+        out = root / method
+        metrics = tracking.run(obs, network, config, world, out, min_score=8, bearings_path=angles)
+        assert metrics["target_tracked"] >= 0.75
+        assert metrics["false_per_frame"] == 0
+        assert metrics["horizontal_rmse_m"] < 0.8
+        assert metrics["vertical_rmse_m"] < 0.8
+        assert obs.read_bytes() == original
+        tracks_path = out / "observations.tracks.json"
+        by_id, _ = load_associations(tracks_path, detections)
+        assert len(by_id) == 2
+
+        assert tracking.run(minimal, network, config, out_dir=out, bearings_path=angles) == {}
+        full = json.loads(tracks_path.read_text())
+        replay = json.loads((out / "minimal.tracks.json").read_text())
+        assert full["tracks"] == replay["tracks"]
+        if not ray_traced and method in ("pmb", "ne_bp"):
+            figures = plot_tracks.draw(tracks_path, network, observations_path=obs)
+            assert len(figures) == 2 and all(path.stat().st_size > 1000 for path in figures)
 
 
 def test_noisy_panel_to_sdk_tracks(demo, tmp_path):

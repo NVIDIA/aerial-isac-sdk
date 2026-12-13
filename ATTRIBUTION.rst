@@ -1047,3 +1047,44 @@ That project also acknowledges the MATLAB implementations in
    CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
    ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
    POSSIBILITY OF SUCH DAMAGE.
+
+BP Filters
+----------
+
+The optional BP-EKF, BP-PF and NE_BP trackers adapt the point-target
+recursion, association solver and NumPy graph network from
+`Liping Bai's BP Filters <https://github.com/BaiLiping/BP_Filters/tree/b2ac04c9e85f0511e16f58bac3d918cd6a4910de>`_.
+The packaged weights are that project's 3D model trained on synthetic graphs.
+The MIT terms under RFS Filters above also cover BP Filters
+(Copyright (c) 2022-2026 Liping Bai) and its source
+`BPTargetHandover <https://github.com/BaiLiping/BPTargetHandover/tree/d78dbc7835b4c59a64b4db4fa0ccf1dfc22fd4fd>`_
+(Copyright (c) 2025 Liping Bai).
+
+The particle recursion and message passing trace back to
+`Florian Meyer's MTT-PIEEE-18 <https://github.com/meyer-ucsd/MTT-PIEEE-18/tree/d2e02df90d85aca5ad1120d80f8ba66946e903ca>`_.
+The graph operations and two-pass association adapt
+`Mingchao Liang's NEBPMOT <https://github.com/Peterbotliang/NEBPMOT/tree/0a54dc85dceae5387015d4c10fe2dd81f0cc97ea>`_.
+
+::
+
+   MIT License
+
+   Copyright (c) 2025 Mingchao Liang
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.

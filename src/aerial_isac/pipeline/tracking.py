@@ -22,7 +22,8 @@ Reads the observations a detection run wrote (``aerial-isac-detection-results``)
 for several bistatic links that share one network, and fuses them into tracks
 with a Cartesian state ``[x y z vx vy vz]`` in the network's global frame.
 The default estimator is the GNN/EKF below. See :mod:`aerial_isac.pipeline.rfs_tracking`
-for the additional point-target filters and optional receiver bearings.
+and :mod:`aerial_isac.pipeline.bp_tracking` for additional point-target filters
+and optional receiver bearings.
 
 - **Range offset.** Measured path lengths are on the scale the UE's
   synchronisation gives them. Each snapshot reports where its direct path sits
@@ -91,6 +92,9 @@ from aerial_isac.pipeline.track_results import (
     tracks_document,
 )
 from aerial_isac.sensing.association import gated_assignment, gated_innovation_costs
+from aerial_isac.sensing.bp import DEFAULT_MAX_ITERATIONS as BP_MAX_ITERATIONS
+from aerial_isac.sensing.bp import FILTERS as BP_ESTIMATORS
+from aerial_isac.sensing.bp import Features
 from aerial_isac.sensing.geometry import compute_bistatic_range, compute_bistatic_range_and_rate
 from aerial_isac.sensing.multilateration import consensus_scores, nearest_range_residuals
 from aerial_isac.sensing.rfs.filters import FILTERS as RFS_ESTIMATORS
@@ -112,11 +116,14 @@ CONFIRM_MODES = ("hits", "score")
 ``confirm_links`` links within ``confirm_window_s``; or by its existence
 score reaching ``confirm_score``, dropped if it falls to ``drop_score``."""
 
-ESTIMATORS = ("ekf", "window", *RFS_ESTIMATORS)
+POINT_ESTIMATORS = (*RFS_ESTIMATORS, *BP_ESTIMATORS)
+"""Causal multi-object estimators accepting optional receiver bearings."""
+
+ESTIMATORS = ("ekf", "window", *POINT_ESTIMATORS)
 """How a track's state is estimated: an extended Kalman filter, or a sliding
 window of the trajectory solved as a factor graph
 (:class:`aerial_isac.pipeline.window_tracking.WindowTracker`), or an optional
-point-target tracker (:mod:`aerial_isac.pipeline.rfs_tracking`)."""
+point-target tracker from :data:`POINT_ESTIMATORS`."""
 
 _MAD_TO_STD = 1.4826
 """Median absolute deviation to standard deviation, for Gaussian data."""
@@ -363,14 +370,33 @@ class TrackingConfig:
     rfs_threshold: float = 1e-4
     """Prune smaller Bernoulli existences and intensity weights."""
 
+    bp_initial_birth_ratio: float = 0.1
+    """Initial ratio of expected new objects to clutter returns before detection."""
+    bp_birth_ratio: float = 0.005
+    """New objects per clutter return after the first frame, before detection."""
+    bp_threshold: float = 1e-4
+    """Prune BP Bernoullis with existence at or below this probability."""
+    bp_max_iterations: int = BP_MAX_ITERATIONS
+    """Maximum message passes per BP solve. NE_BP performs two solves per scan."""
+    bp_tolerance: float = 1e-8
+    """Relative message convergence tolerance."""
+    bp_particles: int = 1024
+    """Particles per target in bp-pf and ne_bp."""
+    bp_seed: int = 0
+    """Reproducible, tracker-local random stream for bp-pf and ne_bp."""
+
     def to_dict(self) -> dict:
-        """Keep the original EKF and window files readable by earlier SDKs."""
+        """Omit unused defaults so earlier estimators retain their original file formats."""
         values = dataclasses.asdict(self)
-        if self.estimator not in RFS_ESTIMATORS:
-            for field in dataclasses.fields(self):
-                if field.name == "use_bearing" or field.name.startswith("rfs_"):
-                    if values[field.name] == field.default:
-                        del values[field.name]
+        for field in dataclasses.fields(self):
+            name = field.name
+            unused = (
+                (name == "use_bearing" and self.estimator not in POINT_ESTIMATORS)
+                or (name.startswith("rfs_") and self.estimator not in RFS_ESTIMATORS)
+                or (name.startswith("bp_") and self.estimator not in BP_ESTIMATORS)
+            )
+            if unused and values[name] == field.default:
+                del values[name]
         return values
 
 
@@ -600,6 +626,8 @@ class Scan:
     :class:`~aerial_isac.pipeline.track_results.ObservationKey`, which the
     tracker's own dropping of detections does not shift. ``None`` numbers them
     as they come."""
+    features: tuple[Features, ...] = ()
+    """Optional NE_BP features in retained detection order."""
 
 
 def make_scans(links: Sequence[Link], config: TrackingConfig) -> list[Scan]:
@@ -670,7 +698,15 @@ def snapshot_scan(
         from aerial_isac.pipeline.rfs_measurements import append_bearings
 
         z, std = append_bearings(z, std, obs)
-    return Scan(t, k, link.tx, link.rx, z, std, snapshot, indices)
+    features = ()
+    if config.estimator == "ne_bp":
+        try:
+            features = tuple(
+                Features(float(o.get("score", 1.0)), tuple(o.get("appearance", ()))) for o in obs
+            )
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"Invalid NE_BP score or appearance: {error}") from error
+    return Scan(t, k, link.tx, link.rx, z, std, snapshot, indices, features)
 
 
 def existence_death(config: TrackingConfig) -> float:
@@ -1143,7 +1179,7 @@ class Track:
     was_confirmed: bool = False
     """Whether an entry :meth:`forget_before` dropped from :attr:`history` was confirmed."""
     posterior_weights: list[float] = dataclasses.field(default_factory=list)
-    """Bernoulli existence or intensity weight at each reported RFS state."""
+    """Bernoulli existence or intensity weight at each reported point-target state."""
 
     def __post_init__(self) -> None:
         self.identity = self.track_id
@@ -1357,7 +1393,7 @@ class MultistaticTracker:
     """Global-nearest-neighbour multi-target EKF tracker over bistatic links."""
 
     def __init__(self, config: TrackingConfig, nodes: dict[str, np.ndarray], links: Sequence[Link]):
-        if type(self) is MultistaticTracker and config.estimator in RFS_ESTIMATORS:
+        if type(self) is MultistaticTracker and config.estimator in POINT_ESTIMATORS:
             raise ValueError("Use make_tracker to select a point-target estimator")
         self.config = config
         self.links = links
@@ -1394,8 +1430,8 @@ class MultistaticTracker:
         track took, which the frame's birth search uses."""
         surveillance, self._maintenance = tracking_regions(nodes, config)
         if config.use_bearing:
-            if config.estimator not in RFS_ESTIMATORS:
-                raise ValueError("Receiver bearings require an RFS, PDA or JPDA estimator")
+            if config.estimator not in POINT_ESTIMATORS:
+                raise ValueError("Receiver bearings require an RFS, PDA, JPDA or BP estimator")
             self._surveillance = surveillance
             return  # The angular initializer intersects a ray and an ellipsoid directly.
         lo, hi = surveillance.polygon.min(0), surveillance.polygon.max(0)
@@ -2467,12 +2503,16 @@ def make_tracker(
     config: TrackingConfig, nodes: dict[str, np.ndarray], links: Sequence[Link]
 ) -> MultistaticTracker:
     """The tracker ``config.estimator`` names."""
+    if config.estimator in BP_ESTIMATORS:
+        from aerial_isac.pipeline.bp_tracking import BpTracker
+
+        return BpTracker(config, nodes, links)
     if config.estimator in RFS_ESTIMATORS:
         from aerial_isac.pipeline.rfs_tracking import RfsTracker
 
         return RfsTracker(config, nodes, links)
     if config.use_bearing:
-        raise ValueError("Receiver bearings require an RFS, PDA or JPDA estimator")
+        raise ValueError("Receiver bearings require an RFS, PDA, JPDA or BP estimator")
     if config.estimator == "ekf":
         return MultistaticTracker(config, nodes, links)
     if config.estimator == "window":
@@ -2509,7 +2549,7 @@ def run(
     nodes = load_network(network_path)
     links = load_links(observations_path, nodes)
     document = json.loads(pathlib.Path(observations_path).read_text())
-    if config.estimator in RFS_ESTIMATORS:
+    if config.estimator in POINT_ESTIMATORS:
         if associations_path is not None:
             raise ValueError("Fixed --associations bypass the multi-object update. Use ekf or window.")
         if lag_s != 0:
@@ -2553,6 +2593,11 @@ def run(
     )
     if bearings_header is not None:
         result["bearings"] = bearings_header
+    if config.estimator in BP_ESTIMATORS:
+        from aerial_isac.pipeline.bp_tracking import BpTracker
+
+        assert isinstance(tracker, BpTracker)
+        result["bp"] = {"scans": len(scans), "capped_scans": tracker.filter.capped_scans}
     with open(out_dir / f"{stem}.tracks.json", "w") as f:
         json.dump(result, f)
     targets = WorldConfig.from_json_file(world_path).targets if world_path else []
@@ -2605,6 +2650,8 @@ def main(argv=None) -> None:
     parser.add_argument(
         "--estimator", choices=ESTIMATORS, help="the state estimator, overriding the config's"
     )
+    parser.add_argument("--bp-particles", type=int, help="particles per target for bp-pf or ne_bp")
+    parser.add_argument("--bp-seed", type=int, help="random seed for bp-pf or ne_bp")
     parser.add_argument("--bearings", help="receiver azimuth and elevation file for one detection run")
     parser.add_argument(
         "--range-rate",
@@ -2657,13 +2704,22 @@ def main(argv=None) -> None:
         config = dataclasses.replace(config, clutter_map_path=args.clutter_map)
     if args.estimator is not None:
         config = dataclasses.replace(config, estimator=args.estimator)
+    if args.bp_particles is not None or args.bp_seed is not None:
+        if config.estimator not in ("bp-pf", "ne_bp"):
+            parser.error("--bp-particles and --bp-seed require bp-pf or ne_bp")
+        if args.bp_particles is not None:
+            config.bp_particles = args.bp_particles
+        if args.bp_seed is not None:
+            config.bp_seed = args.bp_seed
+        if config.bp_particles < 2 or config.bp_seed < 0:
+            parser.error("--bp-particles must be at least 2 and --bp-seed must be nonnegative")
     if args.bearings:
         config = dataclasses.replace(config, use_bearing=True)
     if args.range_rate is not None:
         config = dataclasses.replace(config, use_range_rate=args.range_rate)
-    if config.use_bearing and config.estimator not in RFS_ESTIMATORS:
-        parser.error("receiver bearings require an RFS, PDA or JPDA estimator")
-    if args.associations and config.estimator in RFS_ESTIMATORS:
+    if config.use_bearing and config.estimator not in POINT_ESTIMATORS:
+        parser.error("receiver bearings require an RFS, PDA, JPDA or BP estimator")
+    if args.associations and config.estimator in POINT_ESTIMATORS:
         parser.error("--associations can only replay hard assignments with ekf or window")
     if args.bearings and len(args.observations) > 1:
         parser.error("--bearings points into one observations file")

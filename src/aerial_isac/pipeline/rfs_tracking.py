@@ -16,9 +16,11 @@ that formed these priors are never reused in their first RFS update.
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import replace
 from math import exp, log
+from typing import Generic, TypeVar
 
 import numpy as np
 from scipy.stats import chi2
@@ -38,12 +40,17 @@ from aerial_isac.pipeline.tracking import (
     kalman_update,
 )
 from aerial_isac.sensing.association import gated_assignment
+from aerial_isac.sensing.bp.filters import BPFilter
 from aerial_isac.sensing.rfs.filters import CLASSICAL, INTENSITY, Component, Options, PointFilter
 from aerial_isac.sensing.rfs.geometry import bearing_position
 
+_Filter = TypeVar("_Filter", PointFilter, BPFilter)
 
-class RfsTracker(MultistaticTracker):
+
+class PointTracker(MultistaticTracker, Generic[_Filter], ABC):
     """Adapt single-sensor point-target updates to the SDK's multistatic frames."""
+
+    filter: _Filter
 
     def __init__(self, config: TrackingConfig, nodes: dict[str, np.ndarray], links: Sequence[Link]):
         c = config
@@ -53,21 +60,13 @@ class RfsTracker(MultistaticTracker):
             raise ValueError("Invalid birth probability or clutter density")
         if not (0 < c.frame_s < np.inf and 0 <= c.score_death_rate_hz < np.inf):
             raise ValueError("Invalid frame interval or death rate")
-        if not (0 <= c.rfs_birth_rate < np.inf and 0 < c.birth_velocity_std_mps < np.inf):
-            raise ValueError("Invalid Poisson birth rate or velocity spread")
+        if not 0 < c.birth_velocity_std_mps < np.inf:
+            raise ValueError("Invalid velocity spread")
         if not c.use_bearing and (not 0 < c.birth_grid_m < np.inf or c.birth_min_links < 1):
             raise ValueError("The multistatic birth grid needs a positive step and link count")
         if c.use_bearing and (c.target_half_length_m or c.target_half_width_m):
             raise ValueError("The range-bearing initializer requires point targets")
         super().__init__(config, nodes, links)
-        self.filter = PointFilter(
-            c.estimator,
-            max_hypotheses=c.rfs_max_hypotheses,
-            max_components=c.rfs_max_components,
-            max_targets=c.rfs_max_targets,
-            max_events=c.rfs_max_events,
-            threshold=c.rfs_threshold,
-        )
         self._time: float | None = None
         self._label_gate = chi2.ppf(c.gate_probability, 3)
 
@@ -97,12 +96,15 @@ class RfsTracker(MultistaticTracker):
             raise ValueError(f"Expected {dim} measurement columns and standard deviations")
         if not (np.all(np.isfinite(scan.z)) and np.all(np.isfinite(scan.std)) and np.all(scan.std > 0)):
             raise ValueError("Measurements must be finite with positive, finite standard deviations")
+        if c.estimator == "ne_bp" and len(scan.features) not in (0, len(scan.z)):
+            raise ValueError("NE_BP features must align with the detections")
         if c.use_bearing and np.any(np.abs(scan.z[:, -2:]) > [np.pi, np.pi / 2]):
             raise ValueError("Invalid receiver bearing in radians")
         return super().push(scan)
 
     def _process_scan(self, scan: Scan, step: TrackerStep) -> None:
         c = self.config
+        dt = 0.0 if self._time is None else max(0.0, scan.time - self._time)
         self._advance(scan.time)
         clutter = np.array([self._clutter_density(scan.link, r) for r in scan.z[:, 0]])
         if c.use_bearing:
@@ -112,12 +114,7 @@ class RfsTracker(MultistaticTracker):
             raise ValueError("Every observation needs a positive, finite clutter intensity")
         index = len(self._pending)
 
-        def choices(s: Component) -> Options:
-            if self._coasts(s.x, scan):
-                return Options(1.0, s, np.zeros(len(scan.z)), {})
-            return project(s, scan, c, clutter, index)
-
-        self.filter.update(len(scan.z), choices, self._label)
+        self._update_link(scan, clutter, dt)
         self._pending.append((scan, np.ones(len(scan.z), dtype=bool)))
         # These are the current best assignments. Later links can change the
         # winning hypothesis before the frame's records are committed.
@@ -131,6 +128,17 @@ class RfsTracker(MultistaticTracker):
                 elif event.index not in step.assignments.values():
                     step.assignments[s.label] = event.index
                     step.nis[s.label] = event.nis
+
+    @abstractmethod
+    def _update_link(self, scan: Scan, clutter: np.ndarray, dt: float) -> None:
+        """Fuse one sensor scan after prediction to the scan time."""
+
+    @abstractmethod
+    def _seed(self, t: float, step: TrackerStep) -> None:
+        """Supply any remaining births from the current frame."""
+
+    def _constrain_height(self) -> None:
+        self.filter.transform(self._height)
 
     def _height(self, state: Component) -> Component:
         """One vertical constraint per frame, only for scans lacking elevation."""
@@ -225,28 +233,93 @@ class RfsTracker(MultistaticTracker):
             self.finished.append(track)
         self.tracks = emitted
 
+    def _bearing_seed(self, scan: Scan, j: int) -> Component | None:
+        """Invert the measured ray and path, optionally conditioning velocity on Doppler."""
+        c = self.config
+        z, std = scan.z[j], scan.std[j]
+        seed = bearing_position(scan.tx, scan.rx, z[0], z[-2], z[-1])
+        if seed is None:
+            return None
+        position, jac = seed
+        if not self._surveillance.contains(position[None])[0] or self._coasts(position, scan):
+            return None
+        x = np.r_[position, np.zeros(3)]
+        p = np.eye(6) * c.birth_velocity_std_mps**2
+        p[:3, :3] = jac @ np.diag(std[[0, -2, -1]] ** 2) @ jac.T
+        if c.use_range_rate:
+            pred, h = observe(x, p, scan, c)
+            x, p = kalman_update(x, p, z[1:2] - pred[1:2], h[1:2], np.diag(std[1:2] ** 2))
+        return Component(x, p, 1.0)
+
+    def _close_frame(self, t: float, step: TrackerStep) -> None:
+        report_s = self._report_time(t, (scan.time for scan, _ in self._pending))
+        self._advance(report_s)
+        if not self.config.use_bearing:
+            self._constrain_height()
+        before = {tr.track_id: tr.status for tr in self.tracks}
+        finished = len(self.finished)
+        self._record_states(report_s, step)
+        self._seed(report_s, step)
+        lifecycle_start = len(self.finished)
+        self._lifecycle(t, report_s)
+        # A label absent from this frame's MAP branch may still exist in a
+        # different PMBM hypothesis. Only retire labels the lifecycle ended.
+        retired = {tr.track_id for tr in self.finished[lifecycle_start:]}
+        self.filter.transform(lambda s: replace(s, events=()), drop=retired)
+        self._pending.clear()
+        step.frames.append(report_s)
+        for track in [*self.tracks, *self.finished[finished:]]:
+            was = before.get(track.track_id, "born")
+            if was != track.status:
+                step.changes.append((track.track_id, was, track.status, track.end_reason))
+
+    def run_associated(self, scans, associations):
+        raise ValueError("Fixed associations bypass the multi-object update. Use ekf or window.")
+
+
+class RfsTracker(PointTracker[PointFilter]):
+    """RFS, PDA and JPDA updates with SDK birth proposals."""
+
+    def __init__(self, config: TrackingConfig, nodes: dict[str, np.ndarray], links: Sequence[Link]):
+        c = config
+        if not 0 <= c.rfs_birth_rate < np.inf:
+            raise ValueError("Invalid Poisson birth rate")
+        super().__init__(config, nodes, links)
+        self.filter = PointFilter(
+            c.estimator,
+            max_hypotheses=c.rfs_max_hypotheses,
+            max_components=c.rfs_max_components,
+            max_targets=c.rfs_max_targets,
+            max_events=c.rfs_max_events,
+            threshold=c.rfs_threshold,
+        )
+
+    def _update_link(self, scan: Scan, clutter: np.ndarray, dt: float) -> None:
+        c = self.config
+        index = len(self._pending)
+
+        def choices(s: Component) -> Options:
+            if self._coasts(s.x, scan):
+                return Options(1.0, s, np.zeros(len(scan.z)), {})
+            return project(s, scan, c, clutter, index)
+
+        self.filter.update(len(scan.z), choices, self._label)
+
+    def _seed(self, t: float, step: TrackerStep) -> None:
+        self.filter.seed(self._proposals(t, step))
+
     def _bearing_births(self, t: float) -> list[Track]:
         """Initialize from a measured ray, propagating its angular and path uncertainty."""
         c = self.config
         born = []
         for scan, free in self._pending:
             for j in np.flatnonzero(free):
-                z, std = scan.z[j], scan.std[j]
-                seed = bearing_position(scan.tx, scan.rx, z[0], z[-2], z[-1])
+                seed = self._bearing_seed(scan, j)
                 if seed is None:
                     continue
-                position, jac = seed
-                if not self._surveillance.contains(position[None])[0] or self._coasts(position, scan):
+                if any(np.linalg.norm(seed.x[:3] - a.x[:3]) < c.birth_exclusion_m for a in self.tracks):
                     continue
-                if any(np.linalg.norm(position - a.x[:3]) < c.birth_exclusion_m for a in self.tracks):
-                    continue
-                x = np.r_[position, np.zeros(3)]
-                p = np.eye(6) * c.birth_velocity_std_mps**2
-                p[:3, :3] = jac @ np.diag(std[[0, -2, -1]] ** 2) @ jac.T
-                if c.use_range_rate:
-                    pred, h = observe(x, p, scan, c)
-                    x, p = kalman_update(x, p, z[1:2] - pred[1:2], h[1:2], np.diag(std[1:2] ** 2))
-                track = Track(self._label(), x, p, scan.time, scan.time)
+                track = Track(self._label(), seed.x, seed.p, scan.time, scan.time)
                 track.score = track.initial_score = log(
                     c.score_birth_probability / (1 - c.score_birth_probability)
                 )
@@ -273,29 +346,3 @@ class RfsTracker(MultistaticTracker):
         del self.tracks[first:], self.innovations[innovations:]
         self._next_id = next_id
         return [Component(tr.x, tr.p, c.rfs_birth_rate) for tr in born]
-
-    def _close_frame(self, t: float, step: TrackerStep) -> None:
-        report_s = self._report_time(t, (scan.time for scan, _ in self._pending))
-        self._advance(report_s)
-        if not self.config.use_bearing:
-            self.filter.transform(self._height)
-        before = {tr.track_id: tr.status for tr in self.tracks}
-        finished = len(self.finished)
-        self._record_states(report_s, step)
-        proposals = self._proposals(report_s, step)
-        lifecycle_start = len(self.finished)
-        self._lifecycle(t, report_s)
-        self.filter.seed(proposals)
-        # A label absent from this frame's MAP branch may still exist in a
-        # different PMBM hypothesis. Only retire labels the lifecycle ended.
-        retired = {tr.track_id for tr in self.finished[lifecycle_start:]}
-        self.filter.transform(lambda s: replace(s, events=()), drop=retired)
-        self._pending.clear()
-        step.frames.append(report_s)
-        for track in [*self.tracks, *self.finished[finished:]]:
-            was = before.get(track.track_id, "born")
-            if was != track.status:
-                step.changes.append((track.track_id, was, track.status, track.end_reason))
-
-    def run_associated(self, scans, associations):
-        raise ValueError("Fixed associations bypass the multi-object update. Use ekf or window.")

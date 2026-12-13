@@ -3,11 +3,12 @@ SPDX-FileCopyrightText: 2026 Liping Bai
 SPDX-License-Identifier: MIT
 -->
 
-# 3D multi-target tracking with RFS filters
+# 3D multi-target tracking with RFS and BP filters
 
 Run several estimators on one SDK detection file. The default `ekf` keeps the
 SDK's global nearest neighbour (GNN) assignment. This example adds five random
-finite set (RFS) estimators and two classical probabilistic association methods.
+finite set (RFS) estimators, two classical probabilistic association methods
+and three belief propagation (BP) trackers for point targets.
 All track `[x, y, z, vx, vy, vz]` in metres and metres per second.
 
 **Choose the measurements the receiver supplies.** Stock detections contain
@@ -22,9 +23,10 @@ See the [local comparison results](RESULTS.md) for scores and known limitations.
 ## Run the 3D example
 
 From the repository root, install the SDK as in the
-[setup instructions](../../README.md). The example imports the SDK's simulated
-detector and requires `.[rt]`. The point filters themselves need only the
-standard tracking dependencies.
+[setup instructions](../../README.md). Generating simulated detections
+requires `.[rt]`. To track existing files, run
+`python -m pip install -e ".[measured]"`. This includes PyTorch for the SDK
+pipeline. The BP numerical code and neural inference run on NumPy and SciPy.
 
 ```bash
 python -m pip install -e '.[rt]'
@@ -76,6 +78,61 @@ aerial-isac plot-tracks "$R/pmbm/observations.tracks.json" \
 The world is optional for plotting and scoring. Passing it to `track` scores
 the saved estimates after tracking. For a single receiver link the example
 sets `confirm_links` to 1. The default of 2 suits a multistatic deployment.
+
+## Run the BP trackers
+
+After generating the CPU example above, replay the same peaks through all
+three trackers. Each command writes a separate `observations.tracks.json`.
+
+```bash
+R=examples/analysis_outputs/rfs/bearing
+for method in bp-ekf bp-pf ne_bp; do
+  aerial-isac track "$R/observations.json" --network "$R/network.json" \
+    --config "$R/tracking.json" --estimator "$method" \
+    --bearings "$R/bearings.json" --no-range-rate --out-dir "$R/$method"
+done
+```
+
+For stock multistatic range and Doppler, use the matching network and
+tracking configuration and omit `--bearings` and `--no-range-rate`.
+BP-PF and NE_BP accept `--bp-particles 1024 --bp-seed 0` (the defaults).
+The same options are available as `bp_particles` and `bp_seed` in
+`TrackingConfig`, including for `LiveTracker`. Use a fixed seed to
+replay one realization. Compare several seeds to assess particle variability.
+
+The [BP Filters](https://github.com/BaiLiping/BP_Filters) port uses the
+SDK's 3D bistatic path and clock. Each target can produce at most one hit
+per link scan. The extended-target tracker (ETT) is outside this model.
+The numerical [BP core](../../src/aerial_isac/sensing/bp/) and
+[pipeline adapter](../../src/aerial_isac/pipeline/bp_tracking.py) run
+on the standard tracking dependencies, including neural inference.
+
+- BP-EKF integrates gated Gaussian likelihoods and moment-matches the
+  conditional posteriors. BP-PF projects each predicted particle through
+  the nonlinear observation model, integrates its likelihood and reports
+  weighted moments before systematic resampling.
+- NE_BP runs particle BP twice. A graph network adjusts detection reliability
+  and association weights between solves. The packaged 3D network uses 46
+  motion inputs, including height, vertical velocity and the entire 6 × 6
+  covariance. A detection without measured angles uses the first pass's
+  gated conditional estimates to form its graph node. A gated-out pair
+  stays excluded. The weights were trained on synthetic Cartesian graphs.
+- A detection can include a confidence `score` in [0, 1] and four finite
+  `appearance` values. Without these optional detector features, NE_BP uses
+  1 and four zeros. These inputs are independent of the output track score.
+  The stock detector requires no changes.
+- The ratio of expected births to clutter is `bp_initial_birth_ratio`
+  (0.1) for the first frame and `bp_birth_ratio` (0.005) thereafter.
+  Detection probability and local clutter density adjust the odds. A
+  bearing allows an immediate tentative birth from an unused ray. Without
+  angles the multistatic grid groups unused ranges at frame close. The
+  weakest supporting birth marginal initializes the group's existence.
+  A seeding observation is used only once.
+- `bp_threshold` prunes existence at or below 0.0001. Each BP solve stops
+  at relative message change `bp_tolerance` (1e-8) or `bp_max_iterations`
+  (10,000). A capped solve uses the last pass. The tracks file records
+  link updates and nonconverged updates under `bp.scans` and
+  `bp.capped_scans`. Saved and live states include `existence_probability`.
 
 ## Compare the same detections on measured data
 
@@ -142,8 +199,11 @@ separately as a reacquisition. Neither count is a full trajectory metric.
 | `gm-cphd` | Gaussian mixture CPHD. Propagates cardinality and extracts peaks up to its most probable count. |
 | `pda` | Independent probabilistic data association per existing track. |
 | `jpda` | Joint probabilistic data association with exclusive events per connected gate group. |
+| `bp-ekf` | Sum-product BP with a Bernoulli existence and a Gaussian EKF state per track. |
+| `bp-pf` | Sum-product BP with a bootstrap particle cloud per track. |
+| `ne_bp` | Two-pass particle BP with learned detection and edge corrections. |
 
-These are SDK adaptations of [RFS Filters](https://github.com/BaiLiping/RFS_Filters).
+The first seven adapt [RFS Filters](https://github.com/BaiLiping/RFS_Filters).
 See [attribution](../../ATTRIBUTION.rst). The numerical core lives in
 [`sensing/rfs`](../../src/aerial_isac/sensing/rfs/) and the application adapters in
 [`rfs_tracking.py`](../../src/aerial_isac/pipeline/rfs_tracking.py) and
@@ -155,8 +215,8 @@ See [attribution](../../ATTRIBUTION.rst). The numerical core lives in
   cause no extra prediction. The default offsets pool over a segment.
   Select `offset_mode="segments_so_far"` to match live offset estimates.
 - **Corrections.** Each candidate uses its own scaled SDK measurement noise,
-  an analytic Jacobian, wrapped azimuth innovation, a chi-square gate for
-  the active measurement dimension and a Joseph covariance update. The
+  an analytic Jacobian, wrapped azimuth innovation and a chi-square gate for
+  the active measurement dimension. Gaussian updates use Joseph form. The
   detection likelihood includes the innovation determinant and the link's
   clutter density. Bearing mode assumes a uniform clutter density over the
   angular coordinates, dividing the native density by `2 π²`.
@@ -166,8 +226,8 @@ See [attribution](../../ATTRIBUTION.rst). The numerical core lives in
   the inverse Jacobian. Height is free in this mode. A point on the receiver's
   vertical axis has no azimuth. A path at or below the baseline cannot seed a
   unique point. The angular initializer supports point targets only.
-- **Timing of births.** A residual detection group proposes a location for the
-  next frame's birth intensity. This adds an initialization frame and keeps
+- **Timing of RFS births.** A residual detection group proposes a location
+  for the next frame's birth intensity. This adds an initialization frame and keeps
   measurements from being fused twice. PDA and JPDA initialize tentative
   tracks directly from the seed observations. PHD and CPHD updates across
   links are sequential approximations, so sensor ordering can affect them.
@@ -179,7 +239,7 @@ See [attribution](../../ATTRIBUTION.rst). The numerical core lives in
   Soft updates retain the probability-weighted moments. The SDK file stores
   only representative, exclusive observation keys and cannot reconstruct
   all marginal probabilities. Fixed `--associations` replay bypasses the
-  multi-object update and is disabled for these seven estimators.
+  multi-object update and is disabled for these ten estimators.
 - **Limits.** Defaults retain 12 PMBM histories (`rfs_max_hypotheses`), 64
   Poisson or intensity components (`rfs_max_components`), CPHD counts through
   16 (`rfs_max_targets`) and 1,000 joint events per group (`rfs_max_events`).
@@ -236,6 +296,7 @@ range and Doppler unless the caller supplies them.
 
 ```bash
 python -m pytest -q tests/unit/test_rfs_filters.py tests/unit/test_rfs_tracking.py
+python -m pytest -q tests/unit/test_bp_filters.py tests/unit/test_bp_tracking.py
 python -m pytest -q tests/integration/test_rfs_detector.py
 ```
 
